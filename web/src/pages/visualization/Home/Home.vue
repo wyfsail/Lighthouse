@@ -1,9 +1,9 @@
 <script setup>
-
+import {Charts} from "@/components/visualization/components.ts"
 </script>
 
 <template>
-  $END$
+<Charts></Charts>
 </template>
 
 <style scoped>

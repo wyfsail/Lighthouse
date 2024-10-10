@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@antv/g2": "^5.2.7",
     "autoprefixer": "^10.4.20",
     "current-device": "^0.10.2",
     "echarts": "^5.5.1",
@@ -19,8 +20,8 @@
     "vue-router": "^4.4.5"
   },
   "devDependencies": {
-    "@types/node": "^22.7.5",
     "@arco-design/web-vue": "^2.56.2",
+    "@types/node": "^22.7.5",
     "@vitejs/plugin-vue": "^5.1.2",
     "fast-glob": "^3.3.2",
     "sass": "^1.79.4",

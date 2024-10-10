@@ -3,7 +3,9 @@
 </script>
 
 <template>
-  $END$
+<div class="container">
+  <RouterView></RouterView>
+</div>
 </template>
 
 <style scoped>
