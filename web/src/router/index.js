@@ -13,18 +13,27 @@ import VisualizationAppView from "@/pages/mobile/App.vue"
 export const router = createRouter({
     history: createWebHistory(),
     routes: [
+        /**
+         * @description pc端路由
+         */
         {
             path: "/",
             name: "computer",
             component: ComputerAppView,
             children: computerRoutes
         },
+        /**
+         * @description 移动端路由
+         */
         {
             path: "/m",
             name: "mobile",
             component: MobileAppView,
             children: mobileRoutes
         },
+        /**
+         * @description 可视化路由
+         */
         {
             path: "/visualization",
             name: "visualization",

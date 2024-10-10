@@ -18,7 +18,7 @@ export default defineConfig({
          **/
         createSvgIconsPlugin({
             iconDirs: [path.resolve(process.cwd(), "src/assets/icons")], //svg图片存放的目录
-            symbolId: "icon-[name]", // symbol的id
+            symbolId: "icon-[dir]-[name]", // symbol的id
             inject: "body-last", // 插入的位置
             customDomId: "__svg__icons__dom__", // svg的id
         }),
@@ -56,7 +56,7 @@ export default defineConfig({
     server: {
         proxy: {
             "/api": {
-                target: "http://127.0.0.1:9000",
+                target: "http://localhost:9000",
                 changeOrigin: true,
                 rewrite: (path) => path.replace(/^\/api/, ""),
             },
@@ -78,10 +78,10 @@ export default defineConfig({
                             .toString();
                     }
                 },
-                entryFileNames: `js/${timestamp}.[hash].[name].js`,
-                assetFileNames: `[ext]/${timestamp}.[hash].[name].[ext]`,
+                entryFileNames: `js/${timestamp}.[hash].tecgui.lin.min.js`,
+                assetFileNames: `[ext]/${timestamp}.[hash].tecgui.lin.min.[ext]`,
                 chunkFileNames: () => {
-                    return `js/${timestamp}.[hash].[name].js`;
+                    return `js/${timestamp}.[hash].tecgui.lin.min.js`;
                 },
             },
         },

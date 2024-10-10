@@ -1,3 +1,2 @@
-export default {
-    Icon:()=>import("./Icon/index.vue"),
-}
+import Icon from "./Icon/index.vue"
+export {Icon}

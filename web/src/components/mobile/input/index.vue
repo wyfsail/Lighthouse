@@ -37,6 +37,7 @@ const props = defineProps({
   display: inline-flex;
   box-sizing: border-box;
   width: 100%;
+  margin: 3px 0;
   padding-right: 12px;
   padding-left: 12px;
   color: var(--color-text-1);
@@ -57,9 +58,11 @@ const props = defineProps({
 
 .input-main {
   display: flex;
-  flex-direction: column;
-  padding: .5rem;
+  flex-direction: row;
+  padding: .2rem;
   align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
 
 .input-main .input {

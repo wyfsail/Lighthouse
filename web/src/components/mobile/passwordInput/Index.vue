@@ -2,14 +2,14 @@
   <div class="input-wrapper" :shape="props.shape">
     <div class="input-main">
         <slot name="prefix"></slot>
-      <input class="input" v-model="value" :placeholder="props.placeholder"/>
+      <input class="input" v-model="value" :placeholder="props.placeholder" :type="inputType"/>
         <slot name="lock"></slot>
     </div>
     <div class="helper" :type="props.tipsType">{{ props.tips }}</div>
   </div>
 </template>
 <script setup lang="ts">
-import {PropType} from "vue";
+import {PropType, shallowRef} from "vue";
 
 const value = defineModel("value", {type: String, default: "", required: true})
 const props = defineProps({
@@ -30,6 +30,7 @@ const props = defineProps({
     default: 'info'
   }
 })
+const inputType=shallowRef("password")
 </script>
 
 <style scoped>
@@ -60,7 +61,7 @@ const props = defineProps({
 .input-wrapper .input-main {
   display: flex;
   flex-direction: column;
-  padding: .5rem;
+  padding: .2rem;
   width: 100%;
   align-items: center;
 }

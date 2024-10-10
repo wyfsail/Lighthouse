@@ -1,3 +1,7 @@
+@import './keyframes.scss';
+/**
+移动端右侧菜单弹出
+ */
 .mobile-header-menu-enter-active {
   transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
 }
@@ -9,47 +13,5 @@
 .mobile-header-menu-enter-from,
 .mobile-header-menu-leave-to {
   transform: translateX(200px);
-  opacity: 0;
-}
-
-.bottom-card-enter-active {
-  transition: all 0.3s cubic-bezier(1, 0.5, 0.3, 1);
-}
-
-.bottom-card-leave-active {
-  transition: all 0.2s cubic-bezier(1, 0.3, 0.5, 1);
-}
-
-.bottom-card-enter-from,
-.bottom-card-leave-to {
-  transform: translateY(-50px);
-  opacity: 0;
-}
-
-.bottom-card-project-enter-active {
-  transition: all 0.5s cubic-bezier(1, 0.5, 0.3, 1);
-}
-
-.bottom-card-project-leave-active {
-  transition: all 0.3s cubic-bezier(1, 0.3, 0.5, 1);
-}
-
-.bottom-card-project-enter-from,
-.bottom-card-project-leave-to {
-  transform: translateY(-50px);
-  opacity: 0;
-}
-
-.bottom-card-department-enter-active {
-  transition: all 0.5s cubic-bezier(1, 0.5, 0.3, 1);
-}
-
-.bottom-card-department-leave-active {
-  transition: all 0.3s cubic-bezier(1, 0.3, 0.5, 1);
-}
-
-.bottom-card-department-enter-from,
-.bottom-card-department-leave-to {
-  transform: translateY(-50px);
   opacity: 0;
 }

@@ -6,20 +6,14 @@ let chart;
 const id='charts-container-'+useId()
 const container = useTemplateRef(id);
 
-onMounted(() => {
-  chart = renderBarChart(container.value);
-});
-
 function onClick() {
   updateBarChart(chart);
 }
 
-function renderBarChart(container) {
+const renderBarChart=(container)=> {
   const chart = new Chart({
     container,
   });
-
-  // 准备数据
   const data = [
     { genre: 'Sports', sold: 275 },
     { genre: 'Strategy', sold: 115 },
@@ -34,13 +28,11 @@ function renderBarChart(container) {
       .encode('y', 'sold') // 编码 y 通道
       .encode('key', 'genre') // 指定 key
       .animate('update', { duration: 300 }); // 指定更新动画的时间
-
-  // 渲染可视化
   chart.render();
   return chart;
 }
 
-function updateBarChart(chart) {
+const updateBarChart=(chart)=> {
   const interval = chart.getNodesByType('interval')[0];
   const newData = interval.data().map((d) => ({
     ...d,
@@ -49,6 +41,12 @@ function updateBarChart(chart) {
   interval.data(newData);
   chart.render();
 }
+/**
+ * @description 渲染图表
+ */
+onMounted(() => {
+  chart = renderBarChart(container.value);
+});
 </script>
 
 <template>
