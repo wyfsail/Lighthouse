@@ -1,0 +1,7 @@
+@import "./themeVars.scss";
+/**
+重写vant组件样式
+ */
+:root{
+  --van-button-primary-background:rgb(var(--primary-6));
+}

@@ -1,5 +1,5 @@
 <script setup>
-
+import {MenuButton} from "@/components/mobile/components";
 </script>
 
 <template>
@@ -10,14 +10,15 @@
   <div class="logo">
 
   </div>
-  <div class="select">
-
-  </div>
+  <MenuButton direction="left" :menu="false"></MenuButton>
 </div>
 </template>
 
 <style scoped lang="scss">
 .status-bar{
   position: fixed;
+  top: 0;
+  display: flex;
+  align-items: center;
 }
 </style>

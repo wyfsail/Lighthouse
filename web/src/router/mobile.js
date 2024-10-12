@@ -9,6 +9,10 @@ const mobileRoutes=[
         path:"",
         name:"m-home",
         component:Home,
+        meta:{
+            auth:false,
+            role:""
+        }
     },
     {
         path:"login",
@@ -41,7 +45,7 @@ const mobileRoutes=[
                 component:()=>import("@/pages/mobile/page/message/Message.vue")
             },
             {
-                path:"robot",
+                path:"insert",
                 name:"m-page-robot",
                 component:()=>import("@/pages/mobile/page/robot/Robot.vue")
             },

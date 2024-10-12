@@ -20,7 +20,11 @@ export const router = createRouter({
             path: "/",
             name: "computer",
             component: ComputerAppView,
-            children: computerRoutes
+            children: computerRoutes,
+            meta:{
+                name:"",
+                auth:false
+            }
         },
         /**
          * @description 移动端路由

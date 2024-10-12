@@ -7,14 +7,13 @@ import { createApp } from "vue";
  * @description 导入基础样式文件
  */
 import '@arco-design/web-vue/dist/arco.css';
+import 'vant/lib/index.css';
 import "./assets/styles/base.scss";
-/**
- * @description 导入路由配置
- */
-import {router} from "@/router/index.js";
+import "./assets/styles/vant-theme.scss"
 import App from "./App.vue";
+import {install} from "@/utils/componentsRegister.js";
 
 
 const app=createApp(App)
-app.use(router)
+install(app)
 app.mount("#app");

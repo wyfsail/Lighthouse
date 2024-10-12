@@ -1,6 +1,7 @@
 <script setup>
 import {Icon} from "@/components/global/components"
 import {shallowReactive, shallowRef} from "vue";
+import {router} from "@/router/index.js";
 
 const active=shallowRef("mobile-home")
 /**
@@ -9,7 +10,7 @@ const active=shallowRef("mobile-home")
 const navBarList=shallowReactive([
   {
     label:"主页",
-    path:"/m/page/home",
+    path:"/m/page",
     type:"route",
     name:"mobile-home"
   },
@@ -27,18 +28,24 @@ const navBarList=shallowReactive([
   },
   {
     label:"我的",
-    path:"/m/page/insert",
+    path:"/m/page/me",
     type:"route",
     name:"mobile-me"
   },
 ])
+const handleMenuClick=(item)=>{
+  active.value=item.name
+  router.push(item.path)
+}
 </script>
 
 <template>
   <div class="navbar">
-    <div class="navbar-item" v-for="(item,index) in navBarList" :key="index" v-bind:class="active===item.name?'active':''" @click="active=item.name">
-      <Icon :name="item.name" class="icon" color="#57A9FB" width="30" height="30"></Icon>
-      <span>{{item.label}}</span>
+    <div class="navbar-item" v-for="(item,index) in navBarList" :key="index" @click="handleMenuClick(item)">
+      <div class="background" v-bind:class="active===item.name?'active':''">
+        <Icon :name="item.name" class="icon" :width="25" :height="25"></Icon>
+        <!--      <span>{{item.label}}</span>-->
+      </div>
     </div>
   </div>
 </template>
@@ -46,24 +53,27 @@ const navBarList=shallowReactive([
 <style scoped lang="scss">
 .navbar {
   display: flex;
-  padding-bottom: 10px;
+  padding: 10px 10px 10px 10px;
 
   .navbar-item {
-    width: 25%;
-    height: 100%;
+    width: calc((100% - 20px ) /4);
+    height: 40px;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    margin:0 15px 0 15px;
-    border-radius: 10px;
-    color: #5AAAFB;
+    .background{
+      border-radius: 10px;
+      padding:5px 10px;
+    }
     span{
       color: var(--color-text-1);
+      margin-top: 3px;
     }
   }
   .active{
-    background: var(--color-primary-light-1);
+    background: rgb(var(--primary-6));
+    color: rgb(var(--primary-1));
   }
 }
 </style>

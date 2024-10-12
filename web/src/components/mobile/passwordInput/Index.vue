@@ -2,16 +2,21 @@
   <div class="input-wrapper" :shape="props.shape">
     <div class="input-main">
         <slot name="prefix"></slot>
-      <input class="input" v-model="value" :placeholder="props.placeholder" :type="inputType"/>
-        <slot name="lock"></slot>
+      <input class="input" v-model="value" :placeholder="props.placeholder" :theme="inputType" :type="type"/>
+          <Icon name="mobile-unshow" v-if="type==='password'" @click="type='text'" :width="25" :height="25"></Icon>
+          <Icon name="mobile-show" v-if="type==='text'" @click="type='password'" :width="25" :height="25"></Icon>
+        <slot name="suffix">
+        </slot>
     </div>
     <div class="helper" :type="props.tipsType">{{ props.tips }}</div>
   </div>
 </template>
 <script setup lang="ts">
+import {Icon} from "@/components/global/components"
 import {PropType, shallowRef} from "vue";
 
 const value = defineModel("value", {type: String, default: "", required: true})
+const type=shallowRef("password")
 const props = defineProps({
   shape: {
     type: String as PropType<'round' | 'default'>,
@@ -60,7 +65,7 @@ const inputType=shallowRef("password")
 
 .input-wrapper .input-main {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   padding: .2rem;
   width: 100%;
   align-items: center;
@@ -77,5 +82,15 @@ const inputType=shallowRef("password")
   border-radius: 0;
   outline: none;
   cursor: inherit;
+}
+.input[type="password"]::-webkit-credentials-cramble-button{
+  appearance: none;
+}
+.input[type="password"]::-ms-reveal{
+  display: none;
+}
+
+.input[type="password"]::-ms-clear{
+  display: none;
 }
 </style>

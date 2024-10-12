@@ -27,7 +27,7 @@ const fromValue = reactive({
           <img class="captcha" alt="" src=""/>
         </template>
       </Input>
-      <Button class="submit-btn" type="primary" shape="round" @click="router.push('/m/page')">登录</Button>
+      <van-button round size="small" class="submit-btn" type="primary" @click="router.push('/m/page')">登录</van-button>
     </div>
     <div class="links">
       <Link href="/m/reset">忘记密码</Link>
@@ -58,8 +58,8 @@ const fromValue = reactive({
     }
 
     .submit-btn {
-      width: 80%;
-      margin: 5% 10%;
+      width: 90%;
+      margin: 5% 5%;
     }
   }
 

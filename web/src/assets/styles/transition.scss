@@ -1,17 +1,33 @@
 @import './keyframes.scss';
 /**
-移动端右侧菜单弹出
+移动端左侧菜单弹出
  */
-.mobile-header-menu-enter-active {
+.mobile-header-menu-left-enter-active {
   transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
 }
 
-.mobile-header-menu-leave-active {
+.mobile-header-menu-left-leave-active {
   transition: all 0.3s cubic-bezier(1, 0.8, 0.5, 1);
 }
 
-.mobile-header-menu-enter-from,
-.mobile-header-menu-leave-to {
+.mobile-header-menu-left-enter-from,
+.mobile-header-menu-left-leave-to {
+  transform: translateX(-200px);
+  opacity: 0;
+}
+/**
+移动端右侧菜单弹出
+ */
+.mobile-header-menu-right-enter-active {
+  transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
+}
+
+.mobile-header-menu-right-leave-active {
+  transition: all 0.3s cubic-bezier(1, 0.8, 0.5, 1);
+}
+
+.mobile-header-menu-right-enter-from,
+.mobile-header-menu-right-leave-to {
   transform: translateX(200px);
   opacity: 0;
 }
