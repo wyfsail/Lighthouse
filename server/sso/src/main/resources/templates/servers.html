@@ -36,7 +36,7 @@
         setup() {
             const clientList=ref([])
             const handleClick=(path)=>{
-                window.location.href=path.replace("/login","")
+                window.location.href=path
             }
             const handleLogout=()=>{
                 http.get("/sso/signout")

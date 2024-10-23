@@ -11,9 +11,14 @@ import 'vant/lib/index.css';
 import "./assets/styles/base.scss";
 import "./assets/styles/vant-theme.scss"
 import App from "./App.vue";
-import {install} from "@/utils/componentsRegister.js";
+import plugins from "@/plugins";
+import {router} from "@/router/index.js";
+import ArcoVue from '@arco-design/web-vue';
+
 
 
 const app=createApp(App)
-install(app)
+app.use(router)
+app.use(plugins)
+app.use(ArcoVue);
 app.mount("#app");

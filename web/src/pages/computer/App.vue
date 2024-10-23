@@ -1,4 +1,16 @@
 <script setup>
+import {onMounted, ref} from 'vue'
+import {isLoginApi} from '@/api/auth'
+
+onMounted(()=>{
+  isLoginApi().then((res)=>{
+    if(res.data){
+
+    }else{
+      handleLogin()
+    }
+  })
+})
 
 </script>
 
@@ -8,6 +20,5 @@
   </div>
 </template>
 
-<style scoped>
-
+<style>
 </style>
