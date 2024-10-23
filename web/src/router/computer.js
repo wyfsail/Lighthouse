@@ -1,4 +1,4 @@
-import Home from "@/pages/computer/home/Home.vue";
+import LoginView from "@/pages/computer/home/Home.vue";
 
 /**
  * @description 导出pc端路由
@@ -7,9 +7,19 @@ import Home from "@/pages/computer/home/Home.vue";
 const computerRoutes=[
     {
         path:"",
-        name:"home",
-        component:Home
-    }
+        name:"",
+        component:LoginView
+    },
+    {
+        path:"login",
+        name:"login-pc",
+        component:()=>import("@/pages/computer/login/Login.vue")
+    },
+    {
+        path:"logout",
+        name:"logout-pc",
+        component:()=>import("@/pages/computer/logout/Logout.vue")
+    },
 ]
 
 export {computerRoutes}

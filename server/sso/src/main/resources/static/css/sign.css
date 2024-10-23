@@ -1,0 +1,69 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+}
+
+#app {
+  background: url("/static/images/background.png") no-repeat;
+  background-size: 100% 100%;
+  height: 100vh;
+}
+
+.header{
+  width: 100vw;
+  height: 30px;
+}
+img{
+  height: 60px;
+  width: 60px;
+}
+.space{
+  margin: 20px 20px;
+}
+.sign {
+  position: absolute;
+  top: 25%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.main {
+
+}
+
+.image {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0 20px 0;
+}
+
+.image {
+  display: flex;
+  justify-content: center;
+  width: 100vw;
+  padding-top: 34%;
+}
+
+p {
+  text-align: center;
+  margin: 20px 0 0 0;
+}
+
+span {
+  margin: 0 5px;
+  font-size: 12px;
+}
+.footer{
+  position: absolute;
+  bottom: 2%;
+  text-align: center;
+  font-size: 12px;
+  width: 100%;
+  color: #eeeeee;
+}
+
+
+
+

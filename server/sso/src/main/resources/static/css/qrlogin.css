@@ -1,0 +1,125 @@
+@import "/static/css/theme.css";
+body{
+    padding: 0;
+    margin: 0;
+}
+
+#app{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.title-container{
+    margin: 30px 0;
+}
+.title-container h5{
+    margin-block-start: 0;
+    margin-block-end: 0;
+}
+
+.title{
+    text-align: center;
+    font-size: 16px;
+}
+.qr-container{
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+.container{
+    text-align: center;
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    width: 150px;
+    height: 150px;
+}
+.container p{
+    margin-block-start: 0;
+    margin-block-end: 0;
+    padding: 5px 0;
+}
+.container .icon{
+    width: 30px;
+    height: 30px;
+}
+.container .tag{
+    font-size: 14px;
+}
+.container .tips{
+    font-size: 12px;
+}
+.qr-over{
+    z-index: 150;
+    text-align: center;
+    background: rgba(255,255,255,.9);
+}
+.qr-refresh{
+    z-index: 200;
+    text-align: center;
+    background: rgba(255,255,255,.95);
+}
+.qr-refresh{
+    z-index: 200;
+    text-align: center;
+    background: rgba(255,255,255,.95);
+}
+.qr-load{
+    z-index: 200;
+    text-align: center;
+    background: rgba(255,255,255,.95);
+}
+.qr-over, .qr-refresh, .qr-load{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+}
+.refresh{
+    color: var(--color-primary-primary);
+    padding: 0 3px;
+    cursor: pointer;
+}
+.qr-img{
+    z-index: 100;
+}
+.qr-img img{
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+.loader-ani {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border-top: 4px solid #165DFF;
+    border-right: 4px solid transparent;
+    -webkit-animation: rotation 1s linear infinite;
+    animation: rotation 1s linear infinite;
+}
+
+.loader-ani::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border-bottom: 4px solid #00B42A;
+    border-left: 4px solid transparent;
+}

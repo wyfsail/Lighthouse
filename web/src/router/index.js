@@ -4,7 +4,7 @@ import {mobileRoutes} from "@/router/mobile.js";
 import {visualizationRoutes} from "@/router/visualization.js";
 import ComputerAppView from "@/pages/computer/App.vue";
 import MobileAppView from "@/pages/mobile/App.vue"
-import VisualizationAppView from "@/pages/mobile/App.vue"
+import VisualizationAppView from "@/pages/visualization/App.vue"
 
 /**
  * @description 导出路由配置

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh_CN">
+<head>
+    <meta charset="UTF-8">
+    <title>扫码登录</title>
+    <script src="/static/js/vue.js"></script>
+    <link rel="stylesheet" href="/static/css/qrlogin.css">
+    <script src="/static/js/device.js"></script>
+    <script src="/static/js/uuid.js"></script>
+    <script src="/static/js/axios.js"></script>
+    <script src="/static/js/http.js"></script>
+    <script src="/static/js/js.cookie.js"></script>
+</head>
+<body id="app">
+<div class="title-container">
+    <h5 class="title">TECGUI统一登录平台</h5>
+</div>
+<div class="qr-container">
+    <div class="qr-base">
+        <div class="qr-over container" v-if="state.scan">
+            <img alt="success" class="icon" src="/static/svg/success.svg">
+            <p class="tag">已扫描</p>
+            <p class="tips">请确认登录</p>
+        </div>
+        <div class="qr-refresh container" v-if="state.timeout">
+            <img alt="error" class="icon" src="/static/svg/error.svg">
+            <p class="tag">已过期</p>
+            <p class="tips">请<span @click="handleRefresh" class="refresh">刷新</span>重试</p>
+        </div>
+        <div class="qr-load container" v-if="state.load">
+            <div class="loader-ani"></div>
+            <p class="tag">登录成功</p>
+        </div>
+        <div class="qr-img container">
+            <img id="qr-img" :src="url" alt="扫码登录">
+        </div>
+    </div>
+</div>
+</body>
+<script>
+    const {createApp, reactive, ref,onMounted,onUnmounted} = Vue
+    createApp({
+        setup(){
+            const timeOutSet=new Set()
+            const uid=ref("")
+            const url=ref("")
+            const evtSource=ref(null)
+            const state=reactive({
+                scan:false,
+                timeout:false,
+                load:false
+            })
+            const redirect=params.get("redirect")
+            const handleRefresh=()=>{
+                if(evtSource.value.readyState===evtSource.value.CLOSED) {
+                    uid.value=uuid(20,6)
+                    evtSource.value = new EventSource("/qr/sse/create?uid="+uid.value);
+                    evtSource.value.onmessage = function (event) {
+                        const data = JSON.parse(event.data);
+                        switch (data.code) {
+                            case 200:
+                                url.value = data.qr;
+                                timeOutComputed(evtSource.value)
+                                break;
+                            case 201:
+                                state.scan = true
+                                break;
+                            case 203:
+                                state.timeout = true
+                                evtSource.value.close()
+                                break;
+                            case 202:
+                                state.scan = false
+                                state.load = true
+                                Cookies.set('cn-tecgui', data.token, {expires: cookieDay(data.timeout), path: '/'})
+                                setTimeout(() => {
+                                    if (redirect != null) {
+                                        window.location.href = "/?redirect=" + redirect
+                                    } else {
+                                        window.location.href = "/"
+                                    }
+                                }, 2000)
+                                break;
+                            default:
+                                break;
+                        }
+                    };
+                }else{
+                    http.get("/qr/sse/refresh?uid=" + uid.value)
+                }
+            }
+            const timeOutComputed=(event)=>{
+                for (const timer of timeOutSet) {
+                    clearTimeout(timer);
+                }
+                state.timeout=false
+                state.scan=false
+                const timer=setTimeout(()=>{
+                    state.timeout=true
+                    state.scan=false
+                    clearTimeout(this)
+                    http.get("qr/sse/close?uid="+uid.value)
+                    event.close()
+                },60000)
+                timeOutSet.add(timer)
+            }
+            const cookieDay=(m)=>{
+                let n=m/60/60/24
+                console.log(n)
+                return n<-1?-1:n
+            }
+            onMounted(()=>{
+                uid.value=uuid(20,6)
+                evtSource.value = new EventSource("/qr/sse/create?uid="+uid.value);
+                evtSource.value.onmessage = function (event) {
+                    const data = JSON.parse(event.data);
+                    switch (data.code) {
+                        case 200:
+                            url.value = data.qr;
+                            timeOutComputed(evtSource.value)
+                            break;
+                        case 201:
+                            state.scan = true
+                            break;
+                        case 203:
+                            state.timeout = true
+                            evtSource.value.close()
+                            break;
+                        case 202:
+                            state.scan = false
+                            state.load = true
+                            Cookies.set('cn-tecgui', data.token, {expires: cookieDay(data.timeout), path: '/'})
+                            setTimeout(() => {
+                                if (redirect != null) {
+                                    window.location.href = "/?redirect=" + redirect
+                                } else {
+                                    window.location.href = "/"
+                                }
+                            }, 2000)
+                            break;
+                        default:
+                            break;
+                    }
+                };
+            })
+            onUnmounted(()=>{
+                http.get("/qr/sse/close?uid="+uid.value)
+            })
+            return {
+                state,
+                url,
+                handleRefresh
+            }
+        }
+    }).mount("#app")
+</script>
+</html>

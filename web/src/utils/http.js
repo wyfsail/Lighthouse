@@ -8,7 +8,8 @@ const request = axios.create({
     baseURL: "/api",
     timeout: 5000,
     headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        "cn-tecgui":localStorage.getItem("cn-tecgui"),
     }
 })
 
@@ -23,7 +24,7 @@ request.interceptors.request.use(config => {
  * @description axios请求后拦截器
  */
 request.interceptors.response.use(response => {
-    return response;
+    return response.data;
 })
 
 /**
@@ -41,7 +42,7 @@ export const http={
         return request.request({
             url:url,
             method:'POST',
-            data:JSON.stringify(data)
+            data:data
         })
     }
 }

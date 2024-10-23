@@ -1,0 +1,78 @@
+:root {
+  --color-primary-current: var(--color-primary-primary);
+  --color-primary-primary: #1677ff;
+  --color-primary-success: #67c23a;
+  --color-primary-warning: #e6a23c;
+  --color-primary-danger: #f56c6c;
+  --color-primary-info: #909399;
+
+  --border-radius-small: 6px;
+  --border-radius-normal: 8px;
+  --border-radius-big: 10px;
+}
+html{
+  --background-color-page: #f2f3f5;
+  --background-color-base: #ffffff;
+  --background-color-overlay: #f2f3f5;
+  --background-color-normal-f: #000000;
+  --background-color-normal: #ffffff;
+  --background-color-blank: TRANSPARENT;
+
+  --fill-color-darker: #e6e8eb;
+  --fill-color-dark: #ebedf0;
+  --fill-color-base: #f0f2f5;
+  --fill-color-light: #f5f7fa;
+  --fill-color-lighter: #fafafa;
+  --fill-color-extra: #fafcff;
+  --fill-color-blank: TRANSPARENT;
+
+  --text-color-primary: #303133;
+  --text-color-regular: #606266;
+  --text-color-secondary: #909399;
+  --text-color-placeholder: #a8abb2;
+  --text-color-disabled: #c0c4cc;
+  --text-color-normal: #ffffff;
+
+  --border-color-darker: #cdd0d6;
+  --border-color-dark: #d4d7de;
+  --border-color-base: #dcdfe6;
+  --border-color-light: #e4e7ed;
+  --border-color-lighter: #ebeef5;
+  --border-color-extra-lighter: #f2f6fc;
+  --border-color-normal:#000000;
+}
+html[data-theme="dark"] {
+  --background-color-page: #0a0a0a;
+  --background-color-base: #141414;
+  --background-color-overlay: #1d1e1f;
+  --background-color-normal-f: #ffffff;
+  --background-color-normal: #ffffff;
+  --background-color-blank: TRANSPARENT;
+
+  --fill-color-darker: #424243;
+  --fill-color-dark: #39393a;
+  --fill-color-base: #303030;
+  --fill-color-light: #262727;
+  --fill-color-lighter: #1d1d1d;
+  --fill-color-extra: #191919;
+  --fill-color-blank: TRANSPARENT;
+
+  --text-color-primary: #e5eaf3;
+  --text-color-regular: #cfd3dc;
+  --text-color-secondary: #a3a6ad;
+  --text-color-placeholder: #8d9095;
+  --text-color-disabled: #6c6e72;
+    --text-color-normal: #000000;
+
+  --border-color-darker: #cdd0d6;
+  --border-color-dark: #d4d7de;
+  --border-color-base: #dcdfe6;
+  --border-color-light: #e4e7ed;
+  --border-color-lighter: #ebeef5;
+  --border-color-extra-lighter: #f2f6fc;
+    --border-color-normal:#ffffff;
+}
+::view-transition-old(:root),
+::view-transition-new(:root){
+    animation: none;
+}
