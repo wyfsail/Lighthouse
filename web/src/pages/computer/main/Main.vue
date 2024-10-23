@@ -9,16 +9,20 @@
       </template>
     </a-layout-sider>
     <a-layout>
+
       <a-layout-header style="padding-left: 20px;">
         Header
       </a-layout-header >
       <a-layout style="padding: 10px 10px;">
+
         <a-layout-content>
           <div class="view-container">
             <RouterView></RouterView>
           </div>
         </a-layout-content>
+
         <a-layout-footer>Footer</a-layout-footer>
+
       </a-layout>
     </a-layout>
   </a-layout>
