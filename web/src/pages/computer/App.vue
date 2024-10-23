@@ -1,6 +1,7 @@
 <script setup>
 import {onMounted, ref} from 'vue'
 import {isLoginApi} from '@/api/auth'
+import {handleLogin} from "@/utils/auth.js"
 
 onMounted(()=>{
   isLoginApi().then((res)=>{

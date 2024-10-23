@@ -5,12 +5,12 @@ const logoutUrl ='/api/sso/logout?cn-tecgui=' + localStorage.getItem("cn-tecgui"
 /**
  * 登录
  */
-const handleLogin=()=>{
+export const handleLogin=()=>{
     window.location.href = loginUrl;
 }
 /**
  * 注销登录
  */
-const handleLogout = () => {
+export const handleLogout = () => {
     window.location.href = logoutUrl;
 }
