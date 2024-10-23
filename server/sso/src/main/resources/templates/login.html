@@ -16,13 +16,13 @@
     <div class="header">
         <t-space class="space">
             <img alt="logo" src="/static/images/logo.jpg" style="width: 30px;height: 30px" width="30px" height="30px"/>
-            <t-link href="/">登录</t-link>
+            <t-link href="/sso/auth">登录</t-link>
             <t-link href="/sign">注册</t-link>
             <t-link href="/reset">重置密码</t-link>
         </t-space>
     </div>
     <div class="reset">
-        <div style="width: 250px">
+        <div style="width: 400px">
             <h1 style="font-size: 20px">欢迎使用TECGUI系统</h1>
             <h2 style="font-size: 17px">登录</h2>
             <t-form :rules="rules" ref="form" :data="user" :colon="true" :label-width="0" @reset="onReset"
