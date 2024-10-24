@@ -36,7 +36,6 @@ onMounted(() => {
 // 重定向至认证中心
 function handleToSsoAuthUrl() {
   goSsoAuthUrl().then((res)=>{
-    console.log('/sso/getSsoAuthUrl 返回数据', res);
     console.log(res.data)
     location.href = res.data;
   })
@@ -48,7 +47,7 @@ function handleLoginByTicket(ticket) {
     console.log('/sso/doLoginByTicket 返回数据', res);
     if(res.code === 200) {
       localStorage.setItem('cn-tecgui', res.data);
-      location.href = decodeURIComponent(back);
+      location.href = decodeURIComponent("/");
     } else {
       message.value=res.msg
       console.log(res.msg);

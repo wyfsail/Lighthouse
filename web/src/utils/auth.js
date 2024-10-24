@@ -1,5 +1,7 @@
 // 单点登录地址
-const loginUrl =  '/login?back=' + encodeURIComponent(location.href);
+import {router} from "@/router/index.js";
+const extRoute=["/login","/register"];
+const loginUrl =  '/login?back=' + location.href.replace('/login', '');
 // 单点注销地址
 const logoutUrl ='/api/sso/logout?cn-tecgui=' + localStorage.getItem("cn-tecgui") + '&back=' + location.href+"login";
 /**
@@ -13,4 +15,11 @@ export const handleLogin=()=>{
  */
 export const handleLogout = () => {
     window.location.href = logoutUrl;
+}
+
+/**
+ * 排除路由
+ */
+export const getExtPath=()=>{
+    return !extRoute.includes(router.currentRoute.value.path)
 }
