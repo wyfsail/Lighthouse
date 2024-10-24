@@ -39,7 +39,7 @@
 
 <script setup>
 import { defineComponent, ref } from 'vue';
-import MenuView from './components/Menu.vue';
+import MenuView from '../index/components/Menu.vue';
 import { Message} from '@arco-design/web-vue';
 import {
   IconCaretRight,

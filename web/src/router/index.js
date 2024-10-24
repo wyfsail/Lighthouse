@@ -5,8 +5,7 @@ import {visualizationRoutes} from "@/router/visualization.js";
 import ComputerAppView from "@/pages/computer/App.vue";
 import MobileAppView from "@/pages/mobile/App.vue"
 import VisualizationAppView from "@/pages/visualization/App.vue"
-import {systemRoutes} from "@/router/system.js";
-import systemAppView from "@/pages/system/App.vue"
+
 
 /**
  * @description 导出路由配置
@@ -46,15 +45,6 @@ export const router = createRouter({
             component: VisualizationAppView,
             children: visualizationRoutes
         },
-        /**
-         * @description 后台管理系统路由
-         */
-        {
-            path:"/system",
-            name: "system",
-            component:systemAppView,
-            children: systemRoutes
-        }
     ]
 })
 /**
