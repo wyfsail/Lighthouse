@@ -33,12 +33,12 @@ defineProps({
       <template #title>
         <span><IconCalendar/>管理系统</span>
       </template>
-      <a-menu-item key="users_m">用户管理</a-menu-item>
+      <a-menu-item key="manage">用户管理</a-menu-item>
       <a-menu-item key="announcement">通知公告</a-menu-item>
 
       <a-sub-menu key="2" title="日志管理">
-        <a-menu-item key="operation_logs">操作日志</a-menu-item>
-        <a-menu-item key="login_logs">登录日志</a-menu-item>
+        <a-menu-item key="operation">操作日志</a-menu-item>
+        <a-menu-item key="logs">登录日志</a-menu-item>
       </a-sub-menu>
     </a-sub-menu>
 
@@ -46,8 +46,8 @@ defineProps({
       <template #title>
         <span><IconCalendar />系统监控</span>
       </template>
-      <a-menu-item key="data_monitoring">数据监控</a-menu-item>
-      <a-menu-item key="online_users">在线用户</a-menu-item>
+      <a-menu-item key="monitoring">数据监控</a-menu-item>
+      <a-menu-item key="online">在线用户</a-menu-item>
     </a-sub-menu>
 
   </a-menu>

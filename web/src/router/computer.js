@@ -21,9 +21,9 @@ const computerRoutes=[
                 component:()=>import("@/pages/computer/index/sider/Main/main.vue"),
             },
             {
-                path:"/users_m",
-                name:"users_m",
-                component:()=>import("@/pages/computer/index/sider/Users/users_m.vue")
+                path:"/manage",
+                name:"manage",
+                component:()=>import("@/pages/computer/index/sider/Users/manage.vue")
             },
             {
                 path: "/announcement",
@@ -31,24 +31,24 @@ const computerRoutes=[
                 component:()=>import("@/pages/computer/index/sider/Announcement/announcement.vue")
             },
             {
-                path:"/operation_logs",
-                name:"operation_logs",
-                component:()=>import("@/pages/computer/index/sider/Operation_logs/operation_logs.vue")
+                path:"/operation",
+                name:"operation",
+                component:()=>import("@/pages/computer/index/sider/Operation_logs/operation.vue")
             },
             {
-                path:"/login_logs",
-                name:"login_logs",
-                component:()=>import("@/pages/computer/index/sider/Login_logs/login_logs.vue")
+                path:"/logs",
+                name:"logs",
+                component:()=>import("@/pages/computer/index/sider/Login_logs/logs.vue")
             },
             {
-                path:"/data_monitoring",
-                name:"data_monitoring",
-                component:()=>import("@/pages/computer/index/sider/Data_monitoring/data_monitoring.vue")
+                path:"/monitoring",
+                name:"monitoring",
+                component:()=>import("@/pages/computer/index/sider/Data_monitoring/monitoring.vue")
             },
             {
-                path:"/online_users",
-                name:"online_users",
-                component:()=>import("@/pages/computer/index/sider/Online_users/online_users.vue")
+                path:"/online",
+                name:"online",
+                component:()=>import("@/pages/computer/index/sider/Online_users/online.vue")
             }
 
         ]
