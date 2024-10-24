@@ -1,14 +1,14 @@
 <script setup>
 import {onMounted, ref} from 'vue'
 import {isLoginApi} from '@/api/auth'
-import {handleLogin} from "@/utils/auth.js"
+import {getExtPath, handleLogin} from "@/utils/auth.js"
 
 onMounted(()=>{
   isLoginApi().then((res)=>{
-    if(res.data){
-
-    }else{
+    if(!res.data&&getExtPath()){
       handleLogin()
+    }else{
+
     }
   })
 })
