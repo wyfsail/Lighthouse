@@ -42,7 +42,7 @@ public class QRController {
     @GetMapping("/create")
     public SseEmitter createConnect(String uid) throws IOException {
         SseEmitter sseEmitter =sseClient.createSse(uid);
-        String content="https://tecgui.cn/?uid="+uid+"&d=m&t="+System.currentTimeMillis();
+        String content="http://tecgui.cn/?uid="+uid+"&d=m&t="+System.currentTimeMillis();
         String qr= qrCodeService.crateQRCode(content,300,300);
         ObjectMapper objectMapper=new ObjectMapper();
         Map<String,Object> data=new HashMap<>();
@@ -50,8 +50,7 @@ public class QRController {
         data.put("time",System.currentTimeMillis());
         data.put("code",200);
         sseEmitter.send(objectMapper.writeValueAsString(data));
-        HttpServletRequest request=ServletUtils.getRequest();
-        IPInfo ipInfo=ipService.getIpAddress(request);
+        IPInfo ipInfo=ipService.getIpAddress(ServletUtils.getClientIP());
         UserAgent userAgent= UserAgentUtil.parse(ServletUtils.getRequest().getHeader("User-Agent"));
         DeviceInfo deviceInfo=new DeviceInfo(userAgent.getOs().getName(),ipInfo.getIp(), ipInfo.getRegion());
         sseClient.setInfo(uid,deviceInfo);
@@ -61,7 +60,7 @@ public class QRController {
     @SaIgnore
     @GetMapping("/refresh")
     public SaResult refresh(String uid) throws IOException {
-        String content="https://tecgui.cn/?uid="+uid+"&d=m&t="+System.currentTimeMillis();
+        String content="http://tecgui.cn/?uid="+uid+"&d=m&t="+System.currentTimeMillis();
         String qr= qrCodeService.crateQRCode(content,300,300);
         ObjectMapper objectMapper=new ObjectMapper();
         Map<String,Object> data=new HashMap<>();

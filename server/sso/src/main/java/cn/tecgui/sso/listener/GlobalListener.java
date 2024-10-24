@@ -2,9 +2,13 @@ package cn.tecgui.sso.listener;
 
 import cn.dev33.satoken.listener.SaTokenListener;
 import cn.dev33.satoken.stp.SaLoginModel;
+import cn.dev33.satoken.stp.StpUtil;
+import cn.tecgui.sso.domain.LogUser;
 import cn.tecgui.sso.service.LogUserService;
 import cn.tecgui.sso.utils.ip.IPService;
 import org.springframework.stereotype.Component;
+
+import java.util.Map;
 
 /**
  * 自定义侦听器的实现
@@ -22,8 +26,7 @@ public class GlobalListener implements SaTokenListener {
     /** 每次登录时触发 */
     @Override
     public void doLogin(String loginType, Object loginId, String tokenValue, SaLoginModel loginModel) {
-//        Map<String,Object> data=loginModel.getExtraData();
-//        LogUser logUser=new LogUser((String) data.get("ip"),(String)data.get("ip_type"),(String)data.get("ip_region"),"login",StpUtil.getLoginIdAsLong());
+//        LogUser logUser=new LogUser((String) StpUtil.getExtra("ip"),(String) StpUtil.getExtra("type"),(String) StpUtil.getExtra("region"),"login", StpUtil.getLoginIdAsLong(),StpUtil.getLoginDevice(),"登录成功");
 //        logUserService.insertLogUser(logUser);
     }
 

@@ -50,19 +50,33 @@ public class LogUser implements Serializable {
     private LocalDateTime logTime;
 
     /**
+     *
+     */
+    @TableField(value = "device")
+    private String device;
+
+    /**
+     *
+     */
+    @TableField(value = "msg")
+    private String msg;
+
+    /**
      * 
      */
+    @TableLogic
     @TableField(value = "deleted")
     private Integer deleted;
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 
-    public LogUser(String ip,String ipType,String ipRegion, String type, Long userUid){
+    public LogUser(String ip,String ipType,String ipRegion, String type, Long userUid,String device,String msg){
         this.ip = ip;
         this.type = type;
         this.ipType = ipType;
         this.ipRegion = ipRegion;
         this.userUid=userUid;
+        this.device = device;
     }
 }

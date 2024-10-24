@@ -1,5 +1,6 @@
 package cn.tecgui.sso.service;
 
+import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.sso.domain.SysUser;
 import com.baomidou.mybatisplus.extension.service.IService;
 
@@ -11,7 +12,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 public interface SysUserService extends IService<SysUser> {
     SysUser selectUserByUsername(String username);
 
-    boolean insertUser(SysUser sysUser);
+    SaResult insertUser(SysUser sysUser);
 
     SysUser selectUserByUserUid(long loginIdAsLong);
 }
