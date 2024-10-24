@@ -6,43 +6,43 @@
         collapsible
         :collapsed="collapsed"
     >
-      <div class="logo" />
+
+      <div class="system_logo">
+        <!--      <img src="@/assets/images/logo.png" alt="logo">-->
+      </div>
       <a-menu
           :defaultOpenKeys="['1']"
           :defaultSelectedKeys="['0_3']"
           :style="{ width: '100%' }"
           @menuItemClick="onClickMenuItem"
       >
-        <!-- -->
-        <a-menu-item key="0_1" disabled>
+        <!--左侧列表-->
+        <a-menu-item key="首页">
           <IconHome />
           首页
         </a-menu-item>
 
-        <a-sub- key="1">
+        <a-sub-menu key="1">
           <template #title>
             <span><IconCalendar/>管理系统</span>
           </template>
-          <a-menu-item key="1_1">Menu 1</a-menu-item>
-          <a-menu-item key="1_2">Menu 2</a-menu-item>
-        </a-sub->
+          <a-menu-item key="用户管理">用户管理</a-menu-item>
+          <a-menu-item key="通知公告">通知公告</a-menu-item>
 
-        <a-menu-item key="0_3">
-          <IconCalendar />
-          Menu 3
-        </a-menu-item>
-        <a-sub-menu key="1">
-          <template #title>
-            <span><IconCalendar />Navigation 1</span>
-          </template>
-          <a-menu-item key="1_1">Menu 1</a-menu-item>
-          <a-menu-item key="1_2">Menu 2</a-menu-item>
-          <a-sub-menu key="2" title="Navigation 2">
-            <a-menu-item key="2_1">Menu 1</a-menu-item>
-            <a-menu-item key="2_2">Menu 2</a-menu-item>
+          <a-sub-menu key="2" title="日志管理">
+            <a-menu-item key="操作日志">操作日志</a-menu-item>
+            <a-menu-item key="登录日志">登录日志</a-menu-item>
           </a-sub-menu>
-
         </a-sub-menu>
+
+        <a-sub-menu key="系统监控">
+          <template #title>
+            <span><IconCalendar />系统监控</span>
+          </template>
+          <a-menu-item key="数据监控">数据监控</a-menu-item>
+          <a-menu-item key="在线用户">在线用户</a-menu-item>
+        </a-sub-menu>
+
       </a-menu>
     </a-layout-sider>
 
@@ -61,6 +61,7 @@
           <a-breadcrumb-item>List</a-breadcrumb-item>
           <a-breadcrumb-item>App</a-breadcrumb-item>
         </a-breadcrumb>
+
         <!--中部-->
         <a-layout-content>Content</a-layout-content>
         <!--底部-->
@@ -103,6 +104,14 @@ export default defineComponent({
 </script>
 
 <style scoped>
+
+.system_logo {
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: #83def4;
+}
 .layout-demo {
   height: 100vh;
   background: var(--color-fill-2);
