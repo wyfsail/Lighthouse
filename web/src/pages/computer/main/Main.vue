@@ -13,6 +13,7 @@
       <a-layout-header style="padding-left: 20px;">
         Header
       </a-layout-header >
+
       <a-layout style="padding: 10px 10px;">
 
         <a-layout-content>
@@ -37,6 +38,7 @@ import {
   IconHome,
   IconCalendar,
 } from '@arco-design/web-vue/es/icon';
+
 const onClickMenuItem=(key)=> {
   Message.info({ content: `You select ${key}`, showIcon: true });
 }
