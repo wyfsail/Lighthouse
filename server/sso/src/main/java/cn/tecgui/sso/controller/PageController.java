@@ -8,28 +8,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class PageController {
-    @SaIgnore
-    @GetMapping("/reset")
-    public String rest(){
-        return "reset";
-    }
-
-    @SaIgnore
-    @GetMapping("/sign")
-    public String sign(){
-        return "sign";
-    }
 
     @SaIgnore
     @GetMapping("/")
     public String index(){
         return "index";
-    }
-
-    @SaIgnore
-    @GetMapping("/qr")
-    public String qrLogin(){
-        return "qrlogin";
     }
 
     @SaCheckLogin
