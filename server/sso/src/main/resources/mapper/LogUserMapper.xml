@@ -11,6 +11,7 @@
             <result property="ipType" column="ip_type" jdbcType="VARCHAR"/>
             <result property="ipRegion" column="ip_region" jdbcType="VARCHAR"/>
             <result property="type" column="type" jdbcType="VARCHAR"/>
+            <result property="device" column="device" jdbcType="VARCHAR"/>
             <result property="logTime" column="log_time" jdbcType="TIMESTAMP"/>
             <result property="deleted" column="deleted" jdbcType="TINYINT"/>
     </resultMap>

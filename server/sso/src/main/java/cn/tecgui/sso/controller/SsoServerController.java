@@ -13,11 +13,17 @@ import cn.dev33.satoken.util.SaResult;
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
 import cn.tecgui.sso.domain.SysUser;
+import cn.tecgui.sso.service.LogUserService;
 import cn.tecgui.sso.service.SysUserService;
 import cn.tecgui.sso.utils.SecureUtils;
 import cn.tecgui.sso.utils.ServletUtils;
+import cn.tecgui.sso.utils.ip.IPInfo;
 import cn.tecgui.sso.utils.ip.IPService;
+import com.anji.captcha.model.common.ResponseModel;
+import com.anji.captcha.model.vo.CaptchaVO;
+import com.anji.captcha.service.CaptchaService;
 import com.dtflys.forest.Forest;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -32,13 +38,16 @@ import java.util.Map;
  */
 @RestController
 public class SsoServerController {
-    private final IPService ipService;
-
+    private final CaptchaService captchaService;
     private final SysUserService sysUserService;
+    private final IPService ipService;
+    private final LogUserService logUserService;
 
-    public SsoServerController(IPService ipService, SysUserService sysUserService) {
-        this.ipService = ipService;
+    public SsoServerController(CaptchaService captchaService, SysUserService sysUserService, IPService ipService, LogUserService logUserService) {
+        this.captchaService = captchaService;
         this.sysUserService = sysUserService;
+        this.ipService = ipService;
+        this.logUserService = logUserService;
     }
 
     @RequestMapping("/sso/*")
@@ -69,8 +78,6 @@ public class SsoServerController {
     public SaResult getUserInfo(String apiType, String loginId) {
         System.out.println("apiType=" + apiType);
         System.out.println("loginId=" + loginId);
-
-        // 校验签名：只有拥有正确秘钥发起的请求才能通过校验
         SaSignUtil.checkRequest(SaHolder.getRequest());
         SysUser sysUser=sysUserService.selectUserByUserUid(Long.parseLong(loginId));
         Map<String,Object> result=new HashMap<>();
@@ -83,7 +90,6 @@ public class SsoServerController {
         result.put("area", sysUser.getArea());
         result.put("email", sysUser.getEmail());
         result.put("phone", sysUser.getPhone());
-        // 自定义返回结果（模拟）
         return SaResult.ok().setData(result);
 
     }
@@ -97,15 +103,30 @@ public class SsoServerController {
             return new ModelAndView("login.html");
         };
         ssoServer.doLoginHandle = (name, pwd) -> {
+            CaptchaVO captchaVO = new CaptchaVO();
+            String captchaVerification=SaHolder.getRequest().getParam("verification[captchaVerification]");
+            System.out.println(captchaVerification);
+            captchaVO.setCaptchaVerification(captchaVerification);
+//            ResponseModel response = captchaService.verification(captchaVO);
             UserAgent userAgent = UserAgentUtil.parse(ServletUtils.getRequest().getHeader("User-Agent"));
             SysUser sysUser=sysUserService.selectUserByUsername(name);
-            if(sysUser.getPassword().equals(SecureUtils.encryptStrPassword(pwd))) {
-                StpUtil.login(sysUser.getUid(),new SaLoginModel()
-                        .setDevice(userAgent.getOs().getName()));
-                return SaResult.ok("登录成功").setData(StpUtil.getTokenValue());
+            IPInfo ipInfo=ipService.getIpAddress(ServletUtils.getClientIP());
+            if(sysUser==null){
+                return SaResult.error("账号不存在");
+            }else{
+                if(sysUser.getPassword().equals(SecureUtils.encryptStrPassword(pwd))) {
+                    StpUtil.login(sysUser.getUid(),new SaLoginModel()
+                            .setDevice(userAgent.getOs().getName())
+                            .setExtra("ip",ipInfo.getIp())
+                            .setExtra("region",ipInfo.getRegion())
+                            .setExtra("type",ipInfo.getType())
+                    );
+                    return SaResult.ok("登录成功").setData(StpUtil.getTokenValue());
+                }
+                return SaResult.error("密码错误");
             }
-            return SaResult.error("登录失败");
         };
+
         ssoServer.setHomeRoute("/servers");
         ssoServer.sendHttp = url -> {
             try {

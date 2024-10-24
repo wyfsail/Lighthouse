@@ -1,10 +1,13 @@
 package cn.tecgui.sso.config;
 
 import cn.dev33.satoken.interceptor.SaInterceptor;
+import cn.dev33.satoken.jwt.StpLogicJwtForSimple;
 import cn.dev33.satoken.router.SaRouter;
+import cn.dev33.satoken.stp.StpLogic;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.tecgui.sso.domain.SysRoutes;
 import cn.tecgui.sso.service.SysRoutesService;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -42,6 +45,11 @@ public class GlobalConfigure implements WebMvcConfigurer {
             excludePaths.add(sysRoutes.getUrl());
         }
         return excludePaths;
+    }
+    
+    @Bean
+    public StpLogic getStpLogicJwt() {
+        return new StpLogicJwtForSimple();
     }
 }
 

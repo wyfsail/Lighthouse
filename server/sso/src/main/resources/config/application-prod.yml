@@ -80,6 +80,7 @@ sa-token:
   token-style: random-64
   # 是否输出操作日志
   is-log: true
+  jwt-secret-key: tecguitecguicnlin
   #     ------- SSO-模式二相关配置
   sso-server:
     # Ticket有效期 (单位: 秒)，默认五分钟
