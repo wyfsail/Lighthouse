@@ -42,15 +42,21 @@ public class SysClient implements Serializable {
     private String name;
 
     /**
+     * 系统名称
+     */
+    @TableField(value = "description")
+    private String description;
+
+    /**
      * 系统创建时间
      */
-    @TableField(value = "update_time")
+    @TableField(value = "update_time",fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 
     /**
      * 系统更新时间
      */
-    @TableField(value = "insert_time")
+    @TableField(value = "insert_time",fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime insertTime;
 
     /**

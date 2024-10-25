@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "less": "^4.2.0",
     "thorui-uni": "^3.0.0"
   }
 }

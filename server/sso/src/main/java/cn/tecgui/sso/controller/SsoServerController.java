@@ -13,6 +13,7 @@ import cn.dev33.satoken.util.SaResult;
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
 import cn.tecgui.sso.domain.SysUser;
+import cn.tecgui.sso.service.AuthUserRoleService;
 import cn.tecgui.sso.service.LogUserService;
 import cn.tecgui.sso.service.SysUserService;
 import cn.tecgui.sso.utils.SecureUtils;
@@ -38,16 +39,12 @@ import java.util.Map;
  */
 @RestController
 public class SsoServerController {
-    private final CaptchaService captchaService;
     private final SysUserService sysUserService;
     private final IPService ipService;
-    private final LogUserService logUserService;
 
-    public SsoServerController(CaptchaService captchaService, SysUserService sysUserService, IPService ipService, LogUserService logUserService) {
-        this.captchaService = captchaService;
+    public SsoServerController(SysUserService sysUserService, IPService ipService) {
         this.sysUserService = sysUserService;
         this.ipService = ipService;
-        this.logUserService = logUserService;
     }
 
     @RequestMapping("/sso/*")
@@ -72,6 +69,12 @@ public class SsoServerController {
             String redirectUrl = SaSsoUtil.buildRedirectUrl(StpUtil.getLoginId(), client, redirect);
             return SaResult.data(redirectUrl);
         }
+    }
+
+    // 当前是否登录
+    @RequestMapping("/sso/isLogin")
+    public Object isLogin() {
+        return SaResult.data(StpUtil.isLogin());
     }
 
     @GetMapping("/sso/getData")

@@ -3,18 +3,32 @@ package cn.tecgui.sso.controller;
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.sso.domain.AuthUserMenu;
+import cn.tecgui.sso.domain.AuthUserRole;
 import cn.tecgui.sso.domain.SysClient;
 import cn.tecgui.sso.domain.SysUser;
+import cn.tecgui.sso.service.AuthUserMenuService;
+import cn.tecgui.sso.service.AuthUserRoleService;
 import cn.tecgui.sso.service.SysClientService;
 import cn.tecgui.sso.service.SysUserService;
-import com.anji.captcha.model.common.ResponseModel;
+import cn.tecgui.sso.utils.file.FileResult;
+import cn.tecgui.sso.utils.file.FileUploadService;
+import cn.tecgui.sso.utils.file.ImgRegulation;
 import com.anji.captcha.model.vo.CaptchaVO;
 import com.anji.captcha.service.CaptchaService;
 import com.anji.captcha.util.StringUtils;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletRequest;
+import java.io.File;
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/auth")
@@ -22,11 +36,17 @@ public class AuthController {
     private final SysUserService sysUserService;
     private final SysClientService sysClientService;
     private final CaptchaService captchaService;
+    private final AuthUserRoleService authUserRoleService;
+    private final AuthUserMenuService authUserMenuService;
+    private final FileUploadService fileUploadService;
 
-    public AuthController(SysUserService sysUserService, SysClientService sysClientService, CaptchaService captchaService) {
+    public AuthController(SysUserService sysUserService, SysClientService sysClientService, CaptchaService captchaService, AuthUserRoleService authUserRoleService, AuthUserMenuService authUserMenuService, FileUploadService fileUploadService) {
         this.sysUserService = sysUserService;
         this.sysClientService = sysClientService;
         this.captchaService = captchaService;
+        this.authUserRoleService = authUserRoleService;
+        this.authUserMenuService = authUserMenuService;
+        this.fileUploadService = fileUploadService;
     }
 
     @SaIgnore
@@ -34,6 +54,18 @@ public class AuthController {
     public SaResult sign(String name, String pwd) {
         SysUser sysUser=new SysUser(name,pwd);
         return sysUserService.insertUser(sysUser);
+    }
+
+    @PostMapping("/updateUserInfo")
+    public SaResult updateUserInfo(SysUser user) {
+        return sysUserService.updateUserInfo(user);
+    }
+
+    @PostMapping("/updateUserAvatar")
+    public SaResult updateUserAvatar(@RequestParam("image") MultipartFile image, HttpServletRequest request) throws IOException {
+        FileResult result=fileUploadService.fileUpload(image,request);
+        sysUserService.updateUserAvatar(StpUtil.getLoginIdAsLong(),(String) result.getData().get("url"));
+        return SaResult.ok().setData(result);
     }
 
     @SaIgnore
@@ -61,10 +93,30 @@ public class AuthController {
         return SaResult.ok().setData(captchaService.get(data));
     }
 
-    @PostMapping("/captcha/check") // 进行校验
+    @PostMapping("/captcha/check")
     public SaResult check(CaptchaVO data, HttpServletRequest request) {
         data.setBrowserInfo(getRemoteId(request));
         return SaResult.ok().setData(captchaService.check(data));
+    }
+
+    @GetMapping("/sys/menu")
+    public SaResult getMenu() {
+        QueryWrapper<AuthUserMenu> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("role",StpUtil.getRoleList().get(0));
+        List<AuthUserMenu> list=authUserMenuService.list(queryWrapper);
+        return SaResult.ok().setData(list);
+    }
+
+    @GetMapping("/sys/role")
+    public SaResult getRole() {
+        QueryWrapper<AuthUserRole> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("user_id", StpUtil.getLoginIdAsLong());
+        List<AuthUserRole> list=authUserRoleService.list();
+        List<String> res=new ArrayList<>();
+        for(AuthUserRole authUserRole:list){
+            res.add(authUserRole.getRole());
+        }
+        return SaResult.ok().setData(res);
     }
 
     public static final String getRemoteId(HttpServletRequest request) {

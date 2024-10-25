@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
 
 /**
  * 
@@ -83,6 +84,18 @@ public class SysUser implements Serializable {
     private String area;
 
     /**
+     * 地区
+     */
+    @TableField(value = "description")
+    private String description;
+
+    /**
+     * 地区
+     */
+    @TableField(value = "address")
+    private String address;
+
+    /**
      * 状态
      */
     @TableField(value = "status")
@@ -104,7 +117,6 @@ public class SysUser implements Serializable {
     private static final long serialVersionUID = 1L;
 
     public SysUser(String username, String password) {
-        this.uid= UIDUtils.getUid();
         this.username = username;
         this.password = password;
     }

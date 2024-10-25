@@ -12,10 +12,10 @@ import java.util.List;
  * 重写 SaSsoServerTemplate 部分方法，增强功能
  */
 @Component
-public class CustomSsoServerTemplate extends SaSsoServerTemplate {
+public class RoutesConfig extends SaSsoServerTemplate {
     private final SysClientService sysClientService;
 
-    public CustomSsoServerTemplate(SysClientService sysClientService) {
+    public RoutesConfig(SysClientService sysClientService) {
         this.sysClientService = sysClientService;
     }
 
