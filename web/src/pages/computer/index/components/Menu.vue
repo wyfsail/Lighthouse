@@ -33,8 +33,14 @@ defineProps({
       <template #title>
         <span><IconCalendar/>管理系统</span>
       </template>
-      <a-menu-item key="manage">用户管理</a-menu-item>
       <a-menu-item key="announcement">通知公告</a-menu-item>
+
+      <a-sub-menu key="manage" title="用户管理">
+        <a-menu-item key="students">学生</a-menu-item>
+        <a-menu-item key="teachers">老师</a-menu-item>
+        <a-menu-item key="parents">家长</a-menu-item>
+      </a-sub-menu>
+
 
       <a-sub-menu key="2" title="日志管理">
         <a-menu-item key="operation">操作日志</a-menu-item>

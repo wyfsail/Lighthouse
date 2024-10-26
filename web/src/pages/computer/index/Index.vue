@@ -19,6 +19,17 @@
           <IconCaretRight v-if="collapsed" />
           <IconCaretLeft v-else />
         </a-button>
+
+        <a-space size="large">
+            <a-dropdown @select="handleSelect">
+              <a-avatar :size="45" shape="square">arco</a-avatar>
+              <template #content>
+                <a-doption>个人中心</a-doption>
+                <a-doption>退出</a-doption>
+              </template>
+            </a-dropdown>
+        </a-space>
+
       </a-layout-header>
 
       <!--中部-->
@@ -30,7 +41,9 @@
         </a-layout-content>
 
         <!--底部-->
-        <a-layout-footer>Footer</a-layout-footer>
+        <a-layout-footer class="footer">
+
+        </a-layout-footer>
 
       </a-layout>
     </a-layout>
@@ -62,7 +75,6 @@ const onCollapse = () =>{
 
 <style scoped>
 
-
 .layout-demo {
   height: calc(100vh - 2px);
   background: var(--color-fill-2);
@@ -81,6 +93,7 @@ const onCollapse = () =>{
   line-height: 64px;
   background: var(--color-bg-3);
 }
+
 .layout-demo :deep(.arco-layout-footer) {
   height: 48px;
   color: var(--color-text-2);
@@ -104,6 +117,7 @@ const onCollapse = () =>{
   font-stretch: condensed;
   text-align: center;
 }
+
 .view-container{
   height: 100%;
   width: 100%;
