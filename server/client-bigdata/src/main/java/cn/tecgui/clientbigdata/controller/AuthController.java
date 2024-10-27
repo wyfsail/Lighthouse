@@ -9,12 +9,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * 前后台分离架构下集成SSO所需的代码 （SSO-Client端）
- * <p>（注：如果不需要前后端分离架构下集成SSO，可删除此包下所有代码）</p>
- * @author click33
- *
- */
 @RestController
 public class AuthController {
 

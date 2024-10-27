@@ -1,0 +1,25 @@
+{
+	"compilerOptions": {
+		"target": "es2018",
+		"lib": ["esnext"],
+		"module": "esnext",
+		"moduleResolution": "node",
+		"baseUrl": "./",
+		"resolveJsonModule": true,
+		"types": [
+			"node"
+		],
+		"paths": {
+			"*": ["src/*"]
+		},
+		"strict": false,
+		"strictNullChecks": true,
+		"esModuleInterop": true,
+		"skipDefaultLibCheck": true,
+		"skipLibCheck": true
+	},
+	"exclude": [
+		"dist/**/*",
+		"node_modules/**/*"
+	]
+}

@@ -1,0 +1,14 @@
+import { IRouter, RouterOptions, RouteLocationNormalizedLoaded } from "@/uni_modules/kux-router/utssdk/interface";
+import { useRouter, useRoute, createRouter } from '@/uni_modules/kux-router'
+
+export function useKuxRouter(): IRouter {
+	return useRouter()
+}
+
+export function useKuxRoute(): RouteLocationNormalizedLoaded {
+	return useRoute()
+}
+
+export function createKuxRouter(options: RouterOptions): IRouter {
+	return createRouter(options)
+}
