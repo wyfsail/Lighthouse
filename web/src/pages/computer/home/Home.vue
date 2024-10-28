@@ -24,9 +24,7 @@ isLoginApi().then((res)=>{
       <router-link :to="loginUrl">登录</router-link>&nbsp;&nbsp;
       <a :href="logoutUrl">注销</a>
     </p>
-    <p>
-      <router-link to="system">后台管理系统</router-link>
-    </p>
+
 </template>
 
 <style scoped>

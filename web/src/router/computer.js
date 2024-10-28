@@ -21,14 +21,24 @@ const computerRoutes=[
                 component:()=>import("@/pages/computer/index/sider/Main/main.vue"),
             },
             {
-                path:"/manage",
-                name:"manage",
-                component:()=>import("@/pages/computer/index/sider/Users/manage.vue")
-            },
-            {
                 path: "/announcement",
                 name:"announcement",
                 component:()=>import("@/pages/computer/index/sider/Announcement/announcement.vue")
+            },
+            {
+                path:"/students",
+                name:"students",
+                component:()=>import("@/pages/computer/index/sider/Users/students.vue")
+            },
+            {
+                path:"/teachers",
+                name:"teachers",
+                component:()=>import("@/pages/computer/index/sider/Users/teachers.vue")
+            },
+            {
+                path: "/parents",
+                name:"parents",
+                component:()=>import("@/pages/computer/index/sider/Users/parents.vue")
             },
             {
                 path:"/operation",
