@@ -1,29 +1,29 @@
 import {http} from "@/utils/http";
-/**
- * @description 登录请求
- */
-const loginApi=async (data) => {
-    return await http.post("/auth/login", data);
-}
-/**
- * @description 注册请求
- */
-const signApi=async (data) => {
-    return await http.post("/auth/sign", data);
-}
 
+/**
+ * @description 登录判断
+ */
 export const isLoginApi=async (data) => {
     return await http.get("/sso/isLogin", data);
 }
 
+/**
+ * @description ticket登录
+ */
 export const doLoginByTicket=async (ticket) => {
     return await http.post("/sso/doLoginByTicket", {ticket:ticket});
 }
 
+/**
+ * @description 获取认证中心地址
+ */
 export const goSsoAuthUrl=async () => {
     return await http.get("/sso/getSsoAuthUrl", {clientLoginUrl: location.href});
 }
 
+/**
+ * @description 退出登录请求
+ */
 export const logout=async (data) => {
     return await http.get("/sso/logout", data);
 }

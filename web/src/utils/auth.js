@@ -4,12 +4,14 @@ const extRoute=["/login","/register"];
 const loginUrl =  '/login?back=' + location.href.replace('/login', '');
 // 单点注销地址
 const logoutUrl ='/api/sso/logout?cn-tecgui=' + localStorage.getItem("cn-tecgui") + '&back=' + location.href+"login";
+
 /**
  * 登录
  */
 export const handleLogin=()=>{
     window.location.href = loginUrl;
 }
+
 /**
  * 注销登录
  */

@@ -1,7 +1,6 @@
 package cn.tecgui.sso.controller;
 
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.sso.domain.AuthUserRole;
 import cn.tecgui.sso.domain.SysUser;
 import cn.tecgui.sso.service.SysUserService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
