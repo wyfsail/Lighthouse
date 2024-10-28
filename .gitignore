@@ -1,3 +1,7 @@
 /.vscode/
 /.idea/
 /.cache/
+/app/.hbuilderx/
+/app/node_modules/
+/app/unpackage/
+/app/uni_modules/

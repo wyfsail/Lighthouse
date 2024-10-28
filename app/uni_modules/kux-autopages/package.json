@@ -1,0 +1,101 @@
+{
+  "id": "kux-autopages",
+  "displayName": "kux-autopages 自动把pages.json构建为uts类型系统的小工具",
+  "version": "1.0.0",
+  "description": "一个自动把 `pages.json` 内容映射为 `uts` 类型系统的 `vite` 插件，方便开发者们灵活在 `uts` 里面直接处理 `pages.json` 内容",
+  "keywords": [
+    "kux-autopages",
+    "kux",
+    "vite",
+    "pages"
+],
+  "files": [
+  	"dist",
+	"readme.md",
+	"changelog.md"
+  ],
+  "repository": "https://gitcode.com/kviewui/kux-router/tree/main/uni_modules/kux-autopages",
+  "main": "dist/vite.mjs",
+  "module": "dist/vite.mjs",
+  "typings": "dist/vite.d.mts",
+  "engines": {
+    "HBuilderX": "^3.1.0"
+  },
+  "dcloudext": {
+    "type": "sdk-js",
+    "sale": {
+      "regular": {
+        "price": "0.00"
+      },
+      "sourcecode": {
+        "price": "0.00"
+      }
+    },
+    "contact": {
+      "qq": ""
+    },
+    "declaration": {
+      "ads": "无",
+      "data": "插件不采集任何数据",
+      "permissions": "无"
+    },
+    "npmurl": ""
+  },
+  "uni_modules": {
+    "dependencies": [],
+    "encrypt": [],
+    "platforms": {
+      "cloud": {
+        "tcb": "y",
+        "aliyun": "y",
+        "alipay": "y"
+      },
+      "client": {
+        "Vue": {
+          "vue2": "u",
+          "vue3": "u"
+        },
+        "App": {
+          "app-vue": "u",
+          "app-nvue": "u",
+          "app-uvue": "u"
+        },
+        "H5-mobile": {
+          "Safari": "u",
+          "Android Browser": "u",
+          "微信浏览器(Android)": "u",
+          "QQ浏览器(Android)": "u"
+        },
+        "H5-pc": {
+          "Chrome": "u",
+          "IE": "u",
+          "Edge": "u",
+          "Firefox": "u",
+          "Safari": "u"
+        },
+        "小程序": {
+          "微信": "u",
+          "阿里": "u",
+          "百度": "u",
+          "字节跳动": "u",
+          "QQ": "u",
+          "钉钉": "u",
+          "快手": "u",
+          "飞书": "u",
+          "京东": "u"
+        },
+        "快应用": {
+          "华为": "u",
+          "联盟": "u"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.2.0",
+    "unbuild": "^2.0.0"
+  },
+  "scripts": {
+    "build": "unbuild"
+  }
+}

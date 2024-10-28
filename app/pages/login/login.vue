@@ -1,101 +1,126 @@
 <template>
+	<up-toast ref="uToastRef"></up-toast>
 	<view class="container">
-		<form @submit="formSubmit" @reset="formReset">
-			<tui-list-cell :hover="false">
-				<view class="tui-line-cell">
-					<view class="tui-title">手机号</view>
-					<input placeholder-class="tui-phcolor" class="tui-input" name="username" placeholder="请输入手机号"
-						maxlength="50" type="text" />
-				</view>
-			</tui-list-cell>
-			<tui-list-cell :hover="false">
-				<view class="tui-line-cell">
-					<view class="tui-title">密码</view>
-					<input password placeholder-class="tui-phcolor" class="tui-input" name="pwd" placeholder="请输入密码"
-						maxlength="50" type="text" />
-				</view>
-			</tui-list-cell>
-			<tui-list-cell :hover="false" unlined>
-				<view class="tui-line-cell">
-					<view class="tui-title">金额</view>
-					<input placeholder-class="tui-phcolor" class="tui-input" name="amount" placeholder="请输入金额,允许保留两位小数"
-						maxlength="50" type="digit" />
-				</view>
-			</tui-list-cell>
-			<tui-list-cell :hover="false" unlined>
-				<view class="tui-line-cell">
-					<view class="tui-title">自定义</view>
-					<input placeholder-class="tui-phcolor" class="tui-input" name="custom" placeholder="自定义验证,屏蔽***"
-						maxlength="50" />
-				</view>
-			</tui-list-cell>
-
-			<view class="tui-btn-box">
-				<button class="tui-button-primary" hover-class="tui-button-hover" formType="submit"
-					type="primary">Submit</button>
-				<button class="tui-button-primary tui-button-gray" hover-class="tui-button-gray_hover"
-					formType="reset">Reset</button>
+		<up-loading-page :loading="load" loading-text="登录中"></up-loading-page>
+		<div class="logo-container">
+			<image style="height: 100px; width: 100px;margin: auto;"></image><br />
+			<text class="tip">登录到</text><br />
+			<text class="org">TECGUI</text>
+		</div>
+		<view class="form">
+			<view class="form-item input">
+				<up-input placeholder="请输入账号" border="surround" v-model="form.name"></up-input>
 			</view>
-		</form>
+			<view class="form-item input">
+				<up-input placeholder="请输入密码" border="surround" v-model="form.pwd" type="password"></up-input>
+			</view>
+			<view class="form-item"> <up-button type="primary" text="登录" @click="handleLogin"></up-button></view>
+		</view>
 	</view>
 </template>
 
 <script setup>
-	import form from "@/utils/validation/validation.js"
-
-	function checkKeyword(value) {
-		if (~value.indexOf("***")) {
-			return false;
-		}
-		return true;
-	}
-	//定义表单校验规则
-	let rules = [{
-		name: "username",
-		rule: ["required", "isMobile"],
-		msg: ["请输入手机号", "请输入正确的手机号"]
-	}, {
-		name: "password",
-		rule: ["required", "isEnAndNo"],
-		msg: ["请输入密码", "密码为8~20位数字和字母组合"]
-	}, {
-		name: "amount",
-		rule: ["required", "isAmount"],
-		msg: ["请输入金额", "请输入正确的金额，允许保留两位小数"]
-	}, {
-		name: "custom",
-		rule: ["required"],
-		msg: ["请输入自定义内容"],
-		validator: [{
-			msg: "内容不可包含非法字符***",
-			method: checkKeyword
-		}]
-	}];
-	const formSubmit = (e) => {
-		//进行表单数据
-		let formData = e.detail.value;
-		//校验
-		let checkRes = form.validation(formData, rules);
-		if (!checkRes) {
-			uni.showToast({
-				title: "验证通过!",
-				icon: "none"
-			});
+	import {
+		loginApi,isLoginApi,getLoginInfoApi
+	} from "@/api/auth.js"
+	import {
+		reactive,onMounted,
+		ref
+	} from "vue"
+	const form = reactive({
+		name: "",
+		pwd: ""
+	})
+	const uToastRef = ref(null)
+	const load = ref(false)
+	//登录
+	const handleLogin = () => {
+		if (form.name == "") {
+			uToastRef.value.show({
+				type: 'default',
+				title: '请输入账号',
+				message: "请输入账号"
+			})
+		} else if (form.pwd == "") {
+			uToastRef.value.show({
+				type: 'default',
+				title: '请输入账号',
+				message: "请输入密码"
+			})
 		} else {
-			//校验失败 checkRes 为错误信息
-			uni.showToast({
-				title: checkRes,
-				icon: "none"
-			});
+			load.value = true
+			loginApi(form).then(res => {
+				console.log(res)
+				if (res.data.code == 200) {
+					load.value = false
+					uToastRef.value.show({
+						type: 'default',
+						title: '登录成功',
+						message: "登录成功",
+						complete:function() {
+							uni.setStorageSync("token",res.data.data)
+							uni.redirectTo({
+								url: "/pages/index/index"
+							})
+						}
+					})
+				} else {
+					load.value = false
+					uToastRef.value.show({
+						type: 'default',
+						title: res.data.msg,
+						message: res.data.msg
+					})
+				}
+			}).catch(err => {
+					load.value = false
+					console.log(err)
+					uToastRef.value.show({
+						type: 'default',
+						title: '请求失败',
+						message: "网络或服务器错误",
+					})
+				})
+			}
+		}
+		onMounted(()=>{
+			isLoginApi().then(res=>{
+				console.log(res.data)
+				if(res.data.data){
+					uni.redirectTo({
+						url: "/pages/index/index"
+					})
+				}
+			})
+		})
+</script>
+
+<style lang="less" scoped>
+	.container {
+		width: 70%;
+		margin: 0 15%;
+	}
+
+	.logo-container {
+		height: 30%;
+		margin-top: 40%;
+		margin-bottom: 20px;
+
+		.tip {
+			font-size: 18px;
+			font-weight: bold;
+		}
+
+		.org {
+			font-size: 14px;
 		}
 	}
-	const formReset = (e) => {
-		console.log("清空数据")
-	}
-</script>
-<style scoped>
-	.container{
-		width: 70%;
-		margin: auto;
+
+	.form {
+
+		.form-item {
+			margin-bottom: 20px;
+		}
+
 	}
 </style>

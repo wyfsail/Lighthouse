@@ -11,6 +11,7 @@
     <modules>
         <module>sso</module>
         <module>client-bigdata</module>
+        <module>im</module>
     </modules>
 
     <properties>
@@ -179,6 +180,12 @@
                 <groupId>com.google.zxing</groupId>
                 <artifactId>javase</artifactId>
                 <version>3.5.3</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.json</groupId>
+                <artifactId>json</artifactId>
+                <version>20240303</version>
             </dependency>
 
         </dependencies>

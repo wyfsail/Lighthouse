@@ -3,6 +3,7 @@ package cn.tecgui.sso.mapper;
 import cn.tecgui.sso.domain.SysUser;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 /**
 * @author LL318
@@ -13,6 +14,7 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface SysUserMapper extends BaseMapper<SysUser> {
 
+    int updateAvatar(@Param("uid") long uid,@Param("url") String url);
 }
 
 

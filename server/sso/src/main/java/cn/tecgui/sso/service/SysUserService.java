@@ -15,4 +15,8 @@ public interface SysUserService extends IService<SysUser> {
     SaResult insertUser(SysUser sysUser);
 
     SysUser selectUserByUserUid(long loginIdAsLong);
+
+    SaResult updateUserInfo(SysUser user);
+
+    int updateUserAvatar(long loginIdAsLong, String urlImg);
 }

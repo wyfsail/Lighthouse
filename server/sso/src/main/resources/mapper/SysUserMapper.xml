@@ -12,6 +12,8 @@
             <result property="phone" column="phone" jdbcType="VARCHAR"/>
             <result property="avatar" column="avatar" jdbcType="VARCHAR"/>
             <result property="email" column="email" jdbcType="VARCHAR"/>
+            <result property="address" column="address" jdbcType="VARCHAR"/>
+            <result property="description" column="description" jdbcType="VARCHAR"/>
             <result property="age" column="age" jdbcType="INTEGER"/>
             <result property="sex" column="sex" jdbcType="VARCHAR"/>
             <result property="area" column="area" jdbcType="VARCHAR"/>
@@ -26,4 +28,8 @@
         age,sex,area,
         status
     </sql>
+
+    <update id="updateAvatar">
+        update sys_user set avatar = #{url} where uid=#{uid};
+    </update>
 </mapper>

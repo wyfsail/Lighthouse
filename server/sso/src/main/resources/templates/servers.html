@@ -1,61 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh_CN">
-<head>
-    <meta charset="UTF-8">
-    <title>TECGUI SSO 主页</title>
-    <script src="/static/js/vue.js"></script>
-    <link rel="stylesheet" href="/static/css/tdesign.css">
-    <link rel="stylesheet" href="/static/css/server.css">
-    <script src="/static/js/tdesign.js"></script>
-    <script src="/static/js/device.js"></script>
-    <script src="/static/js/axios.js"></script>
-    <script src="/static/js/http.js"></script>
-</head>
-<body id="app">
-<header class="header">
-    <div class="nav">
-        <button class="btn" @click="handleLogout">退出登录</button>
-    </div>
-</header>
-<main class="main">
-    <div class="clients">
-        <div class="card" v-for="(item,index) in clientList" :key="index" @click="handleClick(item.url)">
-            <p class="tag">点击进入</p>
-            <p class="name">{{item.name}}</p>
-        </div>
-    </div>
-</main>
-<footer class="footer">
-
-</footer>
-</body>
-<script>
-    const {createApp,shallowRef, reactive, computed, ref,onMounted} = Vue
-    const {MessagePlugin} = TDesign
-    createApp({
-        setup() {
-            const clientList=ref([])
-            const handleClick=(path)=>{
-                window.location.href=path
-            }
-            const handleLogout=()=>{
-                http.get("/sso/signout")
-                MessagePlugin.success("退出登录成功")
-                setTimeout(()=>{
-                    window.location.href="/sso/auth"
-                },1000)
-            }
-            onMounted(()=>{
-                http.get("/auth/servers").then(res=>{
-                    clientList.value=res.data
-                })
-            })
-            return {
-                clientList,
-                handleClick,
-                handleLogout
-            }
-        }
-    }).use(TDesign).mount('#app')
-</script>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/static/servers/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TECGUI SSO </title>
+    <script type="module" crossorigin src="/static/servers/js/1729965994497.DiUQ79o8.tecgui.lin.min.js"></script>
+    <link rel="modulepreload" crossorigin href="/static/servers/js/1729965994497.BxZBoOIf.tecgui.lin.min.js">
+    <link rel="modulepreload" crossorigin href="/static/servers/js/1729965994497.EMroNz7g.tecgui.lin.min.js">
+    <link rel="modulepreload" crossorigin href="/static/servers/js/1729965994497.BQBsAJpH.tecgui.lin.min.js">
+    <link rel="modulepreload" crossorigin href="/static/servers/js/1729965994497.DJ65BbbF.tecgui.lin.min.js">
+    <link rel="modulepreload" crossorigin href="/static/servers/js/1729965994497.Cw1ESr5Y.tecgui.lin.min.js">
+    <link rel="modulepreload" crossorigin href="/static/servers/js/1729965994497.IjQF7S_c.tecgui.lin.min.js">
+    <link rel="modulepreload" crossorigin href="/static/servers/js/1729965994497.CCb-kr4I.tecgui.lin.min.js">
+    <link rel="modulepreload" crossorigin href="/static/servers/js/1729965994497.Dq6ymT-8.tecgui.lin.min.js">
+    <link rel="modulepreload" crossorigin href="/static/servers/js/1729965994497.D7LXNmpd.tecgui.lin.min.js">
+    <link rel="modulepreload" crossorigin href="/static/servers/js/1729965994497.BJW63m98.tecgui.lin.min.js">
+    <link rel="stylesheet" crossorigin href="/static/servers/css/1729965994497.BGgy7GQY.tecgui.lin.min.css">
+    <link rel="stylesheet" crossorigin href="/static/servers/css/1729965994497.DoOqUFEP.tecgui.lin.min.css">
+    <link rel="stylesheet" crossorigin href="/static/servers/css/1729965994497.BAklUXEq.tecgui.lin.min.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
 </html>
