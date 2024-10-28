@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.tecgui.clientbigdata.mapper.UserExtraMapper">
+
+    <resultMap id="BaseResultMap" type="cn.tecgui.clientbigdata.domain.UserExtra">
+            <id property="uid" column="uid" jdbcType="BIGINT"/>
+            <result property="userRole" column="user_role" jdbcType="BIGINT"/>
+            <result property="userPermission" column="user_permission" jdbcType="BIGINT"/>
+            <result property="userType" column="user_type" jdbcType="BIGINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        uid,user_role,user_permission,
+        user_type
+    </sql>
+    <select id="selectMapByIds" resultType="java.util.Map">
+    SELECT uid,
+           (select role from sys_role where user_role = id) AS role,
+           user_permission AS permission,
+        (select name from sys_user_type where user_type = id) type from user_extra
+    WHERE uid IN
+    <foreach item="value" index="index" collection="list" open="(" separator="," close=")">
+        #{value}
+    </foreach>
+</select>
+</mapper>
