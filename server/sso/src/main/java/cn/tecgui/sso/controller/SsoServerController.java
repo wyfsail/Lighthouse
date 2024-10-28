@@ -95,7 +95,6 @@ public class SsoServerController {
         result.put("phone", sysUser.getPhone());
         result.put("description", sysUser.getDescription());
         return SaResult.ok().setData(result);
-
     }
 
     /**

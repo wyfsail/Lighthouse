@@ -24,7 +24,14 @@ export const goSsoAuthUrl=async () => {
 /**
  * @description 退出登录请求
  */
-export const logout=async (data) => {
-    return await http.get("/sso/logout", data);
+export const logoutApi=async () => {
+    return await http.get("/sso/logout");
+}
+
+/**
+ * @description 退出登录请求
+ */
+export const getUserInfo=async (data) => {
+    return await http.get("/sso/userinfo", data);
 }
 

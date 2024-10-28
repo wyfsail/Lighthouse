@@ -1,9 +1,12 @@
 // 单点登录地址
 import {router} from "@/router/index.js";
+import {logoutApi} from "@/api/auth.js";
+import {Message} from "@arco-design/web-vue";
+
 const extRoute=["/login","/register"];
 const loginUrl =  '/login?back=' + location.href.replace('/login', '');
 // 单点注销地址
-const logoutUrl ='/api/sso/logout?cn-tecgui=' + localStorage.getItem("cn-tecgui") + '&back=' + location.href+"login";
+const logoutUrl ='/sso/signout?cn-tecgui=' + localStorage.getItem("cn-tecgui") + '&back=' + location.href;
 
 /**
  * 登录
@@ -16,7 +19,11 @@ export const handleLogin=()=>{
  * 注销登录
  */
 export const handleLogout = () => {
-    window.location.href = logoutUrl;
+    logoutApi(logoutUrl).then(res =>{
+        Message.success(res.msg)
+        window.location.reload();
+    }
+)
 }
 
 /**

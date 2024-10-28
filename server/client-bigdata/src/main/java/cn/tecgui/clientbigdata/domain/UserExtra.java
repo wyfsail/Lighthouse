@@ -39,4 +39,11 @@ public class UserExtra implements Serializable {
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
+
+    public UserExtra(Long uid, long role, long type, long permission) {
+        this.uid = uid;
+        this.userRole=role;
+        this.userType=type;
+        this.userPermission=permission;
+    }
 }

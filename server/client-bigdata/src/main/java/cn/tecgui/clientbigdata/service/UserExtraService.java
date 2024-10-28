@@ -20,4 +20,10 @@ public interface UserExtraService extends IService<UserExtra> {
     int updateTypeByUid(String userId, String typeId);
 
     List<Map<String,Object>> selectListByIds(List<Long> idList);
+
+    void notExitSave(Long uid);
+
+    String selectTypeById(Long id);
+
+    String selectRoleById(Long id);
 }

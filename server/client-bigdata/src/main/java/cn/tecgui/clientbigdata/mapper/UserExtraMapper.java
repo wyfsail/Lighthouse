@@ -19,6 +19,10 @@ public interface UserExtraMapper extends BaseMapper<UserExtra> {
 
     @MapKey(value = "uid")
     List<Map<String, Object>> selectMapByIds(List<Long> idList);
+
+    String selectRoleById(Long id);
+
+    String selectTypeById(Long id);
 }
 
 

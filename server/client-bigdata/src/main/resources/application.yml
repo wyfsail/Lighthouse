@@ -49,12 +49,12 @@ sa-token:
   # SSO-相关配置
   sso-client:
     # SSO-Server 端主机地址
-#    server-url: http://sso.tecgui.cn
-    # 前后端分离时打开这个
-#    auth-url: http://sso.tecgui.cn/sso/auth
-    server-url: http://localhost:9000
-    # 前后端分离时打开这个
-    auth-url: http://localhost:9000/sso/auth
+    # 远程环境
+    server-url: http://sso.tecgui.cn
+    auth-url: http://sso.tecgui.cn/sso/auth
+    # 本地环境
+#    server-url: http://localhost:9000
+#    auth-url: http://localhost:9000/sso/auth
   sign:
     # API 接口调用秘钥
       secret-key: kQwIOrYvnXmSDkwEiFngrKidMcdrgKor

@@ -62,6 +62,33 @@ public class UserExtraServiceImpl extends ServiceImpl<UserExtraMapper, UserExtra
     public List<Map<String,Object>> selectListByIds(List<Long> idList) {
         return userExtraMapper.selectMapByIds(idList);
     }
+
+    /**
+     * 检查用户是否存在，如果不存在则创建新的用户。
+     * @param uid 需要检查的用户ID。
+     */
+    @Override
+    public void notExitSave(Long uid) {
+        QueryWrapper<UserExtra> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("uid", uid);
+        UserExtra userExtra = userExtraMapper.selectOne(queryWrapper);
+        if(userExtra == null) {
+          UserExtra user = new UserExtra(uid,1,1,1);
+         userExtraMapper.insert(user);
+        }
+    }
+
+    @Override
+    public String selectTypeById(Long id) {
+        String role = userExtraMapper.selectRoleById(id);
+        return role;
+    }
+
+    @Override
+    public String selectRoleById(Long id) {
+        String role = userExtraMapper.selectTypeById(id);
+        return role;
+    }
 }
 
 

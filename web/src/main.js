@@ -14,11 +14,13 @@ import App from "./App.vue";
 import plugins from "@/plugins";
 import {router} from "@/router/index.js";
 import ArcoVue from '@arco-design/web-vue';
+import {createPinia} from "pinia";
 
-
+const pinia=createPinia()
 
 const app=createApp(App)
 app.use(router)
 app.use(plugins)
+app.use(pinia)
 app.use(ArcoVue);
 app.mount("#app");

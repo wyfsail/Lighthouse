@@ -21,6 +21,7 @@ public class SecurityConfigure {
     public SaServletFilter getSaServletFilter() {
         return new SaServletFilter()
                 .addInclude("/**")
+                .addExclude("/sso/*")
                 .addExclude("/favicon.ico")
                 // 认证函数: 每次请求执行
                 .setAuth(obj -> {

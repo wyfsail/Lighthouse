@@ -10,9 +10,9 @@ import java.io.Serializable;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UserInfo implements Serializable {
-    private Long uid;
-    private String username;
-    private String nickname;
+    private Long id;
+    private String userName;
+    private String nickName;
     private String password;
     private String phone;
     private String avatar;
