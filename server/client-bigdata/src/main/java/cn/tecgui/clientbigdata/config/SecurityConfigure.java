@@ -16,6 +16,7 @@ public class SecurityConfigure {
 
     /**
      * 注册 [Sa-Token全局过滤器]
+     * @return SaServletFilter实例，该实例包含全局认证、异常处理和前置函数的设置。
      */
     @Bean
     public SaServletFilter getSaServletFilter() {
@@ -41,6 +42,7 @@ public class SecurityConfigure {
                     SaHolder.getResponse()
                             // 服务器名称
                             .setServer("sa-server")
+                            .setHeader("Content-type","application/json;charset=utf-8")
                             // 是否可以在iframe显示视图： DENY=不可以 | SAMEORIGIN=同域下可以 | ALLOW-FROM uri=指定域名下可以
                             .setHeader("X-Frame-Options", "SAMEORIGIN")
                             // 是否启用浏览器默认XSS防护： 0=禁用 | 1=启用 | 1; mode=block 启用, 并在检查到XSS攻击时，停止渲染页面

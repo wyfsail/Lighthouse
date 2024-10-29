@@ -20,4 +20,26 @@
         url,permission,icon,
         parent,deleted
     </sql>
+    <select id="selectMenuListByUserId" resultType="cn.tecgui.clientbigdata.domain.SysMenu">
+        SELECT
+            m.id,
+            m.name,
+            m.type,
+            m.url,
+            m.permission,
+            m.icon,
+            m.parent
+        FROM
+            sys_menu AS m
+        WHERE
+            m.permission IN (
+                SELECT
+                    permission
+                FROM
+                    sys_role_permission AS rp,
+                    sys_user_extra AS u
+                WHERE
+                    u.user_role = rp.role_id
+                  AND u.uid = #{uid})
+    </select>
 </mapper>

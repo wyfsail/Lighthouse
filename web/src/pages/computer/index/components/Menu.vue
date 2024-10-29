@@ -10,6 +10,14 @@ const  hidden=defineModel("hidden",{required:true,type:Boolean,default:false});
 defineProps({
   onClickMenuItem:Function
 })
+import {onMounted} from "vue";
+import {userMenuList} from "@/api/system.js";
+
+onMounted(()=>{
+  userMenuList().then(res=>{
+    console.log(res)
+  })
+})
 </script>
 
 <template>
@@ -62,6 +70,5 @@ defineProps({
   display: flex;
   justify-content: center;
   overflow: hidden;
-  background: #83def4;
 }
 </style>

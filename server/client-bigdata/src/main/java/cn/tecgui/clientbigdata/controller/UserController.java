@@ -3,9 +3,12 @@ package cn.tecgui.clientbigdata.controller;
 import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.clientbigdata.domain.SysMenu;
 import cn.tecgui.clientbigdata.domain.SysRole;
 import cn.tecgui.clientbigdata.domain.SysUserType;
 import cn.tecgui.clientbigdata.entity.PageResult;
+import cn.tecgui.clientbigdata.entity.vo.SysMenuVO;
+import cn.tecgui.clientbigdata.service.SysMenuService;
 import cn.tecgui.clientbigdata.service.SysRoleService;
 import cn.tecgui.clientbigdata.service.SysUserTypeService;
 import cn.tecgui.clientbigdata.service.UserExtraService;
@@ -29,11 +32,13 @@ public class UserController {
     private final UserExtraService userExtraService;
     private final SysRoleService sysRoleService;
     private final SysUserTypeService sysUserTypeService;
+    private final SysMenuService sysMenuService;
 
-    public UserController(UserExtraService userExtraService, SysRoleService sysRoleService, SysUserTypeService sysUserTypeService) {
+    public UserController(UserExtraService userExtraService, SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, SysMenuService sysMenuService) {
         this.userExtraService = userExtraService;
         this.sysRoleService = sysRoleService;
         this.sysUserTypeService = sysUserTypeService;
+        this.sysMenuService = sysMenuService;
     }
 
     /**
@@ -130,5 +135,25 @@ public class UserController {
     @GetMapping("/type/list")
     public SaResult getTypeList(){
         return SaResult.ok().setData(sysUserTypeService.list(new QueryWrapper<SysUserType>()));
+    }
+    
+    /**
+     * 获取用户菜单。
+     * @return 返回一个包含用户菜单的SaResult对象。
+     */
+    @GetMapping("/user/menu")
+    public SaResult getMenu(){
+        List<SysMenu> list=sysMenuService.selectMenuListByUserId(StpUtil.getLoginIdAsLong());
+        List<SysMenuVO> menuVOList=new ArrayList<>();
+        for(SysMenu sysMenu:list){
+            if(sysMenu.getParent()==0){
+                menuVOList.add(new SysMenuVO(sysMenu));
+            }else{
+                for (SysMenuVO sysMenuHasChildren:menuVOList){
+                    sysMenuHasChildren.getChildren().add(new SysMenuVO(sysMenu));
+                }
+            }
+        }
+        return SaResult.ok().setData(menuVOList);
     }
 }
