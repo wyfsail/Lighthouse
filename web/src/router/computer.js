@@ -12,7 +12,7 @@ const computerRoutes=[
     },
     {
         path:"/main",
-        name:"index-pc",
+        name:"main-pc",
         component:MainView,
         children:[
             {
