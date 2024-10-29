@@ -15,20 +15,7 @@
     <a-layout>
       <!--导航栏伸缩-->
       <a-layout-header>
-        <a-button shape="round" @click="onCollapse"  class="ss">
-          <IconCaretRight v-if="collapsed" />
-          <IconCaretLeft v-else />
-        </a-button>
-
-        <a-space size="large" class="tx">
-            <a-dropdown @select="handleSelect">
-              <a-avatar :size="45" shape="square">arco</a-avatar>
-              <template #content>
-                <a-doption>个人中心</a-doption>
-                <a-doption>退出</a-doption>
-              </template>
-            </a-dropdown>
-        </a-space>
+        <Header :coll="onCollapse" :collapsed="collapsed"></Header>
       </a-layout-header>
 
       <!--中部-->
@@ -50,16 +37,15 @@
 </template>
 
 <script setup>
-import { defineComponent, ref } from 'vue';
+import {onMounted, ref} from 'vue';
 import MenuView from '../index/components/Menu.vue';
-import { Message} from '@arco-design/web-vue';
-import {
-  IconCaretRight,
-  IconCaretLeft,
-  IconHome,
-  IconCalendar,
-} from '@arco-design/web-vue/es/icon';
+import {Message} from '@arco-design/web-vue';
+import {IconCaretLeft, IconCaretRight,} from '@arco-design/web-vue/es/icon';
 import {router} from "@/router/index.js";
+import Header from "@/pages/computer/index/components/Header.vue";
+import {getUserInfo, isLoginApi} from '@/api/auth'
+import {getExtPath, handleLogin} from "@/utils/auth.js"
+import {useDataStore} from "@/stores/index.js"
 
 const onClickMenuItem=(key)=> {
   Message.info({ content: `You select ${key}`, showIcon: true });
@@ -69,7 +55,19 @@ const collapsed = ref(false);
 const onCollapse = () =>{
   collapsed.value = !collapsed.value;
 }
+const store = useDataStore()
 
+onMounted(()=>{
+  isLoginApi().then((res)=>{
+    if(!res.data&&getExtPath()){
+      handleLogin()
+    }else if(res.data){
+      getUserInfo().then(res=>{
+        store.setUser(res.data)
+      })
+    }
+  })
+})
 </script>
 
 <style scoped>
