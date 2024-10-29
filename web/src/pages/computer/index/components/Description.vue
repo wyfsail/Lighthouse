@@ -1,7 +1,7 @@
 <script setup>
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
-import {useTemplateRef,onMounted} from "vue";
+import {onMounted} from "vue";
 
 gsap.registerPlugin(ScrollTrigger)
 
