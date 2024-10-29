@@ -8,12 +8,14 @@ const props = defineProps({
   collapsed:{
     type:Boolean,
     required:true
-  }
+  },
+  onClickButton:Function
 })
 
 import { ref } from 'vue'
 import {isLoginApi} from '@/api/auth.js'
 import {handleLogout} from "@/utils/auth.js";
+import {router} from "@/router/index.js";
 
 // 是否登录
 const isLogin = ref(false);
@@ -22,6 +24,10 @@ isLoginApi().then((res)=>{
   console.log('/isLogin 返回数据：', res);
   isLogin.value = res.data;
 })
+
+const onClickButton = (key)=>{
+  router.push('/visualization')
+}
 </script>
 
 <template>
@@ -29,6 +35,8 @@ isLoginApi().then((res)=>{
     <IconCaretRight v-if="props.collapsed" />
     <IconCaretLeft v-else />
   </a-button>
+
+  <a-button @click="onClickButton" key="visualization" class="visualization">数据可视化</a-button>
 
   <a-space size="large" class="tx">
     <a-dropdown @select="handleSelect">
@@ -44,5 +52,10 @@ isLoginApi().then((res)=>{
 <style scoped>
 .collapse-btn{
   margin-left: 10px;
+}
+.visualization{
+  display: flex;
+  right: 65vh;
+  height: 90%;
 }
 </style>
