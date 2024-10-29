@@ -15,12 +15,12 @@
     <a-layout>
       <!--导航栏伸缩-->
       <a-layout-header>
-        <a-button shape="round" @click="onCollapse">
+        <a-button shape="round" @click="onCollapse"  class="ss">
           <IconCaretRight v-if="collapsed" />
           <IconCaretLeft v-else />
         </a-button>
 
-        <a-space size="large">
+        <a-space size="large" class="tx">
             <a-dropdown @select="handleSelect">
               <a-avatar :size="45" shape="square">arco</a-avatar>
               <template #content>
@@ -29,7 +29,6 @@
               </template>
             </a-dropdown>
         </a-space>
-
       </a-layout-header>
 
       <!--中部-->
@@ -92,6 +91,12 @@ const onCollapse = () =>{
   height: 64px;
   line-height: 64px;
   background: var(--color-bg-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .tx{
+    margin-right: 40px;
+  }
 }
 
 .layout-demo :deep(.arco-layout-footer) {

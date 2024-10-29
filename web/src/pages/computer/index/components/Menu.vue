@@ -24,7 +24,7 @@ defineProps({
       @menuItemClick="onClickMenuItem"
   >
     <!--左侧列表-->
-    <a-menu-item key="main">
+    <a-menu-item key="home">
       <IconHome />
       首页
     </a-menu-item>
@@ -35,11 +35,7 @@ defineProps({
       </template>
       <a-menu-item key="announcement">通知公告</a-menu-item>
 
-      <a-sub-menu key="manage" title="用户管理">
-        <a-menu-item key="students">学生</a-menu-item>
-        <a-menu-item key="teachers">老师</a-menu-item>
-        <a-menu-item key="parents">家长</a-menu-item>
-      </a-sub-menu>
+      <a-menu-item key="manage" title="用户管理">用户管理</a-menu-item>
 
 
       <a-sub-menu key="2" title="日志管理">
@@ -62,7 +58,7 @@ defineProps({
 
 <style scoped>
 .system_logo {
-  height: 50px;
+  height: 64px;
   display: flex;
   justify-content: center;
   overflow: hidden;

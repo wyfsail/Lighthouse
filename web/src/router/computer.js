@@ -6,7 +6,7 @@ import MainView from "@/pages/computer/index/Index.vue";
  */
 const computerRoutes=[
     {
-        path:"/main",
+        path:"/",
         name:"index-pc",
         component:MainView,
         children:[
@@ -16,9 +16,9 @@ const computerRoutes=[
                 component:()=>import("@/pages/computer/home/Home.vue"),
             },
             {
-                path:"/main",
-                name:"main",
-                component:()=>import("@/pages/computer/index/sider/Main/main.vue"),
+                path:"/home",
+                name:"",
+                component:()=>import("@/pages/computer/home/Home.vue"),
             },
             {
                 path: "/announcement",
@@ -26,19 +26,9 @@ const computerRoutes=[
                 component:()=>import("@/pages/computer/index/sider/Announcement/announcement.vue")
             },
             {
-                path:"/students",
-                name:"students",
-                component:()=>import("@/pages/computer/index/sider/Users/students.vue")
-            },
-            {
-                path:"/teachers",
-                name:"teachers",
-                component:()=>import("@/pages/computer/index/sider/Users/teachers.vue")
-            },
-            {
-                path: "/parents",
-                name:"parents",
-                component:()=>import("@/pages/computer/index/sider/Users/parents.vue")
+                path:"/manage",
+                name:"manage",
+                component:()=>import("@/pages/computer/index/sider/Users/users.vue")
             },
             {
                 path:"/operation",
