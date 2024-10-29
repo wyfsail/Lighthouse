@@ -10,7 +10,7 @@ import lombok.Data;
  * 用户拓展信息表
  * @TableName user_extra
  */
-@TableName(value ="user_extra")
+@TableName(value ="sys_user_extra")
 @Data
 public class UserExtra implements Serializable {
     /**

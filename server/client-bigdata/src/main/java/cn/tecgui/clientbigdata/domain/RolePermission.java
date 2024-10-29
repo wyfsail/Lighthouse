@@ -11,7 +11,7 @@ import lombok.Data;
  * 角色权限表
  * @TableName role_permission
  */
-@TableName(value ="role_permission")
+@TableName(value ="sys_role_permission")
 @Data
 public class RolePermission implements Serializable {
     /**

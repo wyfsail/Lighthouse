@@ -12,11 +12,12 @@ spring:
     # Redis数据库索引（默认为0）
     database: 1
     # Redis服务器地址
-    host:  175.178.229.11
+    host:  127.0.0.1
+#    host:  175.178.229.11
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
-    password: Lin021219
+#    password: Lin021219
     # 连接超时时间
     timeout: 30s
     lettuce:
@@ -50,11 +51,11 @@ sa-token:
   sso-client:
     # SSO-Server 端主机地址
     # 远程环境
-    server-url: http://sso.tecgui.cn
-    auth-url: http://sso.tecgui.cn/sso/auth
+#    server-url: http://sso.tecgui.cn
+#    auth-url: http://sso.tecgui.cn/sso/auth
     # 本地环境
-#    server-url: http://localhost:9000
-#    auth-url: http://localhost:9000/sso/auth
+    server-url: http://localhost:9000
+    auth-url: http://localhost:9000/sso/auth
   sign:
     # API 接口调用秘钥
       secret-key: kQwIOrYvnXmSDkwEiFngrKidMcdrgKor
@@ -63,11 +64,12 @@ sa-token:
     # Redis数据库索引
     database: 0
     # Redis服务器地址
-    host: 175.178.229.11
+    host: 127.0.0.1
+#    host: 175.178.229.11
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
-    password: Lin021219
+#    password: Lin021219
     # 连接超时时间
     timeout: 10s
     lettuce:

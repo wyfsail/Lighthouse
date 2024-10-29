@@ -20,7 +20,7 @@
         SELECT uid,
         (select role from sys_role where user_role = id) AS role,
         user_permission AS permission,
-        (select name from sys_user_type where user_type = id) type from user_extra
+        (select name from sys_user_type where user_type = id) type from sys_user_extra
         WHERE uid IN
         <foreach item="value" index="index" collection="list" open="(" separator="," close=")">
             #{value}
@@ -30,7 +30,7 @@
     <select id="selectRoleById" resultType="java.lang.String">
         select role
         from sys_role as r,
-             user_extra as u
+             sys_user_extra as u
         where u.user_role = r.id
           and u.uid = #{id}
     </select>
@@ -38,7 +38,7 @@
     <select id="selectTypeById" resultType="java.lang.String">
         select name
         from sys_user_type as r,
-             user_extra as u
+             sys_user_extra as u
         where u.user_type = r.id
           and u.uid = #{id}
     </select>
