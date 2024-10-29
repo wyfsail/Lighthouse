@@ -2,12 +2,14 @@
 import Menu from "./components/Header.vue"
 import Footer from "./components/Footer.vue"
 import Home from "./components/Home.vue"
+import Description from "./components/Description.vue";
 </script>
 
 <template>
 <Menu></Menu>
   <div class="content">
     <Home></Home>
+    <Description></Description>
   </div>
   <Footer></Footer>
 </template>

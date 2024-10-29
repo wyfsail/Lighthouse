@@ -9,7 +9,7 @@ const handleLogin=()=>{
 <div class="navbar">
   <div class="topside">
     <img class="logo" alt="logo" src="">
-    <span class="org">Hadoop分析平台</span>
+    <span class="org">基于Hadoop校园行为分析平台</span>
   </div>
   <div class="menu">
     <ul>

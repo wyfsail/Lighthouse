@@ -10,13 +10,12 @@
 
 <style scoped lang="scss">
 .footer{
-  position: absolute;
-  bottom:20px;
+  position: relative;
   width: 100%;
   display:flex;
   justify-content: center;
   .copyright{
-    font-weight: 400;
+    font-weight: 50;
     font-size: 12px;
     line-height: 12px;
     color: #000;
