@@ -1,0 +1,70 @@
+package cn.tecgui.clientbigdata.controller;
+
+import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.clientbigdata.domain.AppCommon;
+import cn.tecgui.clientbigdata.service.AppCommonService;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/common")
+public class CommonController {
+    private final AppCommonService appCommonService;
+
+    public CommonController(AppCommonService appCommonService) {
+        this.appCommonService = appCommonService;
+    }
+
+    /**
+     * 添加新的数据。
+     * @return 如果添加成功，返回一个表示成功的SaResult对象；否则抛出异常。
+     */
+    @PostMapping
+    public SaResult add(AppCommon appCommon){
+        if(appCommonService.save(appCommon)){
+            return SaResult.ok("评论成功");
+        }else{
+            return SaResult.error("评论失败");
+        }
+    }
+
+    /**
+     * 获取指定页数和大小的列表。
+     * @param current 当前页数。
+     * @param size 每页的大小。
+     * @return 返回一个包含请求结果的SaResult对象。
+     */
+    @PostMapping
+    public SaResult list(int current,int size){
+        Page<AppCommon> list=appCommonService.page(new Page<AppCommon>(current,size));
+        return SaResult.ok().setData(list);
+    }
+    
+    /**
+     * 更新操作。
+     * @return 返回一个表示成功的SaResult对象。
+     */
+    @PostMapping("/update")
+    public SaResult update(AppCommon appCommon){
+        if(appCommonService.updateById(appCommon)){
+            return SaResult.ok("更新失败");
+        }else{
+            return SaResult.error("更新成功");
+        }
+    }
+
+    /**
+     * 删除操作。
+     * @return 返回一个表示操作成功的SaResult对象。
+     */
+    @PostMapping("/delete")
+    public SaResult delete(String id){
+        if(appCommonService.removeById(id)){
+            return SaResult.ok();
+        }else{
+            return SaResult.error();
+        }
+    }
+}
