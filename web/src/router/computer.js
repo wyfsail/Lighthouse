@@ -16,7 +16,7 @@ const computerRoutes=[
         component:MainView,
         children:[
             {
-                path:"/",
+                path:"/main",
                 name:"home-pc",
                 component:()=>import("@/pages/computer/home/Home.vue"),
             },
@@ -26,9 +26,24 @@ const computerRoutes=[
                 component:()=>import("@/pages/computer/home/Home.vue")
             },
             {
+                path: "/announcement",
+                name:"announcement-pc",
+                component:()=>import("@/pages/computer/main/announcement/Announcement.vue")
+            },
+            {
                 path:"/user",
                 name:"user-pc",
                 component:()=>import("@/pages/computer/main/user/User.vue")
+            },
+            {
+                path:"/postings",
+                name:"postings-pc",
+                component:()=>import("@/pages/computer/main/postings/Postings.vue")
+            },
+            {
+                path: "/comments",
+                name: "comments-pc",
+                component:()=>import("@/pages/computer/main/comments/Comments.vue")
             }
         ]
     },

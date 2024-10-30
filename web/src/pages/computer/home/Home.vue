@@ -15,26 +15,29 @@
   </a-menu>
 
 
-
 </template>
 
 <style scoped>
 .home {
   height: 80vh;
   background: linear-gradient(180deg, #578DFA 35%, rgba(24, 172, 221, 0) 100%);
-  .title{
+
+  .title {
     position: absolute;
     top: 20vh;
     left: 5vw;
-    width:500px;
-    span{
+    width: 500px;
+
+    span {
       font-size: 50px;
     }
-    .min{
+
+    .min {
       font-size: 15px;
     }
   }
-  img{
+
+  img {
     position: absolute;
     width: 40%;
     top: 30vh;
