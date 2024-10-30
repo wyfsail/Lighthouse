@@ -1,0 +1,20 @@
+package cn.tecgui.clientbigdata.mapper;
+
+import cn.tecgui.clientbigdata.domain.AppCommon;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+* @author LL318
+* @description 针对表【app_common(评论管理)】的数据库操作Mapper
+* @createDate 2024-10-30 14:25:34
+* @Entity cn.tecgui.clientbigdata.domain.AppCommon
+*/
+@Mapper
+public interface AppCommonMapper extends BaseMapper<AppCommon> {
+
+}
+
+
+
+

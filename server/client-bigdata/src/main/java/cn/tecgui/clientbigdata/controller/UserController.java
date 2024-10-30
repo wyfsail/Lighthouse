@@ -71,9 +71,7 @@ public class UserController {
             Map<String,Object> t=ObjectUtils.objectToMap(user);
             idList.add((long)t.get("uid"));
         }
-        System.out.println(idList);
         List<Map<String,Object>> userExtraList=userExtraService.selectListByIds(idList);
-        System.out.println(userExtraList);
         for (Object user:userInfo.getRecords()){
             for(Map<String,Object> userExtra:userExtraList){
                 Map<String,Object> t=ObjectUtils.objectToMap(user);
