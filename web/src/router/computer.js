@@ -1,4 +1,4 @@
-import MainView from "@/pages/computer/main/Index.vue";
+import MainView from "@/pages/computer/prime/Index.vue";
 
 /**
  * @description 导出pc端路由
@@ -11,39 +11,34 @@ const computerRoutes=[
         component:()=>import("@/pages/computer/index/Index.vue")
     },
     {
-        path:"/main",
-        name:"main-pc",
+        path:"/prime",
+        name:"prime-pc",
         component:MainView,
         children:[
             {
-                path:"/main",
+                path:"/prime",
                 name:"home-pc",
                 component:()=>import("@/pages/computer/home/Home.vue"),
             },
             {
-                path: "/home",
-                name: "home",
-                component:()=>import("@/pages/computer/home/Home.vue")
-            },
-            {
                 path: "/announcement",
                 name:"announcement-pc",
-                component:()=>import("@/pages/computer/main/announcement/Announcement.vue")
+                component:()=>import("@/pages/computer/prime/announcement/Announcement.vue")
             },
             {
                 path:"/user",
                 name:"user-pc",
-                component:()=>import("@/pages/computer/main/user/User.vue")
+                component:()=>import("@/pages/computer/prime/user/User.vue")
             },
             {
                 path:"/postings",
                 name:"postings-pc",
-                component:()=>import("@/pages/computer/main/postings/Postings.vue")
+                component:()=>import("@/pages/computer/prime/postings/Postings.vue")
             },
             {
                 path: "/comments",
                 name: "comments-pc",
-                component:()=>import("@/pages/computer/main/comments/Comments.vue")
+                component:()=>import("@/pages/computer/prime/comments/Comments.vue")
             }
         ]
     },
