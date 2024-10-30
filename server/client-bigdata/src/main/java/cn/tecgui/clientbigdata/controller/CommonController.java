@@ -2,11 +2,14 @@ package cn.tecgui.clientbigdata.controller;
 
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.clientbigdata.domain.AppCommon;
+import cn.tecgui.clientbigdata.entity.vo.CommonVO;
 import cn.tecgui.clientbigdata.service.AppCommonService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/common")
@@ -21,7 +24,7 @@ public class CommonController {
      * 添加新的数据。
      * @return 如果添加成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
-    @PostMapping
+    @PostMapping("/add")
     public SaResult add(AppCommon appCommon){
         if(appCommonService.save(appCommon)){
             return SaResult.ok("评论成功");
@@ -36,7 +39,7 @@ public class CommonController {
      * @param size 每页的大小。
      * @return 返回一个包含请求结果的SaResult对象。
      */
-    @PostMapping
+    @PostMapping("/list")
     public SaResult list(int current,int size){
         Page<AppCommon> list=appCommonService.page(new Page<AppCommon>(current,size));
         return SaResult.ok().setData(list);
@@ -66,5 +69,16 @@ public class CommonController {
         }else{
             return SaResult.error();
         }
+    }
+
+    /**
+     * 获取指定id的页面列表。
+     * @param id 需要获取页面列表的id。
+     * @return 如果成功，返回包含页面列表的SaResult对象；否则抛出异常。
+     */
+    @PostMapping("/pageList")
+    public SaResult pageList(String id){
+        List<CommonVO> list=appCommonService.selectCommontByPageId(id);
+        return SaResult.ok().setData(list);
     }
 }

@@ -22,7 +22,7 @@ public class PageController {
      *
      * @return 如果添加成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
-    @PostMapping
+    @PostMapping("/add")
     public SaResult add(AppPages appPages) {
         if (appPagesService.save(appPages)) {
             return SaResult.ok("添加成功");
@@ -38,7 +38,7 @@ public class PageController {
      * @param size    每页的大小。
      * @return 返回一个包含请求结果的SaResult对象。
      */
-    @PostMapping
+    @PostMapping("/list")
     public SaResult list(int current, int size) {
         Page<AppPages> list = appPagesService.page(new Page<>(current, size));
         return SaResult.ok().setData(list);
@@ -52,9 +52,9 @@ public class PageController {
     @PostMapping("/update")
     public SaResult update(AppPages appPages) {
         if (appPagesService.updateById(appPages)) {
-            return SaResult.ok("添加成功");
+            return SaResult.ok("更新成功");
         } else {
-            return SaResult.error("添加失败");
+            return SaResult.error("更新失败");
         }
     }
 
@@ -66,9 +66,9 @@ public class PageController {
     @PostMapping("/delete")
     public SaResult delete(String id) {
         if (appPagesService.removeById(id)) {
-            return SaResult.ok("添加成功");
+            return SaResult.ok("删除成功");
         } else {
-            return SaResult.error("添加失败");
+            return SaResult.error("删除失败");
         }
     }
 }

@@ -21,4 +21,7 @@
         content,for_user,thumbs_up,
         update_time,create_time,deleted
     </sql>
+    <select id="selectListByPageId" resultType="cn.tecgui.clientbigdata.domain.AppCommon">
+        select * from app_common where page_id = #{id};
+    </select>
 </mapper>

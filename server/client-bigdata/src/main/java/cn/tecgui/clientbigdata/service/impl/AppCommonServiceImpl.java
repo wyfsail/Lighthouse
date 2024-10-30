@@ -1,10 +1,15 @@
 package cn.tecgui.clientbigdata.service.impl;
 
+import cn.tecgui.clientbigdata.entity.vo.CommonVO;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import cn.tecgui.clientbigdata.domain.AppCommon;
 import cn.tecgui.clientbigdata.service.AppCommonService;
 import cn.tecgui.clientbigdata.mapper.AppCommonMapper;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
 * @author LL318
@@ -15,6 +20,36 @@ import org.springframework.stereotype.Service;
 public class AppCommonServiceImpl extends ServiceImpl<AppCommonMapper, AppCommon>
     implements AppCommonService{
 
+    private final AppCommonMapper appCommonMapper;
+
+    public AppCommonServiceImpl(AppCommonMapper appCommonMapper) {
+        this.appCommonMapper = appCommonMapper;
+    }
+
+    /**
+     * 根据页面ID查询评论。
+     * @param id 需要查询的页面ID。
+     * @return 如果找到匹配的评论，返回一个CommonVO列表；否则返回空列表。
+     */
+    @Override
+    public List<CommonVO> selectCommontByPageId(String id) {
+        List<AppCommon> list=appCommonMapper.selectListByPageId(id);
+        List<CommonVO> result=new ArrayList<CommonVO>();
+        for(AppCommon appCommon:list){
+            if(!result.isEmpty()){
+                for(CommonVO commonVO:result){
+                    if(appCommon.getParent().equals(commonVO.getId())){
+                        commonVO.getChildren().add(new CommonVO(appCommon));
+                    }else{
+                        result.add(new CommonVO(appCommon));
+                    }
+                }
+            }else{
+                result.add(new CommonVO(appCommon));
+            }
+        }
+        return result;
+    }
 }
 
 

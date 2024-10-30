@@ -4,6 +4,8 @@ import cn.tecgui.clientbigdata.domain.AppCommon;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 /**
 * @author LL318
 * @description 针对表【app_common(评论管理)】的数据库操作Mapper
@@ -13,6 +15,7 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface AppCommonMapper extends BaseMapper<AppCommon> {
 
+    List<AppCommon> selectListByPageId(String id);
 }
 
 
