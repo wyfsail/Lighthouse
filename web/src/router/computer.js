@@ -21,6 +21,11 @@ const computerRoutes=[
                 component:()=>import("@/pages/computer/home/Home.vue"),
             },
             {
+                path: "/home",
+                name: "home",
+                component:()=>import("@/pages/computer/home/Home.vue")
+            },
+            {
                 path:"/user",
                 name:"user-pc",
                 component:()=>import("@/pages/computer/main/user/User.vue")

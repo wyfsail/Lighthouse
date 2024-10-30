@@ -6,7 +6,7 @@ import {
   IconCalendar,
 } from '@arco-design/web-vue/es/icon';
 
-const  hidden=defineModel("hidden",{required:true,type:Boolean,default:false});
+const hidden=defineModel("hidden",{required:true,type:Boolean,default:false});
 defineProps({
   onClickMenuItem:Function
 })
@@ -24,6 +24,8 @@ onMounted(()=>{
 
   <div class="system_logo">
     <!--      <img src="@/assets/images/logo.png" alt="logo">-->
+    <img src="@/assets/images/computer/logo/logo1.png">
+    <span>后台管理系统</span>
   </div>
   <a-menu
       :defaultOpenKeys="['1']"
@@ -43,7 +45,7 @@ onMounted(()=>{
       </template>
       <a-menu-item key="announcement">通知公告</a-menu-item>
 
-      <a-menu-item key="manage" title="用户管理">用户管理</a-menu-item>
+      <a-menu-item key="user" title="用户管理">用户管理</a-menu-item>
 
 
       <a-sub-menu key="2" title="日志管理">
@@ -70,5 +72,12 @@ onMounted(()=>{
   display: flex;
   justify-content: center;
   overflow: hidden;
+  font-size: 16px;
+  img{
+    margin-left: 15px;
+  }
+  span{
+    margin-top: 25px;
+  }
 }
 </style>

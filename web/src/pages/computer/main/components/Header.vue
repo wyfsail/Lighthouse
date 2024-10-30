@@ -8,29 +8,54 @@ const props = defineProps({
   collapsed:{
     type:Boolean,
     required:true
-  }
+  },
+  onClickButton:Function
 })
+
+import { ref } from 'vue'
+import {isLoginApi} from '@/api/auth.js'
+import {handleLogout} from "@/utils/auth.js";
+import {router} from "@/router/index.js";
+
+// 是否登录
+const isLogin = ref(false);
+
+isLoginApi().then((res)=>{
+  console.log('/isLogin 返回数据：', res);
+  isLogin.value = res.data;
+})
+
+const onClickButton = (key)=>{
+  router.push('/visualization')
+}
 </script>
 
 <template>
-  <a-button shape="round" @click="props.coll"  class="collapsee-btn">
+  <a-button shape="round" @click="props.coll"  class="collapse-btn">
     <IconCaretRight v-if="props.collapsed" />
     <IconCaretLeft v-else />
   </a-button>
+
+  <a-button @click="onClickButton" key="visualization" class="visualization">数据可视化</a-button>
 
   <a-space size="large" class="tx">
     <a-dropdown @select="handleSelect">
       <a-avatar :size="45" shape="square">arco</a-avatar>
       <template #content>
         <a-doption>个人中心</a-doption>
-        <a-doption>退出登录</a-doption>
+        <a-doption @click="handleLogout()">退出登录</a-doption>
       </template>
     </a-dropdown>
   </a-space>
 </template>
 
 <style scoped>
-.collapsee-btn{
+.collapse-btn{
   margin-left: 10px;
+}
+.visualization{
+  display: flex;
+  right: 65vh;
+  height: 90%;
 }
 </style>
