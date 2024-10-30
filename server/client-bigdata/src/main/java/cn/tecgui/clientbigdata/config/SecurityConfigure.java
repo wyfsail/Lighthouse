@@ -24,6 +24,13 @@ public class SecurityConfigure {
                 .addInclude("/**")
                 .addExclude("/sso/*")
                 .addExclude("/favicon.ico")
+                .addExclude("/doc.html")
+                .addExclude("/static/**")
+                .addExclude("/swagger-ui.html")
+                .addExclude("/swagger-ui/*")
+                .addExclude("/swagger-resources/**")
+                .addExclude("/webjars/**")
+                .addExclude("/v3/*")
                 // 认证函数: 每次请求执行
                 .setAuth(obj -> {
                     System.out.println("---------- 进入Sa-Token全局认证 -----------");
