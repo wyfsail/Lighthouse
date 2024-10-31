@@ -49,7 +49,7 @@ onMounted(() => {
       用户管理
     </a-menu-item>
 
-    <a-menu-item key="pages">
+    <a-menu-item key="postings">
       <IconCommon />
       帖子管理
     </a-menu-item>
