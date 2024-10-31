@@ -24,7 +24,7 @@
     </div>
 
     <div class="wrapper">
-      <a-table :data="pagesData" @page-change="handleChangePage" :bordered="{cell:true}" :row-selection="rowSelection">
+      <a-table :bordered="{cell:true}" :row-selection="rowSelection">
         <template #columns>
           <a-table-column title="id" data-index="id"></a-table-column>
           <a-table-column title="标题" data-index="title"></a-table-column>
@@ -47,31 +47,13 @@
 </template>
 
 <script setup>
-import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {appPagesListAPI, userInfoListApi} from "@/api/system.js";
+import {reactive} from "vue";
 
 const rowSelection = reactive({
   type: 'checkbox',
   showCheckedAll: true,
 });
 
-// const {proxy}=getCurrentInstance();
-// const status=reactive({
-//   current:0,
-//   size:10
-// })
-// const handleChangePage=(current)=>{
-//   status.current=current;
-//   appPagesListAPI(status).then((res)=>{
-//     pagesData.value=res.data.records
-//   })
-// }
-// const pagesData=ref([])
-// onMounted(()=>{
-//   appPagesListAPI(status).then((res)=>{
-//     pagesData.value=res.data.records
-//   })
-// })
 </script>
 
 <style scoped>

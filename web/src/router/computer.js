@@ -11,7 +11,7 @@ const computerRoutes=[
         component:()=>import("@/pages/computer/index/Index.vue")
     },
     {
-        path:"/prime",
+        path:"/",
         name:"prime-pc",
         component:MainView,
         children:[
@@ -32,7 +32,7 @@ const computerRoutes=[
             },
             {
                 path:"/postings",
-                name:"postings-pc",
+                name:"posting-pc",
                 component:()=>import("@/pages/computer/prime/postings/Postings.vue")
             },
             {
