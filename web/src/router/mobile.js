@@ -35,9 +35,9 @@ const mobileRoutes=[
                 component:()=>import("@/pages/mobile/page/message/Message.vue")
             },
             {
-                path:"insert",
-                name:"m-page-robot",
-                component:()=>import("@/pages/mobile/page/editor/Editor.vue")
+                path:"app",
+                name:"m-page-app",
+                component:()=>import("@/pages/mobile/page/application/Application.vue")
             },
             {
                 path:"me",
@@ -45,6 +45,11 @@ const mobileRoutes=[
                 component:()=>import("@/pages/mobile/page/me/Me.vue")
             },
         ]
+    },
+    {
+        path:"editor",
+        name:"m-page-editor",
+        component:()=>import("@/pages/mobile/page/editor/Editor.vue")
     },
 ]
 

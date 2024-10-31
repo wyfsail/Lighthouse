@@ -1,56 +1,164 @@
 <script setup>
+import {ref,reactive} from "vue"
 import {Textarea} from "@arco-design/web-vue";
 import {addPageApi} from "@/api/appPages.js";
-const handleAddPage=()=>{
-  addPageApi({}).then(res=>{
+import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
+import {Button} from "vant";
+
+const show = ref(false)
+const columns = [
+  {text: '杭州', value: 'Hangzhou'},
+  {text: '宁波', value: 'Ningbo'},
+  {text: '温州', value: 'Wenzhou'},
+  {text: '绍兴', value: 'Shaoxing'},
+  {text: '湖州', value: 'Huzhou'},
+];
+
+const page=reactive({
+  title:"",
+  content:"",
+  type:"",
+  topic:""
+})
+
+const onConfirm = ({selectedOptions}) => {
+  show.value = false;
+  page.type= selectedOptions[0].text;
+};
+
+const handleAddPage = () => {
+  addPageApi({}).then(res => {
 
   })
 }
 </script>
 
 <template>
-<div class="editor-container">
-  <div class="input-container">
-    <input class="title-input" placeholder="请输入标题">
-    <Textarea class="content-input arco-textarea-focus" :auto-size="{minRows:5,maxRows:15}" placeholder="请输入内容" :max-length="256" show-word-limit ></Textarea>
-    <input class="type-input" placeholder="请输入分类">
-  </div>
-</div>
+  <BackStatusBar class="status-bar"></BackStatusBar>
+  <section id="editor">
+    <div class="editor-container">
+      <div class="input-container">
+        <input class="title-input" v-model="page.title" placeholder="请输入标题">
+        <Textarea class="content-input arco-textarea-focus" v-model="page.content" :auto-size="{minRows:5,maxRows:15}" placeholder="请输入内容"
+                  :max-length="256" show-word-limit></Textarea>
+        <van-field
+            v-model="page.type"
+            is-link
+            readonly
+            label="分类"
+            placeholder="请选择分类"
+            @click="show = true"
+        />
+        <van-popup v-model:show="show" round position="bottom">
+          <van-picker
+              :columns="columns"
+              @cancel="show = false"
+              @confirm="onConfirm"
+          />
+        </van-popup>
+
+        <div class="topic-input-container">
+          <span class="label">话题</span><input class="topic-input" placeholder="#" v-model="page.topic"/>
+        </div>
+      </div>
+    </div>
+    <div class="save-button">
+      <Button type="primary" class="button" size="small">发布</Button>
+    </div>
+  </section>
 </template>
 
 <style scoped lang="scss">
+.status-bar {
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+}
+#editor {
+  height: calc(100vh - 60px);
+  width: 100vw;
+  background: var(--color-fill-1);
+  padding-top: 10px;
+}
+
 .editor-container {
-  padding:10px;
-  .input-container{
+  position: relative;
+  padding: 10px;
+
+  .input-container {
     width: calc(100% - 20px);
     min-height: 180px;
     border-radius: 10px;
     background: #ffffff;
     padding: 10px 10px 0 10px;
-    .title-input{
+
+    .title-input {
       width: 100%;
       border: none;
       margin-bottom: 10px;
       height: 30px;
       outline: none;
     }
-    .content-input{
+
+    .content-input {
       width: 100%;
       border: none;
       outline: none;
-      padding-bottom:20px;
+      padding-bottom: 20px;
       margin-bottom: 10px;
-      :deep(.arco-textarea){
-        padding:0 2px;
+
+      :deep(.arco-textarea) {
+        padding: 0 2px;
       }
     }
-    .type-input{
+
+    .type-input {
       width: 100%;
       border: none;
       margin-bottom: 10px;
       height: 30px;
       outline: none;
     }
+
+    .topic-input-container {
+      display: flex;
+      justify-content: space-between;
+      height: 20px;
+      padding: 10px 0;
+      align-items: center;
+
+      .topic-input {
+        width: 40%;
+        border: none;
+        height: 30px;
+        outline: none;
+      }
+
+      .label {
+        width: 100px;
+        line-height: 30px;
+      }
+    }
+  }
+
+  ::v-deep(.van-cell) {
+    padding: 0;
+    height: 30px;
+  }
+  ::v-deep(.van-field__control) {
+    text-align: right;
+  }
+}
+.save-button{
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  .button{
+    width: 80%;
+    border-radius: 10px;
   }
 }
 </style>
