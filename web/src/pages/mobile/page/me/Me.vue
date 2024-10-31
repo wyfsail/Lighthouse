@@ -18,6 +18,24 @@ import Icon from "@/components/global/Icon/index.vue"
       </div>
     </div>
   </div>
+  <div class="grid-container">
+    <div class="grid-item">
+      <Icon class="icon" name="mobile-message"></Icon>
+      <span>我的发表</span>
+    </div>
+    <div class="grid-item">
+      <Icon class="icon" name="mobile-message"></Icon>
+      <span>我的评论</span>
+    </div>
+    <div class="grid-item">
+      <Icon class="icon" name="mobile-message"></Icon>
+      <span>关注</span>
+    </div>
+    <div class="grid-item">
+      <Icon class="icon" name="mobile-message"></Icon>
+      <span>粉丝</span>
+    </div>
+  </div>
   <div class="select-container">
     <div class="select-item">
       <div class="left">
@@ -68,6 +86,24 @@ import Icon from "@/components/global/Icon/index.vue"
         .id{
           font-size: 12px;
         }
+      }
+    }
+  }
+  .grid-container{
+    margin-top:20px;
+    display: flex;
+    border-radius: 10px;
+    background: #fff;
+    .grid-item{
+      padding: 5px;
+      flex: 1;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      .icon{
+        padding: 5px;
       }
     }
   }
