@@ -1,47 +1,46 @@
+
+<template>
+
+  <a-space size="large">
+    <a-card :style="{ width: '200px' }" title="文章发布量" hoverable>
+      <a-statistic :value="12670" show-group-separator/><br>
+      <span>较昨日 </span>
+      <a-statistic :value="50" :value-style="{ color: '#0fbf60',fontSize: '18px' }">
+        <template #suffix>
+          <icon-arrow-rise/>↑
+        </template>
+      </a-statistic>
+    </a-card>
+    <a-card :style="{ width: '200px' }" title="评论总量" hoverable>
+      <a-statistic :value="52164" show-group-separator/><br>
+      <span>较昨日 </span>
+      <a-statistic :value="4625" :value-style="{ color: '#0fbf60',fontSize: '18px' }">
+        <template #suffix>
+          <icon-arrow-rise/>↑
+        </template>
+      </a-statistic>
+    </a-card>
+    <a-card :style="{ width: '200px' }" title="访问总人次" hoverable>
+      <a-statistic :value="5843" show-group-separator/><br>
+      <span>较昨日 </span>
+      <a-statistic :value="213" :value-style="{ color: '#0fbf60',fontSize: '18px' }">
+        <template #suffix>
+          <icon-arrow-rise/>↑
+        </template>
+      </a-statistic>
+    </a-card>
+  </a-space>
+
+
+</template>
+
 <script setup>
 
 
 </script>
 
-<template>
-
-  <a-menu class="home">
-    <div class="title">
-      <span>基于hadoop的</span><br>
-      <span>智慧校园霸凌分析平台</span><br>
-      <span class="min">我们将全力以赴确保这些功能能够为校园霸凌问题提供有效的解决方案</span>
-    </div>
-    <img src="@/assets/images/computer/logo/logo1.png">
-  </a-menu>
-
-
-</template>
-
 <style scoped>
-.home {
-  height: 80vh;
-  background: linear-gradient(180deg, #578DFA 35%, rgba(24, 172, 221, 0) 100%);
-
-  .title {
-    position: absolute;
-    top: 20vh;
-    left: 5vw;
-    width: 500px;
-
-    span {
-      font-size: 50px;
-    }
-
-    .min {
-      font-size: 15px;
-    }
-  }
-
-  img {
-    position: absolute;
-    width: 40%;
-    top: 30vh;
-    left: 90vh;
-  }
+s{
+  font-size: 15px;
 }
 </style>

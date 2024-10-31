@@ -39,13 +39,25 @@ onMounted(() => {
       首页
     </a-menu-item>
 
-    <a-menu-item key="announcement">通知公告</a-menu-item>
+    <a-menu-item key="announcement">
+      <IconCalendar/>
+      通知公告
+    </a-menu-item>
 
-    <a-menu-item key="user" title="用户管理">用户管理</a-menu-item>
+    <a-menu-item key="user">
+      <IconUserGroup />
+      用户管理
+    </a-menu-item>
 
-    <a-menu-item key="postings">帖子管理</a-menu-item>
+    <a-menu-item key="pages">
+      <IconCommon />
+      帖子管理
+    </a-menu-item>
 
-    <a-menu-item key="comments">评论管理</a-menu-item>
+    <a-menu-item key="comments">
+      <IconMessage/>
+      评论管理
+    </a-menu-item>
 
     <a-sub-menu>
       <template #title>
