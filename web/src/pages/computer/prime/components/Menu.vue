@@ -50,7 +50,7 @@ onMounted(() => {
     </a-menu-item>
 
     <a-menu-item key="postings">
-      <IconCommon />
+      <IconCommon/>
       帖子管理
     </a-menu-item>
 
