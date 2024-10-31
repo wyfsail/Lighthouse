@@ -31,9 +31,9 @@ const computerRoutes=[
                 component:()=>import("@/pages/computer/prime/user/User.vue")
             },
             {
-                path:"/postings",
+                path:"/pages",
                 name:"postings-pc",
-                component:()=>import("@/pages/computer/prime/postings/Postings.vue")
+                component:()=>import("@/pages/computer/prime/pages/Pages.vue")
             },
             {
                 path: "/comments",

@@ -24,7 +24,7 @@
     </div>
 
     <div class="wrapper">
-      <a-table :bordered="{cell:true}">
+      <a-table :bordered="{cell:true}" :row-selection="rowSelection">
         <template #columns>
           <a-table-column title="姓名" data-index="nickname"></a-table-column>
           <a-table-column title="评论时间" data-index="time"></a-table-column>
@@ -46,7 +46,13 @@
 </template>
 
 <script setup>
+import {useRowSelection} from "@arco-design/web-vue/es/table/hooks/use-row-selection.js";
+import {reactive} from "vue";
 
+const rowSelection = reactive({
+  type: 'checkbox',
+  showCheckedAll: true,
+});
 </script>
 
 <style scoped>

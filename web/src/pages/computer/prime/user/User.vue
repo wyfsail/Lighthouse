@@ -21,7 +21,7 @@
     </div>
 
     <div class="wrapper">
-      <a-table :data="tableData" :bordered="{cell:true}" @page-change="handleChangePage">
+      <a-table :data="tableData" :bordered="{cell:true}" @page-change="handleChangePage" :row-selection="rowSelection">
         <template #columns>
           <a-table-column title="姓名" data-index="nickname"></a-table-column>
           <a-table-column title="账号" data-index="username"></a-table-column>
@@ -71,6 +71,11 @@ onMounted(()=>{
     tableData.value=res.data.records
   })
 })
+
+const rowSelection = reactive({
+  type: 'checkbox',
+  showCheckedAll: true,
+});
 </script>
 
 <style scoped>
