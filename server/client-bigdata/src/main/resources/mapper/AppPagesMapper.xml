@@ -7,11 +7,12 @@
     <resultMap id="BaseResultMap" type="cn.tecgui.clientbigdata.domain.AppPages">
             <id property="id" column="id" jdbcType="BIGINT"/>
             <result property="title" column="title" jdbcType="VARCHAR"/>
+            <result property="userUid" column="user_uid" jdbcType="BIGINT"/>
             <result property="content" column="content" jdbcType="VARCHAR"/>
-            <result property="commont_num" column="commont_num" jdbcType="INTEGER"/>
-            <result property="thumbs_up_num" column="thumbs_up_num" jdbcType="INTEGER"/>
-            <result property="update_time" column="update_time" jdbcType="TIMESTAMP"/>
-            <result property="create_time" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="commonNum" column="common_num" jdbcType="INTEGER"/>
+            <result property="thumbsUpNum" column="thumbs_up_num" jdbcType="INTEGER"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
             <result property="deleted" column="deleted" jdbcType="TINYINT"/>
             <result property="topic" column="topic" jdbcType="VARCHAR"/>
             <result property="type" column="type" jdbcType="VARCHAR"/>

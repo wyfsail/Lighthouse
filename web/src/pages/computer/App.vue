@@ -7,5 +7,8 @@
   </div>
 </template>
 
-<style>
+<style scoped lang="scss">
+.container{
+  min-width: 960px;
+}
 </style>

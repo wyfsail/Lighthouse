@@ -15,10 +15,12 @@ import plugins from "@/plugins";
 import {router} from "@/router/index.js";
 import ArcoVue from '@arco-design/web-vue';
 import {createPinia} from "pinia";
+import {install} from "@/plugins/componentsRegister.js";
 
 const pinia=createPinia()
 
 const app=createApp(App)
+install(app)
 app.use(router)
 app.use(plugins)
 app.use(pinia)

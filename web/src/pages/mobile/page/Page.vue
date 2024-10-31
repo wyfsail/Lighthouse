@@ -1,7 +1,6 @@
 <script setup>
 import Navbar from "@/pages/mobile/page/components/Navbar.vue";
 import StatusBar from "@/pages/mobile/page/components/StatusBar.vue"
-import HomeMenu from "@/components/mobile/menu/HomeMenu.vue";
 </script>
 
 <template>
@@ -27,10 +26,10 @@ import HomeMenu from "@/components/mobile/menu/HomeMenu.vue";
   top: 50px;
   bottom: 60px;
   width: 100%;
-  height: calc(100vh + 110px);
+  height: calc(100vh - 110px);
   background: var(--color-fill-1);
   overflow-y: scroll;
-  z-index: 1;
+  z-index: 100;
 }
 .navbar-wrapper{
   width: 100%;

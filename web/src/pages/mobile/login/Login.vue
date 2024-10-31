@@ -1,6 +1,5 @@
 <script setup>
 import {Input, InputPassword} from "@/components/mobile/components"
-import {Button,Link} from "@arco-design/web-vue";
 import {reactive} from "vue";
 import Footer from "../components/Footer.vue"
 import {router} from "@/router/index.js";
@@ -22,17 +21,7 @@ const fromValue = reactive({
       <Input class="from-item" v-model:value="fromValue.username" shape="round" placeholder="请输入账号"></Input>
       <InputPassword class="from-item" v-model:value="fromValue.password" shape="round"
                      placeholder="请输入密码"></InputPassword>
-      <Input class="from-item" v-model:value="fromValue.captcha" shape="round" placeholder="请输入验证码">
-        <template #endfix>
-          <img class="captcha" alt="" src=""/>
-        </template>
-      </Input>
       <van-button round size="small" class="submit-btn" type="primary" @click="router.push('/m/page')">登录</van-button>
-    </div>
-    <div class="links">
-      <Link href="/m/reset">忘记密码</Link>
-      <span class="space">|</span>
-      <Link href="/m/sign">注册账号</Link>
     </div>
     <div class="footer">
       <Footer></Footer>

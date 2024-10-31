@@ -20,16 +20,6 @@ const mobileRoutes=[
         component:()=>import("@/pages/mobile/login/Login.vue"),
     },
     {
-        path:"sign",
-        name:"m-sign",
-        component:()=>import("@/pages/mobile/login/Sign.vue"),
-    },
-    {
-        path:"reset",
-        name:"m-reset",
-        component:()=>import("@/pages/mobile/login/Reset.vue"),
-    },
-    {
         path:"page",
         name:"m-page",
         component:()=>import("@/pages/mobile/page/Page.vue"),
@@ -47,12 +37,12 @@ const mobileRoutes=[
             {
                 path:"insert",
                 name:"m-page-robot",
-                component:()=>import("@/pages/mobile/page/robot/Robot.vue")
+                component:()=>import("@/pages/mobile/page/editor/Editor.vue")
             },
             {
                 path:"me",
                 name:"m-page-me",
-                component:()=>import("@/pages/mobile/page/message/Message.vue")
+                component:()=>import("@/pages/mobile/page/me/Me.vue")
             },
         ]
     },

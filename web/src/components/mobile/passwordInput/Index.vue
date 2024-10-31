@@ -3,7 +3,7 @@
     <div class="input-main">
         <slot name="prefix"></slot>
       <input class="input" v-model="value" :placeholder="props.placeholder" :theme="inputType" :type="type"/>
-          <Icon name="mobile-unshow" v-if="type==='password'" @click="type='text'" :width="25" :height="25"></Icon>
+          <Icon name="mobile-hide" v-if="type==='password'" @click="type='text'" :width="25" :height="25"></Icon>
           <Icon name="mobile-show" v-if="type==='text'" @click="type='password'" :width="25" :height="25"></Icon>
         <slot name="suffix">
         </slot>

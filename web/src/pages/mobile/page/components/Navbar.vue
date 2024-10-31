@@ -3,7 +3,7 @@ import {Icon} from "@/components/global/components"
 import {shallowReactive, shallowRef} from "vue";
 import {router} from "@/router/index.js";
 
-const active=shallowRef("mobile-home")
+const active=shallowRef("mobile-homepage")
 /**
  * @description navbar列表
  */
@@ -12,25 +12,25 @@ const navBarList=shallowReactive([
     label:"主页",
     path:"/m/page",
     type:"route",
-    name:"mobile-home"
+    name:"mobile-homepage"
   },
   {
-    label:"求助",
+    label:"发布",
     path:"/m/page/insert",
     type:"route",
-    name:"mobile-insert"
+    name:"mobile-addRound"
   },
   {
     label:"消息",
     path:"/m/page/message",
     type:"route",
-    name:"mobile-message"
+    name:"mobile-notice"
   },
   {
     label:"我的",
     path:"/m/page/me",
     type:"route",
-    name:"mobile-me"
+    name:"mobile-contactRound"
   },
 ])
 const handleMenuClick=(item)=>{

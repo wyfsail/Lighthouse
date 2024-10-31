@@ -1,7 +1,9 @@
 package cn.tecgui.clientbigdata.controller;
 
+import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.clientbigdata.domain.AppPages;
+import cn.tecgui.clientbigdata.entity.vo.AppCreatePageVo;
 import cn.tecgui.clientbigdata.service.AppPagesService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,7 +25,8 @@ public class PageController {
      * @return 如果添加成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
     @PostMapping("/add")
-    public SaResult add(AppPages appPages) {
+    public SaResult add(AppCreatePageVo pageVo) {
+        AppPages appPages = new AppPages(pageVo, StpUtil.getLoginIdAsLong());
         if (appPagesService.save(appPages)) {
             return SaResult.ok("添加成功");
         } else {

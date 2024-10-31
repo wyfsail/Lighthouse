@@ -155,3 +155,16 @@ knife4j:
     language: zh_cn
     enable-version: true
     enable-swagger-models: true
+dromara:
+  x-file-storage: #文件存储配置
+    default-platform: webdav-tecgui
+    thumbnail-suffix: ".min.jpg"
+    webdav:
+      - platform: webdav-tecgui # 存储平台标识
+        enable-storage: true  # 启用存储
+        server: http://pan.tecgui.cn/dav/ # 服务器地址，例如：http://192.168.1.105:8405/
+        user: admin  # 用户名
+        password: Lin021219 # 密码
+        domain: http://pan.tecgui.cn/ # 访问域名，注意“/”结尾，例如：https://file.abc.com/
+        base-path: sso/ # 基础路径
+        storage-path: / # 存储路径，可以配合 Nginx 实现访问，注意“/”结尾，默认“/”
