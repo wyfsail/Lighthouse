@@ -11,7 +11,7 @@ export const isLoginApi=async (data) => {
  * @description ticket登录
  */
 export const doLoginByTicket=async (ticket) => {
-    return await http.post("/sso/doLoginByTicket", {ticket:ticket});
+    return await http.get("/sso/doLoginByTicket", {ticket:ticket});
 }
 
 /**

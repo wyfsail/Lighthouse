@@ -1,5 +1,5 @@
 <template>
-  <svg aria-hidden="true" :style="{width:props.width+'px',height:props.height+'px'}">
+  <svg aria-hidden="true" :style="{width:props.size+'px',height:props.size+'px'}">
     <use :xlink:href="'#icon-'+props.name" :fill="color"></use>
   </svg>
 </template>
@@ -16,11 +16,7 @@ const props=defineProps({
     type:String,
     default:"currentColor"
   },
-  width:{
-    type:Number,
-    default:30
-  },
-  height:{
+  size:{
     type:Number,
     default:30
   }

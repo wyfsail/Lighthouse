@@ -1,5 +1,9 @@
 <script setup>
 import Icon from "@/components/global/Icon/index.vue"
+import {router} from "@/router/index.js";
+const handleToSetting=()=>{
+  router.push("/m/setting")
+}
 </script>
 
 <template>
@@ -21,11 +25,11 @@ import Icon from "@/components/global/Icon/index.vue"
   <div class="grid-container">
     <div class="grid-item">
       <Icon class="icon" name="mobile-message"></Icon>
-      <span>我的发表</span>
+      <span>发表</span>
     </div>
     <div class="grid-item">
       <Icon class="icon" name="mobile-message"></Icon>
-      <span>我的评论</span>
+      <span>评论</span>
     </div>
     <div class="grid-item">
       <Icon class="icon" name="mobile-message"></Icon>
@@ -42,7 +46,7 @@ import Icon from "@/components/global/Icon/index.vue"
         <Icon name="mobile-setting" class="icon"></Icon>
         <span class="tip">设置</span>
       </div>
-      <Icon name="mobile-arrowrightBold" class="icon"></Icon>
+      <Icon name="mobile-arrowrightBold" class="icon"  @click="handleToSetting"></Icon>
     </div>
   </div>
 </div>

@@ -45,7 +45,7 @@ const onRefresh = () => {
       </div>
     <div class="page-list">
         <div class="page-content">
-          <div class="page-item" v-for="(item,index) in pageList">
+          <div class="page-item" v-for="(item,index) in 40">
             <div class="header">
               <div class="user-detail">
                 <img src="@/assets/images/computer/desktop.png" alt="avatar" class="avatar"/>
@@ -62,15 +62,18 @@ const onRefresh = () => {
             </div>
             <div class="footer">
               <div class="item">
-                <Icon :width="20" :height="20" name="mobile-message"></Icon>
+                <Icon :size="20" name="mobile-message"></Icon>
+                <span>20</span>
               </div>
               <div class="item">
-                <Icon :width="20" :height="20" name="mobile-thumbsup"></Icon>
+                <Icon :size="20" name="mobile-thumbsup"></Icon>
+                <span>20</span>
               </div>
             </div>
           </div>
         </div>
     </div>
+      <van-back-top right="5vw" bottom="10vh"></van-back-top>
     </van-pull-refresh>
   </div>
 </template>
@@ -186,11 +189,17 @@ const onRefresh = () => {
         .footer {
           display: flex;
           justify-content: end;
+          align-items: center;
           margin-top: 10px;
           height: 30px;
 
           .item {
             margin-right: 20px;
+            display: flex;
+            align-items: center;
+            span{
+              padding:0 10px;
+            }
           }
         }
       }

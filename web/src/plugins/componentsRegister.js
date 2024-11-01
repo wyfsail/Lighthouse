@@ -4,7 +4,7 @@
 import {Button} from "vant";
 import {Picker} from 'vant';
 import {Field} from "vant";
-import {Popup, Badge, TextEllipsis, Popover,PullRefresh,Swipe, SwipeItem} from "vant";
+import {Popup, Badge, TextEllipsis, Popover,PullRefresh,Swipe, SwipeItem,Switch, BackTop} from "vant";
 
 export const install = (app) => {
     app.use(Button)
@@ -17,4 +17,6 @@ export const install = (app) => {
     app.use(PullRefresh)
     app.use(Swipe)
     app.use(SwipeItem)
+    app.use(Switch)
+    app.use(BackTop)
 }
