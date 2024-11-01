@@ -4,7 +4,9 @@ import {
   IconCaretLeft,
   IconHome,
   IconCalendar,
-} from '@arco-design/web-vue/es/icon';
+}
+from '@arco-design/web-vue/es/icon';
+
 
 const hidden = defineModel("hidden", {required: true, type: Boolean, default: false});
 defineProps({
@@ -45,7 +47,7 @@ onMounted(() => {
     </a-menu-item>
 
     <a-menu-item key="user">
-      <IconUserGroup />
+      <icon-user-group />
       用户管理
     </a-menu-item>
 

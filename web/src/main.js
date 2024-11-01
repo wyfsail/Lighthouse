@@ -16,6 +16,7 @@ import {router} from "@/router/index.js";
 import ArcoVue from '@arco-design/web-vue';
 import {createPinia} from "pinia";
 import {install} from "@/plugins/componentsRegister.js";
+import ArcoVueIcon from "@arco-design/web-vue/es/icon";
 
 const pinia=createPinia()
 
@@ -25,4 +26,5 @@ app.use(router)
 app.use(plugins)
 app.use(pinia)
 app.use(ArcoVue);
+app.use(ArcoVueIcon);
 app.mount("#app");
