@@ -7,7 +7,7 @@
       <span>较昨日 </span>
       <a-statistic :value="50" :value-style="{ color: '#0fbf60',fontSize: '18px' }">
         <template #suffix>
-          <icon-arrow-rise/>↑
+          <icon-arrow-rise/>
         </template>
       </a-statistic>
     </a-card>
@@ -16,7 +16,7 @@
       <span>较昨日 </span>
       <a-statistic :value="4625" :value-style="{ color: '#0fbf60',fontSize: '18px' }">
         <template #suffix>
-          <icon-arrow-rise/>↑
+          <icon-arrow-rise/>
         </template>
       </a-statistic>
     </a-card>
@@ -25,7 +25,7 @@
       <span>较昨日 </span>
       <a-statistic :value="213" :value-style="{ color: '#0fbf60',fontSize: '18px' }">
         <template #suffix>
-          <icon-arrow-rise/>↑
+          <icon-arrow-rise/>
         </template>
       </a-statistic>
     </a-card>
@@ -35,7 +35,6 @@
 </template>
 
 <script setup>
-
 
 </script>
 
