@@ -1,21 +1,32 @@
 package cn.tecgui.clientbigdata.controller;
 
+import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.clientbigdata.domain.AppPages;
 import cn.tecgui.clientbigdata.entity.vo.AppCreatePageVo;
+import cn.tecgui.clientbigdata.entity.vo.PagePublicVo;
 import cn.tecgui.clientbigdata.service.AppPagesService;
+import cn.tecgui.clientbigdata.utils.RedisUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.*;
+import java.util.concurrent.TimeUnit;
+
 @RestController
 @RequestMapping("/page")
 public class PageController {
+    private final RedisUtils redisUtils;
     private final AppPagesService appPagesService;
 
-    public PageController(AppPagesService appPagesService) {
+    public PageController(RedisUtils redisUtils, AppPagesService appPagesService) {
+        this.redisUtils = redisUtils;
         this.appPagesService = appPagesService;
     }
 
@@ -73,5 +84,85 @@ public class PageController {
         } else {
             return SaResult.error("删除失败");
         }
+    }
+
+    /**
+     * 删除操作。
+     *
+     * @return 返回一个表示操作成功的SaResult对象。
+     */
+    @GetMapping("/home")
+    public SaResult homeTenList() throws JsonProcessingException {
+        Map<String, Object> map = new HashMap<>();
+        List<AppPages> result = appPagesService.selectHomeList();
+        List<PagePublicVo> resultList = new ArrayList<>();
+        for (AppPages pages : result) {
+            String json = redisUtils.get("cache:info:" + String.valueOf(pages.getUserUid()));
+            ObjectMapper om = new ObjectMapper();
+            Map<String, Object> userInfo = new HashMap<>();
+            if (json == null) {
+                map.put("uid", String.valueOf(pages.getUserUid()));
+                map.put("cn-tecgui", StpUtil.getTokenValue());
+                Object resData = SaSsoUtil.getData("/sso/getUserData", map);
+                SaResult temp = om.readValue((String) resData, SaResult.class);
+                json = om.writeValueAsString(temp.getData());
+                userInfo = om.readValue((String) json, Map.class);
+                long timeout = 1;
+                System.out.println("cache:info:" + String.valueOf(pages.getUserUid()));
+                redisUtils.setEx("cache:info:" + String.valueOf(pages.getUserUid()), json, timeout, TimeUnit.DAYS);
+            } else {
+                userInfo = om.readValue((String) json, Map.class);
+            }
+            PagePublicVo vo = new PagePublicVo(pages);
+            vo.getUser().setName((String) userInfo.get("nickName"));
+            vo.getUser().setAvatar((String) userInfo.get("avatar"));
+            resultList.add(vo);
+        }
+        return SaResult.ok().setData(resultList);
+    }
+
+    @GetMapping("/detail")
+    public SaResult detail(Integer id) throws JsonProcessingException {
+        //传递参数
+        Map<String, Object> map = new HashMap<>();
+        //查文章id
+        AppPages page = appPagesService.getById(id);
+        //创建视图对象
+        PagePublicVo pagePublicVo = new PagePublicVo(page);
+        //尝试从缓存中获取
+        String json = redisUtils.get("cache:info:" + String.valueOf(page.getUserUid()));
+        //创建ObjectMapper对象
+        ObjectMapper om = new ObjectMapper();
+        //创建map临时保存信息
+        Map<String, Object> userInfo = new HashMap<>();
+        //获取缓存失败
+        if (json == null) {
+            //构建参数
+            map.put("uid", String.valueOf(page.getUserUid()));
+            map.put("cn-tecgui", StpUtil.getTokenValue());
+            //发起SSO请求
+            Object resData = SaSsoUtil.getData("/sso/getUserData", map);
+            //结果转换
+            SaResult temp = om.readValue((String) resData, SaResult.class);
+            //读取data
+            json = om.writeValueAsString(temp.getData());
+            //强制转换
+            userInfo = om.readValue((String) json, Map.class);
+            //设置过期时间
+            long timeout = 12;
+            //放入缓存
+            redisUtils.setEx("cache:info:" + String.valueOf(page.getUserUid()), json, timeout, TimeUnit.HOURS);
+        } else {
+            //获取缓存成功，强制转换
+            userInfo = om.readValue((String) json, Map.class);
+        }
+        //创建视图对象
+        PagePublicVo vo = new PagePublicVo(page);
+        //放入额外信息
+        vo.getUser().setName(String.valueOf(userInfo.get("nickName")));
+        vo.getUser().setAvatar(String.valueOf(userInfo.get("avatar")));
+        System.out.println(String.valueOf(userInfo.get("avatar")));
+        System.out.println(pagePublicVo);
+        return SaResult.ok().setData(pagePublicVo);
     }
 }

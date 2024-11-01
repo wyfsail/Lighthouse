@@ -1,24 +1,30 @@
 <script setup>
 import {ref} from "vue"
 import Icon from "@/components/global/Icon/index.vue"
-import {showToast} from "vant";
+import {onMounted} from "vue"
+import {homePageListApi} from "@/api/appPages.js";
+import {formatDate} from "@/utils/date.js";
+import {router} from "@/router/index.js";
 
-const pageList = ref([{
-  id: "",
-  title: "",
-  content: ""
-}, {
-  id: "",
-  title: "",
-  content: ""
-}])
+const pageList = ref([])
 const loading = ref(false);
+const getPage=()=>{
+  homePageListApi().then((res)=>{
+    pageList.value = res.data;
+  })
+}
+const handleToDetail=(id)=>{
+  router.push({name:"m-page-detail",query:{page:id}})
+}
 const onRefresh = () => {
   setTimeout(() => {
-    showToast('刷新成功');
+    getPage()
     loading.value = false;
   }, 1000);
 };
+onMounted(()=>{
+  getPage()
+})
 </script>
 
 <template>
@@ -45,29 +51,31 @@ const onRefresh = () => {
       </div>
     <div class="page-list">
         <div class="page-content">
-          <div class="page-item" v-for="(item,index) in 40">
+          <div class="page-item" @click="handleToDetail(item.id)" v-for="(item,index) in pageList" :key="index">
             <div class="header">
               <div class="user-detail">
-                <img src="@/assets/images/computer/desktop.png" alt="avatar" class="avatar"/>
-                <span class="nickname">昵称</span>
+                <img :src="item.user.avatar" alt="avatar" class="avatar"/>
+                <span class="nickname">{{item.user.name}}</span>
               </div>
               <div class="tag">
-                #分享
+                #{{item.topic}}
               </div>
             </div>
             <div class="body">
               <div class="content">
-                xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-              </div>
+               {{item.content}}</div>
             </div>
             <div class="footer">
+              <div class="item date">
+                <span>{{item.updateTime==null?formatDate(item.createTime):formatDate(item.updateTime)}}</span>
+              </div>
               <div class="item">
                 <Icon :size="20" name="mobile-message"></Icon>
-                <span>20</span>
+                <span>{{item.commonNum}}</span>
               </div>
               <div class="item">
                 <Icon :size="20" name="mobile-thumbsup"></Icon>
-                <span>20</span>
+                <span>{{item.thumbsUpNum }}</span>
               </div>
             </div>
           </div>
@@ -129,7 +137,7 @@ const onRefresh = () => {
 
       .page-item {
         width: 100%;
-        height: 160px;
+        max-height: 160px;
         background: var(--color-bg-5);
         border-radius: 10px;
         margin-bottom: 10px;
@@ -160,7 +168,7 @@ const onRefresh = () => {
           }
 
           .tag {
-            width: 50px;
+            max-width: 100px;
             margin: 5px 0;
             height: 20px;
             border-radius: 20px;
@@ -169,6 +177,8 @@ const onRefresh = () => {
             color: #fff;
             line-height: 20px;
             text-align: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
           }
         }
 
@@ -178,7 +188,7 @@ const onRefresh = () => {
 
           .content {
             width: 100%;
-            height: 50px;
+            max-height: 50px;
             word-break: break-all;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -200,6 +210,10 @@ const onRefresh = () => {
             span{
               padding:0 10px;
             }
+          }
+          .date{
+            width:100%;
+            text-align: left;
           }
         }
       }

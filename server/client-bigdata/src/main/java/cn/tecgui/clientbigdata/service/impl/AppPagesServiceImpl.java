@@ -6,6 +6,9 @@ import cn.tecgui.clientbigdata.service.AppPagesService;
 import cn.tecgui.clientbigdata.mapper.AppPagesMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
+import java.util.List;
+
 /**
 * @author LL318
 * @description 针对表【app_pages(贴子)】的数据库操作Service实现
@@ -14,7 +17,16 @@ import org.springframework.stereotype.Service;
 @Service
 public class AppPagesServiceImpl extends ServiceImpl<AppPagesMapper, AppPages>
     implements AppPagesService{
+    private final AppPagesMapper mapper;
 
+    public AppPagesServiceImpl(AppPagesMapper mapper) {
+        this.mapper = mapper;
+    }
+
+    @Override
+    public List<AppPages> selectHomeList() {
+        return mapper.selectRandomList();
+    }
 }
 
 

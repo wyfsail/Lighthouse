@@ -3,6 +3,8 @@ package cn.tecgui.clientbigdata.service;
 import cn.tecgui.clientbigdata.domain.AppPages;
 import com.baomidou.mybatisplus.extension.service.IService;
 
+import java.util.List;
+
 /**
 * @author LL318
 * @description 针对表【app_pages(贴子)】的数据库操作Service
@@ -10,4 +12,5 @@ import com.baomidou.mybatisplus.extension.service.IService;
 */
 public interface AppPagesService extends IService<AppPages> {
 
+    List<AppPages> selectHomeList();
 }

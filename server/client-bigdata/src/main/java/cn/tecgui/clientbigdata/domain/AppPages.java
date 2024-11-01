@@ -5,7 +5,10 @@ import com.baomidou.mybatisplus.annotation.*;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * 贴子
@@ -13,6 +16,8 @@ import lombok.Data;
  */
 @TableName(value ="app_pages")
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class AppPages implements Serializable {
     /**
      * 
@@ -91,6 +96,7 @@ public class AppPages implements Serializable {
         this.type=vo.getType();
         this.topic=vo.getTopic();
         this.thumbsUpNum=0;
+        this.createTime=LocalDateTime.now();
         this.commonNum=0;
     }
 }

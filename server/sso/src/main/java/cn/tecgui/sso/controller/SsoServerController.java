@@ -31,8 +31,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.ModelAndView;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Sa-Token-SSO Server端 Controller
@@ -84,6 +83,26 @@ public class SsoServerController {
         SaSignUtil.checkRequest(SaHolder.getRequest());
         SysUser sysUser=sysUserService.selectUserByUserUid(Long.parseLong(loginId));
         Map<String,Object> result=new HashMap<>();
+        result.put("id", sysUser.getUid());
+        result.put("nickName", sysUser.getNickname());
+        result.put("userName", sysUser.getUsername());
+        result.put("sex", sysUser.getSex());
+        result.put("age", sysUser.getAge());
+        result.put("avatar", sysUser.getAvatar());
+        result.put("area", sysUser.getArea());
+        result.put("email", sysUser.getEmail());
+        result.put("phone", sysUser.getPhone());
+        result.put("description", sysUser.getDescription());
+        return SaResult.ok().setData(result);
+    }
+
+    @GetMapping("/sso/getUserData")
+    public SaResult getUserInfoData(String loginId,String uid) {
+        System.out.println(uid);
+        System.out.println("loginId=" + loginId);
+        SaSignUtil.checkRequest(SaHolder.getRequest());
+        SysUser sysUser = sysUserService.selectUserByUserUid(Long.parseLong(uid));
+        Map<String, Object> result = new HashMap<>();
         result.put("id", sysUser.getUid());
         result.put("nickName", sysUser.getNickname());
         result.put("userName", sysUser.getUsername());

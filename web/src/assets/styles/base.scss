@@ -1,5 +1,5 @@
-@import url('./theme.scss');
-@import url('./transition.scss');
+@forward "./theme";
+@forward "./transition";
 body,#app{
     margin: 0;
     padding: 0;

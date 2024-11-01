@@ -5,23 +5,40 @@
 <mapper namespace="cn.tecgui.clientbigdata.mapper.AppPagesMapper">
 
     <resultMap id="BaseResultMap" type="cn.tecgui.clientbigdata.domain.AppPages">
-            <id property="id" column="id" jdbcType="BIGINT"/>
-            <result property="title" column="title" jdbcType="VARCHAR"/>
-            <result property="userUid" column="user_uid" jdbcType="BIGINT"/>
-            <result property="content" column="content" jdbcType="VARCHAR"/>
-            <result property="commonNum" column="common_num" jdbcType="INTEGER"/>
-            <result property="thumbsUpNum" column="thumbs_up_num" jdbcType="INTEGER"/>
-            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
-            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
-            <result property="deleted" column="deleted" jdbcType="TINYINT"/>
-            <result property="topic" column="topic" jdbcType="VARCHAR"/>
-            <result property="type" column="type" jdbcType="VARCHAR"/>
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="title" column="title" jdbcType="VARCHAR"/>
+        <result property="userUid" column="user_uid" jdbcType="BIGINT"/>
+        <result property="content" column="content" jdbcType="VARCHAR"/>
+        <result property="commonNum" column="common_num" jdbcType="INTEGER"/>
+        <result property="thumbsUpNum" column="thumbs_up_num" jdbcType="INTEGER"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="deleted" column="deleted" jdbcType="TINYINT"/>
+        <result property="topic" column="topic" jdbcType="VARCHAR"/>
+        <result property="type" column="type" jdbcType="VARCHAR"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,title,content,
+        id
+        ,title,content,
         commont_num,thumbs_up_num,update_time,
         create_time,deleted,topic,
         type
     </sql>
+
+    <select id="selectRandomList" resultType="cn.tecgui.clientbigdata.domain.AppPages">
+        select id,
+               title,
+               user_uid,
+               content,
+               common_num,
+               thumbs_up_num,
+               update_time,
+               create_time,
+               type,
+               topic
+        from app_pages as ap
+        where id >= (SELECT floor(RAND() * (SELECT MAX(id) FROM app_pages)))
+        ORDER BY id LIMIT 10;
+    </select>
 </mapper>
