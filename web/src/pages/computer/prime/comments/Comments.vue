@@ -18,7 +18,6 @@
 </template>
 
 <script setup>
-import {useRowSelection} from "@arco-design/web-vue/es/table/hooks/use-row-selection.js";
 import Form from "@/pages/computer/prime/comments/form/Form.vue";
 import Find from "@/pages/computer/prime/comments/find/Find.vue";
 
