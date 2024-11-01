@@ -27,8 +27,8 @@ const onConfirm = ({selectedOptions}) => {
 };
 
 const handleAddPage = () => {
-  addPageApi({}).then(res => {
-
+  addPageApi(page).then(res => {
+    console.log(res)
   })
 }
 </script>
@@ -63,7 +63,7 @@ const handleAddPage = () => {
       </div>
     </div>
     <div class="save-button">
-      <Button type="primary" class="button" size="small">发布</Button>
+      <Button type="primary" class="button" size="small" @click="handleAddPage">发布</Button>
     </div>
   </section>
 </template>

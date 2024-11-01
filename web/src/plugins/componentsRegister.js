@@ -1,15 +1,22 @@
 /**
- * @description 导入路由配置
+ * @description 移动端组件注册
  */
 import {Button} from "vant";
-import { Picker } from 'vant';
+import {Picker} from 'vant';
 import {Field} from "vant";
-import {Popup,Badge} from "vant";
+import {Popup, Badge, TextEllipsis, Popover,PullRefresh,Swipe, SwipeItem,Switch, BackTop} from "vant";
 
-export const install=(app)=>{
+export const install = (app) => {
     app.use(Button)
     app.use(Picker)
     app.use(Field)
     app.use(Popup)
     app.use(Badge)
+    app.use(TextEllipsis)
+    app.use(Popover)
+    app.use(PullRefresh)
+    app.use(Swipe)
+    app.use(SwipeItem)
+    app.use(Switch)
+    app.use(BackTop)
 }

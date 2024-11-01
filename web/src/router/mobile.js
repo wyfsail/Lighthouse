@@ -51,6 +51,11 @@ const mobileRoutes=[
         name:"m-page-editor",
         component:()=>import("@/pages/mobile/page/editor/Editor.vue")
     },
+    {
+        path:"setting",
+        name:"m-page-setting",
+        component:()=>import("@/pages/mobile/page/setting/Setting.vue")
+    },
 ]
 
 export {mobileRoutes}

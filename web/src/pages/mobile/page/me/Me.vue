@@ -1,5 +1,9 @@
 <script setup>
 import Icon from "@/components/global/Icon/index.vue"
+import {router} from "@/router/index.js";
+const handleToSetting=()=>{
+  router.push("/m/setting")
+}
 </script>
 
 <template>
@@ -18,13 +22,31 @@ import Icon from "@/components/global/Icon/index.vue"
       </div>
     </div>
   </div>
+  <div class="grid-container">
+    <div class="grid-item">
+      <Icon class="icon" name="mobile-message"></Icon>
+      <span>发表</span>
+    </div>
+    <div class="grid-item">
+      <Icon class="icon" name="mobile-message"></Icon>
+      <span>评论</span>
+    </div>
+    <div class="grid-item">
+      <Icon class="icon" name="mobile-message"></Icon>
+      <span>关注</span>
+    </div>
+    <div class="grid-item">
+      <Icon class="icon" name="mobile-message"></Icon>
+      <span>粉丝</span>
+    </div>
+  </div>
   <div class="select-container">
     <div class="select-item">
       <div class="left">
         <Icon name="mobile-setting" class="icon"></Icon>
         <span class="tip">设置</span>
       </div>
-      <Icon name="mobile-arrowrightBold" class="icon"></Icon>
+      <Icon name="mobile-arrowrightBold" class="icon"  @click="handleToSetting"></Icon>
     </div>
   </div>
 </div>
@@ -68,6 +90,24 @@ import Icon from "@/components/global/Icon/index.vue"
         .id{
           font-size: 12px;
         }
+      }
+    }
+  }
+  .grid-container{
+    margin-top:20px;
+    display: flex;
+    border-radius: 10px;
+    background: #fff;
+    .grid-item{
+      padding: 5px;
+      flex: 1;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      .icon{
+        padding: 5px;
       }
     }
   }

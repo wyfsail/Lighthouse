@@ -15,7 +15,6 @@ import StatusBar from "@/pages/mobile/page/components/StatusBar.vue"
 
 <style scoped>
 .status-bar-wrapper{
-  width: 100%;
   height: 50px;
   position: fixed;
   z-index: 401;
