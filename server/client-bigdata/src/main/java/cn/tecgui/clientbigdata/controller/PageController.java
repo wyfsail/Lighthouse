@@ -52,7 +52,7 @@ public class PageController {
      * @param size    每页的大小。
      * @return 返回一个包含请求结果的SaResult对象。
      */
-    @PostMapping("/list")
+    @GetMapping("/list")
     public SaResult list(int current, int size) {
         Page<AppPages> list = appPagesService.page(new Page<>(current, size));
         return SaResult.ok().setData(list);

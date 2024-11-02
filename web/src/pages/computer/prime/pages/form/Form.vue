@@ -21,8 +21,7 @@
 </template>+
 
 <script setup>
-import {ref} from "vue"
-import {getCurrentInstance, onMounted, reactive} from "vue";
+import {getCurrentInstance, onMounted, reactive,ref} from "vue";
 import Delete from "@/pages/computer/prime/pages/form/option/Delete.vue";
 import Check from "@/pages/computer/prime/pages/form/option/Check.vue";
 import {pagesInfoListApi} from "@/api/page.js";
