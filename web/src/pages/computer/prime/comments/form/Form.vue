@@ -17,11 +17,11 @@ const sortable = reactive({
   <div class="form">
     <a-table :bordered="{cell:true}" :row-selection="rowSelection">
       <template #columns>
-        <a-table-column title="姓名" data-index="nickname"></a-table-column>
-        <a-table-column title="评论时间" data-index="time" :sortable="sortable"></a-table-column>
-        <a-table-column title="评论地区" data-index="area"></a-table-column>
-        <a-table-column title="敏感词" data-index=""></a-table-column>
-        <a-table-column title="点赞量" data-index="" :sortable="sortable"></a-table-column>
+        <a-table-column title="ID" data-index="page_id" width="100"></a-table-column>
+        <a-table-column title="姓名" data-index="nickname" width="150"></a-table-column>
+        <a-table-column title="内容" data-index="content"></a-table-column>
+        <a-table-column title="点赞量" data-index="thumbs_up" :sortable="sortable" width="100"></a-table-column>
+        <a-table-column title="评论时间" data-index="create_time" :sortable="sortable" width="200"></a-table-column>
         <a-table-column title="操作" data-index="optional" width="200">
           <template #cell="{record}" class="option">
             <Check></Check>
@@ -40,5 +40,6 @@ const sortable = reactive({
   button {
     margin-left: 15px;
   }
+
 }
 </style>

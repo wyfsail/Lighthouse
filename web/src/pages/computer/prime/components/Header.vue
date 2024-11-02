@@ -1,5 +1,5 @@
 <script setup>
-
+import {useDataStore} from "@/stores/index.js";
 import {IconCaretLeft, IconCaretRight} from "@arco-design/web-vue/es/icon";
 const props = defineProps({
   coll:{
@@ -17,6 +17,7 @@ import {isLoginApi} from '@/api/auth.js'
 import {handleLogout} from "@/utils/auth.js";
 import {router} from "@/router/index.js";
 
+const store = useDataStore();
 // 是否登录
 const isLogin = ref(false);
 
@@ -40,7 +41,7 @@ const onClickButton = (key)=>{
 
   <a-space size="large" class="tx">
     <a-dropdown @select="handleSelect">
-      <a-avatar :size="45" shape="square">arco</a-avatar>
+      <a-avatar :size="45" shape="square" :href="store.user.avatar">arco</a-avatar>
       <template #content>
         <a-doption>个人中心</a-doption>
         <a-doption @click="handleLogout()">退出登录</a-doption>

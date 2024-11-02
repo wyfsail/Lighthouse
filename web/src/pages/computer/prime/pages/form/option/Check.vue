@@ -14,7 +14,7 @@ const handleCancel = () => {
 
 const form = reactive({
   title:'',
-  post:'',
+  content:'',
 })
 
 
@@ -31,7 +31,7 @@ const form = reactive({
         <a-input placeholder="帖子标题"/>
       </a-form-item>
 
-      <a-form-item field="post" label="帖子内容">
+      <a-form-item field="content" label="帖子内容">
         <a-textarea :style="{height: '100px'}" placeholder="请输入内容..." disabled show-word-limit/>
       </a-form-item>
 

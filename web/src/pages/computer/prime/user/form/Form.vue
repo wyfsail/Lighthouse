@@ -4,11 +4,6 @@ import {userInfoListApi} from "@/api/system.js";
 import Revise from "@/pages/computer/prime/user/form/option/Revise.vue";
 import Delete from "@/pages/computer/prime/user/form/option/Delete.vue";
 
-const rowSelection = reactive({
-  type: 'checkbox',
-  showCheckedAll: true,
-});
-
 //上下文
 const {proxy}=getCurrentInstance();
 //分页器状态
@@ -35,7 +30,7 @@ onMounted(()=>{
 
 <template>
   <div class="form">
-    <a-table :data="tableData" :bordered="{cell:true}" @page-change="handleChangePage" :row-selection="rowSelection">
+    <a-table :data="tableData" :bordered="{cell:true}" @page-change="handleChangePage">
       <template #columns>
         <a-table-column title="姓名" data-index="nickname"></a-table-column>
         <a-table-column title="账号" data-index="username"></a-table-column>

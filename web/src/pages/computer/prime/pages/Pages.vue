@@ -18,8 +18,8 @@
 </template>
 
 <script setup>
-import Find from "@/pages/computer/prime/postings/find/Find.vue";
-import Form from "@/pages/computer/prime/postings/form/Form.vue";
+import Find from "@/pages/computer/prime/pages/find/Find.vue";
+import Form from "@/pages/computer/prime/pages/form/Form.vue";
 
 
 </script>
