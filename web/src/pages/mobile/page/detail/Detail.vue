@@ -5,7 +5,13 @@ import {pageDetailApi} from "@/api/appPages.js";
 import {useRoute} from "vue-router";
 import {formatDate} from "@/utils/date.js";
 import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
+import {Input} from "@/components/mobile/components"
+import {addCommonApi} from "@/api/appCommon.js";
 
+const route = useRoute()
+const id = ref()
+const commonList = ref(null)
+const commonValue= ref("")
 const page = ref({
   id: 0,
   userUid: null,
@@ -22,12 +28,20 @@ const page = ref({
   topic: null,
   type: null
 })
-const route = useRoute()
-const id = ref()
+
+const handleSubmit=()=>{
+  let data={
+    content:commonValue.value,
+    pageId:id.value,
+  }
+  addCommonApi(data).then(res=>{
+    console.log(res)
+  })
+}
 onMounted(() => {
   id.value = route.query.page;
   pageDetailApi({id: id.value}).then(res => {
-    console.log(res)
+    page.value = res.data
   })
 })
 </script>
@@ -36,21 +50,17 @@ onMounted(() => {
   <BackStatusBar class="status-bar" title="详情"></BackStatusBar>
   <div class="detail-container">
     <div class="user-detail">
-        <img :src="page.user.avatar" alt="avatar" class="avatar"/>
-        <span class="nickname">{{ page.user.name }}</span>
+      <img :src="page.user.avatar" alt="avatar" class="avatar"/>
+      <span class="nickname">{{ page.user.name }}</span>
     </div>
-  <div class="detail">
     <div class="body">
-      <div class="tag">
-        #{{ page.topic }}
-      </div>
       <div class="content">
         {{ page.content }}
       </div>
     </div>
     <div class="footer">
       <div class="item date">
-        <span>{{ page.updateTime == null ? formatDate(page.createTime) : formatDate(page.updateTime) }}</span>
+        <span>发布于: {{ page.updateTime == null ? formatDate(page.createTime) : formatDate(page.updateTime) }}</span>
       </div>
       <div class="item">
         <Icon :size="20" name="mobile-message"></Icon>
@@ -61,20 +71,43 @@ onMounted(() => {
         <span>{{ page.thumbsUpNum }}</span>
       </div>
     </div>
+    <div class="common-container">
+      <div class="common-item" v-for="(item,index) in 20" :key="index">
+        <div class="user-info">
+          <img :src="page.user.avatar" alt="avatar" class="avatar"/>
+        </div>
+        <div class="content">
+          <div class="top">
+            <div class="nickname">{{ page.user.name }}
+              <div class="tips">回复</div>
+              <div class="name">{{ page.user.name }}</div>
+            </div>
+            <div class="time">{{ page.updateTime == null ? formatDate(page.createTime) : formatDate(page.updateTime) }}</div>
+          </div>
+          <div>content</div>
+        </div>
+      </div>
+    </div>
   </div>
+  <div class="common-input">
+    <Input :value="commonValue" placeholder="评论"/>
+    <van-button class="submit-btn" type="primary">发布</van-button>
   </div>
 </template>
 
 <style scoped lang="scss">
 .detail-container {
-  min-height: calc(100vh - 50px);
+  position: relative;
+  height: calc(100vh - 110px);
   padding: 10px;
+  top:0;
+  bottom:60px;
+  overflow-y: scroll;
   background: var(--color-fill-1);
 
-  .user-detail{
+  .user-detail {
+    margin: 20px 20px 10px 20px;
     border-radius: 10px;
-    margin-top: 20px;
-    padding: 20px 0;
     display: flex;
     align-items: center;
 
@@ -89,74 +122,118 @@ onMounted(() => {
       display: inline-block;
       line-height: 30px;
       vertical-align: middle;
-      font-size: 14px;
+      font-size: 16px;
+      font-weight: 600;
     }
   }
-  .detail {
-    width: 100%;
-    max-height: 160px;
-    background: var(--color-bg-5);
-    border-radius: 10px;
-    margin-bottom: 10px;
 
-    .header {
-      height: 40px;
-      padding: 10px 10px 0 10px;
-      display: flex;
-      justify-content: space-between;
+  .body {
+    margin: 10px;
+    padding: 10px;
+    width: calc(100% - 40px);
+    background: var(--color-bg-1);
 
-      .tag {
-        max-width: 100px;
-        margin: 5px 0;
-        height: 20px;
-        border-radius: 20px;
-        background: rgb(var(--arcoblue-6));
-        padding: 5px 10px;
-        color: #fff;
-        line-height: 20px;
-        text-align: center;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-    }
-
-    .body {
-      margin: 10px;
-      width: calc(100% - 20px);
-
-      .content {
-        width: 100%;
-        max-height: 50px;
-        word-break: break-all;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        text-indent: 2em;
-      }
-    }
-
-    .footer {
-      display: flex;
-      justify-content: end;
-      align-items: center;
-      margin-top: 10px;
-      height: 30px;
-
-      .item {
-        margin-right: 20px;
-        display: flex;
-        align-items: center;
-
-        span {
-          padding: 0 10px;
-        }
-      }
-
-      .date {
-        width: 100%;
-        text-align: left;
-      }
+    .content {
+      width: 100%;
+      min-height: 50px;
+      word-break: break-all;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-indent: 2em;
     }
   }
 }
 
+.footer {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  margin-top: 10px;
+  height: 30px;
+
+  .item {
+    margin-right: 20px;
+    display: flex;
+    align-items: center;
+
+    span {
+      padding: 0 10px;
+    }
+  }
+
+  .date {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+.common-container {
+  width: 100%;
+
+  .common-item {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    min-height: 70px;
+    width: 100%;
+
+    .user-info {
+      border-radius: 10px;
+      padding: 10px 10px;
+      display: flex;
+      align-items: center;
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+      }
+    }
+
+    .content {
+      width: 100%;
+      .top {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
+        .nickname {
+          display: flex;
+          flex-direction: row;
+          margin-left: 10px;
+          line-height: 30px;
+          vertical-align: middle;
+          font-size: 14px;
+          font-weight: 600;
+          .tips{
+            margin-left: 12px;
+          }
+          .name{
+            margin-left: 12px;
+          }
+        }
+        .time{
+          padding:8px;
+        }
+      }
+    }
+  }
+}
+.common-input{
+  background: var(--color-bg-1);
+  height: 40px;
+  width: calc(100% - 20px);
+  padding:10px;
+  position: fixed;
+  bottom:0;
+  left: 0;
+  display: flex;
+  align-items:center;
+  .submit-btn{
+    width:100px;
+    height:35px;
+    margin:  0 10px;
+  }
+}
 </style>

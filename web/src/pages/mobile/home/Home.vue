@@ -13,7 +13,7 @@ const status=shallowReactive({
   <Menu v-model:active="status.active"></Menu>
   <HomeMenu direction="right" v-model:active="status.active" :menu="status.menu"></HomeMenu>
   <div class="content">
-    <van-button class="start-btn" type="primary" size="small" round @click="router.push('/m/login')">开始使用</van-button>
+    <van-button class="start-btn" type="primary" size="small" round @click="router.push('/m/page')">开始使用</van-button>
   </div>
 </template>
 
