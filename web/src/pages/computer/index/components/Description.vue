@@ -1,10 +1,15 @@
 <script setup>
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
-import {onMounted} from "vue";
+import {onMounted,watch} from "vue";
+import {ref,useTemplateRef} from "vue"
+import img_d from "@/assets/images/computer/desktop.png"
+import img_m from "@/assets/images/computer/mobile.png"
 
+const background=useTemplateRef("description-img")
 gsap.registerPlugin(ScrollTrigger)
 
+const url=ref(img_d)
 onMounted(() => {
   ScrollTrigger.create({
     trigger: "#description",
@@ -18,16 +23,19 @@ onMounted(() => {
     animation:
         gsap.timeline()
             .fromTo('.description-img-container', {
-              width: '800px',
+              width: '900px',
               height:"400px",
               borderRadius:"5px",
-              borderWidth:"0",
+              borderWidth:"0"
             }, {
               width: '200px',
               height:"400px",
               borderRadius:"15px",
               borderColor:"black",
               borderWidth:"1px",
+              onComplete:(self)=>{
+                url.value=img_m
+              }
             })
   })
 })
@@ -37,8 +45,8 @@ onMounted(() => {
 <section id="description">
   <h5 class="title">多平台</h5>
   <div class="desc-img">
-    <div class="description-img-container">
-      <img alt="" ref="description-img" class="description-img" src="@/assets/images/computer/desktop.png"/>
+    <div class="description-img-container" ref="description-img">
+      <img alt="" class="description-img" :src="url"/>
     </div>
   </div>
 </section>
