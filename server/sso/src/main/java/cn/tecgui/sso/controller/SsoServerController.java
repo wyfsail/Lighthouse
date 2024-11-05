@@ -112,6 +112,7 @@ public class SsoServerController {
         result.put("area", sysUser.getArea());
         result.put("email", sysUser.getEmail());
         result.put("phone", sysUser.getPhone());
+        result.put("address", sysUser.getAddress());
         result.put("description", sysUser.getDescription());
         return SaResult.ok().setData(result);
     }

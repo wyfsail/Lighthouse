@@ -4,7 +4,7 @@ import {logoutApi} from "@/api/auth.js";
 import {Message} from "@arco-design/web-vue";
 
 const extRoute=["/login","/register"];
-const loginUrl =  '/login?back=' + location.href.replace('/login', '');
+const loginUrl =  '/login?back=' + location.href.replace('/login', '/prime');
 // 单点注销地址
 const logoutUrl ='/sso/signout?cn-tecgui=' + localStorage.getItem("cn-tecgui") + '&back=' + location.href;
 
@@ -21,7 +21,9 @@ export const handleLogin=()=>{
 export const handleLogout = () => {
     logoutApi(logoutUrl).then(res =>{
         Message.success(res.msg)
-        window.location.reload();
+        setTimeout(()=>{
+            window.location.href='/'
+        },1500)
     }
 )
 }
