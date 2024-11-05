@@ -20,6 +20,7 @@ import cn.tecgui.clientbigdata.utils.RedisUtils;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,6 +34,7 @@ import java.util.concurrent.TimeUnit;
 
 @RequestMapping("/sys")
 @RestController
+@Tag(name = "系统配置")
 public class UserController {
     private final RedisUtils redisUtils;
     private final UserExtraService userExtraService;

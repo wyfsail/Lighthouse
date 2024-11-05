@@ -1,5 +1,6 @@
 package cn.tecgui.clientbigdata.controller;
 
+import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.clientbigdata.domain.AppCommon;
 import cn.tecgui.clientbigdata.entity.vo.CommonVO;
@@ -9,6 +10,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDateTime;
+import java.util.Date;
 import java.util.List;
 
 @RestController
@@ -26,6 +29,8 @@ public class CommonController {
      */
     @PostMapping("/add")
     public SaResult add(AppCommon appCommon){
+        appCommon.setUserUid(StpUtil.getLoginIdAsLong());
+        appCommon.setCreateTime(LocalDateTime.now());
         if(appCommonService.save(appCommon)){
             return SaResult.ok("评论成功");
         }else{
