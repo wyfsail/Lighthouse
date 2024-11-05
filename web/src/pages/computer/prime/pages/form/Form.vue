@@ -9,6 +9,7 @@
         <a-table-column title="评论数" data-index="common_num" :sortable="sortable" width="100"></a-table-column>
         <a-table-column title="点赞数" data-index="thumbs_up_num" :sortable="sortable" width="100"></a-table-column>
         <a-table-column title="创建时间" data-index="create_time" :sortable="sortable" width="200"></a-table-column>
+        <a-table-column title="评论地区" data-index="type" width="150"></a-table-column>
         <a-table-column title="操作" data-index="optional" width="200" min-width="100">
           <template #cell="{record}" class="option">
             <Check></Check>
@@ -18,7 +19,7 @@
       </template>
     </a-table>
   </div>
-</template>+
+</template>
 
 <script setup>
 import {getCurrentInstance, onMounted, reactive,ref} from "vue";

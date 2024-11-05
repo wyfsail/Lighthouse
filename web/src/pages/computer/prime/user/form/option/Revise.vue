@@ -1,5 +1,6 @@
 <script setup>
 import {ref, reactive, onMounted} from "vue";
+import {userInfoListApi} from "@/api/system.js";
 
 const revise = ref(false);
 const handleClick = () => {
@@ -15,14 +16,9 @@ const handleCancel = () => {
 const form = reactive({
   nickname:'',
   username:'',
-  phone:'',
-  email:'',
-  address:'',
-  area:'',
   role:'',
   type: '',
 })
-
 
 </script>
 
@@ -33,6 +29,9 @@ const form = reactive({
       修改信息
     </template>
     <a-form :model="form" :style="{ width: '400px' }">
+
+      <a-table-column title="姓名" data-index="nickname" disabled></a-table-column>
+      <a-table-column title="账号" data-index="username" disabled></a-table-column>
 
       <a-form-item field="role" label="角色">
         <a-select allow-clear placeholder="role">
