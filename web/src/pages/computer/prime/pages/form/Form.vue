@@ -12,19 +12,42 @@
         <a-table-column title="评论地区" data-index="type" width="150"></a-table-column>
         <a-table-column title="操作" data-index="optional" width="200" min-width="100">
           <template #cell="{record}" class="option">
-            <Check></Check>
-            <Delete></Delete>
+            <a-button type="primary" @click="handleClick">查看</a-button>
+            <a-button status="danger" @click="delClick">删除</a-button>
           </template>
         </a-table-column>
       </template>
     </a-table>
   </div>
+
+<!--查看-->
+  <a-modal v-model:visible="revise" @cancel="handleCancel" @ok="handleOk" >
+    <template #title>
+      帖子内容
+    </template>
+    <a-form :model="form" :style="{ width: '400px' }">
+      <a-form-item field="title" label="帖子标题">
+        <a-input placeholder="帖子标题"/>
+      </a-form-item>
+
+      <a-form-item field="content" label="帖子内容">
+        <a-textarea :style="{height: '100px'}" placeholder="请输入内容..." disabled show-word-limit/>
+      </a-form-item>
+
+    </a-form>
+  </a-modal>
+<!--删除-->
+  <a-modal v-model:visible="del" @ok="delOk" @cancel="delCancel">
+    <template #title>
+      提醒
+    </template>
+    <div>此操作不可逆</div>
+    <div>是否确认删除</div>
+  </a-modal>
 </template>
 
 <script setup>
 import {getCurrentInstance, onMounted, reactive,ref} from "vue";
-import Delete from "@/pages/computer/prime/pages/form/option/Delete.vue";
-import Check from "@/pages/computer/prime/pages/form/option/Check.vue";
 import {pagesInfoListApi} from "@/api/page.js";
 
 const rowSelection = reactive({
@@ -56,6 +79,33 @@ onMounted(()=>{
     pageData.value=res.data.records
   })
 })
+
+const form = reactive({
+  title:'',
+  content:'',
+})
+//查看操作
+const revise = ref(false);
+const handleClick = () => {
+  revise.value = true;
+};
+const handleOk = () => {
+  revise.value = false;
+};
+const handleCancel = () => {
+  revise.value = false;
+}
+//删除操作
+const del = ref(false);
+const delClick = () => {
+  del.value = true;
+};
+const delOk = () => {
+  del.value = false;
+};
+const delCancel = () => {
+  del.value = false;
+}
 </script>
 
 <style scoped>

@@ -17,6 +17,8 @@ import ArcoVue from '@arco-design/web-vue';
 import {createPinia} from "pinia";
 import {install} from "@/plugins/componentsRegister.js";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon";
+import { Message } from '@arco-design/web-vue';
+
 
 const pinia=createPinia()
 
@@ -28,3 +30,5 @@ app.use(pinia)
 app.use(ArcoVue);
 app.use(ArcoVueIcon);
 app.mount("#app");
+Message._context = app._context;
+
