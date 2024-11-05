@@ -1,11 +1,14 @@
 package cn.tecgui.clientbigdata.service.impl;
 
+import cn.tecgui.clientbigdata.entity.vo.PagePublicVo;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import cn.tecgui.clientbigdata.domain.AppPages;
 import cn.tecgui.clientbigdata.service.AppPagesService;
 import cn.tecgui.clientbigdata.mapper.AppPagesMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -23,9 +26,31 @@ public class AppPagesServiceImpl extends ServiceImpl<AppPagesMapper, AppPages>
         this.mapper = mapper;
     }
 
+    /**
+     * 获取首页列表。
+     * @return 返回一个包含随机选择的AppPages对象的列表。
+     */
     @Override
     public List<AppPages> selectHomeList() {
         return mapper.selectRandomList();
+    }
+
+    /**
+     * 获取用户页面列表。
+     * @param loginIdAsLong 用户的登录ID。
+     * @return 如果用户存在，返回该用户的页面列表；否则返回空列表。
+     */
+    @Override
+    public List<PagePublicVo> selectMyPageList(long loginIdAsLong) {
+        QueryWrapper<AppPages> wrapper = new QueryWrapper<>();
+        wrapper.eq("user_uid", loginIdAsLong);
+        List<AppPages> res=mapper.selectList(wrapper);
+        List<PagePublicVo> pagePublicVoList=new ArrayList<>();
+        for(AppPages appPages:res){
+            PagePublicVo pagePublicVo=new PagePublicVo(appPages);
+            pagePublicVoList.add(pagePublicVo);
+        }
+        return pagePublicVoList;
     }
 }
 

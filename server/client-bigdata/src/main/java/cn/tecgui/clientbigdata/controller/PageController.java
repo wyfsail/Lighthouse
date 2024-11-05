@@ -108,19 +108,35 @@ public class PageController {
                 json = om.writeValueAsString(temp.getData());
                 userInfo = om.readValue((String) json, Map.class);
                 long timeout = 1;
-                System.out.println("cache:info:" + String.valueOf(pages.getUserUid()));
-                redisUtils.setEx("cache:info:" + String.valueOf(pages.getUserUid()), json, timeout, TimeUnit.DAYS);
+                redisUtils.setEx("cache:info:" + String.valueOf(pages.getUserUid()), json, timeout, TimeUnit.HOURS);
             } else {
                 userInfo = om.readValue((String) json, Map.class);
             }
             PagePublicVo vo = new PagePublicVo(pages);
             vo.getUser().setName((String) userInfo.get("nickName"));
             vo.getUser().setAvatar((String) userInfo.get("avatar"));
+            vo.getUser().setUid(String.valueOf(userInfo.get("id")));
             resultList.add(vo);
         }
         return SaResult.ok().setData(resultList);
     }
 
+
+    /**
+     * 获取我的页面列表。
+     * @return 返回一个SaResult对象，表示操作成功。
+     */
+    @GetMapping("/myPageList")
+    public SaResult myPageList() {
+        return SaResult.ok().setData(appPagesService.selectMyPageList(StpUtil.getLoginIdAsLong()));
+    }
+
+
+    /**
+     * 获取文章详情。
+     * @param id 需要查询的文章id。
+     * @return 返回包含文章详细信息的SaResult对象，如果获取失败则抛出JsonProcessingException异常。
+     */
     @GetMapping("/detail")
     public SaResult detail(Integer id) throws JsonProcessingException {
         //传递参数
@@ -149,7 +165,7 @@ public class PageController {
             //强制转换
             userInfo = om.readValue((String) json, Map.class);
             //设置过期时间
-            long timeout = 12;
+            long timeout = 1;
             //放入缓存
             redisUtils.setEx("cache:info:" + String.valueOf(page.getUserUid()), json, timeout, TimeUnit.HOURS);
         } else {
@@ -161,8 +177,7 @@ public class PageController {
         //放入额外信息
         vo.getUser().setName(String.valueOf(userInfo.get("nickName")));
         vo.getUser().setAvatar(String.valueOf(userInfo.get("avatar")));
-        System.out.println(String.valueOf(userInfo.get("avatar")));
-        System.out.println(pagePublicVo);
-        return SaResult.ok().setData(pagePublicVo);
+        vo.getUser().setUid(String.valueOf(userInfo.get("id")));
+        return SaResult.ok().setData(vo);
     }
 }

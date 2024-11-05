@@ -12,4 +12,5 @@ import java.io.Serializable;
 public class UserNameVO implements Serializable {
     private String name;
     private String avatar;
+    private String uid;
 }

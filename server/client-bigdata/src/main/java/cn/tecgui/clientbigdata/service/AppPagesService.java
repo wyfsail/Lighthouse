@@ -1,6 +1,7 @@
 package cn.tecgui.clientbigdata.service;
 
 import cn.tecgui.clientbigdata.domain.AppPages;
+import cn.tecgui.clientbigdata.entity.vo.PagePublicVo;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 import java.util.List;
@@ -13,4 +14,6 @@ import java.util.List;
 public interface AppPagesService extends IService<AppPages> {
 
     List<AppPages> selectHomeList();
+
+    List<PagePublicVo> selectMyPageList(long loginIdAsLong);
 }

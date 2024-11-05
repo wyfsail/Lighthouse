@@ -7,11 +7,10 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserInfoVO {
-    private Long uid;
+public class UserPublicInfoVO {
+    private String uid;
     private String username;
     private String nickname;
-    private String password;
     private String phone;
     private String avatar;
     private String email;
@@ -20,9 +19,4 @@ public class UserInfoVO {
     private String area;
     private String description;
     private String address;
-    private String status;
-    private String insertTime;
-    private String updateTime;
-    private String role;
-    private String type;
 }
