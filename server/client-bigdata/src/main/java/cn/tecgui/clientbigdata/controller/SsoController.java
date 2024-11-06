@@ -55,7 +55,7 @@ public class SsoController {
         SaResult temp=o.readValue((String)resData,SaResult.class);
         String json=o.writeValueAsString(temp.getData());
         UserInfo userInfo=o.readValue(json,UserInfo.class);
-        userExtraService.notExitSave(userInfo.getId());
+        userExtraService.notExitSave(Long.valueOf(userInfo.getUid()));
         Map<String, Object> result = ObjectUtils.objectToMap(userInfo);
         String role=userExtraService.selectRoleById(StpUtil.getLoginIdAsLong());
         String type=userExtraService.selectTypeById(StpUtil.getLoginIdAsLong());

@@ -8,6 +8,7 @@ import cn.tecgui.clientbigdata.domain.SysMenu;
 import cn.tecgui.clientbigdata.domain.SysRole;
 import cn.tecgui.clientbigdata.domain.SysUserType;
 import cn.tecgui.clientbigdata.entity.PageResult;
+import cn.tecgui.clientbigdata.entity.UserInfo;
 import cn.tecgui.clientbigdata.entity.vo.PagePublicVo;
 import cn.tecgui.clientbigdata.entity.vo.SysMenuVO;
 import cn.tecgui.clientbigdata.entity.vo.UserPublicInfoVO;
@@ -17,6 +18,7 @@ import cn.tecgui.clientbigdata.service.SysUserTypeService;
 import cn.tecgui.clientbigdata.service.UserExtraService;
 import cn.tecgui.clientbigdata.utils.ObjectUtils;
 import cn.tecgui.clientbigdata.utils.RedisUtils;
+import cn.tecgui.clientbigdata.utils.UserInfoUtils;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -36,14 +38,14 @@ import java.util.concurrent.TimeUnit;
 @RestController
 @Tag(name = "系统配置")
 public class UserController {
-    private final RedisUtils redisUtils;
+    private final UserInfoUtils userInfoUtils;
     private final UserExtraService userExtraService;
     private final SysRoleService sysRoleService;
     private final SysUserTypeService sysUserTypeService;
     private final SysMenuService sysMenuService;
 
-    public UserController(RedisUtils redisUtils, UserExtraService userExtraService, SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, SysMenuService sysMenuService) {
-        this.redisUtils = redisUtils;
+    public UserController(UserInfoUtils userInfoUtils, UserExtraService userExtraService, SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, SysMenuService sysMenuService) {
+        this.userInfoUtils = userInfoUtils;
         this.userExtraService = userExtraService;
         this.sysRoleService = sysRoleService;
         this.sysUserTypeService = sysUserTypeService;
@@ -170,47 +172,48 @@ public class UserController {
      */
     @GetMapping("/user/publicInfo")
     public SaResult getPublicInfo(String uid) throws JsonProcessingException {
-        //传递参数
-        Map<String, Object> map = new HashMap<>();
-        //尝试从缓存中获取
-        String json = redisUtils.get("cache:info:" + uid);
-        //创建ObjectMapper对象
-        ObjectMapper om = new ObjectMapper();
-        //创建map临时保存信息
-        Map<String, Object> userInfo = new HashMap<>();
-        //获取缓存失败
-        if (json == null) {
-            //构建参数
-            map.put("uid", uid);
-            map.put("cn-tecgui", StpUtil.getTokenValue());
-            //发起SSO请求
-            Object resData = SaSsoUtil.getData("/sso/getUserData", map);
-            //结果转换
-            SaResult temp = om.readValue((String) resData, SaResult.class);
-            //读取data
-            json = om.writeValueAsString(temp.getData());
-            //强制转换
-            userInfo = om.readValue((String) json, Map.class);
-            //设置过期时间
-            long timeout = 1;
-            //放入缓存
-            redisUtils.setEx("cache:info:" + uid, json, timeout, TimeUnit.HOURS);
-        } else {
-            //获取缓存成功，强制转换
-            userInfo = om.readValue((String) json, Map.class);
-        }
+//        //传递参数
+//        Map<String, Object> map = new HashMap<>();
+//        //尝试从缓存中获取
+//        String json = redisUtils.get("cache:info:" + uid);
+//        //创建ObjectMapper对象
+//        ObjectMapper om = new ObjectMapper();
+//        //创建map临时保存信息
+//        Map<String, Object> userInfo = new HashMap<>();
+//        //获取缓存失败
+//        if (json == null) {
+//            //构建参数
+//            map.put("uid", uid);
+//            map.put("cn-tecgui", StpUtil.getTokenValue());
+//            //发起SSO请求
+//            Object resData = SaSsoUtil.getData("/sso/getUserData", map);
+//            //结果转换
+//            SaResult temp = om.readValue((String) resData, SaResult.class);
+//            //读取data
+//            json = om.writeValueAsString(temp.getData());
+//            //强制转换
+//            userInfo = om.readValue((String) json, Map.class);
+//            //设置过期时间
+//            long timeout = 1;
+//            //放入缓存
+//            redisUtils.setEx("cache:info:" + uid, json, timeout, TimeUnit.HOURS);
+//        } else {
+//            //获取缓存成功，强制转换
+//            userInfo = om.readValue((String) json, Map.class);
+//        }
+        UserInfo userInfo=userInfoUtils.getUserInfo(uid);
         UserPublicInfoVO user=new UserPublicInfoVO();
-        user.setAddress(String.valueOf(userInfo.get("address")));
-        user.setAvatar(String.valueOf(userInfo.get("avatar")));
-        user.setEmail(String.valueOf(userInfo.get("email")));
-        user.setPhone(String.valueOf(userInfo.get("phone")));
-        user.setNickname(String.valueOf(userInfo.get("nickName")));
-        user.setUid(String.valueOf(userInfo.get("id")));
-        user.setUsername(String.valueOf(userInfo.get("userName")));
-        user.setDescription(String.valueOf(userInfo.get("description")));
-        user.setAge(Integer.valueOf(String.valueOf(userInfo.get("age"))));
-        user.setArea(String.valueOf(userInfo.get("area")));
-        user.setSex(String.valueOf(userInfo.get("sex")));
+        user.setAddress(userInfo.getAddress());
+        user.setAvatar(userInfo.getAvatar());
+        user.setEmail(userInfo.getEmail());
+        user.setPhone(userInfo.getPhone());
+        user.setNickname(userInfo.getNickName());
+        user.setUid(userInfo.getUid());
+        user.setUsername(userInfo.getUserName());
+        user.setDescription(userInfo.getDescription());
+        user.setAge(userInfo.getAge());
+        user.setArea(userInfo.getArea());
+        user.setSex(userInfo.getSex());
         return SaResult.ok().setData(user);
     }
 }
