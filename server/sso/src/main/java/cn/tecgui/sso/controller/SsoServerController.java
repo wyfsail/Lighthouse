@@ -13,18 +13,13 @@ import cn.dev33.satoken.util.SaResult;
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
 import cn.tecgui.sso.domain.SysUser;
-import cn.tecgui.sso.service.AuthUserRoleService;
-import cn.tecgui.sso.service.LogUserService;
 import cn.tecgui.sso.service.SysUserService;
 import cn.tecgui.sso.utils.SecureUtils;
 import cn.tecgui.sso.utils.ServletUtils;
 import cn.tecgui.sso.utils.ip.IPInfo;
 import cn.tecgui.sso.utils.ip.IPService;
-import com.anji.captcha.model.common.ResponseModel;
 import com.anji.captcha.model.vo.CaptchaVO;
-import com.anji.captcha.service.CaptchaService;
 import com.dtflys.forest.Forest;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -46,36 +41,53 @@ public class SsoServerController {
         this.ipService = ipService;
     }
 
+    /**
+     * 处理SSO请求。
+     * @return 返回SaSsoServerProcessor实例的dister方法的结果。
+     */
     @RequestMapping("/sso/*")
     public Object ssoRequest() {
         return SaSsoServerProcessor.instance.dister();
     }
 
+    /**
+     * 获取重定向URL。
+     * @param redirect 需要重定向的URL。
+     * @param mode 模式，可以是简单模式或其他模式。
+     * @param client 客户端信息。
+     * @return 如果用户已登录，返回处理后的重定向URL；如果用户未登录，返回401错误码。
+     */
     @RequestMapping("/sso/getRedirectUrl")
     public SaResult getRedirectUrl(String redirect, String mode, String client) {
-        // 未登录情况下，返回 code=401
         if (!StpUtil.isLogin()) {
             return SaResult.code(401);
         }
-        // 已登录情况下，构建 redirectUrl
         redirect = SaFoxUtil.decoderUrl(redirect);
         if (SaSsoConsts.MODE_SIMPLE.equals(mode)) {
-            // 模式一
             SaSsoUtil.checkRedirectUrl(redirect);
             return SaResult.data(redirect);
         } else {
-            // 模式二或模式三
             String redirectUrl = SaSsoUtil.buildRedirectUrl(StpUtil.getLoginId(), client, redirect);
             return SaResult.data(redirectUrl);
         }
     }
 
     // 当前是否登录
+    /**
+     * 检查用户是否登录。
+     * @return 如果用户已登录，返回true；否则返回false。
+     */
     @RequestMapping("/sso/isLogin")
     public Object isLogin() {
         return SaResult.data(StpUtil.isLogin());
     }
 
+    /**
+     * 获取用户信息。
+     * @param apiType API类型。
+     * @param loginId 登录ID。
+     * @return 返回包含用户信息的SaResult对象，包括uid、nickName、userName、sex、age、avatar、area、email、phone和description等字段。
+     */
     @GetMapping("/sso/getData")
     public SaResult getUserInfo(String apiType, String loginId) {
         System.out.println("apiType=" + apiType);
@@ -83,7 +95,7 @@ public class SsoServerController {
         SaSignUtil.checkRequest(SaHolder.getRequest());
         SysUser sysUser=sysUserService.selectUserByUserUid(Long.parseLong(loginId));
         Map<String,Object> result=new HashMap<>();
-        result.put("id", sysUser.getUid());
+        result.put("uid", sysUser.getUid());
         result.put("nickName", sysUser.getNickname());
         result.put("userName", sysUser.getUsername());
         result.put("sex", sysUser.getSex());
@@ -96,14 +108,17 @@ public class SsoServerController {
         return SaResult.ok().setData(result);
     }
 
+    /**
+     * 获取用户数据。
+     * @param uid 用户的UID。
+     * @return 返回一个包含用户信息的SaResult对象，包括用户的UID、昵称、用户名、性别、年龄、头像、地区、邮箱、电话、地址和描述等信息。
+     */
     @GetMapping("/sso/getUserData")
-    public SaResult getUserInfoData(String loginId,String uid) {
-        System.out.println(uid);
-        System.out.println("loginId=" + loginId);
+    public SaResult getUserInfoData(String uid) {
         SaSignUtil.checkRequest(SaHolder.getRequest());
         SysUser sysUser = sysUserService.selectUserByUserUid(Long.parseLong(uid));
         Map<String, Object> result = new HashMap<>();
-        result.put("id", sysUser.getUid());
+        result.put("uid", sysUser.getUid());
         result.put("nickName", sysUser.getNickname());
         result.put("userName", sysUser.getUsername());
         result.put("sex", sysUser.getSex());
