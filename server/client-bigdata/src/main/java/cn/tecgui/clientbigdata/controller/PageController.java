@@ -3,6 +3,7 @@ package cn.tecgui.clientbigdata.controller;
 import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.clientbigdata.annotations.OperationLog;
 import cn.tecgui.clientbigdata.domain.AppPages;
 import cn.tecgui.clientbigdata.entity.UserInfo;
 import cn.tecgui.clientbigdata.entity.vo.AppCreatePageVo;
@@ -13,6 +14,7 @@ import cn.tecgui.clientbigdata.utils.UserInfoUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -44,8 +46,14 @@ public class PageController {
      *
      * @return 如果添加成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
+    @OperationLog(value = "page_add")
     @PostMapping("/add")
     public SaResult add(AppCreatePageVo pageVo) {
+        if(pageVo.getContent().isEmpty()){
+            return SaResult.ok("内容不能为空");
+        }
+        //敏感词替换
+        pageVo.setContent(SensitiveWordHelper.replace(pageVo.getContent()));
         AppPages appPages = new AppPages(pageVo, StpUtil.getLoginIdAsLong());
         if (appPagesService.save(appPages)) {
             return SaResult.ok("添加成功");
@@ -74,6 +82,11 @@ public class PageController {
      */
     @PostMapping("/update")
     public SaResult update(AppPages appPages) {
+        if(appPages.getContent().isEmpty()){
+            return SaResult.ok("内容不能为空");
+        }
+        //敏感词替换
+        appPages.setContent(SensitiveWordHelper.replace(appPages.getContent()));
         if (appPagesService.updateById(appPages)) {
             return SaResult.ok("更新成功");
         } else {

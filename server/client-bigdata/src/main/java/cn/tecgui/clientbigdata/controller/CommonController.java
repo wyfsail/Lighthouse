@@ -6,6 +6,7 @@ import cn.tecgui.clientbigdata.domain.AppCommon;
 import cn.tecgui.clientbigdata.entity.vo.CommonVO;
 import cn.tecgui.clientbigdata.service.AppCommonService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -30,7 +31,12 @@ public class CommonController {
      */
     @PostMapping("/add")
     public SaResult add(AppCommon appCommon){
+        if(appCommon.getContent().isEmpty()){
+            return SaResult.error("评论内容不能为空");
+        }
         appCommon.setUserUid(StpUtil.getLoginIdAsLong());
+        //敏感词替换
+        appCommon.setContent(SensitiveWordHelper.replace(appCommon.getContent()));
         appCommon.setCreateTime(LocalDateTime.now());
         if(appCommonService.save(appCommon)){
             return SaResult.ok("评论成功");
@@ -57,6 +63,12 @@ public class CommonController {
      */
     @PostMapping("/update")
     public SaResult update(AppCommon appCommon){
+        if(appCommon.getContent().isEmpty()){
+            return SaResult.error("评论内容不能为空");
+        }
+        appCommon.setUserUid(StpUtil.getLoginIdAsLong());
+        //敏感词替换
+        appCommon.setContent(SensitiveWordHelper.replace(appCommon.getContent()));
         if(appCommonService.updateById(appCommon)){
             return SaResult.ok("更新失败");
         }else{
