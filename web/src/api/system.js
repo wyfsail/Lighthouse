@@ -24,7 +24,7 @@ export const updateUserRoleApi=async ({userId:userId,roleId:roleId})=>{
 修改用户类型API
  */
 export const updateUserTypeApi=async ({userId:userId,typeId:typeId})=>{
-    return http.post("/sys/updateUserType",{userId:userId},{typeId:typeId})
+    return http.post("/sys/updateUserType",{userId:userId,typeId:typeId})
 }
 
 export const userMenuList=()=>{

@@ -49,7 +49,6 @@ const reviseRole = async (newRoleId,record)=>{
 
 const reviseType = async (newTypeId,record)=>{
   updateUserTypeApi({ userId: record.uid, typeId: newTypeId }).then((res)=>{
-
     if (res.code===200){
       Message.success(res.msg)
     }else{
