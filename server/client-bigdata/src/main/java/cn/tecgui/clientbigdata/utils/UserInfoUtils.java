@@ -4,7 +4,6 @@ import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.clientbigdata.entity.UserInfo;
-import cn.tecgui.clientbigdata.entity.vo.UserPublicInfoVO;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;

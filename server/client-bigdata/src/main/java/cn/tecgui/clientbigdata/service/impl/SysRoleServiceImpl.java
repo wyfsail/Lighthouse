@@ -2,8 +2,8 @@ package cn.tecgui.clientbigdata.service.impl;
 
 import cn.tecgui.clientbigdata.domain.SysRole;
 import cn.tecgui.clientbigdata.mapper.SysRoleMapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import cn.tecgui.clientbigdata.service.SysRoleService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**

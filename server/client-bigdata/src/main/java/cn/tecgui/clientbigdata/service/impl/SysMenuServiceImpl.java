@@ -2,11 +2,10 @@ package cn.tecgui.clientbigdata.service.impl;
 
 import cn.tecgui.clientbigdata.domain.SysMenu;
 import cn.tecgui.clientbigdata.mapper.SysMenuMapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import cn.tecgui.clientbigdata.service.SysMenuService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
-import java.util.Collections;
 import java.util.List;
 
 /**

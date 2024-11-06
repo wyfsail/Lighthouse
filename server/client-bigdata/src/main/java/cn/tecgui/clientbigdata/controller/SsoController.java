@@ -5,8 +5,6 @@ import cn.dev33.satoken.sso.processor.SaSsoClientProcessor;
 import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.clientbigdata.domain.UserExtra;
-import cn.tecgui.clientbigdata.entity.PageResult;
 import cn.tecgui.clientbigdata.entity.UserInfo;
 import cn.tecgui.clientbigdata.service.UserExtraService;
 import cn.tecgui.clientbigdata.utils.ObjectUtils;
@@ -16,7 +14,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 

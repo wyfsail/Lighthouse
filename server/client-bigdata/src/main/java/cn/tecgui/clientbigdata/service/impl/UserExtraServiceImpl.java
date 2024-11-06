@@ -2,14 +2,12 @@ package cn.tecgui.clientbigdata.service.impl;
 
 import cn.tecgui.clientbigdata.domain.UserExtra;
 import cn.tecgui.clientbigdata.mapper.UserExtraMapper;
+import cn.tecgui.clientbigdata.service.UserExtraService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import cn.tecgui.clientbigdata.service.UserExtraService;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 

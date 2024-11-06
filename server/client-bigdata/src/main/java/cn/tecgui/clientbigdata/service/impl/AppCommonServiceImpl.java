@@ -1,13 +1,16 @@
 package cn.tecgui.clientbigdata.service.impl;
 
-import cn.tecgui.clientbigdata.entity.vo.CommonVO;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import cn.tecgui.clientbigdata.domain.AppCommon;
-import cn.tecgui.clientbigdata.service.AppCommonService;
+import cn.tecgui.clientbigdata.entity.vo.CommonVO;
 import cn.tecgui.clientbigdata.mapper.AppCommonMapper;
+import cn.tecgui.clientbigdata.service.AppCommonService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
 * @author LL318
