@@ -16,15 +16,18 @@
         ,user_role,user_permission,
         user_type
     </sql>
+
     <select id="selectMapByIds" resultType="java.util.Map">
         SELECT uid,
-        (select role from sys_role where user_role = id) AS role,
+        user_role role,
         user_permission AS permission,
-        (select name from sys_user_type where user_type = id) type from sys_user_extra
+        user_type type
+        from sys_user_extra
         WHERE uid IN
         <foreach item="value" index="index" collection="list" open="(" separator="," close=")">
             #{value}
         </foreach>
+
     </select>
 
     <select id="selectRoleById" resultType="java.lang.String">
