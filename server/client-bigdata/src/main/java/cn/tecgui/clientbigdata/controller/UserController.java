@@ -98,13 +98,19 @@ public class UserController {
 
 
     /**
-     * 更新用户角色。
+     * 更新用户角色
      * @param userId 需要更新角色的用户ID。
      * @param roleId 新的用户角色ID。
      * @return 如果更新成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
     @PostMapping("/updateUserRole")
     public SaResult updateUserRole(String userId,String roleId) {
+        if(userId.isEmpty()){
+            return SaResult.error("userId为空");
+        }
+        if(roleId.isEmpty()){
+            return SaResult.error("角色为空");
+        }
         if(userExtraService.updateRoleByUid(userId,roleId)>0){
             return SaResult.ok("更新成功");
         }else{
@@ -120,6 +126,12 @@ public class UserController {
      */
     @PostMapping("/updateUserType")
     public SaResult updateUserType(String userId,String typeId) {
+        if(userId.isEmpty()){
+            return SaResult.error("userId为空");
+        }
+        if(typeId.isEmpty()){
+            return SaResult.error("typeId为空");
+        }
         if(userExtraService.updateTypeByUid(userId,typeId)>0){
             return SaResult.ok("更新成功");
         }else{
