@@ -32,7 +32,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 @RequestMapping("/sys")
 @RestController
@@ -126,24 +125,6 @@ public class UserController {
         }else{
             return SaResult.error("更新失败");
         }
-    }
-
-    /**
-     * 获取角色列表。
-     * @return 返回一个包含所有角色的SaResult对象。
-     */
-    @GetMapping("/role/list")
-    public SaResult getRoleList(){
-        return SaResult.ok().setData(sysRoleService.list(new QueryWrapper<SysRole>()));
-    }
-
-    /**
-     * 获取用户类型列表。
-     * @return 返回一个包含所有用户类型的SaResult对象，如果成功则状态为ok，数据为用户类型列表；否则返回错误信息。
-     */
-    @GetMapping("/type/list")
-    public SaResult getTypeList(){
-        return SaResult.ok().setData(sysUserTypeService.list(new QueryWrapper<SysUserType>()));
     }
     
     /**

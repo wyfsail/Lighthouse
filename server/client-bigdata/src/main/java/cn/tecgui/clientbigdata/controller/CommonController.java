@@ -6,6 +6,7 @@ import cn.tecgui.clientbigdata.domain.AppCommon;
 import cn.tecgui.clientbigdata.entity.vo.CommonVO;
 import cn.tecgui.clientbigdata.service.AppCommonService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,6 +16,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/common")
+@Tag(name = "评论接口")
 public class CommonController {
     private final AppCommonService appCommonService;
 

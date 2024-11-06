@@ -13,7 +13,10 @@ import cn.tecgui.clientbigdata.utils.ObjectUtils;
 import com.dtflys.forest.Forest;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -24,6 +27,7 @@ import java.util.Map;
  * Sa-Token-SSO Client端 Controller
  */
 @RestController
+@Tag(name="sso认证接口")
 public class SsoController {
     private final UserExtraService userExtraService;
 
@@ -44,7 +48,7 @@ public class SsoController {
      * 获取当前登录用户的信息。
      * @return 返回一个包含用户信息的Map对象，其中包含apiType和loginId两个键值对。如果获取成功，会打印出"sso-server 返回的信息："以及返回的数据；否则抛出异常。
      */
-    @RequestMapping("/sso/userinfo")
+    @GetMapping("/sso/userinfo")
     public SaResult myInfo() throws JsonProcessingException {
         Map<String, Object> map = new HashMap<>();
         map.put("apiType", "userinfo");

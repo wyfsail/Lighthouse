@@ -19,8 +19,10 @@ public class UserController {
     }
 
     /**
-     * @description 获取用户列表
-     * @return
+     * 获取用户信息列表。
+     * @param current 当前页码。
+     * @param size 每页显示的记录数。
+     * @return 返回一个包含用户信息的分页结果，如果成功则返回SaResult.ok()并设置数据为list，否则返回错误信息。
      */
     @GetMapping("/userInfoList")
     public SaResult getUserInfoList(int current,int size) {
