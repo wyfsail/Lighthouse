@@ -48,10 +48,10 @@ public class AuthController {
     }
 
     /**
-     * @description 注册
-     * @param name
-     * @param pwd
-     * @return SaResult
+     * 用户注册接口。
+     * @param name 用户名。
+     * @param pwd 密码。
+     * @return 如果注册成功，返回注册结果；否则抛出异常。
      */
     @SaIgnore
     @PostMapping("/sign")
@@ -61,9 +61,9 @@ public class AuthController {
     }
 
     /**
-     * @description 更新用户信息
-     * @param user
-     * @return SaResult
+     * 更新用户信息。
+     * @param user 需要更新的用户信息。
+     * @return 如果更新成功，返回操作结果；否则抛出异常。
      */
     @PostMapping("/updateUserInfo")
     public SaResult updateUserInfo(SysUser user) {
@@ -71,11 +71,10 @@ public class AuthController {
     }
 
     /**
-     * @description 更新用户头像
-     * @param image
-     * @param request
-     * @return
-     * @throws IOException
+     * 更新用户头像。
+     * @param image 需要上传的头像图片，类型为MultipartFile。
+     * @param request HttpServletRequest对象，用于获取请求信息。
+     * @return 如果操作成功，返回包含文件上传结果的SaResult对象；否则抛出IOException异常。
      */
     @PostMapping("/updateUserAvatar")
     public SaResult updateUserAvatar(@RequestParam("image") MultipartFile image, HttpServletRequest request) throws IOException {
@@ -85,8 +84,8 @@ public class AuthController {
     }
 
     /**
-     * 服务列表
-     * @return
+     * 获取服务器列表。
+     * @return 返回一个包含所有服务器信息的SaResult对象，每个服务器信息包括url、clientId和back等字段。
      */
     @SaIgnore
     @GetMapping("/servers")
@@ -101,8 +100,8 @@ public class AuthController {
     }
 
     /**
-     * @description 获取用户信息
-     * @return
+     * 获取用户信息。
+     * @return SaResult 返回一个包含状态码、消息和用户信息的SaResult对象，其中状态码为200表示成功，消息为"success"，用户信息通过sysUserService.selectUserByUserUid(StpUtil.getLoginIdAsLong())获取。
      */
     @GetMapping("/getUserInfo")
     public SaResult ssoGetUserInfo() {
@@ -110,10 +109,10 @@ public class AuthController {
     }
 
     /**
-     * @description 获取验证码
-     * @param data
-     * @param request
-     * @return
+     * 获取验证码图片。
+     * @param data 包含验证码信息的CaptchaVO对象。
+     * @param request HttpServletRequest对象，用于获取远程主机信息。
+     * @return 返回一个SaResult对象，其中包含了验证码图片的数据。
      */
     @GetMapping("/captcha/get") // 获取图片
     public SaResult get(CaptchaVO data, HttpServletRequest request) {
@@ -123,10 +122,10 @@ public class AuthController {
     }
 
     /**
-     * @description 校验验证码
-     * @param data
-     * @param request
-     * @return
+     * 检查验证码。
+     * @param data 包含验证码信息的CaptchaVO对象。
+     * @param request HttpServletRequest对象，用于获取浏览器信息。
+     * @return 如果验证码正确，返回SaResult.ok()；否则返回错误信息。
      */
     @PostMapping("/captcha/check")
     public SaResult check(CaptchaVO data, HttpServletRequest request) {
@@ -135,8 +134,8 @@ public class AuthController {
     }
 
     /**
-     * @description 获取目录
-     * @return
+     * 获取系统菜单。
+     * @return 返回一个包含系统菜单的SaResult对象，如果查询成功，则在SaResult对象中设置数据；否则返回错误信息。
      */
     @GetMapping("/sys/menu")
     public SaResult getMenu() {
@@ -147,8 +146,8 @@ public class AuthController {
     }
 
     /**
-     * @description 获取角色
-     * @return
+     * 获取当前登录用户的角色信息。
+     * @return 返回一个包含所有角色信息的SaResult对象，如果查询成功，则在SaResult的data字段中返回一个字符串列表，每个字符串代表一个角色；否则返回错误信息。
      */
     @GetMapping("/sys/role")
     public SaResult getRole() {
@@ -163,9 +162,9 @@ public class AuthController {
     }
 
     /**
-     * @description 获取唯一标识
-     * @param request
-     * @return
+     * 获取远程用户的ID。
+     * @param request HttpServletRequest对象，包含了客户端请求的所有信息。
+     * @return 如果"X-Forwarded-For"头部存在且不为空，返回该头部的值和"user-agent"头部的值的组合；否则返回远程地址和"user-agent"头部的值的组合。
      */
     public static final String getRemoteId(HttpServletRequest request) {
         String xfwd = request.getHeader("X-Forwarded-For");
@@ -177,17 +176,16 @@ public class AuthController {
         return request.getRemoteAddr() + ua;
     }
 
-    /**
-     * @description 获取密钥
-     * @param xfwd
-     * @return
-     */
-    private static String getRemoteIpFromXfwd(String xfwd) {
+   /**
+    * 从Xfwd中获取远程IP地址。
+    * @param xfwd 包含多个IP地址的字符串，IP地址之间用逗号分隔。
+    * @return 如果xfwd不为空且包含至少一个IP地址，返回第一个IP地址；否则返回null。
+    */
+   private static String getRemoteIpFromXfwd(String xfwd) {
         if (StringUtils.isNotBlank(xfwd)) {
             String[] ipList = xfwd.split(",");
             return StringUtils.trim(ipList[0]);
         }
         return null;
     }
-
 }

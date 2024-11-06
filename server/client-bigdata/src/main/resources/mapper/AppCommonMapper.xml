@@ -6,13 +6,14 @@
 
     <resultMap id="BaseResultMap" type="cn.tecgui.clientbigdata.domain.AppCommon">
             <id property="id" column="id" jdbcType="BIGINT"/>
-            <result property="page_id" column="page_id" jdbcType="BIGINT"/>
+            <result property="pageId" column="page_id" jdbcType="BIGINT"/>
+            <result property="userUid" column="user_uid" jdbcType="BIGINT"/>
             <result property="parent" column="parent" jdbcType="BIGINT"/>
             <result property="content" column="content" jdbcType="VARCHAR"/>
-            <result property="for_user" column="for_user" jdbcType="BIGINT"/>
-            <result property="thumbs_up" column="thumbs_up" jdbcType="INTEGER"/>
-            <result property="update_time" column="update_time" jdbcType="TIMESTAMP"/>
-            <result property="create_time" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="forUser" column="for_user" jdbcType="BIGINT"/>
+            <result property="thumbsUp" column="thumbs_up" jdbcType="INTEGER"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
             <result property="deleted" column="deleted" jdbcType="TINYINT"/>
     </resultMap>
 

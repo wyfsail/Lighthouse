@@ -37,6 +37,12 @@ public class QRController {
         this.ipService = ipService;
     }
 
+    /**
+     * 创建连接。
+     * @param uid 用户的唯一标识符。
+     * @return 返回一个SseEmitter对象，该对象用于发送服务器发送事件（Server-Sent Events）。
+     * @throws IOException 如果发生输入/输出错误时抛出此异常。
+     */
     @SaIgnore
     @GetMapping("/create")
     public SseEmitter createConnect(String uid) throws IOException {
@@ -56,6 +62,11 @@ public class QRController {
         return sseEmitter;
     }
 
+    /**
+     * 刷新用户二维码。
+     * @param uid 用户的唯一标识符。
+     * @return 如果操作成功，返回一个包含二维码、时间戳和状态码的SaResult对象；否则抛出IOException异常。
+     */
     @SaIgnore
     @GetMapping("/refresh")
     public SaResult refresh(String uid) throws IOException {
@@ -70,6 +81,13 @@ public class QRController {
         return SaResult.ok();
     }
 
+    /**
+     * 扫描二维码。
+     * @param uid 用户的唯一标识符。
+     * @param timeout 超时时间，单位为秒。
+     * @return 如果扫描成功，返回包含设备信息的SaResult对象；如果二维码已过期，返回错误码401和错误信息"二维码已过期"的SaResult对象。
+     * @throws JsonProcessingException 当处理JSON数据时发生错误。
+     */
     @GetMapping("/scan")
     public SaResult scan(String uid,String timeout) throws JsonProcessingException {
         ObjectMapper objectMapper=new ObjectMapper();
@@ -91,6 +109,14 @@ public class QRController {
         }
     }
 
+    /**
+     * 确认用户登录。
+     * @param uid 用户的唯一标识符。
+     * @param timeout 超时时间，单位为毫秒。
+     * @param token 用户的token。
+     * @return 如果二维码在规定时间内被扫描，返回一个包含"scan":true,"code":202,"token":token,"timeout":token的超时时间的SaResult对象；如果二维码已过期，返回一个包含"timeout":true,"code":203的SaResult对象。
+     * @throws JsonProcessingException 当处理JSON数据时发生错误。
+     */
     @GetMapping("/confirm")
     public SaResult confirm(String uid,String timeout,String token) throws JsonProcessingException {
         ObjectMapper objectMapper=new ObjectMapper();
@@ -111,7 +137,8 @@ public class QRController {
     }
 
     /**
-     * 关闭连接
+     * 关闭指定用户的连接。
+     * @param uid 需要关闭连接的用户的唯一标识符。
      */
     @GetMapping("/close")
     public void closeConnect(String uid ){

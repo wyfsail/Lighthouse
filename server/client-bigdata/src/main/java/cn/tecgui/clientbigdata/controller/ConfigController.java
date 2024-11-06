@@ -3,12 +3,14 @@ package cn.tecgui.clientbigdata.controller;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.clientbigdata.service.SysRoleService;
 import cn.tecgui.clientbigdata.service.SysUserTypeService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/sys/config")
+@Tag(name="系统配置")
 public class ConfigController {
 
     private final SysRoleService sysRoleService;

@@ -2,8 +2,8 @@ package cn.tecgui.clientbigdata.service.impl;
 
 import cn.tecgui.clientbigdata.domain.RolePermission;
 import cn.tecgui.clientbigdata.mapper.RolePermissionMapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import cn.tecgui.clientbigdata.service.RolePermissionService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**

@@ -6,7 +6,8 @@ import {useRoute} from "vue-router";
 import {formatDate} from "@/utils/date.js";
 import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 import {Input} from "@/components/mobile/components"
-import {addCommonApi} from "@/api/appCommon.js";
+import {addCommonApi, commonPageListApi} from "@/api/appCommon.js";
+import {Message} from "@arco-design/web-vue";
 
 const route = useRoute()
 const id = ref()
@@ -34,14 +35,32 @@ const handleSubmit=()=>{
     content:commonValue.value,
     pageId:id.value,
   }
-  addCommonApi(data).then(res=>{
-    console.log(res)
-  })
+  if(commonValue.value!==""){
+    addCommonApi(data).then(res=>{
+      if(res.code===200){
+        Message.success(res.msg)
+        commonValue.value="";
+      }else{
+        Message.warning(res.msg)
+      }
+    })
+  }else{
+    Message.warning("请输入内容")
+  }
 }
 onMounted(() => {
   id.value = route.query.page;
+  /**
+   * 文章详情
+   */
   pageDetailApi({id: id.value}).then(res => {
     page.value = res.data
+  })
+  /**
+   * 获取文章评论列表
+   */
+  commonPageListApi({id: id.value}).then(res=>{
+    commonList.value=res.data
   })
 })
 </script>
@@ -90,8 +109,8 @@ onMounted(() => {
     </div>
   </div>
   <div class="common-input">
-    <Input :value="commonValue" placeholder="评论"/>
-    <van-button class="submit-btn" type="primary">发布</van-button>
+    <Input v-model:value="commonValue" placeholder="评论"/>
+    <van-button class="submit-btn" type="primary" @click="handleSubmit">发布</van-button>
   </div>
 </template>
 

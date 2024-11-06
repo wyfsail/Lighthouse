@@ -1,10 +1,12 @@
 package cn.tecgui.clientbigdata.domain;
 
 import com.baomidou.mybatisplus.annotation.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import lombok.Data;
 
 /**
  * 评论管理
@@ -12,6 +14,8 @@ import lombok.Data;
  */
 @TableName(value ="app_common")
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class AppCommon implements Serializable {
     /**
      * 唯一id
@@ -24,6 +28,12 @@ public class AppCommon implements Serializable {
      */
     @TableField(value = "page_id")
     private Long pageId;
+
+    /**
+     * 用户id
+     */
+    @TableField(value = "user_uid")
+    private Long userUid;
 
     /**
      * 父评论

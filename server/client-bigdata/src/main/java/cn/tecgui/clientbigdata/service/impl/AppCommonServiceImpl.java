@@ -1,15 +1,16 @@
 package cn.tecgui.clientbigdata.service.impl;
 
-import cn.tecgui.clientbigdata.entity.vo.CommonVO;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import cn.tecgui.clientbigdata.domain.AppCommon;
-import cn.tecgui.clientbigdata.service.AppCommonService;
+import cn.tecgui.clientbigdata.entity.vo.CommonVO;
 import cn.tecgui.clientbigdata.mapper.AppCommonMapper;
+import cn.tecgui.clientbigdata.service.AppCommonService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
 * @author LL318
@@ -33,20 +34,23 @@ public class AppCommonServiceImpl extends ServiceImpl<AppCommonMapper, AppCommon
      */
     @Override
     public List<CommonVO> selectCommontByPageId(String id) {
-        List<AppCommon> list=appCommonMapper.selectListByPageId(id);
-        List<CommonVO> result=new ArrayList<CommonVO>();
-        for(AppCommon appCommon:list){
-            if(!result.isEmpty()){
-                for(CommonVO commonVO:result){
-                    if(appCommon.getParent().equals(commonVO.getId())){
-                        commonVO.getChildren().add(new CommonVO(appCommon));
-                    }else{
-                        result.add(new CommonVO(appCommon));
-                    }
+        List<AppCommon> appCommons = appCommonMapper.selectListByPageId(id);
+        List<CommonVO> result = new ArrayList<>();
+        Map<String, CommonVO> parentMap = new HashMap<>();
+        for (AppCommon appCommon : appCommons) {
+            CommonVO commonVO = new CommonVO(appCommon);
+            Long parentId = appCommon.getParent();
+            if (parentId ==0) {
+                result.add(commonVO);
+            } else {
+                CommonVO parentVO = parentMap.get(String.valueOf(parentId));
+                if (parentVO != null) {
+                    parentVO.getChildren().add(commonVO);
+                } else {
+                    result.add(commonVO);
                 }
-            }else{
-                result.add(new CommonVO(appCommon));
             }
+            parentMap.put(String.valueOf(appCommon.getId()), commonVO);
         }
         return result;
     }

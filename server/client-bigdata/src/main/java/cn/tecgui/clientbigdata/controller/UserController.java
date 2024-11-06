@@ -3,23 +3,18 @@ package cn.tecgui.clientbigdata.controller;
 import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.clientbigdata.domain.AppPages;
 import cn.tecgui.clientbigdata.domain.SysMenu;
-import cn.tecgui.clientbigdata.domain.SysRole;
-import cn.tecgui.clientbigdata.domain.SysUserType;
 import cn.tecgui.clientbigdata.entity.PageResult;
-import cn.tecgui.clientbigdata.entity.vo.PagePublicVo;
+import cn.tecgui.clientbigdata.entity.UserInfo;
 import cn.tecgui.clientbigdata.entity.vo.SysMenuVO;
 import cn.tecgui.clientbigdata.entity.vo.UserPublicInfoVO;
 import cn.tecgui.clientbigdata.service.SysMenuService;
-import cn.tecgui.clientbigdata.service.SysRoleService;
-import cn.tecgui.clientbigdata.service.SysUserTypeService;
 import cn.tecgui.clientbigdata.service.UserExtraService;
 import cn.tecgui.clientbigdata.utils.ObjectUtils;
-import cn.tecgui.clientbigdata.utils.RedisUtils;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import cn.tecgui.clientbigdata.utils.UserInfoUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,22 +24,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 @RequestMapping("/sys")
 @RestController
+@Tag(name = "系统配置")
 public class UserController {
-    private final RedisUtils redisUtils;
+    private final UserInfoUtils userInfoUtils;
     private final UserExtraService userExtraService;
-    private final SysRoleService sysRoleService;
-    private final SysUserTypeService sysUserTypeService;
     private final SysMenuService sysMenuService;
 
-    public UserController(RedisUtils redisUtils, UserExtraService userExtraService, SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, SysMenuService sysMenuService) {
-        this.redisUtils = redisUtils;
+    public UserController(UserInfoUtils userInfoUtils, UserExtraService userExtraService, SysMenuService sysMenuService) {
+        this.userInfoUtils = userInfoUtils;
         this.userExtraService = userExtraService;
-        this.sysRoleService = sysRoleService;
-        this.sysUserTypeService = sysUserTypeService;
         this.sysMenuService = sysMenuService;
     }
 
@@ -95,13 +86,19 @@ public class UserController {
 
 
     /**
-     * 更新用户角色。
+     * 更新用户角色
      * @param userId 需要更新角色的用户ID。
      * @param roleId 新的用户角色ID。
      * @return 如果更新成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
     @PostMapping("/updateUserRole")
     public SaResult updateUserRole(String userId,String roleId) {
+        if(userId.isEmpty()){
+            return SaResult.error("userId为空");
+        }
+        if(roleId.isEmpty()){
+            return SaResult.error("角色为空");
+        }
         if(userExtraService.updateRoleByUid(userId,roleId)>0){
             return SaResult.ok("更新成功");
         }else{
@@ -117,29 +114,17 @@ public class UserController {
      */
     @PostMapping("/updateUserType")
     public SaResult updateUserType(String userId,String typeId) {
+        if(userId.isEmpty()){
+            return SaResult.error("userId为空");
+        }
+        if(typeId.isEmpty()){
+            return SaResult.error("typeId为空");
+        }
         if(userExtraService.updateTypeByUid(userId,typeId)>0){
             return SaResult.ok("更新成功");
         }else{
             return SaResult.error("更新失败");
         }
-    }
-
-    /**
-     * 获取角色列表。
-     * @return 返回一个包含所有角色的SaResult对象。
-     */
-    @GetMapping("/role/list")
-    public SaResult getRoleList(){
-        return SaResult.ok().setData(sysRoleService.list(new QueryWrapper<SysRole>()));
-    }
-
-    /**
-     * 获取用户类型列表。
-     * @return 返回一个包含所有用户类型的SaResult对象，如果成功则状态为ok，数据为用户类型列表；否则返回错误信息。
-     */
-    @GetMapping("/type/list")
-    public SaResult getTypeList(){
-        return SaResult.ok().setData(sysUserTypeService.list(new QueryWrapper<SysUserType>()));
     }
     
     /**
@@ -168,47 +153,19 @@ public class UserController {
      */
     @GetMapping("/user/publicInfo")
     public SaResult getPublicInfo(String uid) throws JsonProcessingException {
-        //传递参数
-        Map<String, Object> map = new HashMap<>();
-        //尝试从缓存中获取
-        String json = redisUtils.get("cache:info:" + uid);
-        //创建ObjectMapper对象
-        ObjectMapper om = new ObjectMapper();
-        //创建map临时保存信息
-        Map<String, Object> userInfo = new HashMap<>();
-        //获取缓存失败
-        if (json == null) {
-            //构建参数
-            map.put("uid", uid);
-            map.put("cn-tecgui", StpUtil.getTokenValue());
-            //发起SSO请求
-            Object resData = SaSsoUtil.getData("/sso/getUserData", map);
-            //结果转换
-            SaResult temp = om.readValue((String) resData, SaResult.class);
-            //读取data
-            json = om.writeValueAsString(temp.getData());
-            //强制转换
-            userInfo = om.readValue((String) json, Map.class);
-            //设置过期时间
-            long timeout = 1;
-            //放入缓存
-            redisUtils.setEx("cache:info:" + uid, json, timeout, TimeUnit.HOURS);
-        } else {
-            //获取缓存成功，强制转换
-            userInfo = om.readValue((String) json, Map.class);
-        }
+        UserInfo userInfo=userInfoUtils.getUserInfo(uid);
         UserPublicInfoVO user=new UserPublicInfoVO();
-        user.setAddress(String.valueOf(userInfo.get("address")));
-        user.setAvatar(String.valueOf(userInfo.get("avatar")));
-        user.setEmail(String.valueOf(userInfo.get("email")));
-        user.setPhone(String.valueOf(userInfo.get("phone")));
-        user.setNickname(String.valueOf(userInfo.get("nickName")));
-        user.setUid(String.valueOf(userInfo.get("id")));
-        user.setUsername(String.valueOf(userInfo.get("userName")));
-        user.setDescription(String.valueOf(userInfo.get("description")));
-        user.setAge(Integer.valueOf(String.valueOf(userInfo.get("age"))));
-        user.setArea(String.valueOf(userInfo.get("area")));
-        user.setSex(String.valueOf(userInfo.get("sex")));
+        user.setAddress(userInfo.getAddress());
+        user.setAvatar(userInfo.getAvatar());
+        user.setEmail(userInfo.getEmail());
+        user.setPhone(userInfo.getPhone());
+        user.setNickname(userInfo.getNickName());
+        user.setUid(userInfo.getUid());
+        user.setUsername(userInfo.getUserName());
+        user.setDescription(userInfo.getDescription());
+        user.setAge(userInfo.getAge());
+        user.setArea(userInfo.getArea());
+        user.setSex(userInfo.getSex());
         return SaResult.ok().setData(user);
     }
 }

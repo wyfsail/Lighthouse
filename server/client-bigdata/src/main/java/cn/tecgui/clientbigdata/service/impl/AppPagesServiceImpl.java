@@ -1,15 +1,14 @@
 package cn.tecgui.clientbigdata.service.impl;
 
+import cn.tecgui.clientbigdata.domain.AppPages;
 import cn.tecgui.clientbigdata.entity.vo.PagePublicVo;
+import cn.tecgui.clientbigdata.mapper.AppPagesMapper;
+import cn.tecgui.clientbigdata.service.AppPagesService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import cn.tecgui.clientbigdata.domain.AppPages;
-import cn.tecgui.clientbigdata.service.AppPagesService;
-import cn.tecgui.clientbigdata.mapper.AppPagesMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
