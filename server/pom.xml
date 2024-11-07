@@ -5,13 +5,14 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>cn.tecgui</groupId>
-    <artifactId>auth</artifactId>
+    <artifactId>cloud</artifactId>
     <version>1.0.0</version>
     <packaging>pom</packaging>
     <modules>
         <module>sso</module>
-        <module>client-bigdata</module>
+        <module>bigdata</module>
         <module>im</module>
+        <module>pan</module>
     </modules>
 
     <properties>
