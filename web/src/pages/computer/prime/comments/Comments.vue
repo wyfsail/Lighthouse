@@ -31,8 +31,9 @@ import Find from "@/pages/computer/prime/comments/find/Find.vue";
 }
 
 .set{
-  margin-right: 57vw;
+  margin-right: 60vw;
   margin-top: 5vh;
+  width: 30vw;
   button{
     margin-left: 20px;
   }
