@@ -15,6 +15,7 @@
     "element-plus": "^2.8.7",
     "monaco-editor": "^0.52.0",
     "pinia": "^2.2.6",
+    "qs": "^6.13.0",
     "vite-plugin-monaco-editor": "^1.1.0",
     "vite-plugin-svg-icons": "^2.0.1",
     "vue": "^3.5.12"

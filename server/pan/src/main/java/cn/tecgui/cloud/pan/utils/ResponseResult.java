@@ -25,6 +25,15 @@ public class ResponseResult<T> {
 
     /**
      * 返回成功的响应结果。
+     * @param data 需要返回的数据。
+     * @return 返回一个包含状态码200，消息"Success"和数据的ResponseResult对象。
+     */
+    public static <T> ResponseResult<T> success(String msg,T data) {
+        return new ResponseResult<>(200, msg, data);
+    }
+
+    /**
+     * 返回成功的响应结果。
      * @param msg 需要返回的信息。
      * @return 返回一个包含状态码200，消息"Success"和数据的ResponseResult对象。
      */

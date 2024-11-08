@@ -26,6 +26,10 @@ public class HadoopService {
 
     private FileSystem fileSystem;
 
+    /**
+     * 初始化文件系统。
+     * @throws IOException 如果无法获取文件系统，则抛出此异常。
+     */
     @PostConstruct
     public void init() throws IOException {
         Configuration conf = new Configuration();
@@ -73,15 +77,11 @@ public class HadoopService {
     public boolean createFile(String path) throws IOException {
         Path p = new Path(path);
         try (FSDataOutputStream outputStream = fileSystem.create(p)) {
+            System.out.println(outputStream);
             return true;
         }
     }
 
-    /**
-     * 创建指定路径的目录。
-     * @param path 需要创建的目录的路径。
-     * @return 如果目录创建成功，返回true；否则抛出IOException异常。
-     */
     /**
      * 递归创建目录。
      * @param path 需要创建的目录的路径。
@@ -91,7 +91,7 @@ public class HadoopService {
     public boolean createDirectory(String path) throws IOException {
         Path p = new Path(path);
         if (fileSystem.exists(p)) {
-            return true; // 目录已存在
+            return true;
         }
 
         // 逐级创建目录
@@ -122,6 +122,7 @@ public class HadoopService {
             fileSystem.setPermission(path, permission);
         }
     }
+
     /**
      * 设置目录的权限。
      * @param path 需要设置权限的目录路径。
@@ -272,5 +273,39 @@ public class HadoopService {
      */
     private String formatTimestamp(long timestamp) {
         return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date(timestamp));
+    }
+
+    /**
+     * 检查指定路径的文件是否存在。
+     * @param filePath 需要检查的文件路径。
+     * @return 如果文件存在，返回true；否则返回false。
+     * @throws IOException 当发生输入输出异常时抛出。
+     */
+    public boolean fileExists(String filePath) throws IOException {
+        Path path = new Path(filePath);
+        return fileSystem.exists(path);
+    }
+
+    /**
+     * 检查指定路径的文件是否为空。
+     * @param filePath 需要检查的文件的路径。
+     * @return 如果文件为空，返回true；否则返回false。
+     * @throws IOException 当读取文件状态时发生错误，抛出此异常。
+     */
+    public boolean isFileEmpty(String filePath) throws IOException {
+        Path path = new Path(filePath);
+        FileStatus fileStatus = fileSystem.getFileStatus(path);
+        return fileStatus.getLen() == 0;
+    }
+
+    /**
+     * 获取指定路径文件的大小。
+     * @param path 需要获取大小的文件的路径。
+     * @return 返回文件的大小，单位为字节。
+     * @throws IOException 如果读取文件状态时发生错误，将抛出此异常。
+     */
+    public long getFileSize(String path) throws IOException {
+        FileStatus fileStatus = fileSystem.getFileStatus(new Path(path));
+        return fileStatus.getLen();
     }
 }

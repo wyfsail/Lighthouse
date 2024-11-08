@@ -2,17 +2,24 @@ package cn.tecgui.cloud.pan.controller;
 
 import cn.tecgui.cloud.pan.entity.HadoopFileDetail;
 import cn.tecgui.cloud.pan.entity.vo.CopyRequestVO;
+import cn.tecgui.cloud.pan.entity.vo.DeleteFileVO;
 import cn.tecgui.cloud.pan.entity.vo.FileDetailVO;
 import cn.tecgui.cloud.pan.entity.vo.MoveRequestVO;
 import cn.tecgui.cloud.pan.service.HadoopService;
 import cn.tecgui.cloud.pan.utils.ResponseResult;
 import org.apache.hadoop.fs.Path;
+import org.springframework.core.io.InputStreamResource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -50,15 +57,39 @@ public class HadoopHdfsController {
      * @param path 需要下载的文件路径。
      * @return 如果文件存在，返回一个包含文件输入流的ResponseEntity对象；否则返回状态码为500的ResponseEntity对象。
      */
+    @CrossOrigin
     @GetMapping("/download")
     public ResponseEntity<Object> downloadFile(@RequestParam("path") String path) {
         try {
+            // 检查文件是否存在
+            if (!hadoopService.fileExists(path)) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("文件不存在");
+            }
+
             InputStream inputStream = hadoopService.downloadFile(path);
+            String fileName = new Path(path).getName();
+            String encodedFileName = URLEncoder.encode(fileName, StandardCharsets.UTF_8.toString());
+
+            // 获取文件大小
+            long fileSize = hadoopService.getFileSize(path);
+
+            // 检查文件是否为空
+            boolean isEmpty = hadoopService.isFileEmpty(path);
+
+            // 设置响应头
+            HttpHeaders headers = new HttpHeaders();
+            headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + encodedFileName + "\"");
+            headers.add("X-File-Empty", Boolean.toString(isEmpty));
+            headers.add(HttpHeaders.CONTENT_LENGTH, String.valueOf(fileSize));
+
             return ResponseEntity.ok()
-                    .header("Content-Disposition", "attachment; filename=" + new Path(path).getName())
-                    .body(inputStream);
+                    .headers(headers)
+                    .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                    .body(new InputStreamResource(inputStream));
         } catch (Exception e) {
-            return ResponseEntity.status(500).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Internal Server Error: " + e.getMessage());
         }
     }
 
@@ -102,7 +133,7 @@ public class HadoopHdfsController {
      * @return 如果目录创建成功，返回成功的响应；如果创建失败或发生异常，返回失败的响应。
      */
     @PostMapping("/createDirectory")
-    public ResponseEntity<ResponseResult<Void>> createDirectory(@RequestParam String path) {
+    public ResponseEntity<ResponseResult<Void>> createDirectory(@RequestParam("path") String path) {
         try {
             boolean result = hadoopService.createDirectory(path);
             if (result) {
@@ -122,7 +153,7 @@ public class HadoopHdfsController {
      * @return 如果文件创建成功，返回一个状态为200的ResponseEntity对象；如果文件创建失败，返回一个状态为500的ResponseEntity对象，并附带错误信息。
      */
     @PostMapping("/createFile")
-    public ResponseEntity<ResponseResult<Void>> createFile(@RequestParam String path) {
+    public ResponseEntity<ResponseResult<Void>> createFile(@RequestParam("path") String path) {
         try {
             boolean result = hadoopService.createFile(path);
             if (result) {
@@ -138,16 +169,14 @@ public class HadoopHdfsController {
     /**
      * 删除文件或目录。
      *
-     * @param paths     需要删除的文件或目录的路径列表。
-     * @param recursive 是否递归删除，如果为true，则递归删除所有子目录和文件；如果为false，则只删除指定的目录或文件。
      * @return 如果全部删除成功，返回一个包含空列表的成功响应；如果有部分删除失败，返回一个包含失败路径列表的失败响应；如果发生异常，返回一个包含错误信息的失败响应。
      */
     @PostMapping("/delete")
-    public ResponseEntity<ResponseResult<List<String>>> deleteFilesOrDirectories(@RequestBody List<String> paths, @RequestParam boolean recursive) {
+    public ResponseEntity<ResponseResult<List<String>>> deleteFilesOrDirectories(@RequestBody DeleteFileVO deleteFileVO) {
         try {
-            List<String> failedPaths = hadoopService.deleteFilesOrDirectories(paths, recursive);
+            List<String> failedPaths = hadoopService.deleteFilesOrDirectories(deleteFileVO.getPaths(),deleteFileVO.getRecursive());
             if (failedPaths.isEmpty()) {
-                return ResponseEntity.ok(ResponseResult.success(failedPaths));
+                return ResponseEntity.ok(ResponseResult.success("删除成功",failedPaths));
             } else {
                 return ResponseEntity.status(500).body(ResponseResult.failure(500, "删除文件失败: " + String.join(", ", failedPaths)));
             }
@@ -158,16 +187,14 @@ public class HadoopHdfsController {
 
     /**
      * 移动文件或目录。
-     *
-     * @param request 包含源路径和目标路径的请求体。
      * @return 如果所有文件或目录都成功移动，返回成功的响应结果；如果有失败的移动操作，返回失败的响应结果，并列出失败的源路径；如果发生IO异常，返回内部服务器错误的响应结果。
      */
     @PostMapping("/move")
-    public ResponseEntity<ResponseResult<List<String>>> moveFilesOrDirectories(@RequestBody MoveRequestVO request) {
+    public ResponseEntity<ResponseResult<List<String>>> moveFilesOrDirectories(@RequestBody MoveRequestVO moveRequestVO) {
         try {
-            List<String> failedSrcPaths = hadoopService.moveFilesOrDirectories(request.getSrcPaths(), request.getDestPaths());
+            List<String> failedSrcPaths = hadoopService.moveFilesOrDirectories(moveRequestVO.getSrcPaths(),moveRequestVO.getDestPaths());
             if (failedSrcPaths.isEmpty()) {
-                return ResponseEntity.ok(ResponseResult.success(failedSrcPaths));
+                return ResponseEntity.ok(ResponseResult.success("移动成功",failedSrcPaths));
             } else {
                 return ResponseEntity.status(500).body(ResponseResult.failure(500, "移动失败: " + String.join(", ", failedSrcPaths)));
             }
@@ -179,15 +206,15 @@ public class HadoopHdfsController {
     /**
      * 复制文件或目录。
      *
-     * @param request 包含源路径和目标路径的请求体。
+     * @param copyRequestVO 包含源路径和目标路径的请求体。
      * @return 如果所有文件或目录都成功复制，返回一个成功的响应实体，其中包含失败的源路径列表（应为空）。如果有任何文件或目录复制失败，返回一个失败的响应实体，状态码为500，并附带失败的源路径列表。如果在复制过程中发生IO异常，返回一个失败的响应实体，状态码为500，并附带异常信息。
      */
     @PostMapping("/copy")
-    public ResponseEntity<ResponseResult<List<String>>> copyFilesOrDirectories(@RequestBody CopyRequestVO request) {
+    public ResponseEntity<ResponseResult<List<String>>> copyFilesOrDirectories(@RequestBody CopyRequestVO copyRequestVO) {
         try {
-            List<String> failedSrcPaths = hadoopService.copyFilesOrDirectories(request.getSrcPaths(), request.getDestPaths());
+            List<String> failedSrcPaths = hadoopService.copyFilesOrDirectories(copyRequestVO.getSrcPaths(), copyRequestVO.getDestPaths());
             if (failedSrcPaths.isEmpty()) {
-                return ResponseEntity.ok(ResponseResult.success(failedSrcPaths));
+                return ResponseEntity.ok(ResponseResult.success("复制成功",failedSrcPaths));
             } else {
                 return ResponseEntity.status(500).body(ResponseResult.failure(500, "复制失败: " + String.join(", ", failedSrcPaths)));
             }
@@ -203,7 +230,7 @@ public class HadoopHdfsController {
      * @return 如果文件读取成功，返回包含文件内容的ResponseEntity对象；否则返回包含错误信息的ResponseEntity对象。
      */
     @GetMapping("/readFile")
-    public ResponseEntity<ResponseResult<String>> readFile(@RequestParam String path) {
+    public ResponseEntity<ResponseResult<String>> readFile(@RequestParam("string") String path) {
         try {
             String content = hadoopService.readFileContent(path);
             return ResponseEntity.ok(ResponseResult.success(content));
@@ -220,7 +247,7 @@ public class HadoopHdfsController {
      * @return 如果文件写入成功，返回一个状态为200的ResponseEntity对象；如果发生IOException异常，返回一个状态为500的ResponseEntity对象，并附带错误信息。
      */
     @PostMapping("/writeFile")
-    public ResponseEntity<ResponseResult<Void>> writeFile(@RequestParam String path, @RequestParam String content) {
+    public ResponseEntity<ResponseResult<Void>> writeFile(@RequestParam("path") String path, @RequestParam("content") String content) {
         try {
             hadoopService.writeFileContent(path, content);
             return ResponseEntity.ok(ResponseResult.success(null));

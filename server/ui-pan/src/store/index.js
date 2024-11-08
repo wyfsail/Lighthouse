@@ -3,6 +3,18 @@ import {computed, ref} from "vue";
 
 export const useDataStore = defineStore("data", () => {
     const addressList = ref(["/"])
+    const downLoadProcess=ref(0)
+    const processShow=ref(true)
+    const setProcessShow=(data)=>{
+        processShow.value=data
+    }
+    const updateDownLoadProcess=(data)=>{
+        downLoadProcess.value=data
+    }
+    const netSpeedMock=ref("0 B/S")
+    const setNetSpeedMock=(data)=>{
+        netSpeedMock.value=data
+    }
     const getCurrentAddress = computed(() => {
         let address = ""
         for (let i = 0; i < addressList.value.length; i++) {
@@ -34,11 +46,17 @@ export const useDataStore = defineStore("data", () => {
     }
     return {
         addressList,
+        downLoadProcess,
+        getCurrentAddress,
+        netSpeedMock,
+        processShow,
+        setProcessShow,
+        setNetSpeedMock,
         putAddressList,
         removeAddressList,
         resetAddressList,
         setAddressList,
         spliceAddressList,
-        getCurrentAddress
+        updateDownLoadProcess,
     }
 })

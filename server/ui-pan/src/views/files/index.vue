@@ -1,12 +1,18 @@
 <script setup>
 import {Back, Right, Top, HomeFilled, Refresh, ArrowDown} from "@element-plus/icons-vue";
 import {onMounted, reactive, ref, useTemplateRef} from "vue";
-import {createDirectoryApi, createFileApi, downloadFileApi, fileListApi} from "@/api.js";
+import {
+  createDirectoryApi,
+  createFileApi,
+  deleteFilesOrDirectoriesApi,
+  fileListApi
+} from "@/api/file.js";
 import {formatDate} from "@/utils/date";
 import Icon from "@/components/Icon.vue"
 import {useDataStore} from "@/store/index.js";
 import EditorView from "@/components/Editor.vue";
 import {ElMessage} from "element-plus";
+import {downloadFileApi} from "@/api/download.js"
 
 /**
  * 状态管理
@@ -20,8 +26,30 @@ const load = ref(false)
  * 文件列表
  */
 const tableData = ref()
+/**
+ * TableRef
+ */
 const tableRef=useTemplateRef("tableRef")
-const tableSelect=ref()
+/**
+ * 多选选中数据
+ */
+const tableSelect=ref([])
+/**
+ * 删除弹窗
+ */
+const deleteShow=ref(false)
+/**
+ * 选择数据改变钩子
+ */
+const handleSelectionChange = (data) => {
+  tableSelect.value=data
+}
+/**
+ * 选择数据
+ */
+const selectable = (data) => {
+  return true
+}
 /**
  * 编辑弹窗显示
  */
@@ -141,7 +169,7 @@ const createFileSubmit = (data) => {
   if (!data) return
   data.validate((valid) => {
     if (valid) {
-      createFileApi(store.getCurrentAddress + createDirectoryValue.fileName).then(res => {
+      createFileApi(store.getCurrentAddress + createFileValue.fileName).then(res => {
         if (res.code === 200) {
           ElMessage.success(res.msg)
           createFileShow.value = false
@@ -155,18 +183,6 @@ const createFileSubmit = (data) => {
       ElMessage.error("提交失败")
     }
   })
-}
-/**
- * 选择数据改变钩子
- */
-const handleSelectionChange = (data) => {
-  tableSelect.value=data
-}
-/**
- * 选择数据
- */
-const selectable = (data) => {
-  return true
 }
 /**
  * 刷新
@@ -185,7 +201,12 @@ const handleToHome = () => {
  * 下载文件
  */
 const handleDownLoad = (data) => {
-  downloadFileApi(data.filePath)
+  store.setProcessShow(true)
+  downloadFileApi(data.filePath,store).then(()=>{
+    store.setProcessShow(false)
+    store.updateDownLoadProcess(0);
+    store.setNetSpeedMock("0 b/s");
+  })
 }
 /**
  * 返回上一级
@@ -255,8 +276,33 @@ const getFileExtension = (filename) => {
   return parts[parts.length - 1].toLowerCase();
 };
 /**
- * 页面加载初始化
+ * 确认删除
  */
+const handleDelete=(more)=>{
+  let arr=[]
+  if(more){
+    for (let i = 0; i < tableSelect.value.length; i++) {
+      arr.push(tableSelect.value[i].filePath);
+    }
+  }else{
+
+  }
+  deleteFilesOrDirectoriesApi(arr,true).then(res=>{
+    if(res.code === 200){
+      ElMessage.success(res.msg)
+      deleteShow.value=false
+      getData()
+    }else{
+      ElMessage.error(res.msg)
+    }
+  })
+}
+/**
+ * 关闭删除窗口
+ */
+const deleteFileClose=()=>{
+  deleteShow.value = false
+}
 onMounted(() => {
   getData()
 })
@@ -264,6 +310,7 @@ onMounted(() => {
 
 <template>
   <div class="container">
+    <!--顶部菜单-->
     <div class="navbar">
       <div class="address">
         <el-button class="item">
@@ -287,6 +334,7 @@ onMounted(() => {
           </el-icon>
         </el-button>
       </div>
+      <!--文件导航-->
       <el-breadcrumb separator=">" class="menu">
         <el-breadcrumb-item class="address-item" v-for="(item,index) in store.addressList" :key="index">
           <el-Icon @click="handleToHome" v-if="item==='/'" :size="20">
@@ -295,6 +343,11 @@ onMounted(() => {
           <span @click="handleToDirectory(item,index)" v-else>{{ item }}</span>
         </el-breadcrumb-item>
       </el-breadcrumb>
+      <!--网络信息-->
+      <div class="process" v-if="store.processShow">
+        <el-progress :text-inside="true" :stroke-width="15" :width="200" :percentage="store.downLoadProcess"></el-progress>
+        <span>当前网速: {{store.netSpeedMock}}</span>
+      </div>
     </div>
     <div class="option">
       <div class="left">
@@ -327,11 +380,12 @@ onMounted(() => {
           <el-button>移动</el-button>
           <el-button>压缩</el-button>
           <el-button>权限</el-button>
-          <el-button style="border-radius: 0 5px 5px 0;">删除</el-button>
+          <el-button style="border-radius: 0 5px 5px 0;" @click="deleteShow=true" :disabled="tableSelect.length<1">删除</el-button>
         </div>
       </div>
       <div class="right"></div>
     </div>
+    <!--文件列表-->
     <div class="content">
       <el-card style="max-width: 100%">
         <template #header>
@@ -399,11 +453,11 @@ onMounted(() => {
         <el-checkbox>设置权限</el-checkbox>
       </el-form-item>
     </el-form>
-    <template #title>
+    <template #header>
       新建文件夹
     </template>
     <template #footer>
-      <el-button type="info" @click="createDirectoryShow=false">取消</el-button>
+      <el-button @click="createDirectoryShow=false">取消</el-button>
       <el-button type="primary" @click="createDirectorySubmit(createDirectoryFromRef)">提交</el-button>
     </template>
   </el-dialog>
@@ -420,12 +474,36 @@ onMounted(() => {
         <el-checkbox>设置权限</el-checkbox>
       </el-form-item>
     </el-form>
-    <template #title>
+    <template #header>
       新建文件
     </template>
     <template #footer>
-      <el-button type="info" @click="createFileShow=false">取消</el-button>
+      <el-button @click="createFileShow=false">取消</el-button>
       <el-button type="primary" @click="createFileSubmit(createFileFromRef)">提交</el-button>
+    </template>
+  </el-dialog>
+  <!--删除文件弹窗-->
+  <el-dialog id="delete-file" @close="deleteFileClose" v-model="deleteShow" width="400">
+    <template #header>
+      删除文件
+    </template>
+    <template #default>
+      <p>确认删除这些文件吗?</p>
+      <div class="file-item" v-for="(item,index) in tableSelect" :key="index">
+        <Icon class="file-icon" name="floder" v-if="item.fileType==='Directory'"></Icon>
+        <Icon class="file-icon" name="txt" v-else-if="getFileExtension(item.fileName)==='txt'"></Icon>
+        <Icon class="file-icon" name="image"
+              v-else-if="getFileExtension(item.fileName)==='png'||getFileExtension(item.fileName)==='jpg'"></Icon>
+        <Icon class="file-icon" name="video" v-else-if="getFileExtension(item.fileName)==='video'"></Icon>
+        <Icon class="file-icon" name="zip"
+              v-else-if="getFileExtension(item.fileName)==='zip'||getFileExtension(item.fileName)==='tar'||getFileExtension(item.fileName)==='gz'||getFileExtension(item.fileName)==='7z'"></Icon>
+        <Icon class="file-icon" name="unknown" v-else></Icon>
+        <span>{{ item.fileName }}</span>
+      </div>
+    </template>
+    <template #footer>
+      <el-button @click="deleteFileClose">取消</el-button>
+      <el-button type="danger" @click="handleDelete(true)">确定</el-button>
     </template>
   </el-dialog>
 </template>
@@ -452,6 +530,21 @@ onMounted(() => {
       }
     }
 
+    .process{
+      width: 400px;
+      height: 30px;
+      padding: 5px 20px;
+      margin: 0 20px;
+      text-align: center;
+      border: var(--el-border);
+      --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
+      --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
+      box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+      span{
+        font-size: 12px;
+        line-height: 14px;
+      }
+    }
     .menu {
       display: flex;
       align-items: center;
@@ -505,21 +598,6 @@ onMounted(() => {
 
   .content {
     margin: 20px 0;
-
-    .file-item {
-      display: flex;
-      justify-content: start;
-      align-items: center;
-      color: #005eeb;
-
-      &:hover {
-        cursor: pointer;
-      }
-    }
-
-    .file-icon {
-      margin-right: 5px;
-    }
   }
 }
 
@@ -533,5 +611,25 @@ onMounted(() => {
   .form {
     margin: 20px 20px;
   }
+}
+#delete-file{
+  .file-item{
+    margin: 10px 0;
+  }
+}
+/*文件名称列表*/
+.file-item {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  color: #005eeb;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.file-icon {
+  margin-right: 5px;
 }
 </style>

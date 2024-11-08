@@ -5,11 +5,10 @@ import axios from 'axios';
  * @type {axios.AxiosInstance}
  */
 const request = axios.create({
-    baseURL: "/api",
+    baseURL: import.meta.env.VITE_AXIOS_URL,
     timeout: 5000,
     headers: {
-        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-        "cn-tecgui":localStorage.getItem("cn-tecgui"),
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
     }
 })
 
@@ -31,18 +30,21 @@ request.interceptors.response.use(response => {
  * @description 封装http对象包含GET与POST方法
  */
 export const http={
-    get:(url,data)=>{
+    get:(url,data,header,responseType)=>{
         return request.request({
             url:url,
             method:'GET',
-            params:data
+            params:data,
+            headers:header,
+            responseType:responseType
         });
     },
-    post:(url,data)=>{
+    post:(url,data,header)=>{
         return request.request({
             url:url,
             method:'POST',
-            data:data
+            data:data,
+            headers:header
         })
-    }
+    },
 }
