@@ -1,0 +1,10 @@
+server:
+  port: 5075
+  servlet:
+    context-path: /
+hadoop:
+  home:
+    dir: /lin/hadoop
+  fs:
+   default:
+     name: hdfs://lin001:9000
