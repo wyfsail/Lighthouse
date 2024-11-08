@@ -13,7 +13,7 @@
         <a-table-column title="操作" data-index="optional" width="150" align="center">
           <template #cell="{record}" class="option" >
             <a-space>
-              <a-button type="primary" @click="handleClick">查看</a-button>
+              <a-button type="primary" @click="handleClick(record)">查看</a-button>
               <a-button status="danger" @click="delClick">删除</a-button>
             </a-space>
           </template>
@@ -29,10 +29,10 @@
     </template>
     <a-form v-model="detailList" :style="{ width: '400px' }">
       <a-form-item field="title" label="帖子标题">
-        <a-input placeholder="帖子标题" disabled/>
+        <a-input v-model="detailList.title" disabled/>
       </a-form-item>
       <a-form-item field="content" label="帖子内容">
-        <a-textarea :style="{height: '100px'}" placeholder="请输入内容..." disabled show-word-limit/>
+        <a-textarea v-model="detailList.content" :style="{ height:'200px' }" disabled/>
       </a-form-item>
     </a-form>
   </a-modal>
@@ -75,7 +75,11 @@ const handleChangePage=(current)=>{
 //表格数据
 const pageData=ref([])
 //帖子数据
-const detailList=ref()
+const detailList=ref({
+  title:'',
+  content:'',
+})
+
 onMounted(()=>{
   pagesInfoListApi(status).then((res)=>{
     pageData.value=res.data.records
@@ -83,14 +87,19 @@ onMounted(()=>{
 
 })
 
-
 //查看操作
 const revise = ref(false);
-const handleClick = () => {
-
+const handleClick = async (record) => {
+  pageDetailAPI({id:record.id}).then((res)=>{
+    detailList.value=res.data
+  })
   revise.value = true;
 };
 const handleOk = () => {
+  detailList.value = {
+    title:'',
+    content:''
+  };
   revise.value = false;
 };
 

@@ -29,13 +29,13 @@
 <style scoped>
 
 button {
-  margin-left: 30px;
+  margin-left: 20px;
 }
 .top {
   display: flex;
   align-items: center;
   div {
-    margin-left: 40px
+    margin-left: 30px
   }
 }
 span {

@@ -12,5 +12,5 @@ export const pageDetailAPI=async ({id:id})=>{
 }
 
 export const pageDeleteAPI=async ({id:id})=>{
-    return await http.get("/page/delete",{id:id})
+    return await http.post("/page/delete",{id:id})
 }
