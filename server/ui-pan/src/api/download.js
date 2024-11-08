@@ -14,7 +14,7 @@ export const downloadFileApi = (path,store) => {
             'Content-Type': 'application/json',
             'Accept': 'application/octet-stream'
         },
-        responseType: 'blob', // 重要：设置响应类型为 blob
+        responseType: 'blob', //设置响应类型为 blob
         onDownloadProgress: (progressEvent) => {
             const total = progressEvent.total;
             const loaded = progressEvent.loaded;
@@ -30,8 +30,6 @@ export const downloadFileApi = (path,store) => {
             const url = window.URL.createObjectURL(new Blob([response.data]));
             const link = document.createElement('a');
             link.href = url;
-
-            // 构造文件名
             let fileName = '';
             try {
                 fileName = new URL(path, window.location.origin).pathname.split('/').pop();
@@ -39,20 +37,19 @@ export const downloadFileApi = (path,store) => {
                 console.error('无法解析文件路径:', error);
                 fileName = 'unknown-file';
             }
-
             link.setAttribute('download', fileName);
-            link.style.display = 'none'; // 隐藏链接
+            link.style.display = 'none';
             document.body.appendChild(link);
             link.click();
-            document.body.removeChild(link); // 移除链接
-            window.URL.revokeObjectURL(url); // 释放对象URL
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
             ElMessage.success('下载成功');
         })
         .catch(error => {
             if (error.response && error.response.status === 404) {
                 ElMessage.error('文件不存在');
             } else {
-                ElMessage.error('下载文件时出错,请检查文件是否损坏');
+                ElMessage.error('下载文件时出错,文件可能已经损坏');
             }
         });
 };
@@ -64,7 +61,7 @@ export const downloadFileApi = (path,store) => {
  */
 function bytesToMB(bytes) {
     bytes=Math.round(bytes);
-    if (bytes < 2048) {
+    if (bytes < 2048 * 1024) {
         return `${bytes} kb/s`;
     }
     const mb = bytes / (1024 * 1024);

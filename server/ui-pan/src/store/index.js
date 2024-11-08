@@ -2,16 +2,28 @@ import {defineStore} from "pinia";
 import {computed, ref} from "vue";
 
 export const useDataStore = defineStore("data", () => {
+    /**
+     * 目录信息
+     */
     const addressList = ref(["/"])
+    /**
+     * 下载进度
+     */
     const downLoadProcess=ref(0)
+    /**
+     * 网络状态显示
+     */
     const processShow=ref(true)
+    /**
+     * 网速
+     */
+    const netSpeedMock=ref("0 B/S")
     const setProcessShow=(data)=>{
         processShow.value=data
     }
     const updateDownLoadProcess=(data)=>{
         downLoadProcess.value=data
     }
-    const netSpeedMock=ref("0 B/S")
     const setNetSpeedMock=(data)=>{
         netSpeedMock.value=data
     }
