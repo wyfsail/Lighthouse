@@ -1,7 +1,5 @@
 <script setup>
 import {
-  IconCaretRight,
-  IconCaretLeft,
   IconHome,
   IconCalendar,
   IconUserGroup,
@@ -10,21 +8,40 @@ import {
 }
 from '@arco-design/web-vue/es/icon';
 
+import {defineModel, defineProps,onMounted,ref} from "vue";
+import {userMenuList} from "@/api/system.js";
+import {Message} from '@arco-design/web-vue';
+import {router} from '@/router/index.js'
 
 const hidden = defineModel("hidden", {required: true, type: Boolean, default: false});
 defineProps({
   onClickMenuItem: Function
 })
-import {onMounted} from "vue";
-import {userMenuList} from "@/api/system.js";
 
+const onClickMenuItem = (menu)=>{
+  if (menu.url) {
+    router.push(menu.url);
+  } else {
+    Message.warning('该菜单项没有配置跳转地址');
+  }
+}
 
+// 定义响应式菜单数据
+const menuData = ref([]);
 onMounted(() => {
   userMenuList().then(res => {
-    console.log(res)
+      menuData.value = res.data;
   })
 })
 
+// 图标映射
+const iconMap = {
+  home: IconHome,
+  calendar: IconCalendar,
+  userGroup: IconUserGroup,
+  message: IconMessage,
+  common: IconCommon
+};
 </script>
 
 <template>
@@ -34,47 +51,39 @@ onMounted(() => {
     <img src="@/assets/images/computer/logo/logo1.png">
     <span>分析平台</span>
   </div>
+
   <a-menu
       :defaultOpenKeys="['1']"
       :defaultSelectedKeys="['0_3']"
       :style="{ width: '100%' }"
-      @menuItemClick="onClickMenuItem"
   >
     <!--左侧列表-->
+    <template v-for="menu in menuData" :key="menu.id">
+      <!-- 动态渲染菜单项 -->
+      <a-menu-item
+          v-if="menu.type === 'menu'"
+          :key="menu.id"
+          :url="menu.url"
+          @click="onClickMenuItem(menu)"
+      >
+        <component :is="iconMap[menu.icon]" />
+        {{ menu.name }}
+      </a-menu-item>
 
-
-    <a-menu-item key="prime">
-      <IconHome/>
-      首页
-    </a-menu-item>
-
-    <a-menu-item key="announcement">
-      <IconCalendar/>
-      通知公告
-    </a-menu-item>
-
-    <a-menu-item key="user">
-      <icon-user-group />
-      用户管理
-    </a-menu-item>
-
-    <a-menu-item key="pages">
-      <IconCommon/>
-      帖子管理
-    </a-menu-item>
-
-    <a-menu-item key="comments">
-      <IconMessage/>
-      评论管理
-    </a-menu-item>
-
-    <a-sub-menu>
-      <template #title>
-        <span><IconCalendar/>日志管理</span>
-      </template>
-      <a-menu-item key="operation">操作日志</a-menu-item>
-      <a-menu-item key="logs">登录日志</a-menu-item>
-    </a-sub-menu>
+      <!-- 处理子菜单 -->
+      <a-sub-menu
+          v-if="menu.children && menu.children.length > 0"
+          :key="menu.id"
+          :title="menu.name"
+      >
+        <template v-for="children in menu.children" :key="children.id">
+          <a-menu-item :to="children.url">
+            <component :is="iconMap[children.icon]" />
+            {{ children.name }}
+          </a-menu-item>
+        </template>
+      </a-sub-menu>
+    </template>
 
   </a-menu>
 

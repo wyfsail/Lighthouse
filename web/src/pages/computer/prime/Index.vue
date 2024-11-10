@@ -3,7 +3,7 @@
   <a-layout class="layout-demo">
     <!--导航栏-->
     <a-layout-sider hide-trigger collapsible :collapsed="collapsed">
-      <MenuView :hidden="false" :on-click-menu-item="onClickMenuItem"></MenuView>
+      <MenuView :hidden="false"></MenuView>
       <!-- trigger -->
       <template #trigger="{ collapsed }">
         <IconCaretRight v-if="collapsed"></IconCaretRight>
@@ -39,18 +39,12 @@
 <script setup>
 import {onMounted, ref} from 'vue';
 import MenuView from './components/Menu.vue';
-import {Message} from '@arco-design/web-vue';
 import {IconCaretLeft, IconCaretRight,} from '@arco-design/web-vue/es/icon';
-import {router} from "@/router/index.js";
 import Header from "./components/Header.vue";
 import {getUserInfo, isLoginApi} from '@/api/auth'
 import {getExtPath, handleLogin} from "@/utils/auth.js"
 import {useDataStore} from "@/stores/index.js"
 
-const onClickMenuItem=(key)=> {
-  Message.info({ content: `You select ${key}`, showIcon: true });
-  router.push({ path: key });
-}
 const collapsed = ref(false);
 const onCollapse = () =>{
   collapsed.value = !collapsed.value;
