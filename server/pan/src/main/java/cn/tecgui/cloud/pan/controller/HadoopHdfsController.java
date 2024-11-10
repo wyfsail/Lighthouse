@@ -1,10 +1,8 @@
 package cn.tecgui.cloud.pan.controller;
 
+import cn.dev33.satoken.annotation.SaIgnore;
 import cn.tecgui.cloud.pan.entity.HadoopFileDetail;
-import cn.tecgui.cloud.pan.entity.vo.CopyRequestVO;
-import cn.tecgui.cloud.pan.entity.vo.DeleteFileVO;
-import cn.tecgui.cloud.pan.entity.vo.FileDetailVO;
-import cn.tecgui.cloud.pan.entity.vo.MoveRequestVO;
+import cn.tecgui.cloud.pan.entity.vo.*;
 import cn.tecgui.cloud.pan.service.HadoopService;
 import cn.tecgui.cloud.pan.utils.ResponseResult;
 import org.apache.hadoop.fs.Path;
@@ -21,6 +19,7 @@ import java.io.InputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @RestController
@@ -44,10 +43,10 @@ public class HadoopHdfsController {
     public ResponseEntity<Object> uploadFile(@RequestParam("file") MultipartFile file,
                                              @RequestParam("path") String path) {
         try {
-            hadoopService.uploadFile(file.getOriginalFilename(), path + "/" + file.getOriginalFilename());
+            hadoopService.uploadFile(file, path);
             return ResponseEntity.ok(ResponseResult.success("上传成功"));
         } catch (Exception e) {
-            return ResponseEntity.status(500).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+            return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
         }
     }
 
@@ -58,25 +57,18 @@ public class HadoopHdfsController {
      * @return 如果文件存在，返回一个包含文件输入流的ResponseEntity对象；否则返回状态码为500的ResponseEntity对象。
      */
     @CrossOrigin
+    @SaIgnore
     @GetMapping("/download")
     public ResponseEntity<Object> downloadFile(@RequestParam("path") String path) {
         try {
-            // 检查文件是否存在
             if (!hadoopService.fileExists(path)) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body("文件不存在");
             }
-
             InputStream inputStream = hadoopService.downloadFile(path);
             String fileName = new Path(path).getName();
             String encodedFileName = URLEncoder.encode(fileName, StandardCharsets.UTF_8.toString());
-
-            // 获取文件大小
             long fileSize = hadoopService.getFileSize(path);
-
-            // 检查文件是否为空
             boolean isEmpty = hadoopService.isFileEmpty(path);
-
-            // 设置响应头
             HttpHeaders headers = new HttpHeaders();
             headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + encodedFileName + "\"");
             headers.add("X-File-Empty", Boolean.toString(isEmpty));
@@ -105,7 +97,7 @@ public class HadoopHdfsController {
             hadoopService.deleteFile(path);
             return ResponseEntity.ok(ResponseResult.success("删除成功"));
         } catch (Exception e) {
-            return ResponseEntity.status(500).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+            return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
         }
     }
 
@@ -122,7 +114,7 @@ public class HadoopHdfsController {
             List<FileDetailVO> fileDetailVOS = convertToVO(fileDetails);
             return ResponseEntity.ok(ResponseResult.success(fileDetailVOS));
         } catch (Exception e) {
-            return ResponseEntity.status(500).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+            return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
         }
     }
 
@@ -139,10 +131,10 @@ public class HadoopHdfsController {
             if (result) {
                 return ResponseEntity.ok(ResponseResult.success("创建成功"));
             } else {
-                return ResponseEntity.status(500).body(ResponseResult.failure(500, "创建目录失败"));
+                return ResponseEntity.status(200).body(ResponseResult.failure(500, "创建目录失败"));
             }
         } catch (IOException e) {
-            return ResponseEntity.status(500).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+            return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
         }
     }
 
@@ -159,10 +151,10 @@ public class HadoopHdfsController {
             if (result) {
                 return ResponseEntity.ok(ResponseResult.success("创建成功"));
             } else {
-                return ResponseEntity.status(500).body(ResponseResult.failure(500, "创建失败"));
+                return ResponseEntity.status(200).body(ResponseResult.failure(500, "创建失败"));
             }
         } catch (IOException e) {
-            return ResponseEntity.status(500).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+            return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
         }
     }
 
@@ -178,10 +170,32 @@ public class HadoopHdfsController {
             if (failedPaths.isEmpty()) {
                 return ResponseEntity.ok(ResponseResult.success("删除成功",failedPaths));
             } else {
-                return ResponseEntity.status(500).body(ResponseResult.failure(500, "删除文件失败: " + String.join(", ", failedPaths)));
+                return ResponseEntity.status(200).body(ResponseResult.failure(500, "删除文件失败: " + String.join(", ", failedPaths)));
             }
         } catch (IOException e) {
-            return ResponseEntity.status(500).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+            return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+        }
+    }
+
+    /**
+     * 检查文件是否重复。
+     * @param checkFileVo 包含源路径和目标路径的CheckFileVo对象。
+     * @return 如果文件未重复，返回状态码200和消息"文件未重复"以及失败的源路径；如果文件重复，返回状态码403和消息"文件重复"；如果出现IO异常，返回状态码500和错误信息。
+     */
+    @PostMapping("/check")
+    public ResponseEntity<ResponseResult<List<FileDetailVO>>> checkFile(@RequestBody CheckFileVo checkFileVo) {
+        try {
+            Map<String, Object> fileDetails = hadoopService.checkAndReturnFileDetails(checkFileVo.getSrcPaths(), checkFileVo.getDestPaths());
+            List<FileDetailVO> existingFiles = (List<FileDetailVO>) fileDetails.get("existingFiles");
+            List<FileDetailVO> nonExistingFiles = (List<FileDetailVO>) fileDetails.get("nonExistingFiles");
+
+            if (existingFiles.isEmpty()) {
+                return ResponseEntity.ok(ResponseResult.success("移动成功"));
+            } else {
+                return ResponseEntity.status(200).body(ResponseResult.get(403, "文件重复", existingFiles));
+            }
+        } catch (IOException e) {
+            return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
         }
     }
 
@@ -190,16 +204,18 @@ public class HadoopHdfsController {
      * @return 如果所有文件或目录都成功移动，返回成功的响应结果；如果有失败的移动操作，返回失败的响应结果，并列出失败的源路径；如果发生IO异常，返回内部服务器错误的响应结果。
      */
     @PostMapping("/move")
-    public ResponseEntity<ResponseResult<List<String>>> moveFilesOrDirectories(@RequestBody MoveRequestVO moveRequestVO) {
+    public ResponseEntity<ResponseResult<Map<String,Object>>> moveFilesOrDirectories(@RequestBody MoveRequestVO moveRequestVO) {
         try {
-            List<String> failedSrcPaths = hadoopService.moveFilesOrDirectories(moveRequestVO.getSrcPaths(),moveRequestVO.getDestPaths());
-            if (failedSrcPaths.isEmpty()) {
-                return ResponseEntity.ok(ResponseResult.success("移动成功",failedSrcPaths));
-            } else {
-                return ResponseEntity.status(500).body(ResponseResult.failure(500, "移动失败: " + String.join(", ", failedSrcPaths)));
+            Map<String,Object> failedSrcPaths = hadoopService.moveFilesOrDirectories(moveRequestVO.getSrcPaths(),moveRequestVO.getDestPaths(),moveRequestVO.getTypes());
+            if(moveRequestVO.getTypes().get(0).equals("cancel")){
+                return ResponseEntity.ok(ResponseResult.success("取消操作",failedSrcPaths));
             }
+            if(moveRequestVO.getTypes().get(0).equals("skip")){
+                return ResponseEntity.ok(ResponseResult.success("移动成功，已跳过重复文件",failedSrcPaths));
+            }
+            return ResponseEntity.ok(ResponseResult.success("移动成功，已覆盖文件",failedSrcPaths));
         } catch (IOException e) {
-            return ResponseEntity.status(500).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+            return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
         }
     }
 
@@ -216,10 +232,10 @@ public class HadoopHdfsController {
             if (failedSrcPaths.isEmpty()) {
                 return ResponseEntity.ok(ResponseResult.success("复制成功",failedSrcPaths));
             } else {
-                return ResponseEntity.status(500).body(ResponseResult.failure(500, "复制失败: " + String.join(", ", failedSrcPaths)));
+                return ResponseEntity.status(200).body(ResponseResult.failure(500, "复制失败: " + String.join(", ", failedSrcPaths)));
             }
         } catch (IOException e) {
-            return ResponseEntity.status(500).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+            return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
         }
     }
 
@@ -235,7 +251,7 @@ public class HadoopHdfsController {
             String content = hadoopService.readFileContent(path);
             return ResponseEntity.ok(ResponseResult.success(content));
         } catch (IOException e) {
-            return ResponseEntity.status(500).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+            return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
         }
     }
 
@@ -252,7 +268,7 @@ public class HadoopHdfsController {
             hadoopService.writeFileContent(path, content);
             return ResponseEntity.ok(ResponseResult.success(null));
         } catch (IOException e) {
-            return ResponseEntity.status(500).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
+            return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
         }
     }
 

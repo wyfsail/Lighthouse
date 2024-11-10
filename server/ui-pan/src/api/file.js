@@ -19,7 +19,6 @@ export const uploadFileApi = (file, path) => {
     const formData = new FormData();
     formData.append('file', file);
     formData.append('path', path);
-
     return http.post('/v1/openapi/upload', formData, {
         headers: {
             'Content-Type': 'multipart/form-data'
@@ -67,8 +66,22 @@ export const deleteFilesOrDirectoriesApi = (paths, recursive) => {
  * @param destPaths - 目标路径列表
  * @returns {Promise<*>}
  */
-export const moveFilesOrDirectoriesApi = (srcPaths, destPaths) => {
-    return http.post('/v1/openapi/move', { srcPaths:srcPaths, destPaths:destPaths });
+export const moveFilesOrDirectoriesApi = (srcPaths, destPaths,type) => {
+    return http.post('/v1/openapi/move', { srcPaths:srcPaths, destPaths:destPaths,types:type },{
+        "content-type": "application/json; charset=utf-8"
+    });
+};
+
+/**
+ * 移动文件或目录
+ * @param srcPaths - 源路径列表
+ * @param destPaths - 目标路径列表
+ * @returns {Promise<*>}
+ */
+export const checkMoveFilesOrDirectoriesApi = (srcPaths, destPaths) => {
+    return http.post('/v1/openapi/check', { srcPaths:srcPaths, destPaths:destPaths },{
+        "content-type": "application/json; charset=utf-8"
+    });
 };
 
 /**
@@ -78,7 +91,9 @@ export const moveFilesOrDirectoriesApi = (srcPaths, destPaths) => {
  * @returns {Promise<*>}
  */
 export const copyFilesOrDirectoriesApi = (srcPaths, destPaths) => {
-    return http.post('/v1/openapi/copy', { srcPaths:srcPaths, destPaths:destPaths });
+    return http.post('/v1/openapi/copy', { srcPaths:srcPaths, destPaths:destPaths },{
+        "content-type": "application/json; charset=utf-8"
+    });
 };
 
 /**

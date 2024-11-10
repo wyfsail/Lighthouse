@@ -1,18 +1,24 @@
 <script setup>
-import {Back, Right, Top, HomeFilled, Refresh, ArrowDown} from "@element-plus/icons-vue";
+import {ArrowDown, Back, HomeFilled, Refresh, Right, Top} from "@element-plus/icons-vue";
 import {onMounted, reactive, ref, useTemplateRef} from "vue";
 import {
+  checkMoveFilesOrDirectoriesApi,
+  copyFilesOrDirectoriesApi,
   createDirectoryApi,
   createFileApi,
   deleteFilesOrDirectoriesApi,
-  fileListApi
+  fileListApi,
+  moveFilesOrDirectoriesApi,
+  uploadFileApi
 } from "@/api/file.js";
-import {formatDate} from "@/utils/date";
+import {formatDate} from "@/utils/date"
 import Icon from "@/components/Icon.vue"
-import {useDataStore} from "@/store/index.js";
-import EditorView from "@/components/Editor.vue";
-import {ElMessage} from "element-plus";
+import {useDataStore} from "@/store/index.js"
+import EditorView from "@/components/Editor.vue"
+import {ElMessage} from "element-plus"
 import {downloadFileApi} from "@/api/download.js"
+import {bytesToMB, extractFileName} from "@/utils/file.js"
+import {loginCheckApi} from "@/api/user.js";
 
 /**
  * 状态管理
@@ -35,6 +41,22 @@ const tableRef=useTemplateRef("tableRef")
  */
 const tableSelect=ref([])
 /**
+ * 上传文件列表
+ */
+const fileList = ref([]);
+/**
+ * 文件上传Ref
+ */
+const upload = ref(null);
+/**
+ * 单文件选择
+ */
+const fileInput = ref(null);
+/**
+ * 多选选中数据
+ */
+const uploadFileShow=ref(false)
+/**
  * 删除弹窗
  */
 const deleteShow=ref(false)
@@ -54,6 +76,10 @@ const selectable = (data) => {
  * 编辑弹窗显示
  */
 const editorShow = ref(false)
+/**
+ * 移动文件弹窗显示
+ */
+const moveFileShow=ref(false)
 /**
  * 新建文件夹弹窗显示
  */
@@ -303,8 +329,188 @@ const handleDelete=(more)=>{
 const deleteFileClose=()=>{
   deleteShow.value = false
 }
-onMounted(() => {
+/**
+ * 粘贴操作
+ */
+const handleParse=()=>{
+  let src=store.copyOrMoveData.list
+  let dist=[]
+  for(let i=0;i<src.length;i++){
+    dist[i]=store.getCurrentAddress
+    // if(endsWithDotExtension(src[i])){
+      dist[i]+=extractFileName(src[i])
+    // }
+  }
+  if(store.copyOrMoveData.type==="move"){
+    checkMoveFilesOrDirectoriesApi(src,dist).then(res=>{
+      if(res.code === 200){
+        ElMessage.success(res.msg)
+        getData()
+      }else if(res.code === 403){
+        exitData.value=res.data
+        moveFileShow.value=true
+      }else{
+        ElMessage.error(res.msg)
+      }
+    })
+  }else if (store.copyOrMoveData.type==="copy"){
+    copyFilesOrDirectoriesApi(src,dist).then(res=>{
+      if (res.code===200){
+        ElMessage.success(res.msg)
+        store.setCopyOrMoveData("",[])
+        getData()
+      }else{
+        ElMessage.error(res.msg)
+      }
+    })
+  }
+}
+/**
+ * 移动或复制
+ */
+const handleMoveOrCopy=(type,more)=>{
+  if(more){
+    let data=[]
+    for (let i = 0; i < tableSelect.value.length; i++) {
+      data.push(tableSelect.value[i].filePath)
+    }
+    store.setCopyOrMoveData(type,data)
+  }else{
+    store.setCopyOrMoveData("type",tableSelect.value)
+  }
+}
+/**
+ * 取消复制或粘贴
+ */
+const handleCopyOrMoveCancel=()=>{
+  store.setCopyOrMoveData("",[])
+}
+/**
+ * 移动文件弹窗操作
+ */
+const handleMoveFileOption=(type)=>{
+  let src=store.copyOrMoveData.list
+  let dist=[]
+  let opt=[]
+  for(let i=0;i<src.length;i++){
+    dist[i]=store.getCurrentAddress
+    // if(endsWithDotExtension(src[i])){
+    dist[i]+=extractFileName(src[i])
+    // }
+    opt.push(type)
+  }
+  moveFilesOrDirectoriesApi(src,dist,opt).then(res=>{
+    if (res.code===200){
+      ElMessage.success(res.msg)
+      store.setCopyOrMoveData("",[])
+      getData()
+    }else{
+      ElMessage.error(res.msg)
+    }
+  })
+      .catch()
+      .then(()=>{
+    moveFileShow.value=false
+  })
+}
+/**
+ * 移动文件弹窗关闭
+ */
+const handleMoveFileClose=()=>{
+  moveFileShow.value=false
+  store.setCopyOrMoveData("",[])
+}
+/**
+ * 选择单个文件
+ */
+const selectFile = () => {
+  fileInput.value.click();
+};
+/**
+ * 选择文件夹
+ */
+const selectFolder = () => {
+  upload.value.clearFiles();
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.webkitdirectory = true;
+  input.multiple = true;
+  input.onchange = (e) => {
+    const files = e.target.files;
+    const newFiles = Array.from(files).map(file => ({
+      name: file.name,
+      path: file.webkitRelativePath,
+      size: file.size,
+      file: file
+    }));
+    fileList.value = [...fileList.value, ...newFiles];
+  };
+  input.click();
+};
+/**
+ * 上传文件变化
+ */
+const handleChange = (file, list) => {
+  fileList.value = list.map(f => ({
+    name: f.name,
+    path: f.raw.webkitRelativePath || f.name,
+    size: f.size,
+    file: f.raw
+  }));
+};
+/**
+ * 关闭上传弹窗
+ */
+const handleUploadFileClose=()=>{
+  uploadFileShow.value=false
+  fileList.value=[]
   getData()
+}
+/**
+ * 清空文件
+ */
+const handleClearFile=()=>{
+  fileList.value=[]
+}
+/**
+ * 上传单个文件变化
+ */
+const handleFileChange = (event) => {
+  const files = event.target.files;
+  const newFiles = Array.from(files).map(file => ({
+    name: file.name,
+    path: file.name,
+    size: file.size,
+    file: file
+  }));
+  fileList.value = [...fileList.value, ...newFiles];
+};
+/**
+ * 提交文件上传
+ */
+const submitUpload = () => {
+  if (fileList.value.length === 0) {
+    ElMessage.warning('请选择文件或文件夹');
+    return;
+  }
+  let data=[]
+    fileList.value.forEach(file => {
+      uploadFileApi(file.file,store.getCurrentAddress)
+          .then(res => {
+            data.push(res)
+            ElMessage.success("上传成功")
+          })
+          .catch(error => {
+            ElMessage.error('文件上传失败: ' + error.message);
+          });
+    });
+};
+onMounted(() => {
+  loginCheckApi().then((res)=>{
+    if(res){
+      getData()
+    }
+  })
 })
 </script>
 
@@ -313,26 +519,47 @@ onMounted(() => {
     <!--顶部菜单-->
     <div class="navbar">
       <div class="address">
+        <el-tooltip
+            content="后退"
+            placement="bottom"
+        >
         <el-button class="item">
           <el-icon name="top">
             <Back></Back>
           </el-icon>
         </el-button>
+        </el-tooltip>
+        <el-tooltip
+            content="前进"
+            placement="bottom"
+        >
         <el-button class="item">
           <el-icon name="top">
             <Right></Right>
           </el-icon>
         </el-button>
+        </el-tooltip>
+        <el-tooltip
+            content="上一级"
+            placement="bottom"
+        >
         <el-button :disabled="store.getCurrentAddress==='/'" @click="handleBack" class="item">
           <el-icon name="top">
             <Top></Top>
           </el-icon>
         </el-button>
+        </el-tooltip>
+        <el-tooltip
+            effect="dark"
+            content="刷新"
+            placement="bottom"
+        >
         <el-button class="item">
           <el-icon @click="handleRefresh" name="top">
             <Refresh></Refresh>
           </el-icon>
         </el-button>
+        </el-tooltip>
       </div>
       <!--文件导航-->
       <el-breadcrumb separator=">" class="menu">
@@ -374,14 +601,18 @@ onMounted(() => {
         </el-dropdown>
       </div>
       <div class="center">
-        <div class="option-container">
-          <el-button style="border-radius:5px 0 0 5px;">上传</el-button>
-          <el-button>复制</el-button>
-          <el-button>移动</el-button>
+        <div class="option-container button-list">
+          <el-button style="border-radius:5px 0 0 5px;" @click="uploadFileShow=true">上传</el-button>
+          <el-button :disabled="tableSelect.length<1" @click="handleMoveOrCopy('copy',true)">复制</el-button>
+          <el-button :disabled="tableSelect.length<1" @click="handleMoveOrCopy('move',true)">移动</el-button>
           <el-button>压缩</el-button>
           <el-button>权限</el-button>
           <el-button style="border-radius: 0 5px 5px 0;" @click="deleteShow=true" :disabled="tableSelect.length<1">删除</el-button>
         </div>
+      </div>
+      <div class="parse-cancel button-list">
+        <el-button v-if="store.copyOrMoveData.list.length>0" @click="handleParse">粘贴</el-button>
+        <el-button v-if="store.copyOrMoveData.list.length>0" @click="handleCopyOrMoveCancel">取消</el-button>
       </div>
       <div class="right"></div>
     </div>
@@ -402,7 +633,7 @@ onMounted(() => {
             <span>文件夹为空</span>
           </template>
           <el-table-column type="selection" :selectable="selectable" width="55"/>
-          <el-table-column align="left" property="fileName" sortable label="名称" width="400">
+          <el-table-column align="left" property="fileName" sortable label="名称" min-width="400">
             <template #default="scope">
               <div class="file-item" @click="fileClick(scope.row)">
                 <Icon class="file-icon" name="floder" v-if="scope.row.fileType==='Directory'"></Icon>
@@ -417,13 +648,13 @@ onMounted(() => {
               </div>
             </template>
           </el-table-column>
-          <el-table-column align="center" property="fileSize" sortable label="大小"/>
-          <el-table-column align="center" property="updateTime" sortable label="修改日期">
+          <el-table-column align="center" property="fileSize" sortable label="大小" width="100px"/>
+          <el-table-column align="center" property="updateTime" sortable label="修改日期" width="200px">
             <template #default="scope">
               {{ formatDate(scope.row.updateTime) }}
             </template>
           </el-table-column>
-          <el-table-column label="操作">
+          <el-table-column label="操作" width="150" align="center">
             <template #default="scope">
               <el-button type="primary" link @click="handleOpen(scope.row)">打开</el-button>
               <el-button type="primary" link :disabled="scope.row.fileType==='Directory'"
@@ -483,7 +714,7 @@ onMounted(() => {
     </template>
   </el-dialog>
   <!--删除文件弹窗-->
-  <el-dialog id="delete-file" @close="deleteFileClose" v-model="deleteShow" width="400">
+  <el-dialog id="delete-file" @close="deleteFileClose" v-model="deleteShow" destroy-on-close width="400">
     <template #header>
       删除文件
     </template>
@@ -506,6 +737,69 @@ onMounted(() => {
       <el-button type="danger" @click="handleDelete(true)">确定</el-button>
     </template>
   </el-dialog>
+  <!--移动文件弹窗-->
+  <el-dialog id="move-file" @close="handleMoveFileClose" v-model="moveFileShow" destroy-on-close>
+    <template #header>
+      覆盖提示
+    </template>
+    <template #default>
+      <div class="move-file-item-list">
+        当前路径存在重复文件，请选择如何处理这些重复文件
+        <div class="file-item" v-for="(item,index) in exitData" :key="index">
+          <Icon class="file-icon" name="floder" v-if="item.fileType==='Directory'"></Icon>
+          <Icon class="file-icon" name="txt" v-else-if="getFileExtension(item.fileName)==='txt'"></Icon>
+          <Icon class="file-icon" name="image"
+                v-else-if="getFileExtension(item.fileName)==='png'||getFileExtension(item.fileName)==='jpg'"></Icon>
+          <Icon class="file-icon" name="video" v-else-if="getFileExtension(item.fileName)==='video'"></Icon>
+          <Icon class="file-icon" name="zip"
+                v-else-if="getFileExtension(item.fileName)==='zip'||getFileExtension(item.fileName)==='tar'||getFileExtension(item.fileName)==='gz'||getFileExtension(item.fileName)==='7z'"></Icon>
+          <Icon class="file-icon" name="unknown" v-else></Icon>
+          <span>{{ item.fileName }}</span>
+        </div>
+      </div>
+    </template>
+    <template #footer>
+      <el-button @click="handleMoveFileOption('cancel')">取消</el-button>
+      <el-button @click="handleMoveFileOption('skip')" type="primary">跳过</el-button>
+      <el-button @click="handleMoveFileOption('overwrite')" type="danger">覆盖</el-button>
+    </template>
+  </el-dialog>
+  <el-dialog id="file-upload" @close="handleUploadFileClose" v-model="uploadFileShow" destroy-on-close width="640" align-center>
+    <template #header>
+      文件上传
+    </template>
+    <template #default>
+      <div class="upload-btn">
+        <el-button type="primary" @click="selectFile">上传文件</el-button>
+        <el-button type="primary" @click="selectFolder">上传文件夹</el-button>
+      </div>
+      <el-upload
+          ref="upload"
+          :auto-upload="false"
+          :on-change="handleChange"
+      >
+        <template #tip>
+          <div class="el-upload__tip">
+            文件最大为 128 MB
+          </div>
+        </template>
+      </el-upload>
+      <el-table :data="fileList" style="width: 600px" max-height="300">
+        <el-table-column prop="path" align="left" label="路径" width="440"></el-table-column>
+        <el-table-column prop="size" align="center" label="大小" width="160">
+          <template #default="scope">
+            {{bytesToMB(scope.row.size)}}
+          </template>
+        </el-table-column>
+      </el-table>
+      <div class="submit-container">
+        <el-button @click="handleClearFile" class="submit-btn">清空</el-button>
+        <el-button type="primary" @click="submitUpload" class="submit-btn">开始上传</el-button>
+      </div>
+    </template>
+  </el-dialog>
+  <!-- 隐藏的文件输入元素 -->
+  <input type="file" ref="fileInput" style="display: none;" @change="handleFileChange" />
 </template>
 
 <style scoped lang="scss">
@@ -594,6 +888,15 @@ onMounted(() => {
         }
       }
     }
+    .parse-cancel{
+      :deep(.el-button){
+        margin: 0;
+        border-radius: 0;
+        &:hover{
+          border:1px solid var(--el-color-primary);
+        }
+      }
+    }
   }
 
   .content {
@@ -606,13 +909,22 @@ onMounted(() => {
     margin: 0 5px;
   }
 }
+/* 按钮列表*/
+.button-list{
+  :first-child{
+    border-radius: 5px 0 0 5px;
+  }
+  :last-child{
+    border-radius: 0 5px 5px 0;
+  }
+}
 
 #create-directory {
   .form {
     margin: 20px 20px;
   }
 }
-#delete-file{
+#delete-file,.move-file-item-list{
   .file-item{
     margin: 10px 0;
   }
@@ -632,4 +944,21 @@ onMounted(() => {
 .file-icon {
   margin-right: 5px;
 }
+
+  .move-file-item-list{
+    margin: 20px;
+  }
+
+  #file-upload{
+    .upload-btn{
+      margin: 20px 0;
+    }
+    .submit-container{
+      display: flex;
+      justify-content: right;
+      .submit-btn{
+        margin: 20px 10px 0 10px;
+      }
+    }
+  }
 </style>

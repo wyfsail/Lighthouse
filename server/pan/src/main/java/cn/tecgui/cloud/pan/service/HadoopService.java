@@ -1,11 +1,14 @@
 package cn.tecgui.cloud.pan.service;
 
 import cn.tecgui.cloud.pan.entity.HadoopFileDetail;
+import cn.tecgui.cloud.pan.entity.vo.FileDetailVO;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.*;
 import org.apache.hadoop.fs.permission.FsPermission;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.annotation.PostConstruct;
 import java.io.IOException;
@@ -14,11 +17,10 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
 @Service
+@Slf4j
 public class HadoopService {
 
     @Value("${hadoop.fs.default.name}")
@@ -37,15 +39,36 @@ public class HadoopService {
     }
 
     /**
-     * 将本地文件上传到HDFS。
-     * @param srcPath 本地文件的路径。
-     * @param destPath HDFS上的目标路径。
+     * 将本地文件或文件夹上传到HDFS。
+     * @param file 需要上传的文件。
+     * @param relativePath 文件的相对路径。
      * @throws Exception 如果上传过程中出现错误，则抛出异常。
      */
-    public void uploadFile(String srcPath, String destPath) throws Exception {
-        Path src = new Path(srcPath);
-        Path dest = new Path(destPath);
-        fileSystem.copyFromLocalFile(src, dest);
+    public void uploadFile(MultipartFile file, String relativePath) throws Exception {
+        // 获取文件名
+        String fileName = file.getOriginalFilename();
+        if (fileName == null) {
+            throw new IllegalArgumentException("文件名不能为空");
+        }
+        Path hdfsFilePath = new Path(relativePath, fileName);
+        // 确保目标路径的父目录存在
+        Path parentDir = hdfsFilePath.getParent();
+        if (parentDir != null && !fileSystem.exists(parentDir)) {
+            fileSystem.mkdirs(parentDir);
+        }
+        // 上传文件
+        try (InputStream inputStream = file.getInputStream();
+             FSDataOutputStream outputStream = fileSystem.create(hdfsFilePath)) {
+            byte[] buffer = new byte[1024];
+            int bytesRead;
+            while ((bytesRead = inputStream.read(buffer)) != -1) {
+                outputStream.write(buffer, 0, bytesRead);
+            }
+        } catch (IOException e) {
+            throw new Exception("文件上传失败: " + e.getMessage(), e);
+        }
+
+        System.out.println("文件已成功上传到：" + hdfsFilePath.toString());
     }
 
     /**
@@ -94,7 +117,6 @@ public class HadoopService {
             return true;
         }
 
-        // 逐级创建目录
         String[] parts = path.split("/");
         StringBuilder currentPath = new StringBuilder();
         for (String part : parts) {
@@ -152,22 +174,106 @@ public class HadoopService {
     }
 
     /**
-     * 移动文件或目录。
+     * 检测文件是否存在，并返回文件详细信息。
      * @param srcPaths 源路径列表，每个元素代表一个待移动的文件或目录的路径。
      * @param destPaths 目标路径列表，每个元素代表对应源路径的目标位置。
-     * @return 返回移动失败的源路径列表，如果所有文件或目录都成功移动，则返回空列表。
-     * @throws IOException 如果发生I/O错误，例如源路径不存在，或者目标路径不可写等。
+     * @return 返回一个包含文件详细信息的 Map。
+     * @throws IOException 如果发生I/O错误。
      */
-    public List<String> moveFilesOrDirectories(List<String> srcPaths, List<String> destPaths) throws IOException {
-        List<String> failedSrcPaths = new ArrayList<>();
+    public Map<String, Object> checkAndReturnFileDetails(List<String> srcPaths, List<String> destPaths) throws IOException {
+        List<FileDetailVO> existingFiles = new ArrayList<>();
+        List<FileDetailVO> nonExistingFiles = new ArrayList<>();
+
         for (int i = 0; i < srcPaths.size(); i++) {
             Path src = new Path(srcPaths.get(i));
             Path dest = new Path(destPaths.get(i));
-            if (!fileSystem.rename(src, dest)) {
-                failedSrcPaths.add(srcPaths.get(i));
+
+            if (fileSystem.exists(dest)) {
+                FileStatus fileStatus = fileSystem.getFileStatus(dest);
+                String relativePath = fileStatus.getPath().toString().replace(defaultFS, "");
+                FileDetailVO fileDetail = new FileDetailVO(
+                        fileStatus.getPath().getName(),  // 文件名
+                        relativePath, // 文件路径
+                        formatSize(fileStatus.getLen()), // 文件大小
+                        getFileType(fileStatus),         // 文件类型
+                        formatTimestamp(fileStatus.getModificationTime()), // 更新时间
+                        fileStatus.getPermission().toString() // 权限信息
+                );
+                existingFiles.add(fileDetail);
+            } else {
+                nonExistingFiles.add(new FileDetailVO(
+                        src.getName(),
+                        src.toString(),
+                        "-", // 文件大小未知
+                        "-", // 文件类型未知
+                        "-", // 修改时间未知
+                        "-" // 权限未知
+                ));
+                // 如果文件不重复，直接移动
+                if (!fileSystem.rename(src, dest)) {
+                    throw new IOException("Failed to move file from " + src + " to " + dest);
+                }
             }
         }
-        return failedSrcPaths;
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("existingFiles", existingFiles);
+        result.put("nonExistingFiles", nonExistingFiles);
+        return result;
+    }
+
+
+    /**
+     * 移动文件或目录。
+     * @param srcPaths 源路径列表。
+     * @param destPaths 目标路径列表。
+     * @param actions 对每个源路径对应的操作，包括"overwrite"（覆盖）、"skip"（跳过）和"cancel"（取消）。
+     * @return 返回一个包含两个键值对的Map，其中"failedSrcPaths"键对应一个列表，该列表包含了所有移动失败的源路径；"duplicateFiles"键对应一个列表，该列表包含了所有重复文件的信息，每个信息是一个Map，包含"src"和"dest"两个键，分别对应源路径和目标路径。
+     * @throws IOException 如果发生I/O错误。
+     */
+    public Map<String, Object> moveFilesOrDirectories(List<String> srcPaths, List<String> destPaths, List<String> actions) throws IOException {
+        List<String> failedSrcPaths = new ArrayList<>();
+        List<Map<String, String>> duplicateFiles = new ArrayList<>();
+
+        for (int i = 0; i < srcPaths.size(); i++) {
+            Path src = new Path(srcPaths.get(i));
+            Path dest = new Path(destPaths.get(i));
+            String action = actions.get(i);
+            if (fileSystem.exists(dest)) {
+                Map<String, String> duplicateInfo = new HashMap<>();
+                duplicateInfo.put("src", src.toString());
+                duplicateInfo.put("dest", dest.toString());
+
+                switch (action) {
+                    case "overwrite":
+                        fileSystem.delete(dest, true);
+                        if (!fileSystem.rename(src, dest)) {
+                            failedSrcPaths.add(srcPaths.get(i));
+                        }
+                        break;
+                    case "skip":
+                        System.out.println("Target path already exists, skipping: " + dest);
+                        duplicateFiles.add(duplicateInfo);
+                        break;
+                    case "cancel":
+                        System.out.println("Target path already exists, canceling: " + dest);
+                        failedSrcPaths.add(srcPaths.get(i));
+                        duplicateFiles.add(duplicateInfo);
+                        break;
+                    default:
+                        throw new IllegalArgumentException("Invalid action: " + action);
+                }
+            } else {
+                if (!fileSystem.rename(src, dest)) {
+                    failedSrcPaths.add(srcPaths.get(i));
+                }
+            }
+        }
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("failedSrcPaths", failedSrcPaths);
+        result.put("duplicateFiles", duplicateFiles);
+        return result;
     }
 
     /**
@@ -182,8 +288,72 @@ public class HadoopService {
         for (int i = 0; i < srcPaths.size(); i++) {
             Path src = new Path(srcPaths.get(i));
             Path dest = new Path(destPaths.get(i));
-            fileSystem.copyFromLocalFile(false, true, src, dest);
-            if (!fileSystem.exists(dest)) {
+
+            // 打印源路径和目标路径
+            log.info("Processing source path: {}, destination path: {}", src, dest);
+
+            // 检查源路径和目标路径是否相同
+            if (src.equals(dest)) {
+                log.warn("Source and destination paths are the same: {}. Skipping copy operation.", src);
+                continue;
+            }
+
+            // 检查源文件是否存在
+            if (!fileSystem.exists(src)) {
+                log.error("Source file does not exist: {}", src);
+                failedSrcPaths.add(srcPaths.get(i));
+                continue;
+            }
+
+            // 记录源文件的状态
+            FileStatus srcFileStatus = fileSystem.getFileStatus(src);
+            log.info("Source file status: name={}, path={}, size={}, modificationTime={}",
+                    srcFileStatus.getPath().getName(),
+                    srcFileStatus.getPath(),
+                    srcFileStatus.getLen(),
+                    srcFileStatus.getModificationTime());
+
+            // 检查目标路径是否已存在，如果存在则创建副本
+            if (fileSystem.exists(dest)) {
+                String baseName = dest.getName();
+                String parentPath = dest.getParent().toString();
+                int index = 1;
+                while (true) {
+                    String newFileName = baseName + " (" + index + ")";
+                    Path newDest = new Path(parentPath, newFileName);
+                    if (!fileSystem.exists(newDest)) {
+                        dest = newDest;
+                        break;
+                    }
+                    index++;
+                }
+            }
+
+            // 执行复制操作
+            try {
+                fileSystem.copyFromLocalFile(false, true, src, dest);
+                if (!fileSystem.exists(dest)) {
+                    log.error("Failed to copy file from {} to {}", src, dest);
+                    failedSrcPaths.add(srcPaths.get(i));
+                } else {
+                    log.info("Successfully copied file from {} to {}", src, dest);
+
+                    // 记录目标文件的状态
+                    FileStatus destFileStatus = fileSystem.getFileStatus(dest);
+                    log.info("Destination file status: name={}, path={}, size={}, modificationTime={}",
+                            destFileStatus.getPath().getName(),
+                            destFileStatus.getPath(),
+                            destFileStatus.getLen(),
+                            destFileStatus.getModificationTime());
+                }
+            } catch (IOException e) {
+                log.error("Error copying file from {} to {}: {}", src, dest, e.getMessage());
+                failedSrcPaths.add(srcPaths.get(i));
+            }
+
+            // 再次检查源文件是否存在
+            if (!fileSystem.exists(src)) {
+                log.error("Source file is missing after copy operation: {}", src);
                 failedSrcPaths.add(srcPaths.get(i));
             }
         }
@@ -199,7 +369,6 @@ public class HadoopService {
     public List<HadoopFileDetail> getFileDetails(String path) throws IOException {
         Path p = new Path(path);
         FileStatus[] fileStatuses = fileSystem.listStatus(p);
-
         List<HadoopFileDetail> fileDetails = new ArrayList<>();
         for (FileStatus fileStatus : fileStatuses) {
             String relativePath = fileStatus.getPath().toString().replace(defaultFS, "");

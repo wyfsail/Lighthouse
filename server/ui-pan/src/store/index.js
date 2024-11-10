@@ -1,5 +1,5 @@
 import {defineStore} from "pinia";
-import {computed, ref} from "vue";
+import {computed, reactive, ref} from "vue";
 
 export const useDataStore = defineStore("data", () => {
     /**
@@ -13,11 +13,22 @@ export const useDataStore = defineStore("data", () => {
     /**
      * 网络状态显示
      */
-    const processShow=ref(true)
+    const processShow=ref(false)
     /**
      * 网速
      */
     const netSpeedMock=ref("0 B/S")
+    /**
+     * 复制或者移动文件
+     */
+    const copyOrMoveData=reactive({
+        type:"",
+        list:[],
+    })
+    const setCopyOrMoveData=(type,data)=>{
+        copyOrMoveData.type=type
+        copyOrMoveData.list=data
+    }
     const setProcessShow=(data)=>{
         processShow.value=data
     }
@@ -62,6 +73,8 @@ export const useDataStore = defineStore("data", () => {
         getCurrentAddress,
         netSpeedMock,
         processShow,
+        copyOrMoveData,
+        setCopyOrMoveData,
         setProcessShow,
         setNetSpeedMock,
         putAddressList,

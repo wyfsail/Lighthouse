@@ -10,7 +10,7 @@ const timestamp = new Date().getTime();
  * @description vite配置文件
  */
 export default defineConfig({
-  base: '/',
+  base: '/static',
   plugins: [
     vue(),
     /**
@@ -59,7 +59,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: import.meta.env.VITE_API_URL,
+        target: "http://localhost:5075",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ""),
       },

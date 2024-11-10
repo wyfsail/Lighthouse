@@ -1,6 +1,6 @@
 import axios from "axios";
 import {ElMessage, ElNotification} from "element-plus";
-
+import {bytesToMBS} from "@/utils/file.js";
 /**
  * 下载文件
  * @param path - 需要下载的文件路径
@@ -23,7 +23,7 @@ export const downloadFileApi = (path,store) => {
             const currentTime = Date.now();
             const elapsed = (currentTime - startTime) / 1000;
             const speed = (loaded / elapsed);
-            store.setNetSpeedMock( bytesToMB(speed));
+            store.setNetSpeedMock( bytesToMBS(speed));
         }
     })
         .then(response => {
@@ -34,7 +34,7 @@ export const downloadFileApi = (path,store) => {
             try {
                 fileName = new URL(path, window.location.origin).pathname.split('/').pop();
             } catch (error) {
-                console.error('无法解析文件路径:', error);
+                ElMessage.error('无法解析文件路径:', error);
                 fileName = 'unknown-file';
             }
             link.setAttribute('download', fileName);
@@ -53,17 +53,3 @@ export const downloadFileApi = (path,store) => {
             }
         });
 };
-
-/**
- * 将字节数转换为 MB（兆字节）
- * @param bytes - 字节数
- * @returns {string} - 转换后的 MB 值，保留两位小数
- */
-function bytesToMB(bytes) {
-    bytes=Math.round(bytes);
-    if (bytes < 2048 * 1024) {
-        return `${bytes} kb/s`;
-    }
-    const mb = bytes / (1024 * 1024);
-    return `${mb.toFixed(2)} mb/s`;
-}
