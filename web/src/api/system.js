@@ -31,5 +31,9 @@ export const userMenuList=()=>{
     return http.get("/sys/user/menu")
 }
 
+export const getPublicInfoAPI = async () => {
+    return http.get("/sys/user/publicInfo")
+}
+
 
 

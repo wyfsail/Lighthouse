@@ -4,6 +4,9 @@ import {
   IconCaretLeft,
   IconHome,
   IconCalendar,
+  IconUserGroup,
+  IconMessage,
+  IconCommon,
 }
 from '@arco-design/web-vue/es/icon';
 
@@ -15,11 +18,13 @@ defineProps({
 import {onMounted} from "vue";
 import {userMenuList} from "@/api/system.js";
 
+
 onMounted(() => {
   userMenuList().then(res => {
     console.log(res)
   })
 })
+
 </script>
 
 <template>
@@ -36,6 +41,8 @@ onMounted(() => {
       @menuItemClick="onClickMenuItem"
   >
     <!--左侧列表-->
+
+
     <a-menu-item key="prime">
       <IconHome/>
       首页
