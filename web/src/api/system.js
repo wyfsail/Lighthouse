@@ -1,3 +1,11 @@
+/*
+ * @Author: lin 3186513948@qq.com
+ * @Date: 2024-10-28 21:11:44
+ * @LastEditors: lin 3186513948@qq.com
+ * @LastEditTime: 2024-11-11 13:22:56
+ * @FilePath: \Web\src\api\system.js
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+ */
 import {http} from "@/utils/http.js"
 
 export const userInfoListApi=async ({current:current,size:size})=>{
@@ -18,7 +26,7 @@ export const getTypeListAPI=async ()=>{
 修改用户角色API
  */
 export const updateUserRoleApi=async ({userId:userId,roleId:roleId})=>{
-    return http.post("/sys/updateUserRole",{userId:userId,roleId:roleId})
+    return await http.post("/sys/updateUserRole",{userId:userId,roleId:roleId})
 }
 /*
 修改用户类型API

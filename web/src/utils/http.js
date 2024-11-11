@@ -2,12 +2,12 @@
  * @Author: lin 3186513948@qq.com
  * @Date: 2024-10-10 12:33:29
  * @LastEditors: lin 3186513948@qq.com
- * @LastEditTime: 2024-11-11 11:15:07
+ * @LastEditTime: 2024-11-11 14:04:07
  * @FilePath: \Web\src\utils\http.js
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
 import axios from "axios";
-import { random, sm4Encrypt } from "@/utils/data";
+import { random, sm4Encrypt, sm4Decrypt } from "@/utils/data";
 
 /**
  * @description axios基础配置
@@ -22,11 +22,12 @@ const request = axios.create({
   },
 });
 
+// 存储 /key/put 请求的 Promise
+let putRequestPromise = null;
 /**
  * @description axios请求前拦截器
  */
 request.interceptors.request.use((config) => {
-    console.log(config.method,config.method==="post")
   if (config.method === "post") {
     console.log(config.method);
     let data = sm4Encrypt(JSON.stringify(config.data), random.value);
@@ -49,7 +50,9 @@ request.interceptors.request.use((config) => {
  * @description axios请求后拦截器
  */
 request.interceptors.response.use((response) => {
-  return response.data;
+  let data = JSON.parse(sm4Decrypt(response.data.text, random.value));
+  console.log(data)
+  return data;
 });
 
 /**
