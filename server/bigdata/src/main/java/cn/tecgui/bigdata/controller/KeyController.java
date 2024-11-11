@@ -2,9 +2,7 @@ package cn.tecgui.bigdata.controller;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.util.SaResult;
-import cn.hutool.http.HttpRequest;
 import cn.tecgui.bigdata.entity.vo.KeyVO;
-import cn.tecgui.bigdata.entity.vo.RequestData;
 import cn.tecgui.bigdata.utils.RedisUtils;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;

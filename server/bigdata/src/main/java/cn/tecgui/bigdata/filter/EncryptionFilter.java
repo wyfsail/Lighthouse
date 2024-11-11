@@ -59,7 +59,7 @@ public class EncryptionFilter implements Filter {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         HttpServletRequest httpRequest = (HttpServletRequest) request;
         HttpServletResponse httpResponse = (HttpServletResponse) response;
-        System.out.println("Filter method is called");
+//        System.out.println("Filter method is called");
         // 只处理 POST 和 PUT 请求
         if (!"POST".equalsIgnoreCase(httpRequest.getMethod()) && !"PUT".equalsIgnoreCase(httpRequest.getMethod())) {
             chain.doFilter(request, response);
@@ -67,13 +67,13 @@ public class EncryptionFilter implements Filter {
         }
         // 包装请求对象
         ContentCachingRequestWrapper wrappedRequest = new ContentCachingRequestWrapper(httpRequest);
-        System.out.println("Wrapped request created");
+//        System.out.println("Wrapped request created");
 
         // 获取Session
         String uuid="";
         String key="";
         HttpSession session = httpRequest.getSession();
-        System.out.println(session);
+//        System.out.println(session);
         if(session!=null&&session.getAttribute("app-key")!=null&&httpRequest.getMethod().equalsIgnoreCase("POST")){
             uuid = (String) session.getAttribute("app-key");
             key = (String) redisUtils.get("key:" + uuid);
@@ -84,7 +84,7 @@ public class EncryptionFilter implements Filter {
         }
         try {
             String requestBody = IOUtils.toString(wrappedRequest.getInputStream(), StandardCharsets.UTF_8);
-            System.out.println("Request Body: " + requestBody);
+//            System.out.println("Request Body: " + requestBody);
             RequestData requestData = new ObjectMapper().readValue(requestBody, RequestData.class);
             String _key="";
             if(httpRequest.getMethod().equals("POST")){
@@ -94,7 +94,7 @@ public class EncryptionFilter implements Filter {
             }
             System.out.println(_key);
             String encryptedBody = encryptionService.decrypt(requestData.getText(),_key);
-            System.out.println("Decrypted Body: " + encryptedBody);
+//            System.out.println("Decrypted Body: " + encryptedBody);
 
             // 查找匹配的 HandlerMethod
             HandlerExecutionChain handlerChain = handlerMapping.getHandler(httpRequest);
@@ -105,7 +105,7 @@ public class EncryptionFilter implements Filter {
 
             HandlerMethod handlerMethod = (HandlerMethod) handlerChain.getHandler();
             MethodParameter[] parameters = handlerMethod.getMethodParameters();
-            System.out.println("HandlerMethod found: " + handlerMethod);
+//            System.out.println("HandlerMethod found: " + handlerMethod);
 
             // 查找带有 @RequestBody 注解的参数
             Optional<MethodParameter> requestBodyParam = Arrays.stream(parameters)
@@ -120,7 +120,7 @@ public class EncryptionFilter implements Filter {
                 HttpServletRequest newRequest = new CustomRequestWrapper(wrappedRequest, newBody);
 
                 // 打印调试信息
-                System.out.println("New Request Body: " + newRequestBody);
+//                System.out.println("New Request Body: " + newRequestBody);
 
                 // 继续过滤链
                 chain.doFilter(newRequest, response);
