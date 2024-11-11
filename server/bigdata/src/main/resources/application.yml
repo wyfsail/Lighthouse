@@ -3,10 +3,14 @@ server:
   port: 9002
   servlet:
     context-path: /
+    session:
+      timeout: 30m
 
 spring:
   mvc:
     static-path-pattern: /static/**
+    pathmatch:
+      matching-strategy: ant_path_matcher
   # redis配置
   redis:
     # Redis数据库索引（默认为0）
@@ -139,7 +143,7 @@ springdoc:
   group-configs:
     - group: 'all'
       paths-to-match: '/**'
-      packages-to-scan: cn.tecgui.clientbigdata.controller
+      packages-to-scan: cn.tecgui.bigdata.controller
 #knife4j配置
 knife4j:
   #是否启用增强设置
@@ -168,3 +172,5 @@ dromara:
         domain: http://pan.tecgui.cn/ # 访问域名，注意“/”结尾，例如：https://file.abc.com/
         base-path: sso/ # 基础路径
         storage-path: / # 存储路径，可以配合 Nginx 实现访问，注意“/”结尾，默认“/”
+key:
+  http: 9VFi16yIChCv0aD5

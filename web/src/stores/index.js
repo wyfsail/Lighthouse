@@ -11,6 +11,14 @@ export const useDataStore=defineStore("users", ()=>{
     const token=ref("")
     const user=ref({})
     /**
+     * 公钥
+     */
+    const key="9VFi16yIChCv0aD5"
+    const random=ref()
+    const setRandom=(data)=>{
+        random.value=data
+    }
+    /**
      * @description 移动端主页激活菜单信息
      */
     const mobilePageMenu=ref("")
@@ -18,8 +26,11 @@ export const useDataStore=defineStore("users", ()=>{
         user.value=data
     }
     return {
+        ref,
+        setRandom,
         setUser,
         user,
+        key,
         token,
         mobilePageMenu
     }

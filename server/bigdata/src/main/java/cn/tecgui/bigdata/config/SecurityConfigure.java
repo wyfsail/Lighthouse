@@ -30,7 +30,7 @@ public class SecurityConfigure {
                 .addExclude("/swagger-ui/*")
                 .addExclude("/swagger-resources/**")
                 .addExclude("/webjars/**")
-                .addExclude("/v3/*")
+                .addExclude("/v3/api-docs/**")
                 // 认证函数: 每次请求执行
                 .setAuth(obj -> {
                     System.out.println("---------- 进入Sa-Token全局认证 -----------");
@@ -56,8 +56,7 @@ public class SecurityConfigure {
                             // 禁用浏览器内容嗅探
                             .setHeader("X-Content-Type-Options", "nosniff")
                     ;
-                })
-                ;
+                });
     }
 
 }

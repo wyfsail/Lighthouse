@@ -8,6 +8,8 @@ import cn.tecgui.bigdata.entity.PageResult;
 import cn.tecgui.bigdata.entity.UserInfo;
 import cn.tecgui.bigdata.entity.vo.SysMenuVO;
 import cn.tecgui.bigdata.entity.vo.UserPublicInfoVO;
+import cn.tecgui.bigdata.entity.vo.UserUpdateRoleVo;
+import cn.tecgui.bigdata.entity.vo.UserUpdateTypeVo;
 import cn.tecgui.bigdata.service.SysMenuService;
 import cn.tecgui.bigdata.service.UserExtraService;
 import cn.tecgui.bigdata.utils.ObjectUtils;
@@ -15,10 +17,7 @@ import cn.tecgui.bigdata.utils.UserInfoUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -87,19 +86,17 @@ public class UserController {
 
     /**
      * 更新用户角色
-     * @param userId 需要更新角色的用户ID。
-     * @param roleId 新的用户角色ID。
      * @return 如果更新成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
     @PostMapping("/updateUserRole")
-    public SaResult updateUserRole(String userId,String roleId) {
-        if(userId.isEmpty()){
+    public SaResult updateUserRole(@RequestBody UserUpdateRoleVo user) {
+        if(user.getUserId().isEmpty()){
             return SaResult.error("userId为空");
         }
-        if(roleId.isEmpty()){
+        if(user.getRoleId().isEmpty()){
             return SaResult.error("角色为空");
         }
-        if(userExtraService.updateRoleByUid(userId,roleId)>0){
+        if(userExtraService.updateRoleByUid(user.getUserId(),user.getRoleId())>0){
             return SaResult.ok("更新成功");
         }else{
             return SaResult.error("更新失败");
@@ -108,19 +105,17 @@ public class UserController {
 
     /**
      * 更新用户类型。
-     * @param userId 需要更新类型的用户ID。
-     * @param typeId 新的用户类型ID。
      * @return 如果更新成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
     @PostMapping("/updateUserType")
-    public SaResult updateUserType(String userId,String typeId) {
-        if(userId.isEmpty()){
+    public SaResult updateUserType(@RequestBody UserUpdateTypeVo user) {
+        if(user.getUserId().isEmpty()){
             return SaResult.error("userId为空");
         }
-        if(typeId.isEmpty()){
+        if(user.getTypeId().isEmpty()){
             return SaResult.error("typeId为空");
         }
-        if(userExtraService.updateTypeByUid(userId,typeId)>0){
+        if(userExtraService.updateTypeByUid(user.getUserId(),user.getTypeId())>0){
             return SaResult.ok("更新成功");
         }else{
             return SaResult.error("更新失败");
