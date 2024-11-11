@@ -27,12 +27,12 @@
     <template #title>
       帖子内容
     </template>
-    <a-form v-model="detailList" :style="{ width: '400px' }">
+    <a-form v-model="detailList" :style="{ width: '450px' }" disabled>
       <a-form-item field="title" label="帖子标题">
-        <a-input v-model="detailList.title" disabled/>
+        <a-input v-model="detailList.title" />
       </a-form-item>
       <a-form-item field="content" label="帖子内容">
-        <a-textarea v-model="detailList.content" :style="{ height:'200px' }" disabled/>
+        <a-textarea v-model="detailList.content" :style="{ height:'250px' }" />
       </a-form-item>
     </a-form>
   </a-modal>
