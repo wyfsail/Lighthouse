@@ -29,6 +29,11 @@ public class SysMenuVO implements Serializable {
         this.permission = sysMenu.getPermission();
         this.icon = sysMenu.getIcon();
         this.parent = sysMenu.getParent();
-        this.children = new ArrayList<>();
+        this.children = new ArrayList<SysMenuVO>();
+    }
+
+    public void putChildren(SysMenuVO children) {
+        System.out.println("putChildren");
+        this.children.add(children);
     }
 }

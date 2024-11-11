@@ -128,18 +128,8 @@ public class UserController {
      */
     @GetMapping("/user/menu")
     public SaResult getMenu(){
-        List<SysMenu> list=sysMenuService.selectMenuListByUserId(StpUtil.getLoginIdAsLong());
-        List<SysMenuVO> menuVOList=new ArrayList<>();
-        for(SysMenu sysMenu:list){
-            if(sysMenu.getParent()==0){
-                menuVOList.add(new SysMenuVO(sysMenu));
-            }else{
-                for (SysMenuVO sysMenuHasChildren:menuVOList){
-                    sysMenuHasChildren.getChildren().add(new SysMenuVO(sysMenu));
-                }
-            }
-        }
-        return SaResult.ok().setData(menuVOList);
+        List<SysMenuVO> list=sysMenuService.selectMenuListByUserId(StpUtil.getLoginIdAsLong());
+        return SaResult.ok().setData(list);
     }
 
     /**

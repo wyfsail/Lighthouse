@@ -8,6 +8,7 @@ import cn.tecgui.bigdata.service.AppCommonService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -51,7 +52,7 @@ public class CommonController {
      * @param size 每页的大小。
      * @return 返回一个包含请求结果的SaResult对象。
      */
-    @PostMapping("/list")
+    @GetMapping("/list")
     public SaResult list(int current,int size){
         Page<AppCommon> list=appCommonService.page(new Page<AppCommon>(current,size));
         return SaResult.ok().setData(list);
@@ -94,7 +95,7 @@ public class CommonController {
      * @param id 需要获取页面列表的id。
      * @return 如果成功，返回包含页面列表的SaResult对象；否则抛出异常。
      */
-    @PostMapping("/pageList")
+    @GetMapping("/pageList")
     public SaResult pageList(String id){
         List<CommonVO> list=appCommonService.selectCommontByPageId(id);
         return SaResult.ok().setData(list);

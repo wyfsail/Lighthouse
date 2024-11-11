@@ -1,6 +1,7 @@
 package cn.tecgui.bigdata.service;
 
 import cn.tecgui.bigdata.domain.SysMenu;
+import cn.tecgui.bigdata.entity.vo.SysMenuVO;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 import java.util.List;
@@ -12,5 +13,5 @@ import java.util.List;
 */
 public interface SysMenuService extends IService<SysMenu> {
 
-    List<SysMenu> selectMenuListByUserId(Long uid);
+    List<SysMenuVO> selectMenuListByUserId(Long uid);
 }

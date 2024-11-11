@@ -1,12 +1,15 @@
 package cn.tecgui.bigdata.service.impl;
 
 import cn.tecgui.bigdata.domain.SysMenu;
+import cn.tecgui.bigdata.entity.vo.SysMenuVO;
 import cn.tecgui.bigdata.mapper.SysMenuMapper;
 import cn.tecgui.bigdata.service.SysMenuService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
 * @author LL318
@@ -27,8 +30,24 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu>
      * @param uid 用户的唯一标识符。
      */
     @Override
-    public List<SysMenu> selectMenuListByUserId(Long uid) {
-        return sysMenuMapper.selectMenuListByUserId(uid);
+    public List<SysMenuVO> selectMenuListByUserId(Long uid) {
+        List<SysMenu> sysMenus = sysMenuMapper.selectMenuListByUserId(uid);
+        List<SysMenuVO> sysMenuVOList=new ArrayList<>();
+        for (SysMenu sysMenu : sysMenus) {
+            if(sysMenu.getParent()==0){
+                sysMenuVOList.add(new SysMenuVO(sysMenu));
+            }else{
+                for (SysMenuVO sysMenuVO : sysMenuVOList) {
+                    System.out.println("parent:"+sysMenuVO.getParent());
+                    System.out.println("children:"+sysMenuVO.getId());
+                    if (Objects.equals(sysMenuVO.getId(), sysMenu.getParent())) {
+                        sysMenuVO.putChildren(new SysMenuVO(sysMenu));
+                    }
+                }
+            }
+        }
+        System.out.println(sysMenuVOList);
+        return sysMenuVOList;
     }
 }
 
