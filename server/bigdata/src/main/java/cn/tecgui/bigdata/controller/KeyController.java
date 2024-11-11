@@ -38,9 +38,8 @@ public class KeyController {
             redisUtils.setEx("key:"+uuid,data.getKey(),1, TimeUnit.DAYS);
             return SaResult.get(200,"set session",null);
         }else{
-            session.setAttribute("app-key", value);
             redisUtils.setEx("key:"+value,data.getKey(),1, TimeUnit.DAYS);
-            return SaResult.get(200,"session is not exit",null);
+            return SaResult.get(200,"session is exit skip",null);
         }
     }
 }

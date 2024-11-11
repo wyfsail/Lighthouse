@@ -2,7 +2,7 @@
  * @Author: lin 3186513948@qq.com
  * @Date: 2024-10-10 12:33:29
  * @LastEditors: lin 3186513948@qq.com
- * @LastEditTime: 2024-11-11 14:04:07
+ * @LastEditTime: 2024-11-11 15:18:25
  * @FilePath: \Web\src\utils\http.js
  * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  */
@@ -22,8 +22,6 @@ const request = axios.create({
   },
 });
 
-// 存储 /key/put 请求的 Promise
-let putRequestPromise = null;
 /**
  * @description axios请求前拦截器
  */
@@ -50,9 +48,9 @@ request.interceptors.request.use((config) => {
  * @description axios请求后拦截器
  */
 request.interceptors.response.use((response) => {
-  let data = JSON.parse(sm4Decrypt(response.data.text, random.value));
-  console.log(data)
-  return data;
+  let data = sm4Decrypt(response.data.text, random.value);
+  console.log(JSON.parse(data))
+  return JSON.parse(data);
 });
 
 /**
