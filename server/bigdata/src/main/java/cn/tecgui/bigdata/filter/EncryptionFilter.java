@@ -1,6 +1,6 @@
 package cn.tecgui.bigdata.filter;
 
-import cn.tecgui.bigdata.config.CustomRequestWrapper;
+import cn.tecgui.bigdata.entity.CustomRequestWrapper;
 import cn.tecgui.bigdata.entity.vo.RequestData;
 import cn.tecgui.bigdata.service.EncryptionService;
 import cn.tecgui.bigdata.utils.RedisUtils;

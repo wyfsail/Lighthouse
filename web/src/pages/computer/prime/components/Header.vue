@@ -1,3 +1,11 @@
+<!--
+ * @Author: lin 3186513948@qq.com
+ * @Date: 2024-10-30 18:42:38
+ * @LastEditors: lin 3186513948@qq.com
+ * @LastEditTime: 2024-11-11 14:26:06
+ * @FilePath: \Web\src\pages\computer\prime\components\Header.vue
+ * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+-->
 <script setup>
 import {useDataStore} from "@/stores/index.js";
 import {IconCaretLeft, IconCaretRight} from "@arco-design/web-vue/es/icon";
@@ -22,7 +30,6 @@ const store = useDataStore();
 const isLogin = ref(false);
 
 isLoginApi().then((res)=>{
-  console.log('/isLogin 返回数据：', res);
   isLogin.value = res.data;
 })
 

@@ -1,4 +1,4 @@
-package cn.tecgui.bigdata.config;
+package cn.tecgui.bigdata.entity;
 
 import org.springframework.web.util.ContentCachingRequestWrapper;
 
