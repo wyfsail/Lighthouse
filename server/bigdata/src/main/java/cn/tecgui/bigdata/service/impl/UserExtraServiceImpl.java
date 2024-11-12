@@ -78,14 +78,17 @@ public class UserExtraServiceImpl extends ServiceImpl<UserExtraMapper, UserExtra
 
     @Override
     public String selectTypeById(Long id) {
-        String role = userExtraMapper.selectRoleById(id);
-        return role;
+        return userExtraMapper.selectRoleById(id);
     }
 
     @Override
     public String selectRoleById(Long id) {
-        String role = userExtraMapper.selectTypeById(id);
-        return role;
+        return userExtraMapper.selectTypeById(id);
+    }
+
+    @Override
+    public long selectNumberWeeklyActive() {
+        return userExtraMapper.selectNumberWeeklyActive();
     }
 }
 

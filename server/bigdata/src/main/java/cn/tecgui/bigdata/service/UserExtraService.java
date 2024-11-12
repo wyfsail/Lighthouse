@@ -26,4 +26,6 @@ public interface UserExtraService extends IService<UserExtra> {
     String selectTypeById(Long id);
 
     String selectRoleById(Long id);
+
+    long selectNumberWeeklyActive();
 }

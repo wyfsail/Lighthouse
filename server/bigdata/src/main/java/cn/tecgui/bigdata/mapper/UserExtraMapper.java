@@ -23,6 +23,8 @@ public interface UserExtraMapper extends BaseMapper<UserExtra> {
     String selectRoleById(Long id);
 
     String selectTypeById(Long id);
+
+    long selectNumberWeeklyActive();
 }
 
 
