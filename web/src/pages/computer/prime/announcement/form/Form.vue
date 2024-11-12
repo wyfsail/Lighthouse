@@ -12,19 +12,15 @@
           <template #cell="{record}" class="option">
             <a-space>
               <a-button type="primary">查看</a-button>
-              <a-button status="danger" @click="delClick">删除</a-button>
+              <a-popconfirm content="此操作不可逆，你确定要删除吗？" type="warning" position="tr">
+                <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+              </a-popconfirm>
             </a-space>
           </template>
         </a-table-column>
       </template>
     </a-table>
 
-    <a-modal v-model:visible="del" @cancel="delCancel" @ok="delOk">
-      <template #title>
-        提醒
-      </template>
-      <div>是否确认删除</div>
-    </a-modal>
   </div>
 </template>
 
@@ -45,9 +41,7 @@ const delClick = () => {
 const delOk = () => {
   del.value = false;
 };
-const delCancel = () => {
-  del.value = false;
-}
+
 </script>
 
 <style scoped>

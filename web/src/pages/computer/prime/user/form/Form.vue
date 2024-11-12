@@ -63,9 +63,7 @@ const delOk = () => {
 
   del.value = false;
 };
-const delCancel = () => {
-  del.value = false;
-}
+
 
 </script>
 
@@ -91,21 +89,14 @@ const delCancel = () => {
         </a-table-column>
         <a-table-column align="center" data-index="optional" title="操作" width="100">
           <template #cell="{record}" class="option">
-            <a-button status="danger" @click="delClick">删除</a-button>
+            <a-popconfirm content="此操作不可逆，你确定要删除吗？" type="warning" position="tr">
+              <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+            </a-popconfirm>
           </template>
         </a-table-column>
       </template>
     </a-table>
   </div>
-
-  <!--删除操作-->
-  <a-modal v-model:visible="del" @cancel="delCancel" @ok="delOk">
-    <template #title>
-      提醒
-    </template>
-    <div>此操作不可逆</div>
-    <div>是否确认删除</div>
-  </a-modal>
 
 
 </template>

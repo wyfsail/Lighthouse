@@ -61,6 +61,36 @@ const computerRoutes=[
                         component:()=>import("@/pages/computer/prime/log/logs/Logs.vue")
                     }
                 ]
+            },
+            {
+                path: "/permission",
+                name:"permission-pc",
+                component:()=>import("@/pages/computer/prime/permission/Permission.vue")
+            },
+            {
+                path: "/role",
+                name:"role-pc",
+                component:()=>import("@/pages/computer/prime/role/Role.vue")
+            },
+            {
+                path: "/topic",
+                name:"topic-pc",
+                component:()=>import("@/pages/computer/prime/topic/Topic.vue")
+            },
+            {
+                path: "/type",
+                name:"type-pc",
+                component:()=>import("@/pages/computer/prime/type/Type.vue")
+            },
+            {
+                path: "/question",
+                name:"question-pc",
+                component:()=>import("@/pages/computer/prime/question/Question.vue")
+            },
+            {
+                path: "/report",
+                name:"report-pc",
+                component:()=>import("@/pages/computer/prime/report/Report.vue")
             }
         ]
     },

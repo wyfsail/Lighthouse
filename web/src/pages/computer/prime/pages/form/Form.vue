@@ -14,7 +14,9 @@
           <template #cell="{record}" class="option" >
             <a-space>
               <a-button type="primary" @click="handleClick(record)">查看</a-button>
-              <a-button status="danger" @click="delClick">删除</a-button>
+              <a-popconfirm content="此操作不可逆，你确定要删除吗？" type="warning" position="tr">
+                <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+              </a-popconfirm>
             </a-space>
           </template>
         </a-table-column>
@@ -32,18 +34,11 @@
         <a-input v-model="detailList.title" />
       </a-form-item>
       <a-form-item field="content" label="帖子内容">
-        <a-textarea v-model="detailList.content" :style="{ height:'250px' }" />
+        <a-textarea v-model="detailList.content" auto-size />
       </a-form-item>
     </a-form>
   </a-modal>
-<!--删除-->
-  <a-modal v-model:visible="del" @ok="delOk">
-    <template #title>
-      提醒
-    </template>
-    <div>此操作不可逆</div>
-    <div>是否确认删除</div>
-  </a-modal>
+
 </template>
 
 <script setup>
