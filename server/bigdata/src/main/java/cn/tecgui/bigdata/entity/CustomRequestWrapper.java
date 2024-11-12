@@ -7,6 +7,9 @@ import javax.servlet.ServletInputStream;
 import javax.servlet.http.HttpServletRequest;
 import java.io.*;
 
+/**
+ * 自定义转换请求头
+ */
 public class CustomRequestWrapper extends ContentCachingRequestWrapper {
 
     private final byte[] body;

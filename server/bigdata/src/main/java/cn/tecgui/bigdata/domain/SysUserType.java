@@ -1,12 +1,10 @@
 package cn.tecgui.bigdata.domain;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
+import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
 
 import java.io.Serializable;
+import java.util.Date;
 
 /**
  * 
@@ -25,7 +23,24 @@ public class SysUserType implements Serializable {
      * 
      */
     @TableField(value = "name")
-    private String name;
+    private String name;/**
+     *
+     */
+    @TableField(value = "create_time")
+    private Date createTime;
+
+    /**
+     *
+     */
+    @TableField(value = "update_time")
+    private Date updateTime;
+
+    /**
+     *
+     */
+    @TableLogic
+    @TableField(value = "deleted")
+    private Integer deleted;
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;

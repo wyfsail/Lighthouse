@@ -1,7 +1,7 @@
 package cn.tecgui.bigdata.service.impl;
 
 import cn.tecgui.bigdata.domain.SysMenu;
-import cn.tecgui.bigdata.entity.vo.SysMenuVO;
+import cn.tecgui.bigdata.entity.vo.sys.SysMenuVO;
 import cn.tecgui.bigdata.mapper.SysMenuMapper;
 import cn.tecgui.bigdata.service.SysMenuService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;

@@ -1,4 +1,4 @@
-package cn.tecgui.bigdata.entity.vo;
+package cn.tecgui.bigdata.entity.vo.sys;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserUpdateRoleVo {
+public class UserUpdateTypeVo {
     private String userId;
-    private String roleId;
+    private String typeId;
 }

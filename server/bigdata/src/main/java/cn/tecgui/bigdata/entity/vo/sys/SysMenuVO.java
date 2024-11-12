@@ -1,4 +1,4 @@
-package cn.tecgui.bigdata.entity.vo;
+package cn.tecgui.bigdata.entity.vo.sys;
 
 import cn.tecgui.bigdata.domain.SysMenu;
 import lombok.AllArgsConstructor;

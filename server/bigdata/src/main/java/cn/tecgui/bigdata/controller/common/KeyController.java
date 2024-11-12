@@ -1,4 +1,4 @@
-package cn.tecgui.bigdata.controller;
+package cn.tecgui.bigdata.controller.common;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.util.SaResult;

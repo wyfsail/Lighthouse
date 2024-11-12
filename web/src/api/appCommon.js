@@ -11,5 +11,5 @@ export const addCommonApi= (data) => {
  * @description 新增帖子
  */
 export const commonPageListApi= (data) => {
-    return http.post("/common//pageList",data)
+    return http.get("/common/pageList",data)
 }
