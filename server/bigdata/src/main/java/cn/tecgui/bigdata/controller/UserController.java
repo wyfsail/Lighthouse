@@ -3,6 +3,7 @@ package cn.tecgui.bigdata.controller;
 import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.SysMenu;
 import cn.tecgui.bigdata.entity.PageResult;
 import cn.tecgui.bigdata.entity.UserInfo;
@@ -126,6 +127,7 @@ public class UserController {
      * 获取用户菜单。
      * @return 返回一个包含用户菜单的SaResult对象。
      */
+    @OperationLog
     @GetMapping("/user/menu")
     public SaResult getMenu(){
         List<SysMenuVO> list=sysMenuService.selectMenuListByUserId(StpUtil.getLoginIdAsLong());

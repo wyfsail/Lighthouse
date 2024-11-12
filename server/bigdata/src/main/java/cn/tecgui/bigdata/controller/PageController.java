@@ -16,10 +16,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -48,7 +45,7 @@ public class PageController {
      */
     @OperationLog(value = "page_add")
     @PostMapping("/add")
-    public SaResult add(AppCreatePageVo pageVo) {
+    public SaResult add(@RequestBody AppCreatePageVo pageVo) {
         if(pageVo.getContent().isEmpty()){
             return SaResult.ok("内容不能为空");
         }
@@ -81,7 +78,7 @@ public class PageController {
      * @return 返回一个表示成功的SaResult对象。
      */
     @PostMapping("/update")
-    public SaResult update(AppPages appPages) {
+    public SaResult update(@RequestBody AppPages appPages) {
         if(appPages.getContent().isEmpty()){
             return SaResult.ok("内容不能为空");
         }

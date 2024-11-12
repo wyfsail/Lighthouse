@@ -43,11 +43,9 @@ public class EncryptionResponseBodyAdvice implements ResponseBodyAdvice<Object> 
     @PostConstruct
     public void init() {
         JavaTimeModule module = new JavaTimeModule();
-
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         module.addSerializer(LocalDateTime.class, new LocalDateTimeSerializer(formatter));
         module.addDeserializer(LocalDateTime.class, new LocalDateTimeDeserializer(formatter));
-
         objectMapper.registerModule(module);
     }
 
@@ -61,22 +59,22 @@ public class EncryptionResponseBodyAdvice implements ResponseBodyAdvice<Object> 
         HttpServletRequest httpRequest = ((ServletServerHttpRequest) request).getServletRequest();
         HttpSession session = httpRequest.getSession(false);
 
-//        if (session == null) {
-//            response.setStatusCode(HttpStatus.UNAUTHORIZED);
-//            return SaResult.get(401,"session is not exit",null);
-//        }
+        if (session == null) {
+            response.setStatusCode(HttpStatus.UNAUTHORIZED);
+            return SaResult.get(401,"session is not exit",null);
+        }
 
         String uuid = (String) session.getAttribute("app-key");
-//        if(uuid == null) {
-//            response.setStatusCode(HttpStatus.UNAUTHORIZED);
-//            return SaResult.get(401,"key not found in session",null);
-//        }
+        if(uuid == null) {
+            response.setStatusCode(HttpStatus.UNAUTHORIZED);
+            return SaResult.get(401,"key not found in session",null);
+        }
         String key = (String) redisUtils.get("key:" + uuid);
 
-//        if (key == null) {
-//            response.setStatusCode(HttpStatus.UNAUTHORIZED);
-//            return SaResult.get(401,"Key not found in Redis",null);
-//        }
+        if (key == null) {
+            response.setStatusCode(HttpStatus.UNAUTHORIZED);
+            return SaResult.get(401,"Key not found in Redis",null);
+        }
 
         // 加密响应数据
         SaResult originalResponse = body != null ? (SaResult) body : SaResult.ok();
