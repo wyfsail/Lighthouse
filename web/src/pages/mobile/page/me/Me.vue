@@ -1,6 +1,9 @@
 <script setup>
 import Icon from "@/components/global/Icon/index.vue"
 import {router} from "@/router/index.js";
+import {ref} from "vue"
+
+const showSelf=ref(['1'])
 const handleToSetting=()=>{
   router.push("/m/setting")
 }
@@ -8,9 +11,6 @@ const handleToSetting=()=>{
 
 <template>
 <div class="me-container">
-<!--  <div class="tips">-->
-<!--    <span></span>-->
-<!--  </div>-->
   <div class="me-detail">
     <div class="detail">
       <div class="avatar">
@@ -22,9 +22,16 @@ const handleToSetting=()=>{
       </div>
     </div>
   </div>
+  <div class="self">
+    <van-collapse v-model="showSelf" style="border-radius: 10px;">
+      <van-collapse-item title="我的专属铭牌" name="1">
+        从发帖或评论中获取性格特点，模型分析得到专属特征
+      </van-collapse-item>
+    </van-collapse>
+  </div>
   <div class="grid-container">
     <div class="grid-item">
-      <Icon class="icon" name="mobile-message"></Icon>
+      <Icon class="icon" name="mobile-page"></Icon>
       <span>发表</span>
     </div>
     <div class="grid-item">
@@ -32,12 +39,12 @@ const handleToSetting=()=>{
       <span>评论</span>
     </div>
     <div class="grid-item">
-      <Icon class="icon" name="mobile-message"></Icon>
-      <span>关注</span>
+      <Icon class="icon" name="mobile-good"></Icon>
+      <span>点赞</span>
     </div>
     <div class="grid-item">
-      <Icon class="icon" name="mobile-message"></Icon>
-      <span>粉丝</span>
+      <Icon class="icon" name="mobile-like"></Icon>
+      <span>关注</span>
     </div>
   </div>
   <div class="select-container">
@@ -46,7 +53,7 @@ const handleToSetting=()=>{
         <Icon name="mobile-setting" class="icon"></Icon>
         <span class="tip">设置</span>
       </div>
-      <Icon name="mobile-arrowrightBold" class="icon"  @click="handleToSetting"></Icon>
+      <Icon name="mobile-toright" class="icon"  @click="handleToSetting"></Icon>
     </div>
   </div>
 </div>
@@ -60,6 +67,12 @@ const handleToSetting=()=>{
     height: 30px;
     background:#ffffff;
     border-radius: 10px;
+  }
+  .self{
+    background:var(--color-bg-1);
+    border-radius: 10px;
+    min-height: 40px;
+    position: relative;
   }
   .me-detail{
     padding:10px 0;
@@ -106,6 +119,7 @@ const handleToSetting=()=>{
       justify-content: center;
       align-items: center;
       flex-direction: column;
+      font-size:12px;
       .icon{
         padding: 5px;
       }

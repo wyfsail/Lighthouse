@@ -40,7 +40,7 @@ const handleAddPage = () => {
       <div class="input-container">
         <input class="title-input" v-model="page.title" placeholder="请输入标题">
         <Textarea class="content-input arco-textarea-focus" v-model="page.content" :auto-size="{minRows:5,maxRows:15}" placeholder="请输入内容"
-                  :max-length="256" show-word-limit></Textarea>
+                  :max-length="500" show-word-limit></Textarea>
         <van-field
             v-model="page.type"
             is-link

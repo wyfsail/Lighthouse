@@ -2,13 +2,22 @@
 import Icon from "@/components/global/Icon/index.vue"
 import {router} from "@/router/index.js";
 import {computed,ref} from "vue"
-import {addPageApi} from "@/api/appPages.js";
 
 const handleAddPage=()=>{
   router.push("/m/editor")
 }
 const popoverShow=ref(false)
 const showPage=["/m/page"]
+const props=defineProps({
+  search:{
+    type:Boolean,
+    default:false
+  },
+  title:{
+    type:String,
+    default:"TECGUI"
+  }
+})
 const currentShow=computed(()=>{
   let flag=false
   for(let i=0;i<showPage.length;i++){
@@ -18,6 +27,7 @@ const currentShow=computed(()=>{
   }
   return flag
 })
+const searchValue=ref("")
 const onSelect=()=>{
 
 }
@@ -29,14 +39,11 @@ const onSelect=()=>{
 
   </div>
   <div class="logo">
-
+    <van-search v-if="currentShow" v-model="searchValue" placeholder="请输入搜索关键词" />
+    <h4 v-else>{{props.title}}</h4>
   </div>
   <div class="add-btn">
     <van-popover v-model:show="popoverShow" @select="onSelect" placement="bottom-end">
-      <div class="popover-item" @click="handleAddPage">
-        <Icon name="mobile-editor" :size="25"></Icon>
-        <span>编辑</span>
-      </div>
       <div class="popover-item" @click="handleAddPage">
         <Icon name="mobile-editor" :size="25"></Icon>
         <span>编辑</span>
@@ -54,12 +61,22 @@ const onSelect=()=>{
   position: fixed;
   top: 0;
   display: flex;
-  justify-content: end;
   align-items: center;
   height:50px;
   width: calc(100% - 20px);
   padding:0 10px;
   background: var(--color-bg-1);
+}
+.add-btn,.back-btn{
+  flex:1;
+}
+.logo{
+  flex: 8;
+  text-align:center;
+  font-size:18px;
+}
+.add-btn{
+  text-align: right;
 }
 .popover-item{
   width: 80px;

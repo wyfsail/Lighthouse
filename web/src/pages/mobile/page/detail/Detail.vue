@@ -159,6 +159,8 @@ onMounted(() => {
       overflow: hidden;
       text-overflow: ellipsis;
       text-indent: 2em;
+      line-height: 20px;
+      font-size:14px;
     }
   }
 }
@@ -225,15 +227,19 @@ onMounted(() => {
           vertical-align: middle;
           font-size: 14px;
           font-weight: 600;
+          color:var(--color-neutral-8);
           .tips{
             margin-left: 12px;
+            color:var(--color-neutral-6);
           }
           .name{
             margin-left: 12px;
+            color:var(--color-neutral-8);
           }
         }
         .time{
           padding:8px;
+          color:var(--color-neutral-4);
         }
       }
     }

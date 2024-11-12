@@ -1,9 +1,11 @@
 <script setup>
 import {Icon} from "@/components/global/components"
-import {shallowReactive, shallowRef} from "vue";
+import {shallowReactive, ref,onMounted} from "vue";
 import {router} from "@/router/index.js";
+import {useDataStore} from "@/stores/index.js";
 
-const active=shallowRef("mobile-homepage")
+const store=useDataStore()
+const active=ref(store.mobilePageMenu)
 /**
  * @description navbar列表
  */
@@ -33,19 +35,27 @@ const navBarList=shallowReactive([
     name:"mobile-contactRound"
   },
 ])
+/**
+ * @Description 点击按钮
+ * @param item
+ */
 const handleMenuClick=(item)=>{
-  active.value=item.name
+  store.setMobilePageMenu(item.path)
+  active.value=item.path
   router.push(item.path)
 }
+onMounted(()=>{
+  active.value=router.currentRoute.value.path
+})
 </script>
 
 <template>
   <div class="navbar">
     <div class="navbar-item" v-for="(item,index) in navBarList" :key="index" @click="handleMenuClick(item)">
-      <div class="background" v-bind:class="active===item.name?'active':''">
-        <van-badge class="badge" v-if="item.path==='/m/page/message'" :content="5"></van-badge>
+      <div class="background" v-bind:class="active===item.path?'active':''">
+        <van-badge class="badge" v-if="item.path==='/m/page/message'&&store.mobileMessage!==0" :content="store.mobileMessage"></van-badge>
         <Icon :name="item.name" class="icon" :width="25" :height="25"></Icon>
-        <!--      <span>{{item.label}}</span>-->
+<!--              <span>{{store.mobilePageMenu}}</span>-->
       </div>
     </div>
   </div>

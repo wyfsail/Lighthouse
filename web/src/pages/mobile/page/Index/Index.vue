@@ -62,8 +62,7 @@ onMounted(()=>{
               </div>
             </div>
             <div class="body">
-              <div class="content">
-               {{item.content}}</div>
+                <van-text-ellipsis :content="item.content" :rows="3"></van-text-ellipsis>
             </div>
             <div class="footer">
               <div class="item date">
@@ -97,6 +96,8 @@ onMounted(()=>{
     font-weight: bold;
     unicode-bidi: isolate;
   }
+  line-height:18px;
+  font-size:14px;
 
   .swipe-container{
     height: 150px;
@@ -104,7 +105,7 @@ onMounted(()=>{
     padding: 10px 10px;
     .swipe-item {
       height: 150px;
-      background: black;
+      text-align:center;
       border-radius: 10px;
     }
   }
@@ -163,7 +164,8 @@ onMounted(()=>{
               display: inline-block;
               line-height: 30px;
               vertical-align: middle;
-              font-size: 14px;
+              font-size: 16px;
+              font-weight: 550;
             }
           }
 
