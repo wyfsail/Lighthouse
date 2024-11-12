@@ -6,6 +6,13 @@ import {
   IconMessage,
   IconCommon,
   IconList,
+  IconPen,
+  IconUser,
+  IconLock,
+  IconFile,
+  IconFindReplace,
+  IconEdit,
+  IconCalendarClock,
 }
 from '@arco-design/web-vue/es/icon';
 
@@ -43,7 +50,15 @@ const iconMap = {
   message: IconMessage,
   common: IconCommon,
   list: IconList,
+  pen: IconPen,
+  user: IconUser,
+  lock: IconLock,
+  file: IconFile,
+  findReplace: IconFindReplace,
+  edit: IconEdit,
+  CalendarClock: IconCalendarClock,
 };
+
 </script>
 
 <template>
@@ -51,7 +66,7 @@ const iconMap = {
   <div class="system_logo">
     <!--      <img src="@/assets/images/logo.png" alt="logo">-->
     <img src="@/assets/images/computer/logo/logo1.png">
-    <span>分析平台</span>
+    <span>管理分析平台</span>
   </div>
 
   <a-menu
@@ -100,7 +115,6 @@ const iconMap = {
   justify-content: center;
   overflow: hidden;
   font-size: 16px;
-
   img {
     margin-left: 15px;
   }

@@ -39,7 +39,7 @@ onMounted(() => {
     <div class="form">
       <a-table :bordered="{cell:true}" :data="menuList" @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="id" title="ID" width="80"></a-table-column>
+          <a-table-column align="center" data-index="id" title="ID" width="100"></a-table-column>
           <a-table-column align="center" data-index="name" title="名称" width="100"></a-table-column>
           <a-table-column align="center" data-index="type" title="类型"></a-table-column>
           <a-table-column align="center" data-index="url" title="链接"></a-table-column>
