@@ -52,13 +52,13 @@
     <!--查询一周内活跃用户-->
     <select id="selectNumberWeeklyActive" resultType="java.lang.Long">
         select count(*)
-        from user_extra
-        where uid in (select user_id
+        from sys_user_extra
+        where uid in (select user_uid
                       from app_pages
                       where create_time BETWEEN DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND CURDATE()
                          OR update_time BETWEEN DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND CURDATE())
-          and uid in (select user_id
-                      from app_commons
+          and uid in (select user_uid
+                      from app_common
                       where create_time BETWEEN DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND CURDATE()
                          OR update_time BETWEEN DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND CURDATE())
     </select>

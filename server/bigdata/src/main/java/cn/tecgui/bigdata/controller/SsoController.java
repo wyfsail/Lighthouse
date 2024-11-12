@@ -39,7 +39,7 @@ public class SsoController {
      * @return 如果用户已登录，返回true；否则返回false。
      */
     @Operation(summary = "检查用户是否登录")
-    @GetMapping("/isLogin")
+    @GetMapping("/sso/isLogin")
     public Object isLogin() {
         return SaResult.data(StpUtil.isLogin());
     }
@@ -50,7 +50,7 @@ public class SsoController {
      * @return 返回服务器认证URL，封装在SaResult对象中。
      */
     @Operation(summary = "返回sso地址")
-    @GetMapping("/getSsoAuthUrl")
+    @GetMapping("/sso/getSsoAuthUrl")
     public SaResult getSsoAuthUrl(String clientLoginUrl) {
         String serverAuthUrl = SaSsoUtil.buildServerAuthUrl(clientLoginUrl, "");
         return SaResult.data(serverAuthUrl);
@@ -62,7 +62,7 @@ public class SsoController {
      * @return 如果票据有效，返回登录结果和token值；否则抛出异常。
      */
     @Operation(summary = "通过ticket进行登录")
-    @GetMapping("/doLoginByTicket")
+    @GetMapping("/sso/doLoginByTicket")
     public SaResult doLoginByTicket(String ticket) {
         SaCheckTicketResult ctr = SaSsoClientProcessor.instance.checkTicket(ticket, "/sso/doLoginByTicket");
         StpUtil.login(ctr.loginId, ctr.remainSessionTimeout);

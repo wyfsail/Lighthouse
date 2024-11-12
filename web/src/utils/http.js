@@ -26,7 +26,7 @@ const request = axios.create({
  * @description axios请求前拦截器
  */
 request.interceptors.request.use((config) => {
-  //数据加密
+  // //数据加密
   // if (config.method === "post") {
   //   console.log(config.method);
   //   let data = sm4Encrypt(JSON.stringify(config.data), random.value);

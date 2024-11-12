@@ -9,7 +9,7 @@
 import {http} from "@/utils/http.js"
 
 export const userInfoListApi=async ({current:current,size:size})=>{
-    return http.get("/sys/userInfoList",{current:current,size:size})
+    return http.get("/sys/user/infoList",{current:current,size:size})
 }
 
 /**
@@ -29,20 +29,20 @@ export const getTypeListAPI=async ()=>{
 修改用户角色API
  */
 export const updateUserRoleApi=async ({userId:userId,roleId:roleId})=>{
-    return await http.post("/sys/updateUserRole",{userId:userId,roleId:roleId})
+    return await http.post("/sys/user/updateRole",{userId:userId,roleId:roleId})
 }
 /**
 修改用户类型API
  */
 export const updateUserTypeApi=async ({userId:userId,typeId:typeId})=>{
-    return http.post("/sys/updateUserType",{userId:userId,typeId:typeId})
+    return http.post("/sys/user/updateType",{userId:userId,typeId:typeId})
 }
 
 /**
 获取用户目录类型
  */
 export const userMenuList=()=>{
-    return http.get("/sys/user/menu")
+    return http.get("/user/menu")
 }
 
 /**

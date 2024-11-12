@@ -34,7 +34,7 @@ public class UserController {
      * @return 返回一个包含用户菜单的SaResult对象。
      */
     @OperationLog
-    @GetMapping("/user/menu")
+    @GetMapping("/menu")
     public SaResult getMenu(){
         List<SysMenuVO> list=sysMenuService.selectMenuListByUserId(StpUtil.getLoginIdAsLong());
         return SaResult.ok().setData(list);
@@ -44,7 +44,7 @@ public class UserController {
      * 获取用户菜单。
      * @return 返回一个包含用户菜单的SaResult对象。
      */
-    @GetMapping("/user/publicInfo")
+    @GetMapping("/publicInfo")
     public SaResult getPublicInfo(String uid) throws JsonProcessingException {
         UserInfo userInfo=userInfoUtils.getUserInfo(uid);
         UserPublicInfoVO user=new UserPublicInfoVO();
