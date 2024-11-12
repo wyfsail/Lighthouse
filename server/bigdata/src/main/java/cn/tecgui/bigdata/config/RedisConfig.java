@@ -18,7 +18,6 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 @Configuration
 public class RedisConfig extends CachingConfigurerSupport {
 
-
     //key采用string的序列化方式
     RedisSerializer<String> redisSerializer = new StringRedisSerializer();
     //value采用jackson的序列化方式

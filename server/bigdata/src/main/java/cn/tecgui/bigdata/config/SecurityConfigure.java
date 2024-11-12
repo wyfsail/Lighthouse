@@ -14,10 +14,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class SecurityConfigure {
 
-    /**
-     * 注册 [Sa-Token全局过滤器]
-     * @return SaServletFilter实例，该实例包含全局认证、异常处理和前置函数的设置。
-     */
     @Bean
     public SaServletFilter getSaServletFilter() {
         return new SaServletFilter()

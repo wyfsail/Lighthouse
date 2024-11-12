@@ -1,7 +1,7 @@
 package cn.tecgui.bigdata.service;
 
 import cn.tecgui.bigdata.domain.SysMenu;
-import cn.tecgui.bigdata.entity.vo.SysMenuVO;
+import cn.tecgui.bigdata.entity.vo.sys.SysMenuVO;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 import java.util.List;

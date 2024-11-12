@@ -1,38 +1,30 @@
-package cn.tecgui.bigdata.controller;
+package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.domain.SysMenu;
 import cn.tecgui.bigdata.service.SysMenuService;
-import cn.tecgui.bigdata.service.SysRoleService;
-import cn.tecgui.bigdata.service.SysUserTypeService;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/sys")
-@Tag(name = "系统设置")
-public class SysController {
+@RequestMapping("/sys/menu")
+public class SysMenuController {
 
     private final SysMenuService sysMenuService;
-    private final SysRoleService sysRoleService;
-    private final SysUserTypeService sysUserTypeService;
 
-    public SysController(SysMenuService sysMenuService, SysRoleService sysRoleService, SysUserTypeService sysUserTypeService) {
+    public SysMenuController(SysMenuService sysMenuService) {
         this.sysMenuService = sysMenuService;
-        this.sysRoleService = sysRoleService;
-        this.sysUserTypeService = sysUserTypeService;
     }
 
-    @GetMapping("/menu/list")
+    @GetMapping("/list")
     public SaResult getMenuList() {
         List<SysMenu> sysMenuServiceList=sysMenuService.list();
         return SaResult.ok().setData(sysMenuServiceList);
     }
 
-    @PostMapping("/menu/update")
+    @PostMapping("/update")
     public SaResult updateMenu(@RequestBody SysMenu sysMenu) {
         UpdateWrapper<SysMenu> updateWrapper = new UpdateWrapper<>();
         updateWrapper.eq("id", sysMenu.getId());
@@ -44,7 +36,7 @@ public class SysController {
         }
     }
 
-    @PostMapping("/menu/add")
+    @PostMapping("/add")
     public SaResult addMenu(@RequestBody SysMenu sysMenu) {
         boolean flag=sysMenuService.save(sysMenu);
         if(flag){
@@ -54,7 +46,7 @@ public class SysController {
         }
     }
 
-    @PostMapping("/menu/delete")
+    @PostMapping("/delete")
     public SaResult deleteMenu(@RequestBody SysMenu sysMenu) {
         boolean flag=sysMenuService.removeById(sysMenu.getId());
         if(flag){
