@@ -1,4 +1,5 @@
 import MainView from "@/pages/computer/prime/Index.vue";
+import path from "path";
 
 /**
  * @description 导出pc端路由
@@ -39,6 +40,27 @@ const computerRoutes=[
                 path: "/comments",
                 name: "comments-pc",
                 component:()=>import("@/pages/computer/prime/comments/Comments.vue")
+            },
+            {
+                path: "/menu",
+                name:"menu-pc",
+                component:()=>import("@/pages/computer/prime/menu/Menu.vue")
+            },
+            {
+                path: "/log",
+                name: "log-pc",
+                children:[
+                    {
+                        path:"/operation",
+                        name:"operation-pc",
+                        component:()=>import("@/pages/computer/prime/log/operation/Operation.vue")
+                    },
+                    {
+                        path:"/logs",
+                        name:"logs-pc",
+                        component:()=>import("@/pages/computer/prime/log/logs/Logs.vue")
+                    }
+                ]
             }
         ]
     },

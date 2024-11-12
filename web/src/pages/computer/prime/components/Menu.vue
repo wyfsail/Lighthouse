@@ -5,6 +5,7 @@ import {
   IconUserGroup,
   IconMessage,
   IconCommon,
+  IconList,
 }
 from '@arco-design/web-vue/es/icon';
 
@@ -40,7 +41,8 @@ const iconMap = {
   calendar: IconCalendar,
   userGroup: IconUserGroup,
   message: IconMessage,
-  common: IconCommon
+  common: IconCommon,
+  list: IconList,
 };
 </script>
 
@@ -77,7 +79,9 @@ const iconMap = {
           :title="menu.name"
       >
         <template v-for="children in menu.children" :key="children.id">
-          <a-menu-item :to="children.url">
+          <a-menu-item
+              :url="children.url"
+              @click="onClickMenuItem(children)">
             <component :is="iconMap[children.icon]" />
             {{ children.name }}
           </a-menu-item>
