@@ -41,7 +41,7 @@ export const updateUserTypeApi=async ({userId:userId,typeId:typeId})=>{
 /**
 获取用户目录类型
  */
-export const userMenuList=()=>{
+export const userMenuList=async ()=>{
     return http.get("/user/menu")
 }
 

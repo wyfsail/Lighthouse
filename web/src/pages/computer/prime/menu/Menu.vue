@@ -1,9 +1,7 @@
 <script setup>
 import {reactive, ref, onMounted, getCurrentInstance} from "vue";
-import {
-  userMenuList
-} from "@/api/system.js";
 import {Message} from '@arco-design/web-vue';
+import {addMenuAPI, getMenuList, updateMenuAPI} from "@/api/menu.js";
 
 //上下文
 const {proxy} = getCurrentInstance();
@@ -15,7 +13,7 @@ const status = reactive({
 //表格数据
 const menuData = ref([])
 const handleChangePage = () => {
-  userMenuList().then((res) => {
+  getMenuList().then((res) => {
     menuData.value = res.data.records
   })
 }
@@ -23,28 +21,65 @@ const handleChangePage = () => {
 //菜单列表数据
 const menuList = ref()
 onMounted(() => {
-  userMenuList().then((res) => {
+  getMenuList().then((res) => {
     menuList.value = res.data
   })
 })
 
-
 //菜单新增
+// 定义新增菜单的表单数据
+const newMenu = reactive({
+  id: 0,
+  name: "",
+  type: "",
+  url: "",
+  permission: "",
+  icon: "",
+  parent: 0,
+  deleted: 0
+});
+const addMenu = ref(false);
+const menuAddClick = async () => {
+
+  addMenu.value = true;
+};
+const addOk = async () => {
+  addMenuAPI({sysMenu:newMenu}).then((res)=>{
+    if (res.code === 200) {
+      Message.success(res.msg)
+    } else {
+      Message.error(res.msg)
+    }
+  })
+  addMenu.value = false;
+};
 
 //菜单修改
-
+const updateMenu = ref(false);
+const updateMenuClick = async (record) => {
+  getMenuList().then((res) => {
+    menuList.value = res.data
+  })
+  updateMenu.value = true;
+};
+const updateOk = (record) => {
+  updateMenuAPI({id:record.id}).then((res)=>{
+    menuList.value=res.data
+  })
+  updateMenu.value = false;
+};
 </script>
 
 <template>
   <div class="menu">
     <div class="top">
-      <a-button type="primary">新增</a-button>
+      <a-button type="primary" @click="menuAddClick">新增</a-button>
     </div>
     <div class="form">
       <a-table :bordered="{cell:true}" :data="menuList" @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="id" title="ID" width="100"></a-table-column>
-          <a-table-column align="center" data-index="name" title="名称" width="100"></a-table-column>
+          <a-table-column align="center" data-index="name" title="菜单名称" width="100"></a-table-column>
           <a-table-column align="center" data-index="type" title="类型"></a-table-column>
           <a-table-column align="center" data-index="url" title="链接"></a-table-column>
           <a-table-column align="center" data-index="permission" title="角色" width="200"></a-table-column>
@@ -53,7 +88,7 @@ onMounted(() => {
           <a-table-column title="操作" data-index="optional" width="150" align="center">
             <template #cell="{record}" class="option" >
               <a-space>
-                <a-button type="primary" @click="handleClick">修改</a-button>
+                <a-button type="primary" @click="updateMenuClick">修改</a-button>
                 <a-button status="danger" @click="delClick">删除</a-button>
               </a-space>
             </template>
@@ -64,6 +99,54 @@ onMounted(() => {
     </div>
   </div>
 
+  <!--新增-->
+  <a-modal v-model:visible="addMenu" @ok="addOk">
+    <template #title>
+      新增菜单
+    </template>
+    <a-form :model="newMenu" :style="{ width: '450px' }">
+      <a-form-item field="id" label="ID">
+        <a-input v-model="newMenu.id"/>
+      </a-form-item>
+      <a-form-item field="name" label="菜单名称">
+        <a-input v-model="newMenu.name"/>
+      </a-form-item>
+      <a-form-item field="type" label="类型">
+        <a-input v-model="newMenu.type"/>
+      </a-form-item>
+      <a-form-item field="url" label="链接">
+        <a-input v-model="newMenu.url"/>
+      </a-form-item>
+      <a-form-item field="permission" label="角色权限">
+        <a-input v-model="newMenu.permission"/>
+      </a-form-item>
+      <a-form-item field="icon" label="图标">
+        <a-input v-model="newMenu.icon"/>
+      </a-form-item>
+      <a-form-item field="parent" label="父菜单id">
+        <a-input v-model="newMenu.parent"/>
+      </a-form-item>
+      <a-form-item field="deleted" label="逻辑删除">
+        <a-input v-model="newMenu.deleted"/>
+      </a-form-item>
+    </a-form>
+    {{ newMenu }}
+  </a-modal>
+
+  <!--修改-->
+  <a-modal v-model:visible="updateMenu" @ok="updateOk">
+    <template #title>
+      修改菜单
+    </template>
+    <a-form v-model="menuList" :style="{ width: '450px' }" disabled>
+      <a-form-item field="id" label="ID">
+        <a-input v-model="menuList.id" />
+      </a-form-item>
+      <a-form-item field="name" label="菜单名称">
+        <a-textarea v-model="menuList.name"/>
+      </a-form-item>
+    </a-form>
+  </a-modal>
 
 </template>
 

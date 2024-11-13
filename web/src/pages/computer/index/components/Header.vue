@@ -1,7 +1,7 @@
 <script setup>
 import {router} from "@/router/index.js"
 const handleLogin=()=>{
-  router.push("/prime")
+  router.push("/page")
 }
 </script>
 
