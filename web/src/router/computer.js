@@ -39,7 +39,7 @@ const computerRoutes=[
                 }
             },
             {
-                path:"/user",
+                path:"/page/user",
                 name:"user-pc",
                 component:()=>import("@/pages/computer/prime/user/User.vue"),
                 meta:{
@@ -48,7 +48,7 @@ const computerRoutes=[
                 }
             },
             {
-                path:"/pages",
+                path:"/page/pages",
                 name:"pages-pc",
                 component:()=>import("@/pages/computer/prime/pages/Pages.vue"),
                 meta:{
@@ -57,7 +57,7 @@ const computerRoutes=[
                 }
             },
             {
-                path: "/comments",
+                path: "/page/comments",
                 name: "comments-pc",
                 component:()=>import("@/pages/computer/prime/comments/Comments.vue"),
                 meta:{
@@ -66,7 +66,7 @@ const computerRoutes=[
                 }
             },
             {
-                path: "/carte",
+                path: "/page/carte",
                 name:"carte-pc",
                 component:()=>import("@/pages/computer/prime/menu/Menu.vue"),
                 meta:{
@@ -75,11 +75,11 @@ const computerRoutes=[
                 }
             },
             {
-                path: "/log",
+                path: "/page/log",
                 name: "log-pc",
                 children:[
                     {
-                        path:"/operation",
+                        path:"/page/operation",
                         name:"operation-pc",
                         component:()=>import("@/pages/computer/prime/log/operation/Operation.vue"),
                         meta:{
@@ -88,7 +88,7 @@ const computerRoutes=[
                         }
                     },
                     {
-                        path:"/logs",
+                        path:"/page/logs",
                         name:"logs-pc",
                         component:()=>import("@/pages/computer/prime/log/logs/Logs.vue"),
                         meta:{
@@ -99,7 +99,7 @@ const computerRoutes=[
                 ]
             },
             {
-                path: "/permission",
+                path: "/page/permission",
                 name:"permission-pc",
                 component:()=>import("@/pages/computer/prime/permission/Permission.vue"),
                 meta:{
@@ -108,7 +108,7 @@ const computerRoutes=[
                 }
             },
             {
-                path: "/role",
+                path: "/page/role",
                 name:"role-pc",
                 component:()=>import("@/pages/computer/prime/role/Role.vue"),
                 meta:{
@@ -117,7 +117,7 @@ const computerRoutes=[
                 }
             },
             {
-                path: "/topic",
+                path: "/page/topic",
                 name:"topic-pc",
                 component:()=>import("@/pages/computer/prime/topic/Topic.vue"),
                 meta:{
@@ -126,7 +126,7 @@ const computerRoutes=[
                 }
             },
             {
-                path: "/type",
+                path: "/page/type",
                 name:"type-pc",
                 component:()=>import("@/pages/computer/prime/type/Type.vue"),
                 meta:{
@@ -135,7 +135,7 @@ const computerRoutes=[
                 }
             },
             {
-                path: "/question",
+                path: "/page/question",
                 name:"question-pc",
                 component:()=>import("@/pages/computer/prime/question/Question.vue"),
                 meta:{
@@ -144,7 +144,7 @@ const computerRoutes=[
                 }
             },
             {
-                path: "/report",
+                path: "/page/report",
                 name:"report-pc",
                 component:()=>import("@/pages/computer/prime/report/Report.vue"),
                 meta:{

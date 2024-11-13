@@ -98,9 +98,8 @@ const detailList=ref({
 
 onMounted(()=>{
   pagesInfoListApi(status).then((res)=>{
-    pageData.value=res.data.records
+    pageData.value=res.data.records;
   })
-
 })
 
 //查看操作
