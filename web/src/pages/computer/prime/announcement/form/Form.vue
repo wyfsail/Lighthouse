@@ -1,4 +1,53 @@
 <template>
+
+  <div class="top">
+    <div>
+      <span>标题：</span>
+      <a-input :style="{width:'200px'}" button placeholder="请输入标题"/>
+    </div>
+    <div>
+      <span>操作人员：</span>
+      <a-input :style="{width:'200px'}" button placeholder="请输入名字"/>
+    </div>
+    <div>
+      <span>公告类型：</span>
+      <a-select :style="{width:'200px'}" placeholder="Please select ...">
+        <a-option>公告</a-option>
+        <a-option>通知</a-option>
+      </a-select>
+    </div>
+    <div>
+      <a-button type="primary">搜索</a-button>
+      <a-button>重置</a-button>
+      <a-button type="primary" @click="handleClick">发布</a-button>
+    </div>
+  </div>
+
+
+  <!--发布公告表单-->
+  <a-modal v-model:visible="visible" @cancel="handleCancel" @ok="handleOk">
+    <template #title>
+      发布内容
+    </template>
+    <a-form :model="form" :style="{ width: '400px' }">
+      <a-form-item field="title" label="公告标题">
+        <a-input placeholder="请输入标题..."/>
+      </a-form-item>
+
+      <a-form-item field="type" label="类型">
+        <a-select allow-clear placeholder="请选择类型">
+          <a-option>公告</a-option>
+          <a-option>通知</a-option>
+        </a-select>
+      </a-form-item>
+
+      <a-form-item field="post" label="Post">
+        <a-textarea :max-length="80" :style="{height: '100px'}" allow-clear placeholder="请输入内容..."
+                    show-word-limit/>
+      </a-form-item>
+    </a-form>
+  </a-modal>
+
   <div class="form">
     <a-table :bordered="{cell:true}" :row-selection="rowSelection">
       <template #columns>
@@ -12,7 +61,7 @@
           <template #cell="{record}" class="option">
             <a-space>
               <a-button type="primary">查看</a-button>
-              <a-popconfirm content="此操作不可逆，你确定要删除吗？" type="warning" position="tr">
+              <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
                 <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
               </a-popconfirm>
             </a-space>
@@ -22,6 +71,8 @@
     </a-table>
 
   </div>
+
+
 </template>
 
 <script setup>
@@ -32,6 +83,23 @@ const rowSelection = reactive({
   type: 'checkbox',
   showCheckedAll: true,
 });
+
+/*表单创建*/
+const form = reactive({
+  title: '',
+  type: '',
+  post: '',
+})
+const visible = ref(false);
+const handleClick = () => {
+  visible.value = true;
+};
+const handleOk = () => {
+  visible.value = false;
+};
+const handleCancel = () => {
+  visible.value = false;
+}
 
 /*删除操作*/
 const del = ref(false);
@@ -47,5 +115,22 @@ const delOk = () => {
 <style scoped>
 .form {
   margin-top: 3vh;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+
+  div {
+    margin-left: 10px
+  }
+
+  button {
+    margin-left: 20px;
+  }
+}
+
+span {
+  color: black;
 }
 </style>

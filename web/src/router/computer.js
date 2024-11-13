@@ -42,8 +42,8 @@ const computerRoutes=[
                 component:()=>import("@/pages/computer/prime/comments/Comments.vue")
             },
             {
-                path: "/menu",
-                name:"menu-pc",
+                path: "/carte",
+                name:"carte-pc",
                 component:()=>import("@/pages/computer/prime/menu/Menu.vue")
             },
             {

@@ -1,5 +1,26 @@
+<!--帖子管理-->
 
 <template>
+
+  <div class="top">
+    <div>
+      <span>用户名称：</span>
+      <a-input :style="{width:'200px'}" placeholder="请输入用户名称" button/>
+    </div>
+    <div>
+      <span>发布地区：</span>
+      <a-input :style="{width:'200px'}" placeholder="请输入发布地区" button/>
+    </div>
+    <div>
+      <a-button type="primary">搜索</a-button>
+      <a-button>重置</a-button>
+    </div>
+  </div>
+
+  <div class="set">
+    <a-button status="danger">批量删除</a-button>
+  </div>
+
   <div class="form">
     <a-table :data="pageData" :bordered="{cell:true}" :row-selection="rowSelection" @page-change="handleChangePage">
       <template #columns>
@@ -110,7 +131,21 @@ const delOk = () => {
 </script>
 
 <style scoped>
-
+.top {
+  display: flex;
+  align-items: center;
+  div{margin-left: 40px}
+  button {
+    margin-left: 30px;
+  }
+}
+span {
+  color: black;
+}
+.set{
+  display: flex;
+  margin-top: 5vh;
+}
 .form {
   margin-top: 3vh;
 }

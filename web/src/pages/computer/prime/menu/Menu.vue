@@ -29,6 +29,10 @@ onMounted(() => {
 })
 
 
+//菜单新增
+
+//菜单修改
+
 </script>
 
 <template>
@@ -72,6 +76,6 @@ onMounted(() => {
   margin-top: 5vh;
 }
 .form {
-  margin-top: 50px;
+  margin: 20px;
 }
 </style>
