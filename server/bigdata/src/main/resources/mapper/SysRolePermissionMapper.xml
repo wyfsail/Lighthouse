@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.tecgui.bigdata.mapper.SysRolePermissionMapper">
+
+    <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.SysRolePermission">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="roleId" column="role_id" jdbcType="BIGINT"/>
+        <result property="permission" column="permission" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="deleted" column="deleted" jdbcType="TINYINT"/>
+        <result property="permissionName" column="permission_name" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id
+        ,role_id,permission,
+        create_time,update_time,deleted,
+        permission_name
+    </sql>
+
+    <!--删除角色权限-->
+    <delete id="deleteByRole">
+        delete
+        from sys_role_permission
+        where role_id = #{role};
+    </delete>
+
+    <insert id="updateListByRoleId">
+        <foreach collection="permissions" item="item" separator=";">
+            INSERT INTO sys_role_permission (role_id, permission)
+            VALUES (#{role}, #{item})
+        </foreach>
+    </insert>
+</mapper>
