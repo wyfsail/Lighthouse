@@ -1,8 +1,6 @@
 <script setup>
 import { Chart } from '@antv/g2';
 
-
-
 </script>
 
 <template>

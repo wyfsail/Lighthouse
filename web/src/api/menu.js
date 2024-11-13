@@ -10,8 +10,8 @@ export const getMenuList=async ()=>{
 /**
  新增菜单
  */
-export const addMenuAPI=async({sysMenu:sysMenu})=>{
-    return http.post("/sys/menu/add",{sysMenu:sysMenu})
+export const addMenuAPI=async(data)=>{
+    return http.post("/sys/menu/add",data)
 }
 
 /**
