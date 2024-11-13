@@ -1,18 +1,24 @@
 package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.domain.AppCommon;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import cn.tecgui.bigdata.service.AppCommonService;
 import cn.tecgui.bigdata.service.AppPagesService;
 import cn.tecgui.bigdata.service.UserExtraService;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/sys/analysis")
+@Tag(name="首页数据分析")
 public class AnalysisController {
 
     private final AppCommonService appCommonService;
@@ -26,18 +32,33 @@ public class AnalysisController {
     }
 
     /**
-     * 获取论坛文章，评论，用户数量，用户数量总数
+     * 获取分析数据。
+     * @return 返回一个包含四个键值对的Map，分别是：commonTotal（通用数量），pagesTotal（页面数量），userTotal（用户数量）和userActiveTotal（活跃用户数量）。这些数据通过调用对应的服务方法获取。
      */
-    @GetMapping
+    @GetMapping("/numbers")
     public SaResult getAnalysis() {
         Map<String,Object> result=new HashMap<>();
         long commonNumber=appCommonService.count();
+        QueryWrapper<AppCommon> queryWrapper=new QueryWrapper<>();
+        queryWrapper.last(" WHERE TO_DAYS(NOW()) - TO_DAYS(create_time) = 1");
+        long commonLastDay=appCommonService.count(queryWrapper);
         long pagesNumber=appPagesService.count();
         long userNumber=userExtraService.count();
         long userActiveNumber=userExtraService.selectNumberWeeklyActive();
         result.put("commonTotal",commonNumber);
+        result.put("commonLastDay",commonLastDay);
         result.put("pagesTotal",pagesNumber);
         result.put("userTotal",userNumber);
+        result.put("userActiveTotal",userActiveNumber);
         return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 获取一周内曲线
+     */
+    @GetMapping("/weekly/common")
+    public SaResult getWeeklyCommonList() {
+        List<LabelValueBO> nums=appCommonService.selectWeeklyCount();
+        return SaResult.ok().setData(nums);
     }
 }

@@ -1,6 +1,7 @@
 package cn.tecgui.bigdata.service;
 
 import cn.tecgui.bigdata.domain.AppCommon;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import cn.tecgui.bigdata.entity.vo.CommonVO;
 import com.baomidou.mybatisplus.extension.service.IService;
 
@@ -13,5 +14,7 @@ import java.util.List;
 */
 public interface AppCommonService extends IService<AppCommon> {
 
-    List<CommonVO> selectCommontByPageId(String id);
+    List<CommonVO> selectCommonByPageId(String id);
+
+    List<LabelValueBO> selectWeeklyCount();
 }

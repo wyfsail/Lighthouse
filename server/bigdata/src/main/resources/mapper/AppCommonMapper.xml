@@ -22,7 +22,23 @@
         content,for_user,thumbs_up,
         update_time,create_time,deleted
     </sql>
+
     <select id="selectListByPageId" resultType="cn.tecgui.bigdata.domain.AppCommon">
         select * from app_common where page_id = #{id};
+    </select>
+
+    <!--查询7日内的评论数量-->
+    <select id="selectWeeklyCount" resultType="cn.tecgui.bigdata.entity.bo.LabelValueBO">
+        SELECT
+            DATE(create_time) AS label,
+            COUNT(*) AS value
+        FROM
+            app_common
+        WHERE
+            create_time BETWEEN DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND CURDATE()
+        GROUP BY
+            DATE(create_time)
+        ORDER BY
+            label;
     </select>
 </mapper>

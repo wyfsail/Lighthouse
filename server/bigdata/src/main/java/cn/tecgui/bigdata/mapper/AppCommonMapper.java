@@ -1,6 +1,7 @@
 package cn.tecgui.bigdata.mapper;
 
 import cn.tecgui.bigdata.domain.AppCommon;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 
@@ -16,6 +17,8 @@ import java.util.List;
 public interface AppCommonMapper extends BaseMapper<AppCommon> {
 
     List<AppCommon> selectListByPageId(String id);
+
+    List<LabelValueBO> selectWeeklyCount();
 }
 
 

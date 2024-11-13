@@ -97,7 +97,7 @@ public class CommonController {
      */
     @GetMapping("/pageList")
     public SaResult pageList(String id){
-        List<CommonVO> list=appCommonService.selectCommontByPageId(id);
+        List<CommonVO> list=appCommonService.selectCommonByPageId(id);
         return SaResult.ok().setData(list);
     }
 }
