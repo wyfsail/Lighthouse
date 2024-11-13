@@ -47,6 +47,10 @@ const addOk = async () => {
   addMenuAPI(newMenu).then((res)=>{
     if (res.code === 200) {
       Message.success(res.msg)
+      //更新菜单
+      getMenuList().then((res) => {
+        menuList.value = res.data
+      })
     } else {
       Message.error(res.msg)
     }
@@ -78,6 +82,10 @@ const delOk = async (record) => {
   deleteMenuAPI({id:record.id}).then((res)=>{
     if (res.code === 200) {
       Message.success(res.msg)
+      //更新菜单
+      getMenuList().then((res) => {
+        menuList.value = res.data
+      })
     } else {
       Message.error(res.msg)
     }
@@ -89,7 +97,7 @@ const delOk = async (record) => {
 <template>
   <div class="menu">
     <div class="top">
-      <a-button type="primary" @click="menuAddClick">新增</a-button>
+      <a-button type="primary" @click="menuAddClick" >新增</a-button>
     </div>
     <div class="form">
       <a-table :bordered="{cell:true}" :data="menuList" @page-change="handleChangePage">
@@ -105,8 +113,8 @@ const delOk = async (record) => {
             <template #cell="{record}" class="option" >
               <a-space>
                 <a-button type="primary" @click="updateMenuClick(record)">修改</a-button>
-                <a-popconfirm content="此操作不可逆，你确定要删除吗？" type="warning" position="tr">
-                  <a-button status="danger" @click="delClick()" @ok="delOk(record)">删除</a-button>
+                <a-popconfirm content="此操作不可逆，你确定要删除吗？" type="warning" position="tr"  @ok="delOk(record)">
+                  <a-button status="danger" @click="delClick()">删除</a-button>
                 </a-popconfirm>
               </a-space>
             </template>
@@ -123,7 +131,30 @@ const delOk = async (record) => {
       新增菜单
     </template>
     <a-form :model="newMenu" :style="{ width: '450px' }">
-
+      <a-form-item field="id" label="ID">
+        <a-input v-model="newMenu.id"/>
+      </a-form-item>
+      <a-form-item field="name" label="菜单名称">
+        <a-input v-model="newMenu.name"/>
+      </a-form-item>
+      <a-form-item field="type" label="类型">
+        <a-input v-model="newMenu.type"/>
+      </a-form-item>
+      <a-form-item field="url" label="链接">
+        <a-input v-model="newMenu.url"/>
+      </a-form-item>
+      <a-form-item field="permission" label="角色权限">
+        <a-input v-model="newMenu.permission"/>
+      </a-form-item>
+      <a-form-item field="icon" label="图标">
+        <a-input v-model="newMenu.icon"/>
+      </a-form-item>
+      <a-form-item field="parent" label="父菜单id">
+        <a-input v-model="newMenu.parent"/>
+      </a-form-item>
+      <a-form-item field="deleted" label="逻辑删除">
+        <a-input v-model="newMenu.deleted"/>
+      </a-form-item>
     </a-form>
   </a-modal>
 
@@ -132,33 +163,31 @@ const delOk = async (record) => {
     <template #title>
       修改菜单
     </template>
-    <a-form v-model="menuList" :style="{ width: '450px' }" disabled>
-      <a-form :model="menuList" :style="{ width: '450px' }">
-        <a-form-item field="id" label="ID">
-          <a-input v-model="menuList.id"/>
-        </a-form-item>
-        <a-form-item field="name" label="菜单名称">
-          <a-input v-model="menuList.name"/>
-        </a-form-item>
-        <a-form-item field="type" label="类型">
-          <a-input v-model="menuList.type"/>
-        </a-form-item>
-        <a-form-item field="url" label="链接">
-          <a-input v-model="menuList.url"/>
-        </a-form-item>
-        <a-form-item field="permission" label="角色权限">
-          <a-input v-model="menuList.permission"/>
-        </a-form-item>
-        <a-form-item field="icon" label="图标">
-          <a-input v-model="menuList.icon"/>
-        </a-form-item>
-        <a-form-item field="parent" label="父菜单id">
-          <a-input v-model="menuList.parent"/>
-        </a-form-item>
-        <a-form-item field="deleted" label="逻辑删除">
-          <a-input v-model="menuList.deleted"/>
-        </a-form-item>
-      </a-form>
+    <a-form :model="menuList" :style="{ width: '450px' }" disabled>
+      <a-form-item field="id" label="ID">
+        <a-input v-model="menuList.id"/>
+      </a-form-item>
+      <a-form-item field="name" label="菜单名称">
+        <a-input v-model="menuList.name"/>
+      </a-form-item>
+      <a-form-item field="type" label="类型">
+        <a-input v-model="menuList.type"/>
+      </a-form-item>
+      <a-form-item field="url" label="链接">
+        <a-input v-model="menuList.url"/>
+      </a-form-item>
+      <a-form-item field="permission" label="角色权限">
+        <a-input v-model="menuList.permission"/>
+      </a-form-item>
+      <a-form-item field="icon" label="图标">
+        <a-input v-model="menuList.icon"/>
+      </a-form-item>
+      <a-form-item field="parent" label="父菜单id">
+        <a-input v-model="menuList.parent"/>
+      </a-form-item>
+      <a-form-item field="deleted" label="逻辑删除">
+        <a-input v-model="menuList.deleted"/>
+      </a-form-item>
     </a-form>
   </a-modal>
 

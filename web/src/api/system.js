@@ -29,7 +29,7 @@ export const getTypeListAPI=async ()=>{
 修改用户角色API
  */
 export const updateUserRoleApi=async ({userId:userId,roleId:roleId})=>{
-    return await http.post("/sys/user/updateRole",{userId:userId,roleId:roleId})
+    return http.post("/sys/user/updateRole",{userId:userId,roleId:roleId})
 }
 /**
 修改用户类型API

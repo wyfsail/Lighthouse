@@ -25,6 +25,6 @@ export const updateMenuAPI=async({id:id})=>{
  * 删除菜单
  */
 
-export const deleteMenuAPI=async (data)=>{
-    return http.post("/sys/menu/delete",data)
+export const deleteMenuAPI=async ({id:id})=>{
+    return http.post("/sys/menu/delete", {id:id})
 }
