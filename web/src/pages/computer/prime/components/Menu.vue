@@ -28,7 +28,8 @@ defineProps({
 
 const onClickMenuItem = (menu)=>{
   if (menu.url) {
-    router.push('/page'+menu.url);
+    console.log(menu.url)
+    router.push(menu.url);
   } else {
     Message.warning('该菜单项没有配置跳转地址');
   }
