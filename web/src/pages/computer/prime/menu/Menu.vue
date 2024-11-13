@@ -1,7 +1,7 @@
 <script setup>
 import {reactive, ref, onMounted, getCurrentInstance} from "vue";
 import {Message} from '@arco-design/web-vue';
-import {addMenuAPI, getMenuList, updateMenuAPI} from "@/api/menu.js";
+import {addMenuAPI, getMenuList, updateMenuAPI,deleteMenuAPI} from "@/api/menu.js";
 
 //上下文
 const {proxy} = getCurrentInstance();
@@ -68,6 +68,22 @@ const updateOk = (record) => {
   })
   updateMenu.value = false;
 };
+
+//删除操作
+const del = ref(false);
+const delClick = () => {
+  del.value = true;
+};
+const delOk = async (record) => {
+  deleteMenuAPI({id:record.id}).then((res)=>{
+    if (res.code === 200) {
+      Message.success(res.msg)
+    } else {
+      Message.error(res.msg)
+    }
+  })
+  del.value = false;
+};
 </script>
 
 <template>
@@ -78,18 +94,20 @@ const updateOk = (record) => {
     <div class="form">
       <a-table :bordered="{cell:true}" :data="menuList" @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="id" title="ID" width="100"></a-table-column>
-          <a-table-column align="center" data-index="name" title="菜单名称" width="100"></a-table-column>
+          <a-table-column align="center" data-index="id" title="ID"></a-table-column>
+          <a-table-column align="center" data-index="name" title="菜单名称" width="120"></a-table-column>
           <a-table-column align="center" data-index="type" title="类型"></a-table-column>
-          <a-table-column align="center" data-index="url" title="链接"></a-table-column>
+          <a-table-column align="center" data-index="url" title="链接" width="200"></a-table-column>
           <a-table-column align="center" data-index="permission" title="角色" width="200"></a-table-column>
           <a-table-column align="center" data-index="icon" title="图标" width="150"></a-table-column>
-          <a-table-column align="center" data-index="parent" title="父菜单id" width="130"></a-table-column>
+          <a-table-column align="center" data-index="parent" title="父菜单id"></a-table-column>
           <a-table-column title="操作" data-index="optional" width="150" align="center">
             <template #cell="{record}" class="option" >
               <a-space>
                 <a-button type="primary" @click="updateMenuClick(record)">修改</a-button>
-                <a-button status="danger" @click="delClick">删除</a-button>
+                <a-popconfirm content="此操作不可逆，你确定要删除吗？" type="warning" position="tr">
+                  <a-button status="danger" @click="delClick()" @ok="delOk(record)">删除</a-button>
+                </a-popconfirm>
               </a-space>
             </template>
           </a-table-column>
@@ -105,27 +123,7 @@ const updateOk = (record) => {
       新增菜单
     </template>
     <a-form :model="newMenu" :style="{ width: '450px' }">
-      <a-form-item field="id" label="ID">
-        <a-input v-model="newMenu.id"/>
-      </a-form-item>
-      <a-form-item field="name" label="菜单名称">
-        <a-input v-model="newMenu.name"/>
-      </a-form-item>
-      <a-form-item field="type" label="类型">
-        <a-input v-model="newMenu.type"/>
-      </a-form-item>
-      <a-form-item field="url" label="链接">
-        <a-input v-model="newMenu.url"/>
-      </a-form-item>
-      <a-form-item field="permission" label="角色权限">
-        <a-input v-model="newMenu.permission"/>
-      </a-form-item>
-      <a-form-item field="icon" label="图标">
-        <a-input v-model="newMenu.icon"/>
-      </a-form-item>
-      <a-form-item field="parent" label="父菜单id">
-        <a-input v-model="newMenu.parent"/>
-      </a-form-item>
+
     </a-form>
   </a-modal>
 

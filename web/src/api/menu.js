@@ -20,3 +20,11 @@ export const addMenuAPI=async(data)=>{
 export const updateMenuAPI=async({id:id})=>{
     return http.post("/sys/menu/update", {id:id})
 }
+
+/**
+ * 删除菜单
+ */
+
+export const deleteMenuAPI=async (data)=>{
+    return http.post("/sys/menu/delete",data)
+}

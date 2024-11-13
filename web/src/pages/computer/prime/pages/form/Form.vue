@@ -30,7 +30,7 @@
         <a-table-column title="评论数" data-index="common_num" :sortable="sortable" width="100" align="center"></a-table-column>
         <a-table-column title="点赞数" data-index="thumbs_up_num" :sortable="sortable" width="100" align="center"></a-table-column>
         <a-table-column title="创建时间" data-index="create_time" :sortable="sortable" width="200" align="center"></a-table-column>
-        <a-table-column title="评论地区" data-index="type" width="150" align="center"></a-table-column>
+        <a-table-column title="类型" data-index="type" width="150" align="center"></a-table-column>
         <a-table-column title="操作" data-index="optional" width="150" align="center">
           <template #cell="{record}" class="option" >
             <a-space>
