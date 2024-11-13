@@ -6,7 +6,17 @@ import {Picker} from 'vant';
 import {Field} from "vant";
 import { Search } from 'vant';
 import { Collapse, CollapseItem } from 'vant';
-import {Popup, Badge, TextEllipsis, Popover,PullRefresh,Swipe, SwipeItem,Switch, BackTop,Image as VanImage,SwipeCell} from "vant";
+import {Popup,
+    Badge,
+    TextEllipsis,
+    Popover,
+    PullRefresh,
+    Swipe,
+    SwipeItem,
+    Switch,
+    BackTop,
+    Image as VanImage,
+    SwipeCell} from "vant";
 
 export const install = (app) => {
     app.use(Button)
