@@ -33,9 +33,6 @@ isLoginApi().then((res)=>{
   isLogin.value = res.data;
 })
 
-const onClickButton = (key)=>{
-  router.push('/visualization')
-}
 </script>
 
 <template>
@@ -44,7 +41,7 @@ const onClickButton = (key)=>{
     <IconCaretLeft v-else />
   </a-button>
 
-  <a-button @click="onClickButton" key="visualization" class="visualization">数据可视化</a-button>
+
 
   <a-space size="large" class="tx">
     <a-dropdown @select="handleSelect">
@@ -61,9 +58,5 @@ const onClickButton = (key)=>{
 .collapse-btn{
   margin-left: 10px;
 }
-.visualization{
-  display: flex;
-  right: 65vh;
-  height: 90%;
-}
+
 </style>

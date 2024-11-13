@@ -61,6 +61,25 @@ const delOk = () => {
 </script>
 
 <template>
+  <div class="top">
+    <div>
+      <span>用户名称：</span>
+      <a-input :style="{width:'200px'}" placeholder="请输入用户名称" button/>
+    </div>
+    <div>
+      <span>评论地区：</span>
+      <a-input :style="{width:'200px'}" placeholder="请输入评论地区" button/>
+    </div>
+    <div>
+      <a-button type="primary">搜索</a-button>
+      <a-button>重置</a-button>
+    </div>
+  </div>
+
+  <div class="set">
+    <a-button status="danger">批量删除</a-button>
+  </div>
+
   <div class="form">
     <a-table :bordered="{cell:true}" :data="commentsData" :row-selection="rowSelection" @page-change="handleChangePage">
       <template #columns>
@@ -100,6 +119,23 @@ const delOk = () => {
 </template>
 
 <style scoped>
+span {
+  color: black;
+}
+.top {
+  display: flex;
+  align-items: center;
+  div{
+    margin-left: 30px;
+  }
+  button {
+    margin-left: 20px;
+  }
+}
+.set{
+  display: flex;
+  margin-top: 5vh;
+}
 .form {
   margin-top: 3vh;
 
