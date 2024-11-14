@@ -7,7 +7,7 @@ import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.entity.UserInfo;
-import cn.tecgui.bigdata.service.UserExtraService;
+import cn.tecgui.bigdata.service.sys.UserExtraService;
 import cn.tecgui.bigdata.utils.ObjectUtils;
 import com.dtflys.forest.Forest;
 import com.fasterxml.jackson.core.JsonProcessingException;

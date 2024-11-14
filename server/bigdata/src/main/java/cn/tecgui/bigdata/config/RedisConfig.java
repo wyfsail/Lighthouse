@@ -23,23 +23,22 @@ public class RedisConfig extends CachingConfigurerSupport {
     //value采用jackson的序列化方式
     Jackson2JsonRedisSerializer jackson2JsonRedisSerializer = new Jackson2JsonRedisSerializer(Object.class);
 
+    /**
+     * 创建并配置RedisTemplate。
+     * @param factory Redis连接工厂，用于创建Redis连接。
+     * @return 返回配置好的RedisTemplate实例。
+     */
     @Bean
-    @SuppressWarnings(value = {
-
-            "unchecked", "rawtypes"})
+    @SuppressWarnings(value = {"unchecked", "rawtypes"})
     public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory factory) {
-
-
         RedisTemplate<String, Object> template = new RedisTemplate<>();
         template.setConnectionFactory(factory);
-
         ObjectMapper om = new ObjectMapper();
         om.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
         om.setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.ANY);
         om.activateDefaultTyping(LaissezFaireSubTypeValidator.instance,
                 ObjectMapper.DefaultTyping.NON_FINAL, JsonTypeInfo.As.PROPERTY);
         jackson2JsonRedisSerializer.setObjectMapper(om);
-
         //key序列化方式
         template.setKeySerializer(redisSerializer);
         //value序列化

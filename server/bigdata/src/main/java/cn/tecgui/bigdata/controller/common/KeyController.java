@@ -2,7 +2,7 @@ package cn.tecgui.bigdata.controller.common;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.bigdata.entity.vo.KeyVO;
+import cn.tecgui.bigdata.entity.vo.common.KeyVO;
 import cn.tecgui.bigdata.utils.RedisUtils;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,6 +24,12 @@ public class KeyController {
         this.redisUtils = redisUtils;
     }
 
+    /**
+     * 处理PUT请求，将数据存储在session和redis中。
+     * @param data 需要存储的数据，封装在KeyVO对象中。
+     * @param request HttpServletRequest对象，用于获取session。
+     * @return 如果session中没有"app-key"，则生成一个新的uuid，将其作为"app-key"存入session，并将数据存入redis；如果session中已有"app-key"，则直接将数据存入redis。返回操作结果。
+     */
     @SaIgnore
     @PutMapping("/put")
     public SaResult put(@RequestBody KeyVO data,HttpServletRequest request) {

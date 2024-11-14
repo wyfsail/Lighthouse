@@ -1,0 +1,90 @@
+package cn.tecgui.bigdata.service.app.impl;
+
+import cn.tecgui.bigdata.domain.app.AppCommon;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
+import cn.tecgui.bigdata.entity.vo.app.CommonVO;
+import cn.tecgui.bigdata.mapper.app.AppCommonMapper;
+import cn.tecgui.bigdata.service.app.AppCommonService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDate;
+import java.util.*;
+import java.util.stream.Collectors;
+
+/**
+ * @author LL318
+ * @description 针对表【app_common(评论管理)】的数据库操作Service实现
+ * @createDate 2024-10-30 14:25:34
+ */
+@Service
+public class AppCommonServiceImpl extends ServiceImpl<AppCommonMapper, AppCommon>
+        implements AppCommonService {
+
+    private final AppCommonMapper appCommonMapper;
+
+    public AppCommonServiceImpl(AppCommonMapper appCommonMapper) {
+        this.appCommonMapper = appCommonMapper;
+    }
+
+    /**
+     * 根据页面ID查询评论。
+     *
+     * @param id 需要查询的页面ID。
+     * @return 如果找到匹配的评论，返回一个CommonVO列表；否则返回空列表。
+     */
+    @Override
+    public List<CommonVO> selectCommonByPageId(String id) {
+        List<AppCommon> appCommons = appCommonMapper.selectListByPageId(id);
+        List<CommonVO> result = new ArrayList<>();
+        Map<String, CommonVO> parentMap = new HashMap<>();
+        for (AppCommon appCommon : appCommons) {
+            CommonVO commonVO = new CommonVO(appCommon);
+            Long parentId = appCommon.getParent();
+            if (parentId == 0) {
+                result.add(commonVO);
+            } else {
+                CommonVO parentVO = parentMap.get(String.valueOf(parentId));
+                if (parentVO != null) {
+                    parentVO.getChildren().add(commonVO);
+                } else {
+                    result.add(commonVO);
+                }
+            }
+            parentMap.put(String.valueOf(appCommon.getId()), commonVO);
+        }
+        return result;
+    }
+
+    /**
+     * 获取过去一周的评论数量。
+     * @return 返回一个包含过去七天日期和对应评论数量的列表，如果某一天没有评论，则该天的评论数量为0。
+     */
+    @Override
+    public List<LabelValueBO> selectWeeklyCount() {
+        appCommonMapper.selectWeeklyCount();
+        List<LabelValueBO> dbResults = appCommonMapper.selectWeeklyCount();
+
+        Map<LocalDate, Integer> commentsByDateMap = dbResults.stream()
+                .collect(Collectors.toMap(
+                        bo -> LocalDate.parse(bo.getLabel()),
+                        LabelValueBO::getValue,
+                        (existing, replacement) -> existing
+                ));
+        List<LocalDate> last7Days = new ArrayList<>();
+        for (int i = 0; i < 7; i++) {
+            last7Days.add(LocalDate.now().minusDays(i));
+        }
+        List<LabelValueBO> result = last7Days.stream()
+                .map(date -> new LabelValueBO(
+                        date.toString(),
+                        commentsByDateMap.getOrDefault(date, 0)
+                ))
+                .collect(Collectors.toList());
+        return result;
+    }
+}
+
+
+
+

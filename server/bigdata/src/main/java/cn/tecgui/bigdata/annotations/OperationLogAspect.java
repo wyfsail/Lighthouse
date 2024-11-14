@@ -1,8 +1,8 @@
 package cn.tecgui.bigdata.annotations;
 
 import cn.dev33.satoken.stp.StpUtil;
-import cn.tecgui.bigdata.domain.SysLog;
-import cn.tecgui.bigdata.service.SysLogService;
+import cn.tecgui.bigdata.domain.sys.SysLog;
+import cn.tecgui.bigdata.service.sys.SysLogService;
 import cn.tecgui.bigdata.utils.AddressUtils;
 import cn.tecgui.bigdata.utils.RegionUtils;
 import org.aspectj.lang.JoinPoint;
@@ -38,6 +38,8 @@ public class OperationLogAspect {
     public Object logExecution(ProceedingJoinPoint joinPoint) throws Throwable {
         return joinPoint.proceed();
     }
+
+
     /**
      * 在执行带有OperationLog注解的方法后，记录日志。
      * @param joinPoint 切入点对象，包含了被拦截方法的相关信息。

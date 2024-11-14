@@ -1,6 +1,6 @@
 package cn.tecgui.bigdata.entity.vo.sys;
 
-import cn.tecgui.bigdata.domain.SysMenu;
+import cn.tecgui.bigdata.domain.sys.SysMenu;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

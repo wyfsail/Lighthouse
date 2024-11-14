@@ -10,7 +10,6 @@ import static java.lang.annotation.ElementType.METHOD;
 @Inherited
 @Documented
 public @interface OperationLog {
-
-    String value() default"";
-
+    String type() default "";
+    String msg() default "";
 }

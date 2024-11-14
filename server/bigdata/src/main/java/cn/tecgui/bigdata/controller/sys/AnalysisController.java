@@ -1,11 +1,11 @@
 package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.bigdata.domain.AppCommon;
+import cn.tecgui.bigdata.domain.app.AppCommon;
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
-import cn.tecgui.bigdata.service.AppCommonService;
-import cn.tecgui.bigdata.service.AppPagesService;
-import cn.tecgui.bigdata.service.UserExtraService;
+import cn.tecgui.bigdata.service.app.AppCommonService;
+import cn.tecgui.bigdata.service.app.AppPagesService;
+import cn.tecgui.bigdata.service.sys.UserExtraService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;

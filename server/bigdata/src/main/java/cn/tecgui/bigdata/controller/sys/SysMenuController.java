@@ -1,8 +1,8 @@
 package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.bigdata.domain.SysMenu;
-import cn.tecgui.bigdata.service.SysMenuService;
+import cn.tecgui.bigdata.domain.sys.SysMenu;
+import cn.tecgui.bigdata.service.sys.SysMenuService;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import org.springframework.web.bind.annotation.*;
 

@@ -1,13 +1,11 @@
 package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.bigdata.domain.SysMenu;
-import cn.tecgui.bigdata.domain.SysRolePermission;
+import cn.tecgui.bigdata.domain.sys.SysMenu;
 import cn.tecgui.bigdata.entity.vo.sys.RolePromiseVO;
 import cn.tecgui.bigdata.entity.vo.sys.TreeSelectVO;
-import cn.tecgui.bigdata.service.SysMenuService;
-import cn.tecgui.bigdata.service.SysRolePermissionService;
-import com.dtflys.forest.annotation.Post;
+import cn.tecgui.bigdata.service.sys.SysMenuService;
+import cn.tecgui.bigdata.service.sys.SysRolePermissionService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 

@@ -1,32 +1,30 @@
 package cn.tecgui.bigdata.service;
 
-
 import cn.hutool.core.codec.Base64;
 import cn.hutool.core.util.CharsetUtil;
 import cn.hutool.crypto.Mode;
 import cn.hutool.crypto.Padding;
 import cn.hutool.crypto.symmetric.SM4;
 import cn.hutool.crypto.symmetric.SymmetricCrypto;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-
 
 /**
  * sm4加密解密
  * CBC模式
- *
- * @author wwl
  */
 
 @Service
 public class EncryptionService {
 
-    private final String iv = "ZkR_SiNoSOFT=568";
-
+    @Value("${key.iv}")
+    private String iv;
+    
     /**
-     * cbc解密
-     *
-     * @param cipherTxt
-     * @return
+     * 解密给定的密文。
+     * @param cipherTxt 需要解密的密文。
+     * @param secretKey 用于解密的密钥。
+     * @return 如果解密成功，返回解密后的明文；否则抛出异常并打印堆栈跟踪。
      */
     public String decrypt(String cipherTxt,String secretKey) {
         String plainTxt = "";
@@ -42,12 +40,11 @@ public class EncryptionService {
         return plainTxt;
     }
 
-
     /**
-     * cbc加密
-     *
-     * @param plainTxt
-     * @return
+     * 对明文进行加密。
+     * @param plainTxt 需要加密的明文。
+     * @param secretKey 用于加密的密钥。
+     * @return 返回经过SM4算法和Base64编码后的密文。
      */
     public String encrypt(String plainTxt,String secretKey) {
         String cipherTxt = "";

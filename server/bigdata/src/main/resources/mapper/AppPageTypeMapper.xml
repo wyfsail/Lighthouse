@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="cn.tecgui.bigdata.mapper.AppPageTypeMapper">
+<mapper namespace="cn.tecgui.bigdata.mapper.app.AppPageTypeMapper">
 
-    <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.AppPageType">
+    <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.app.AppPageType">
             <id property="id" column="id" jdbcType="BIGINT"/>
             <result property="name" column="name" jdbcType="VARCHAR"/>
             <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>

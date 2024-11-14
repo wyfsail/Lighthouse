@@ -1,8 +1,8 @@
 package cn.tecgui.bigdata.controller;
 
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.bigdata.service.SysRoleService;
-import cn.tecgui.bigdata.service.SysUserTypeService;
+import cn.tecgui.bigdata.service.sys.SysRoleService;
+import cn.tecgui.bigdata.service.sys.SysUserTypeService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

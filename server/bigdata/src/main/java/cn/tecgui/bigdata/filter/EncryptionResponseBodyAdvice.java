@@ -1,7 +1,7 @@
 package cn.tecgui.bigdata.filter;
 
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.bigdata.entity.vo.ResponseData;
+import cn.tecgui.bigdata.entity.vo.common.ResponseData;
 import cn.tecgui.bigdata.service.EncryptionService;
 import cn.tecgui.bigdata.utils.RedisUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -17,8 +17,6 @@ import org.springframework.http.server.ServerHttpRequest;
 import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.http.server.ServletServerHttpRequest;
 import org.springframework.lang.Nullable;
-import org.springframework.stereotype.Component;
-import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
 import javax.annotation.PostConstruct;
@@ -27,8 +25,8 @@ import javax.servlet.http.HttpSession;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-@ControllerAdvice
-@Component
+//@ControllerAdvice
+//@Component
 public class EncryptionResponseBodyAdvice implements ResponseBodyAdvice<Object> {
 
     private final EncryptionService encryptionService;

@@ -5,6 +5,7 @@ import cn.dev33.satoken.filter.SaServletFilter;
 import cn.dev33.satoken.router.SaRouter;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -12,8 +13,13 @@ import org.springframework.context.annotation.Configuration;
  * [Sa-Token 权限认证] 配置类
  */
 @Configuration
+@Slf4j
 public class SecurityConfigure {
 
+    /**
+     * 注入SaServletFilter实例。
+     * @return 返回一个配置了认证、异常处理和前置函数的SaServletFilter实例。
+     */
     @Bean
     public SaServletFilter getSaServletFilter() {
         return new SaServletFilter()
@@ -30,13 +36,12 @@ public class SecurityConfigure {
                 .addExclude("/key/put")
                 // 认证函数: 每次请求执行
                 .setAuth(obj -> {
-                    System.out.println("---------- 进入Sa-Token全局认证 -----------");
                     SaRouter.match("/**", "/sso/login", StpUtil::checkLogin);
                 })
 
                 // 异常处理函数：每次认证函数发生异常时执行此函数
                 .setError(e -> {
-                    System.out.println("---------- 进入Sa-Token异常处理 -----------");
+                    log.error("---------- 进入Sa-Token异常处理 -----------");
                     return SaResult.error(e.getMessage());
                 })
 
@@ -45,7 +50,7 @@ public class SecurityConfigure {
                     // ---------- 设置一些安全响应头 ----------
                     SaHolder.getResponse()
                             // 服务器名称
-                            .setServer("sa-server")
+                            .setServer("tecgui-bigdata")
                             // 是否可以在iframe显示视图： DENY=不可以 | SAMEORIGIN=同域下可以 | ALLOW-FROM uri=指定域名下可以
                             .setHeader("X-Frame-Options", "SAMEORIGIN")
                             // 是否启用浏览器默认XSS防护： 0=禁用 | 1=启用 | 1; mode=block 启用, 并在检查到XSS攻击时，停止渲染页面

@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="cn.tecgui.bigdata.mapper.SysMenuMapper">
+<mapper namespace="cn.tecgui.bigdata.mapper.sys.SysMenuMapper">
 
-    <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.SysMenu">
+    <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.sys.SysMenu">
             <id property="id" column="id" jdbcType="BIGINT"/>
             <result property="name" column="name" jdbcType="VARCHAR"/>
             <result property="type" column="type" jdbcType="VARCHAR"/>
@@ -20,7 +20,7 @@
         url,permission,icon,
         parent,deleted
     </sql>
-    <select id="selectMenuListByUserId" resultType="cn.tecgui.bigdata.domain.SysMenu">
+    <select id="selectMenuListByUserId" resultType="cn.tecgui.bigdata.domain.sys.SysMenu">
         SELECT
             m.id,
             m.name,
