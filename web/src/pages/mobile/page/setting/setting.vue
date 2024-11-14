@@ -1,10 +1,15 @@
 <script setup>
 import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 import {reactive} from "vue"
+import {handleLogout} from "@/utils/auth.js";
 const settingList=reactive({
   nick:false,
   er:false
 })
+const logout=()=>{
+  handleLogout()
+}
+
 </script>
 
 <template>
@@ -25,7 +30,7 @@ const settingList=reactive({
       </div>
     </div>
     <div class="logout">
-      <van-button type="danger" :size="'small'" class="logout-btn">退出登录</van-button>
+      <van-button type="danger" :size="'small'" class="logout-btn" @click="logout">退出登录</van-button>
     </div>
   </div>
 </template>
