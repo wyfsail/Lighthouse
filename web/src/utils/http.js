@@ -26,22 +26,22 @@ const request = axios.create({
  * @description axios请求前拦截器
  */
 request.interceptors.request.use((config) => {
-  // //数据加密
-  // if (config.method === "post") {
-  //   console.log(config.method);
-  //   let data = sm4Encrypt(JSON.stringify(config.data), random.value);
-  //   console.log(data);
-  //   config.data = JSON.stringify({
-  //     key: true,
-  //     text: data,
-  //   });
-  // }
-  // if (config.url === "/key/put") {
-  //   config.data = JSON.stringify({
-  //     key: true,
-  //     text: config.data,
-  //   });
-  // }
+  //数据加密
+  if (config.method === "post") {
+    console.log(config.method);
+    let data = sm4Encrypt(JSON.stringify(config.data), random.value);
+    console.log(data);
+    config.data = JSON.stringify({
+      key: true,
+      text: data,
+    });
+  }
+  if (config.url === "/key/put") {
+    config.data = JSON.stringify({
+      key: true,
+      text: config.data,
+    });
+  }
   return config;
 });
 
@@ -50,10 +50,10 @@ request.interceptors.request.use((config) => {
  */
 request.interceptors.response.use((response) => {
   //数据加密
-  // let data = sm4Decrypt(response.data.text, random.value);
-  // console.log(JSON.parse(data))
-  // return JSON.parse(data);
-  return response.data
+  let data = sm4Decrypt(response.data.text, random.value);
+  console.log(JSON.parse(data))
+  return JSON.parse(data);
+  // return response.data
 });
 
 /**

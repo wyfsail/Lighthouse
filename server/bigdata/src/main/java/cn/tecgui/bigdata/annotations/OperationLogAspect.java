@@ -28,10 +28,20 @@ public class OperationLogAspect {
         this.sysLogService = sysLogService;
     }
 
+    /**
+     * 记录操作日志。
+     * @param joinPoint 切入点，用于获取被注解的方法的相关信息。
+     * @return 返回被注解方法的执行结果。
+     * @throws Throwable 如果被注解方法执行过程中出现异常，则抛出该异常。
+     */
     @Around("@annotation(OperationLog)")
     public Object logExecution(ProceedingJoinPoint joinPoint) throws Throwable {
         return joinPoint.proceed();
     }
+    /**
+     * 在执行带有OperationLog注解的方法后，记录日志。
+     * @param joinPoint 切入点对象，包含了被拦截方法的相关信息。
+     */
     @After("@annotation(OperationLog)")
     public void logAfter(JoinPoint joinPoint) {
         long start = System.currentTimeMillis();
