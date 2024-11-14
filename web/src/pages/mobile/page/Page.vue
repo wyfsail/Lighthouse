@@ -1,6 +1,21 @@
 <script setup>
 import Navbar from "@/pages/mobile/page/components/Navbar.vue";
 import StatusBar from "@/pages/mobile/page/components/StatusBar.vue"
+import {onMounted} from "vue";
+import {getUserInfo, isLoginApi} from "@/api/auth.js";
+import {getExtPath, handleLogin} from "@/utils/auth.js";
+
+onMounted(()=>{
+  isLoginApi().then((res)=>{
+    if(!res.data&&getExtPath()){
+      handleLogin()
+    }else if(res.data){
+      getUserInfo().then(res=>{
+        store.setUser(res.data)
+      })
+    }
+  })
+})
 </script>
 
 <template>

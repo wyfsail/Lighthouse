@@ -1,6 +1,6 @@
 # 端口
 server:
-  port: 5085
+  port: 9002
   servlet:
     context-path: /
     session:
@@ -54,12 +54,9 @@ sa-token:
   # SSO-相关配置
   sso-client:
     # SSO-Server 端主机地址
-    # 远程环境
-    server-url: http://sso.tecgui.cn
-    auth-url: http://sso.tecgui.cn/sso/auth
     # 本地环境
-#    server-url: http://localhost:9000
-#    auth-url: http://localhost:9000/sso/auth
+    server-url: http://localhost:9000
+    auth-url: http://localhost:9000/sso/auth
   sign:
     # API 接口调用秘钥
       secret-key: kQwIOrYvnXmSDkwEiFngrKidMcdrgKor

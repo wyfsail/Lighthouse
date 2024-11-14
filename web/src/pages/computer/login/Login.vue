@@ -14,15 +14,12 @@ import {doLoginByTicket, goSsoAuthUrl, isLoginApi} from "@/api/auth.js";
 const back = getParam('back') || router.currentRoute.value.query.back;
 const ticket = getParam('ticket') || router.currentRoute.value.query.ticket;
 
-console.log('获取 back 参数：', back)
-console.log('获取 ticket 参数：', ticket)
-
 const message=ref("")
 // 页面加载后触发
 onMounted(() => {
   isLoginApi().then(res=>{
     if(res.data){
-      router.push("/")
+      router.push("/page")
     }else{
       if(ticket) {
         handleLoginByTicket(ticket);
@@ -44,7 +41,6 @@ function handleToSsoAuthUrl() {
 // 根据ticket值登录
 function handleLoginByTicket(ticket) {
   doLoginByTicket(ticket).then((res)=> {
-    console.log('/sso/doLoginByTicket 返回数据', res);
     if(res.code === 200) {
       localStorage.setItem('cn-tecgui', res.data);
       location.href = decodeURIComponent("/");

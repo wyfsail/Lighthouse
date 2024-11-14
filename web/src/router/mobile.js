@@ -14,11 +14,11 @@ const mobileRoutes=[
             role:""
         }
     },
-    // {
-    //     path:"login",
-    //     name:"m-login",
-    //     component:()=>import("@/pages/mobile/login/Login.vue"),
-    // },
+    {
+        path:"login",
+        name:"m-login",
+        component:()=>import("@/pages/mobile/login/Login.vue"),
+    },
     {
         path:"page",
         name:"m-page",
