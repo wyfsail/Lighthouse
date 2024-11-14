@@ -151,4 +151,4 @@ mybatis-plus:
 filePath:
   staticPath: /file/images/**
   uploadPath: /app/1panel/apps/openresty/openresty/www/sites/cdn.tecgui.cn/index
-  basePath: http://cdn.tecgui.cn/
+  basePath: http://cdn.tecgui.cn/file/images/

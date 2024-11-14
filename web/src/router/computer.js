@@ -1,5 +1,4 @@
 import MainView from "@/pages/computer/prime/Index.vue";
-import path from "path";
 
 /**
  * @description 导出pc端路由
