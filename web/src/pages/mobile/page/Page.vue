@@ -15,6 +15,7 @@ onMounted(()=>{
       handleLogin()
     }else if(res.data){
       getUserInfo().then(res=>{
+        console.log(res.data)
         store.setUser(res.data)
       })
     }
@@ -44,14 +45,14 @@ onMounted(()=>{
   top: 50px;
   bottom: 60px;
   width: 100%;
-  height: calc(100vh - 110px);
+  height: calc(100vh - 100px);
   background: var(--color-fill-1);
   overflow-y: scroll;
   z-index: 100;
 }
 .navbar-wrapper{
   width: 100%;
-  height: 40px;
+  height: 30px;
   position: fixed;
   bottom: 0;
   z-index:400;

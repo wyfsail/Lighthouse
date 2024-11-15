@@ -20,3 +20,10 @@ export const pageListApi=async ({id:id})=>{
 export const commentsDelete=async ({id:id})=>{
     return await http.get("/common/delete",{id:id})
 }
+
+/**
+ * 点赞
+ */
+export const appThumbsUpAPI=async (data)=>{
+    return http.post("/app/thumbsUp/add",data)
+}

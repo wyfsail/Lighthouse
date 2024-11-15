@@ -93,8 +93,15 @@ public class SysLog implements Serializable {
     /**
      * 逻辑删除
      */
+    @TableLogic
     @TableField(value = "deleted")
     private Integer deleted;
+
+    /**
+     * 状态
+     */
+    @TableField(value = "status")
+    private Boolean status;
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;

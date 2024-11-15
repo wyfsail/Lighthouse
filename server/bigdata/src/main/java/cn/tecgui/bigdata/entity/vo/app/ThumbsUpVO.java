@@ -9,6 +9,5 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ThumbsUpVO {
     private String type;
-    private String uid;
     private String id;
 }

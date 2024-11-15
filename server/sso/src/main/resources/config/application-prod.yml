@@ -150,5 +150,5 @@ mybatis-plus:
       where-strategy: NOT_NULL
 filePath:
   staticPath: /file/images/**
-  uploadPath: /app/1panel/apps/openresty/openresty/www/sites/cdn.tecgui.cn/index
-  basePath: http://cdn.tecgui.cn/file/images/
+  uploadPath: /app/1panel/apps/openresty/openresty/www/sites/cdn.tecgui.cn/index/file/images/
+  basePath: http://sso.tecgui.cn/

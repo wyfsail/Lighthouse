@@ -12,7 +12,21 @@ export const useDataStore=defineStore("users", ()=>{
     /**
      * @description 用户信息
      */
-    const user=ref({})
+    const user=ref({
+        age: 0,
+        area: "",
+        avatar: "",
+        description: "",
+        email: "",
+        id: "null",
+        nickName: "",
+        phone: "",
+        role: "",
+        sex: "",
+        type: "",
+        uid: "",
+        userName: ""
+    })
     /**
      * @description 随机值
      */

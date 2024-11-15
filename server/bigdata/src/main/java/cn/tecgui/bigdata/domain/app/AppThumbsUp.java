@@ -6,7 +6,10 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 import java.time.LocalDateTime;
+
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * 点赞表
@@ -14,6 +17,8 @@ import lombok.Data;
  */
 @TableName(value ="app_thumbs_up")
 @Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class AppThumbsUp implements Serializable {
     /**
      * 唯一id
@@ -37,7 +42,7 @@ public class AppThumbsUp implements Serializable {
      * 对象uid
      */
     @TableField(value = "for_uid")
-    private Integer forUid;
+    private Long forUid;
 
     /**
      * 时间
@@ -48,11 +53,19 @@ public class AppThumbsUp implements Serializable {
     /**
      * 逻辑删除
      */
-    @TableField(value = "delete")
-    private String delete;
+    @TableField(value = "deleted")
+    private Integer deleted;
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
+
+    public AppThumbsUp(long loginIdAsLong, String page, String id) {
+        this.user = loginIdAsLong;
+        this.forType = page;
+        this.forUid = Long.parseLong(id);
+        this.dateTime = LocalDateTime.now();
+        this.deleted = 0;
+    }
 
     @Override
     public boolean equals(Object that) {
@@ -71,7 +84,7 @@ public class AppThumbsUp implements Serializable {
             && (this.getForType() == null ? other.getForType() == null : this.getForType().equals(other.getForType()))
             && (this.getForUid() == null ? other.getForUid() == null : this.getForUid().equals(other.getForUid()))
             && (this.getDateTime() == null ? other.getDateTime() == null : this.getDateTime().equals(other.getDateTime()))
-            && (this.getDelete() == null ? other.getDelete() == null : this.getDelete().equals(other.getDelete()));
+            && (this.getDeleted() == null ? other.getDeleted() == null : this.getDeleted().equals(other.getDeleted()));
     }
 
     @Override
@@ -83,7 +96,7 @@ public class AppThumbsUp implements Serializable {
         result = prime * result + ((getForType() == null) ? 0 : getForType().hashCode());
         result = prime * result + ((getForUid() == null) ? 0 : getForUid().hashCode());
         result = prime * result + ((getDateTime() == null) ? 0 : getDateTime().hashCode());
-        result = prime * result + ((getDelete() == null) ? 0 : getDelete().hashCode());
+        result = prime * result + ((getDeleted() == null) ? 0 : getDeleted().hashCode());
         return result;
     }
 
@@ -98,7 +111,7 @@ public class AppThumbsUp implements Serializable {
         sb.append(", forType=").append(forType);
         sb.append(", forUid=").append(forUid);
         sb.append(", dateTime=").append(dateTime);
-        sb.append(", delete=").append(delete);
+        sb.append(", delete=").append(deleted);
         sb.append(", serialVersionUID=").append(serialVersionUID);
         sb.append("]");
         return sb.toString();

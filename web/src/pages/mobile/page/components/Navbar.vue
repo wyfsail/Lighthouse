@@ -54,7 +54,7 @@ onMounted(()=>{
     <div class="navbar-item" v-for="(item,index) in navBarList" :key="index" @click="handleMenuClick(item)">
       <div class="background" v-bind:class="active===item.path?'active':''">
         <van-badge class="badge" v-if="item.path==='/m/page/message'&&store.mobileMessage!==0" :content="store.mobileMessage"></van-badge>
-        <Icon :name="item.name" class="icon" :width="25" :height="25"></Icon>
+        <Icon :name="item.name" class="icon" :width="15" :height="25"></Icon>
 <!--              <span>{{store.mobilePageMenu}}</span>-->
       </div>
     </div>
@@ -68,7 +68,6 @@ onMounted(()=>{
 
   .navbar-item {
     width: calc((100% - 20px ) /4);
-    height: 40px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -76,7 +75,7 @@ onMounted(()=>{
     .background{
       position: relative;
       border-radius: 10px;
-      padding:5px 10px;
+      padding:2px 5px;
       .badge{
         position: absolute;
         top: 5px;

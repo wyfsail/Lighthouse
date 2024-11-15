@@ -2,7 +2,9 @@
 import Icon from "@/components/global/Icon/index.vue"
 import {router} from "@/router/index.js";
 import {ref} from "vue"
+import {useDataStore} from "@/stores/index.js";
 
+const store=useDataStore()
 const showSelf=ref(['1'])
 const handleToSetting=()=>{
   router.push("/m/setting")
@@ -14,11 +16,11 @@ const handleToSetting=()=>{
   <div class="me-detail">
     <div class="detail">
       <div class="avatar">
-        <img alt="" src="" class="img"/>
+        <img alt="" :src="store.user.avatar" class="img"/>
       </div>
       <div class="info">
-        <p>昵称</p>
-        <p>uid:12345</p>
+        <p class="nickname">{{store.user.nickName}}</p>
+        <p class="uid">uid:{{ store.user.uid }}</p>
       </div>
     </div>
   </div>
@@ -99,8 +101,9 @@ const handleToSetting=()=>{
         margin-left: 10px;
         .nickname{
           font-size: 16px;
+          font-weight: 600;
         }
-        .id{
+        .uid{
           font-size: 12px;
         }
       }

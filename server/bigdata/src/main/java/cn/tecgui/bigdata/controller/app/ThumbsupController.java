@@ -15,6 +15,7 @@ import cn.tecgui.bigdata.service.app.AppThumbsUpService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,6 +41,7 @@ public class ThumbsUpController {
      * @return 如果成功，返回SaResult.ok()；否则抛出异常。
      */
     @OperationLog(type = LogTypeEnum.THUMBSUP,msg = "点赞或取消",kind = OperationEnum.UPDATE)
+    @Transactional(rollbackFor = Exception.class)
     @PostMapping("/add")
     public SaResult addThumbsUp(@RequestBody ThumbsUpVO thumbsUpVO) {
         if(thumbsUpVO.getType().equals("page")){
@@ -51,16 +53,16 @@ public class ThumbsUpController {
                 updateWrapper.eq("user_uid",StpUtil.getLoginIdAsLong()).eq("id", StpUtil.getLoginIdAsLong());
                 updateWrapper.setSql("thumbs_up_num=thumbs_up_num+1");
                 appPagesService.update(updateWrapper);
-                AppThumbsUp _appThumbsUp = new AppThumbsUp();
+                AppThumbsUp _appThumbsUp = new AppThumbsUp(StpUtil.getLoginIdAsLong(),"page",thumbsUpVO.getId());
                 appThumbsUpService.save(_appThumbsUp);
-                return SaResult.ok("成功");
+                return SaResult.ok("成功").setData(true);
             }else {
                 UpdateWrapper<AppPages> updateWrapper = new UpdateWrapper<>();
                 updateWrapper.eq("id",thumbsUpVO.getId()).eq("user_uid", StpUtil.getLoginIdAsLong());
                 updateWrapper.setSql("thumbs_up_num=thumbs_up_num-1");
                 appPagesService.update(updateWrapper);
                 appThumbsUpService.remove(queryWrapper);
-                return SaResult.ok("取消点赞");
+                return SaResult.ok("取消点赞").setData(false);
             }
         }else if(thumbsUpVO.getType().equals("common")){
             QueryWrapper<AppThumbsUp> queryWrapper = new QueryWrapper<>();
@@ -71,14 +73,16 @@ public class ThumbsUpController {
                 updateWrapper.eq("user_uid",StpUtil.getLoginIdAsLong()).eq("id",thumbsUpVO.getId());
                 updateWrapper.setSql("thumbs_up_num=thumbs_up_num+1");
                 appCommonService.update(updateWrapper);
-                return SaResult.ok("成功");
+                AppThumbsUp _appThumbsUp = new AppThumbsUp(StpUtil.getLoginIdAsLong(),"page",thumbsUpVO.getId());
+                appThumbsUpService.save(_appThumbsUp);
+                return SaResult.ok("成功").setData(true);
             }else{
                 UpdateWrapper<AppCommon> updateWrapper = new UpdateWrapper<>();
                 updateWrapper.eq("user_uid",StpUtil.getLoginIdAsLong()).eq("id",thumbsUpVO.getId());
                 updateWrapper.setSql("thumbs_up_num=thumbs_up_num-1");
                 appCommonService.update(updateWrapper);
                 appThumbsUpService.remove(queryWrapper);
-                return SaResult.ok("取消点赞");
+                return SaResult.ok("取消点赞").setData(false);
             }
         }else{
             return SaResult.error("参数错误");

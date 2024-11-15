@@ -10,7 +10,7 @@
             <result property="forType" column="for_type" jdbcType="VARCHAR"/>
             <result property="forUid" column="for_uid" jdbcType="INTEGER"/>
             <result property="dateTime" column="date_time" jdbcType="TIMESTAMP"/>
-            <result property="delete" column="delete" jdbcType="VARCHAR"/>
+            <result property="deleted" column="deleted" jdbcType="VARCHAR"/>
     </resultMap>
 
     <sql id="Base_Column_List">

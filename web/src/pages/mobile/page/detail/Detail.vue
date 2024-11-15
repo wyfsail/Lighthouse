@@ -9,6 +9,7 @@ import {Input} from "@/components/mobile/components"
 import {addCommonApi, commonPageListApi,} from "@/api/appCommon.js";
 import {Message} from "@arco-design/web-vue";
 import {pageMethodAPI} from "@/api/page.js";
+import {appThumbsUpAPI} from "@/api/common.js";
 
 const route = useRoute()
 const id = ref()
@@ -36,6 +37,7 @@ const page = ref({
   thumbsUpNum: 0,
   updateTime: null,
   createTime: null,
+  isThumbsUp: false,
   user: {
     name: null,
     avatar: null
@@ -59,6 +61,7 @@ const handleSubmit=()=>{
       }else{
         Message.warning(res.msg)
       }
+      console.log(page)
     })
   }else{
     Message.warning("请输入内容")
@@ -66,7 +69,6 @@ const handleSubmit=()=>{
 }
 onMounted(() => {
   pageMethodStatus.startTime=new Date().getTime()
-  console.log(new Date().getTime())
   id.value = route.query.page
   pageMethodStatus.id=route.query.page
   /**
@@ -82,6 +84,25 @@ onMounted(() => {
     commonList.value=res.data
   })
 })
+const handleThumbsUp=(type)=>{
+  let data={
+    id:route.query.page,
+    type:type
+  }
+  appThumbsUpAPI(data).then(res=>{
+    if(res.code===200){
+      if (res.data){
+        page.isThumbsUp=true
+        page.thumbsUpNum+=1
+      }else{
+        page.isThumbsUp=false
+        page.thumbsUpNum-=1
+      }
+    }
+  }).catch(()=>{
+
+  })
+}
 onUnmounted(()=>{
   pageMethodStatus.endTime=new Date().getTime()
   pageMethodAPI(pageMethodStatus).then(res=>{
@@ -111,7 +132,7 @@ onUnmounted(()=>{
         <span>{{ page.commonNum }}</span>
       </div>
       <div class="item">
-        <Icon :size="20" name="mobile-thumbsup"></Icon>
+        <Icon @click="handleThumbsUp('page')" :class="page.isThumbsUp?'active':''" :size="20" name="mobile-thumbsup"></Icon>
         <span>{{ page.thumbsUpNum }}</span>
       </div>
     </div>
@@ -285,5 +306,9 @@ onUnmounted(()=>{
     height:35px;
     margin:  0 10px;
   }
+}
+
+.active{
+  color: rgb(var(--primary-6));
 }
 </style>
