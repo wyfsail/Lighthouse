@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="cn.tecgui.bigdata.mapper.AppUserPageMethodMapper">
+<mapper namespace="cn.tecgui.bigdata.mapper.app.AppUserPageMethodMapper">
 
-    <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.AppUserPageMethod">
+    <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.app.AppUserPageMethod">
             <id property="id" column="id" jdbcType="BIGINT"/>
             <result property="page" column="page" jdbcType="BIGINT"/>
             <result property="userUid" column="user_uid" jdbcType="BIGINT"/>
