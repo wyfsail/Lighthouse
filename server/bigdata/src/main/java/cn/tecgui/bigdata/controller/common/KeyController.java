@@ -7,6 +7,7 @@ import cn.tecgui.bigdata.annotations.OperationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.entity.vo.common.KeyVO;
 import cn.tecgui.bigdata.utils.RedisUtils;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,6 +20,7 @@ import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/key")
+@Tag(name = "密钥配置")
 public class KeyController {
 
     private final RedisUtils redisUtils;

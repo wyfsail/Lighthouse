@@ -6,12 +6,14 @@ import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.components.SseClient;
 import cn.tecgui.bigdata.service.app.AppMessageService;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 @RestController
 @RequestMapping("/message/sse")
+@Tag(name="消息SSE接口")
 public class MessageSSEController {
 
     private final SseClient sseClient;

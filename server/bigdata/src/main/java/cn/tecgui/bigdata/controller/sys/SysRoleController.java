@@ -18,7 +18,7 @@ import java.util.Objects;
 
 @RestController
 @RequestMapping("/sys/role")
-@Tag(name = "角色，权限")
+@Tag(name = "角色，权限接口")
 public class SysRoleController {
 
     private final SysRolePermissionService sysRolePermissionService;

@@ -7,12 +7,14 @@ import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppUserPageMethod;
 import cn.tecgui.bigdata.entity.vo.app.AppUserPageMethodVO;
 import cn.tecgui.bigdata.service.app.AppUserPageMethodService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/user/page/method")
+@Tag(name="用户行为接口")
 public class UserPageMethodController {
     
     private final AppUserPageMethodService appUserPageMethodService;

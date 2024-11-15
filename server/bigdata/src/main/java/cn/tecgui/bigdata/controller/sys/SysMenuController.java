@@ -7,12 +7,14 @@ import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.sys.SysMenu;
 import cn.tecgui.bigdata.service.sys.SysMenuService;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/sys/menu")
+@Tag(name="菜单接口")
 public class SysMenuController {
 
     private final SysMenuService sysMenuService;
