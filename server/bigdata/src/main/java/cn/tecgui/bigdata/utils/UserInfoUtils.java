@@ -20,6 +20,12 @@ public class UserInfoUtils {
         this.redisUtils = redisUtils;
     }
 
+    /**
+     * 获取用户信息。
+     * @param uid 用户的唯一标识符。
+     * @return 返回一个UserInfo对象，包含了用户的详细信息。
+     * @throws JsonProcessingException 当处理JSON数据时发生错误，会抛出此异常。
+     */
     public UserInfo getUserInfo(String uid) throws JsonProcessingException {
         //传递参数
         Map<String, Object> map = new HashMap<>();

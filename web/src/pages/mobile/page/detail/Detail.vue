@@ -1,18 +1,32 @@
 <script setup>
-import {ref, onMounted} from "vue";
+import {ref, onMounted, onUnmounted,reactive} from "vue";
 import Icon from "@/components/global/Icon/index.vue";
 import {pageDetailApi} from "@/api/appPages.js";
 import {useRoute} from "vue-router";
 import {formatDate} from "@/utils/date.js";
 import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 import {Input} from "@/components/mobile/components"
-import {addCommonApi, commonPageListApi} from "@/api/appCommon.js";
+import {addCommonApi, commonPageListApi,} from "@/api/appCommon.js";
 import {Message} from "@arco-design/web-vue";
+import {pageMethodAPI} from "@/api/page.js";
 
 const route = useRoute()
 const id = ref()
 const commonList = ref(null)
 const commonValue= ref("")
+/**
+ * 页面行为状态
+ */
+const pageMethodStatus=reactive({
+  startTime:0,
+  endTime:0,
+  isCommon:false,
+  isThumbsUp:false,
+  id:0
+})
+/**
+ * 文章详情
+ */
 const page = ref({
   id: 0,
   userUid: null,
@@ -29,7 +43,9 @@ const page = ref({
   topic: null,
   type: null
 })
-
+/**
+ * 提交评论
+ */
 const handleSubmit=()=>{
   let data={
     content:commonValue.value,
@@ -49,7 +65,10 @@ const handleSubmit=()=>{
   }
 }
 onMounted(() => {
-  id.value = route.query.page;
+  pageMethodStatus.startTime=new Date().getTime()
+  console.log(new Date().getTime())
+  id.value = route.query.page
+  pageMethodStatus.id=route.query.page
   /**
    * 文章详情
    */
@@ -61,6 +80,12 @@ onMounted(() => {
    */
   commonPageListApi({id: id.value}).then(res=>{
     commonList.value=res.data
+  })
+})
+onUnmounted(()=>{
+  pageMethodStatus.endTime=new Date().getTime()
+  pageMethodAPI(pageMethodStatus).then(res=>{
+    console.log(res)
   })
 })
 </script>

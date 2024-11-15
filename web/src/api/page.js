@@ -20,3 +20,10 @@ export const pageDetailAPI=async ({id:id})=>{
 export const pageDeleteAPI=async ({id:id})=>{
     return await http.post("/page/delete",{id:id})
 }
+
+/**
+ * 页面行为分析
+ */
+export const pageMethodAPI=async (data)=>{
+    return await http.post("/user/page/method/add",data)
+}

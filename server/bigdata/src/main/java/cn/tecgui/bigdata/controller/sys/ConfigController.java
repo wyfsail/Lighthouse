@@ -1,12 +1,21 @@
 package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.domain.app.UserExtra;
+import cn.tecgui.bigdata.entity.UserInfo;
+import cn.tecgui.bigdata.entity.vo.common.NameValueVO;
 import cn.tecgui.bigdata.service.sys.SysRoleService;
 import cn.tecgui.bigdata.service.sys.SysUserTypeService;
+import cn.tecgui.bigdata.service.sys.UserExtraService;
+import cn.tecgui.bigdata.utils.UserInfoUtils;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @RequestMapping("/sys/config")
@@ -15,10 +24,14 @@ public class ConfigController {
 
     private final SysRoleService sysRoleService;
     private final SysUserTypeService sysUserTypeService;
+    private final UserExtraService userExtraService;
+    private final UserInfoUtils userInfoUtils;
 
-    public ConfigController(SysRoleService sysRoleService, SysUserTypeService sysUserTypeService) {
+    public ConfigController(SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, UserExtraService userExtraService, UserInfoUtils userInfoUtils) {
         this.sysRoleService = sysRoleService;
         this.sysUserTypeService = sysUserTypeService;
+        this.userExtraService = userExtraService;
+        this.userInfoUtils = userInfoUtils;
     }
 
     /**
@@ -37,5 +50,22 @@ public class ConfigController {
     @GetMapping("/type")
     public SaResult getTypeList() {
         return SaResult.ok().setData(sysUserTypeService.list());
+    }
+
+    /**
+     * 获取用户概要信息列表
+     */
+    @GetMapping("/userList")
+    public SaResult getUserList() throws JsonProcessingException {
+        List<UserExtra> list=userExtraService.list();
+        List<NameValueVO> result=new ArrayList<>();
+        for(UserExtra userExtra:list){
+            UserInfo user=userInfoUtils.getUserInfo(String.valueOf(userExtra.getUid()));
+            NameValueVO userNameUidVO = new NameValueVO(
+                    user.getNickName().isEmpty()?user.getUserName():user.getNickName(),
+                    String.valueOf(userExtra.getUid()));
+            result.add(userNameUidVO);
+        }
+        return SaResult.ok().setData(result);
     }
 }

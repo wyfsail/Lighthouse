@@ -1,5 +1,6 @@
 package cn.tecgui.bigdata.domain.app;
 
+import cn.dev33.satoken.stp.StpUtil;
 import cn.tecgui.bigdata.entity.vo.app.AppUserPageMethodVO;
 import cn.tecgui.bigdata.utils.DateUtils;
 import com.baomidou.mybatisplus.annotation.IdType;
@@ -73,11 +74,16 @@ public class AppUserPageMethod implements Serializable {
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 
-    
+    /**
+     * 构造器
+     * @param vo
+     */
     public AppUserPageMethod(AppUserPageMethodVO vo) {
         this.startTime= DateUtils.toLocalDateTime(Long.parseLong(vo.getStartTime()));
         this.endTime=DateUtils.toLocalDateTime(Long.parseLong(vo.getEndTime()));
-        this.id=vo.getId();
+        this.totalTime=Long.parseLong(vo.getEndTime())-Long.parseLong(vo.getStartTime());
+        this.page=vo.getId();
+        this.userUid= StpUtil.getLoginIdAsLong();
         this.isCommon=vo.isCommon()?1:0;
         this.isThumbsUp=vo.isThumbsUp()?1:0;
     }

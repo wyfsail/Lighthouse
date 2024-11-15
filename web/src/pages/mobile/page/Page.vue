@@ -5,6 +5,10 @@ import {onMounted} from "vue";
 import {getUserInfo, isLoginApi} from "@/api/auth.js";
 import {getExtPath, handleLogin} from "@/utils/auth.js";
 
+import {useDataStore} from "@/stores/index.js";
+
+const store=useDataStore()
+
 onMounted(()=>{
   isLoginApi().then((res)=>{
     if(!res.data&&getExtPath()){
