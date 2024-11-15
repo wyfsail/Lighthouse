@@ -15,7 +15,6 @@ import lombok.NoArgsConstructor;
  */
 @TableName(value ="sys_log")
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
 public class SysLog implements Serializable {
     /**
@@ -61,6 +60,25 @@ public class SysLog implements Serializable {
     private String ipRegion;
 
     /**
+     * 操作对象
+     */
+    @TableField(value = "for_object")
+    private Long forObject;
+
+    /**
+     * 操作类型
+     */
+    @TableField(value = "for_type")
+    private String forType;
+
+
+    /**
+     * 额外信息
+     */
+    @TableField(value = "extra")
+    private String extra;
+
+    /**
      * 创建时间
      */
     @TableField(value = "create_time",fill = FieldFill.INSERT)
@@ -80,4 +98,9 @@ public class SysLog implements Serializable {
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
+    
+    public SysLog() {
+        this.createTime = LocalDateTime.now();
+        this.deleted = 0;
+    }
 }

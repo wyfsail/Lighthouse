@@ -3,6 +3,7 @@ package cn.tecgui.bigdata.controller.app;
 import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.annotations.LogTypreEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppPages;
 import cn.tecgui.bigdata.entity.UserInfo;
@@ -43,7 +44,7 @@ public class PageController {
      *
      * @return 如果添加成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
-    @OperationLog(type = "app:page",msg = "新增文章")
+    @OperationLog(type = LogTypreEnum.PAGE,msg = "新增文章")
     @PostMapping("/add")
     public SaResult add(@RequestBody AppCreatePageVo pageVo) {
         if(pageVo.getContent().isEmpty()){
@@ -71,6 +72,7 @@ public class PageController {
      * @param size    每页的大小。
      * @return 返回一个包含请求结果的SaResult对象。
      */
+    @OperationLog(type = LogTypreEnum.PAGE,msg = "文章列表")
     @GetMapping("/list")
     public SaResult list(int current, int size) {
         Page<AppPages> list = appPagesService.page(new Page<>(current, size));
@@ -82,6 +84,7 @@ public class PageController {
      *
      * @return 返回一个表示成功的SaResult对象。
      */
+    @OperationLog(type = LogTypreEnum.PAGE,msg = "更新文章")
     @PostMapping("/update")
     public SaResult update(@RequestBody AppPages appPages) {
         if(appPages.getContent().isEmpty()){
@@ -101,6 +104,7 @@ public class PageController {
      *
      * @return 返回一个表示操作成功的SaResult对象。
      */
+    @OperationLog(type = LogTypreEnum.PAGE,msg = "删除文章")
     @PostMapping("/delete")
     public SaResult delete(String id) {
         if (appPagesService.removeById(id)) {
@@ -111,10 +115,10 @@ public class PageController {
     }
 
     /**
-     * 删除操作。
-     *
-     * @return 返回一个表示操作成功的SaResult对象。
+     * 获取首页列表。
+     * @return 返回一个包含首页列表的SaResult对象，如果成功，则数据部分为PagePublicVo对象的列表；否则抛出JsonProcessingException异常。
      */
+    @OperationLog(type = LogTypreEnum.PAGE,msg = "获取首页文章列表")
     @GetMapping("/home")
     public SaResult homeTenList() throws JsonProcessingException {
         Map<String, Object> map = new HashMap<>();
@@ -150,6 +154,7 @@ public class PageController {
      * 获取我的页面列表。
      * @return 返回一个SaResult对象，表示操作成功。
      */
+    @OperationLog(type = LogTypreEnum.PAGE,msg = "获取我的文章")
     @GetMapping("/myPageList")
     public SaResult myPageList() {
         return SaResult.ok().setData(appPagesService.selectMyPageList(StpUtil.getLoginIdAsLong()));
@@ -161,14 +166,12 @@ public class PageController {
      * @param id 需要查询的文章id。
      * @return 返回包含文章详细信息的SaResult对象，如果获取失败则抛出JsonProcessingException异常。
      */
+    @OperationLog(type = LogTypreEnum.PAGE,msg = "获取文章详情")
     @GetMapping("/detail")
     public SaResult detail(Integer id) throws JsonProcessingException {
-//        //查文章id
         AppPages page = appPagesService.getById(id);
         UserInfo userInfo=userInfoUtils.getUserInfo(String.valueOf(page.getUserUid()));
-        //创建视图对象
         PagePublicVo vo = new PagePublicVo(page);
-        //放入额外信息
         vo.getUser().setName(userInfo.getNickName());
         vo.getUser().setAvatar(userInfo.getAvatar());
         vo.getUser().setUid(userInfo.getUid());

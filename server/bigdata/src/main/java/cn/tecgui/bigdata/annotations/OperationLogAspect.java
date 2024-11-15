@@ -4,12 +4,14 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.tecgui.bigdata.domain.sys.SysLog;
 import cn.tecgui.bigdata.service.sys.SysLogService;
 import cn.tecgui.bigdata.utils.AddressUtils;
+import cn.tecgui.bigdata.utils.IPUtils;
 import cn.tecgui.bigdata.utils.RegionUtils;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.After;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.reflect.MethodSignature;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -17,6 +19,7 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import javax.servlet.http.HttpServletRequest;
+import java.lang.reflect.Field;
 
 @Aspect
 @Component
@@ -46,7 +49,11 @@ public class OperationLogAspect {
      */
     @After("@annotation(OperationLog)")
     public void logAfter(JoinPoint joinPoint) {
-        long start = System.currentTimeMillis();
+        MethodSignature signature = (MethodSignature) joinPoint.getSignature();
+        OperationLog operationLog = signature.getMethod().getAnnotation(OperationLog.class);
+        LogTypreEnum type=operationLog.type();
+        OperationEnum operation=operationLog.kind();
+        String msg=operationLog.msg();
 
         try {
             HttpServletRequest request = null;
@@ -54,33 +61,68 @@ public class OperationLogAspect {
             if (attributes != null) {
                 request = attributes.getRequest();
             }
+            // 获取 @RequestBody 对象
+            Object[] args = joinPoint.getArgs();
+            Object requestBody = null;
+            for (Object arg : args) {
+                if (arg instanceof HttpServletRequest) {
+                    continue;
+                }
+                requestBody = arg;
+                break;
+            }
 
+            // 访问 @RequestBody 对象的属性
+            if (requestBody != null) {
+                String requestBodyJson = getRequestBodyJson(requestBody);
+                msg += " - Request Body: " + requestBodyJson;
+            }
             if (request != null) {
-                String clientIp = request.getRemoteAddr();
+                String clientIp = IPUtils.getIpAddr(request);
                 String city = RegionUtils.getCityInfo(clientIp);
                 String address = AddressUtils.getRealAddressByIP(clientIp);
-
                 SysLog sysLog = new SysLog();
                 sysLog.setUserUid(StpUtil.getLoginIdAsLong());
                 sysLog.setIp(clientIp);
                 sysLog.setIpType(city);
+                sysLog.setMsg(msg);
+                sysLog.setExtra(operation.code);
+                sysLog.setType(type.code);
                 sysLog.setIpRegion(address);
                 sysLogService.save(sysLog);
+                System.out.println(requestBody);
+                logger.info("ip:{},region:{},type:{},msg:{}",clientIp,city,type,msg);
             }
-        } finally {
-            long elapsedTime = System.currentTimeMillis() - start;
-            String methodName = joinPoint.getSignature().getName();
-            Object[] args = joinPoint.getArgs();
-
-            StringBuilder sb = new StringBuilder();
-            for (Object arg : args) {
-                sb.append(arg).append(", ");
-            }
-            if (sb.length() > 0) {
-                sb.setLength(sb.length() - 2);
-            }
-
-            logger.info("Method: {}({}) executed in {} ms", methodName, sb.toString(), elapsedTime);
+        }finally {
+            logger.info("请求结束:{}",joinPoint.getSignature().getDeclaringTypeName());
         }
+    }
+
+    /**
+     * 获取请求体的JSON字符串。
+     * @param requestBody 需要转换为JSON字符串的请求体对象。
+     * @return 如果请求体对象为空，返回空字符串；否则返回该对象的字段名和字段值组成的JSON字符串。
+     */
+    private String getRequestBodyJson(Object requestBody) {
+        if (requestBody == null) {
+            return "";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        Field[] fields = requestBody.getClass().getDeclaredFields();
+        for (Field field : fields) {
+            field.setAccessible(true);
+            try {
+                sb.append(field.getName()).append(": ").append(field.get(requestBody)).append(", ");
+            } catch (IllegalAccessException e) {
+                logger.error("Error accessing field: " + field.getName(), e);
+            }
+        }
+
+        if (sb.length() > 0) {
+            sb.setLength(sb.length() - 2); // 去掉最后一个逗号和空格
+        }
+
+        return sb.toString();
     }
 }

@@ -33,6 +33,7 @@ public class ThumbsUpController {
 
     /**
      * 添加点赞。
+     * 如果已经点赞则减少，没有点赞则增加
      * @return 如果成功，返回SaResult.ok()；否则抛出异常。
      */
     @PostMapping("/add")

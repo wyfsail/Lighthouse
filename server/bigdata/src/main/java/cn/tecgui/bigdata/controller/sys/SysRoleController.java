@@ -1,6 +1,8 @@
 package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.annotations.LogTypreEnum;
+import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.sys.SysMenu;
 import cn.tecgui.bigdata.entity.vo.sys.RolePromiseVO;
 import cn.tecgui.bigdata.entity.vo.sys.TreeSelectVO;
@@ -26,6 +28,11 @@ public class SysRoleController {
         this.sysMenuService = sysMenuService;
     }
 
+    /**
+     * 获取系统菜单的树形结构。
+     * @return SaResult 返回包含树形结构的系统菜单列表，如果成功则返回状态码200和数据，否则返回错误信息。
+     */
+    @OperationLog(type = LogTypreEnum.SYS,msg = "获取菜单树")
     @GetMapping("/tree")
     public SaResult tree() {
         List<SysMenu> sysMenuList =sysMenuService.list();
@@ -52,6 +59,12 @@ public class SysRoleController {
         return SaResult.ok().setData(treeSelectVOList);
     }
 
+    /**
+     * 更新角色权限。
+     * @param rolePromiseVO 包含角色和权限信息的对象。
+     * @return 如果更新成功，返回一个表示成功的SaResult对象。
+     */
+    @OperationLog(type = LogTypreEnum.SYS,msg = "更新角色权限")
     @PostMapping("/update")
     public SaResult update(@RequestBody RolePromiseVO rolePromiseVO) {
         sysRolePermissionService.updateListByRoleId(rolePromiseVO.getRole(),rolePromiseVO.getPermissions());

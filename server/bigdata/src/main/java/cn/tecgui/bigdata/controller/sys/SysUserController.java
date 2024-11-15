@@ -3,6 +3,8 @@ package cn.tecgui.bigdata.controller.sys;
 import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.annotations.LogTypreEnum;
+import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.entity.PageResult;
 import cn.tecgui.bigdata.entity.vo.sys.UserUpdateRoleVo;
 import cn.tecgui.bigdata.entity.vo.sys.UserUpdateTypeVo;
@@ -45,6 +47,7 @@ public class SysUserController {
      * @param size 每页显示的记录数。
      * @return 返回一个包含用户信息的SaResult对象，如果成功，则数据字段包含用户信息列表；否则抛出JsonProcessingException异常。
      */
+    @OperationLog(type = LogTypreEnum.SYS,msg = "获取用户列表")
     @GetMapping("/infoList")
     public SaResult getUserList(int current,int size) throws JsonProcessingException {
         Map<String, Object> map = new HashMap<>();
@@ -88,6 +91,7 @@ public class SysUserController {
      * 更新用户角色
      * @return 如果更新成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
+    @OperationLog(type = LogTypreEnum.SSO,msg = "更新角色")
     @PostMapping("/updateRole")
     public SaResult updateUserRole(@RequestBody UserUpdateRoleVo user) {
         if(user.getUserId().isEmpty()){
@@ -107,6 +111,7 @@ public class SysUserController {
      * 更新用户类型。
      * @return 如果更新成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
+    @OperationLog(type = LogTypreEnum.SYS,msg = "更新类型")
     @PostMapping("/updateType")
     public SaResult updateUserType(@RequestBody UserUpdateTypeVo user) {
         if(user.getUserId().isEmpty()){
