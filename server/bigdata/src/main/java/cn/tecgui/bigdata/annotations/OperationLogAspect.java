@@ -51,7 +51,7 @@ public class OperationLogAspect {
     public void logAfter(JoinPoint joinPoint) {
         MethodSignature signature = (MethodSignature) joinPoint.getSignature();
         OperationLog operationLog = signature.getMethod().getAnnotation(OperationLog.class);
-        LogTypreEnum type=operationLog.type();
+        LogTypeEnum type=operationLog.type();
         OperationEnum operation=operationLog.kind();
         String msg=operationLog.msg();
 

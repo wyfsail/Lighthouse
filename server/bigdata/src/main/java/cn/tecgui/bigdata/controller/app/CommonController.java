@@ -2,12 +2,16 @@ package cn.tecgui.bigdata.controller.app;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.annotations.LogTypeEnum;
+import cn.tecgui.bigdata.annotations.OperationEnum;
+import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppCommon;
 import cn.tecgui.bigdata.entity.vo.app.CommonVO;
 import cn.tecgui.bigdata.service.app.AppCommonService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -30,6 +34,7 @@ public class CommonController {
      * 添加新的数据。
      * @return 如果添加成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
+    @OperationLog(type = LogTypeEnum.COMMON,msg = "添加评论",kind = OperationEnum.INSERT)
     @PostMapping("/add")
     public SaResult add(AppCommon appCommon){
         if(appCommon.getContent().isEmpty()){
@@ -52,6 +57,7 @@ public class CommonController {
      * @param size 每页的大小。
      * @return 返回一个包含请求结果的SaResult对象。
      */
+    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "获取文章列表",kind = OperationEnum.SELECT)
     @GetMapping("/list")
     public SaResult list(int current,int size){
         Page<AppCommon> list=appCommonService.page(new Page<AppCommon>(current,size));
@@ -62,6 +68,7 @@ public class CommonController {
      * 更新操作。
      * @return 返回一个表示成功的SaResult对象。
      */
+    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "更新文章",kind = OperationEnum.UPDATE)
     @PostMapping("/update")
     public SaResult update(AppCommon appCommon){
         if(appCommon.getContent().isEmpty()){
@@ -81,6 +88,7 @@ public class CommonController {
      * 删除操作。
      * @return 返回一个表示操作成功的SaResult对象。
      */
+    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "删除文章",kind = OperationEnum.DELETE)
     @PostMapping("/delete")
     public SaResult delete(String id){
         if(appCommonService.removeById(id)){
@@ -95,8 +103,9 @@ public class CommonController {
      * @param id 需要获取页面列表的id。
      * @return 如果成功，返回包含页面列表的SaResult对象；否则抛出异常。
      */
+    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "指定{id}文章列表",kind = OperationEnum.OTHER)
     @GetMapping("/pageList")
-    public SaResult pageList(String id){
+    public SaResult pageList(@Param("id") String id){
         List<CommonVO> list=appCommonService.selectCommonByPageId(id);
         return SaResult.ok().setData(list);
     }

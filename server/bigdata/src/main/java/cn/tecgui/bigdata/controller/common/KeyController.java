@@ -2,6 +2,9 @@ package cn.tecgui.bigdata.controller.common;
 
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.annotations.LogTypeEnum;
+import cn.tecgui.bigdata.annotations.OperationEnum;
+import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.entity.vo.common.KeyVO;
 import cn.tecgui.bigdata.utils.RedisUtils;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -30,6 +33,7 @@ public class KeyController {
      * @param request HttpServletRequest对象，用于获取session。
      * @return 如果session中没有"app-key"，则生成一个新的uuid，将其作为"app-key"存入session，并将数据存入redis；如果session中已有"app-key"，则直接将数据存入redis。返回操作结果。
      */
+    @OperationLog(type = LogTypeEnum.USER,msg = "获取分析数据",kind = OperationEnum.OTHER)
     @SaIgnore
     @PutMapping("/put")
     public SaResult put(@RequestBody KeyVO data,HttpServletRequest request) {

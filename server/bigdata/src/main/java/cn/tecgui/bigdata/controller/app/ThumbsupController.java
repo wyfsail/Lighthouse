@@ -2,6 +2,9 @@ package cn.tecgui.bigdata.controller.app;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.annotations.LogTypeEnum;
+import cn.tecgui.bigdata.annotations.OperationEnum;
+import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppCommon;
 import cn.tecgui.bigdata.domain.app.AppPages;
 import cn.tecgui.bigdata.domain.app.AppThumbsUp;
@@ -36,6 +39,7 @@ public class ThumbsUpController {
      * 如果已经点赞则减少，没有点赞则增加
      * @return 如果成功，返回SaResult.ok()；否则抛出异常。
      */
+    @OperationLog(type = LogTypeEnum.THUMBSUP,msg = "点赞或取消",kind = OperationEnum.UPDATE)
     @PostMapping("/add")
     public SaResult addThumbsUp(@RequestBody ThumbsUpVO thumbsUpVO) {
         if(thumbsUpVO.getType().equals("page")){
@@ -85,6 +89,7 @@ public class ThumbsUpController {
      * 获取点赞列表。
      * @return 返回一个包含所有点赞信息的SaResult对象。
      */
+    @OperationLog(type = LogTypeEnum.THUMBSUP,msg = "获取点赞列表",kind = OperationEnum.SELECT)
     @GetMapping("/list")
     public SaResult listThumbsUp() {
         List<AppThumbsUp> list = appThumbsUpService.list();

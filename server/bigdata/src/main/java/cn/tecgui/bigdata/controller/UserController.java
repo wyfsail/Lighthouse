@@ -2,7 +2,7 @@ package cn.tecgui.bigdata.controller;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.bigdata.annotations.LogTypreEnum;
+import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.entity.UserInfo;
 import cn.tecgui.bigdata.entity.vo.sys.SysMenuVO;
@@ -34,7 +34,7 @@ public class UserController {
      * 获取用户菜单。
      * @return 返回一个包含用户菜单的SaResult对象。
      */
-    @OperationLog(type = LogTypreEnum.USER,msg = "获取菜单")
+    @OperationLog(type = LogTypeEnum.USER,msg = "获取菜单")
     @GetMapping("/menu")
     public SaResult getMenu(){
         List<SysMenuVO> list=sysMenuService.selectMenuListByUserId(StpUtil.getLoginIdAsLong());
@@ -45,7 +45,7 @@ public class UserController {
      * 获取用户菜单。
      * @return 返回一个包含用户菜单的SaResult对象。
      */
-    @OperationLog(type = LogTypreEnum.USER,msg = "获取公共用户信息")
+    @OperationLog(type = LogTypeEnum.USER,msg = "获取公共用户信息")
     @GetMapping("/publicInfo")
     public SaResult getPublicInfo(String uid) throws JsonProcessingException {
         UserInfo userInfo=userInfoUtils.getUserInfo(uid);
