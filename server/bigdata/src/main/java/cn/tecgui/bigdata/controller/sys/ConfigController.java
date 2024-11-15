@@ -1,6 +1,8 @@
 package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.annotations.OperationEnum;
+import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.UserExtra;
 import cn.tecgui.bigdata.entity.UserInfo;
 import cn.tecgui.bigdata.entity.vo.common.NameValueVO;
@@ -13,6 +15,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import cn.tecgui.bigdata.annotations.LogTypeEnum;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +41,7 @@ public class ConfigController {
      * 获取角色列表。
      * @return 返回一个包含所有角色的SaResult对象，如果成功则状态为ok，数据为角色列表；否则返回错误信息。
      */
+    @OperationLog(type = LogTypeEnum.SYS,kind = OperationEnum.SELECT,msg = "获取角色列表")
     @GetMapping("/role")
     public SaResult getRoleList() {
         return SaResult.ok().setData(sysRoleService.list());
@@ -47,6 +51,7 @@ public class ConfigController {
      * 获取用户类型列表。
      * @return 返回一个包含所有用户类型的SaResult对象，如果成功则状态码为200，否则为其他错误码。
      */
+    @OperationLog(type = LogTypeEnum.SYS, kind = OperationEnum.SELECT, msg = "获取用户类型列表")
     @GetMapping("/type")
     public SaResult getTypeList() {
         return SaResult.ok().setData(sysUserTypeService.list());
@@ -55,6 +60,7 @@ public class ConfigController {
     /**
      * 获取用户概要信息列表
      */
+    @OperationLog(type = LogTypeEnum.SYS, kind = OperationEnum.SELECT, msg = "获取用户概要信息列表")
     @GetMapping("/userList")
     public SaResult getUserList() throws JsonProcessingException {
         List<UserExtra> list=userExtraService.list();

@@ -1,7 +1,8 @@
 package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.bigdata.annotations.LogTypreEnum;
+import cn.tecgui.bigdata.annotations.LogTypeEnum;
+import cn.tecgui.bigdata.annotations.OperationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.sys.SysMenu;
 import cn.tecgui.bigdata.service.sys.SysMenuService;
@@ -24,7 +25,7 @@ public class SysMenuController {
      * 获取菜单列表。
      * @return 返回一个包含所有系统菜单的列表，封装在SaResult对象中。
      */
-    @OperationLog(type = LogTypreEnum.SYS,msg = "获取菜单列表")
+    @OperationLog(type = LogTypeEnum.SYS,msg = "获取菜单列表",kind = OperationEnum.SELECT)
     @GetMapping("/list")
     public SaResult getMenuList() {
         List<SysMenu> sysMenuServiceList=sysMenuService.list();
@@ -36,7 +37,7 @@ public class SysMenuController {
      * @param sysMenu 需要更新的菜单对象，包含菜单的所有信息。
      * @return 如果更新成功，返回"修改成功"；否则返回"修改失败"。
      */
-    @OperationLog(type = LogTypreEnum.SYS,msg = "更新菜单信息")
+    @OperationLog(type = LogTypeEnum.SYS,msg = "更新菜单信息",kind = OperationEnum.UPDATE)
     @PostMapping("/update")
     public SaResult updateMenu(@RequestBody SysMenu sysMenu) {
         UpdateWrapper<SysMenu> updateWrapper = new UpdateWrapper<>();
@@ -54,7 +55,7 @@ public class SysMenuController {
      * @param sysMenu 需要添加的菜单对象。
      * @return 如果添加成功，返回"添加成功"；否则返回"添加失败"。
      */
-    @OperationLog(type = LogTypreEnum.SYS,msg = "添加菜单")
+    @OperationLog(type = LogTypeEnum.SYS,msg = "添加菜单",kind = OperationEnum.INSERT)
     @PostMapping("/add")
     public SaResult addMenu(@RequestBody SysMenu sysMenu) {
         boolean flag=sysMenuService.save(sysMenu);
@@ -70,7 +71,7 @@ public class SysMenuController {
      * @param sysMenu 需要删除的菜单对象，包含菜单的id。
      * @return 如果删除成功，返回"删除成功"的消息；否则返回"删除失败"的消息。
      */
-    @OperationLog(type = LogTypreEnum.SYS,msg = "删除菜单")
+    @OperationLog(type = LogTypeEnum.SYS,msg = "删除菜单",kind = OperationEnum.DELETE)
     @PostMapping("/delete")
     public SaResult deleteMenu(@RequestBody SysMenu sysMenu) {
         boolean flag=sysMenuService.removeById(sysMenu.getId());

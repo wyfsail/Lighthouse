@@ -8,6 +8,8 @@ public enum OperationEnum {
     INSERT("insert","插入"),
     UPDATE("update","更新"),
     DELETE("delete","删除"),
+    UPLOAD("upload","上传"),
+    DOWNLOAD("download","下载"),
     OTHER("other","其它");
 
     public final String code;
