@@ -7,6 +7,7 @@ import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppUserPageMethod;
 import cn.tecgui.bigdata.entity.vo.app.AppUserPageMethodVO;
 import cn.tecgui.bigdata.service.app.AppUserPageMethodService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,6 +29,7 @@ public class UserPageMethodController {
      * @return 如果添加成功，返回一个包含"添加成功"消息的SaResult对象。
      */
     @OperationLog(type = LogTypeEnum.DATA,msg = "行为数据上传",kind = OperationEnum.UPLOAD)
+    @Operation(summary = "行为数据上传")
     @PostMapping("/add")
     public SaResult addUserPageMethod(@RequestBody AppUserPageMethodVO appUserPageMethodVO) {
         AppUserPageMethod appUserPageMethod = new AppUserPageMethod(appUserPageMethodVO);
@@ -44,6 +46,7 @@ public class UserPageMethodController {
      * @return 返回一个包含所有用户页面方法的列表，如果成功则返回SaResult.ok()。
      */
     @OperationLog(type = LogTypeEnum.SYS,msg = "行为数据列表获取",kind = OperationEnum.SELECT)
+    @Operation(summary = "行为数据列表")
     @GetMapping("/list")
     public SaResult getUserPageMethodList() {
         List<AppUserPageMethod> result= appUserPageMethodService.list();

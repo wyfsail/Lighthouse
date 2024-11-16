@@ -9,6 +9,7 @@ import cn.tecgui.bigdata.entity.vo.sys.RolePromiseVO;
 import cn.tecgui.bigdata.entity.vo.sys.TreeSelectVO;
 import cn.tecgui.bigdata.service.sys.SysMenuService;
 import cn.tecgui.bigdata.service.sys.SysRolePermissionService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,6 +35,7 @@ public class SysRoleController {
      * @return SaResult 返回包含树形结构的系统菜单列表，如果成功则返回状态码200和数据，否则返回错误信息。
      */
     @OperationLog(type = LogTypeEnum.SYS,msg = "获取菜单树",kind = OperationEnum.SELECT)
+    @Operation(summary = "获取菜单权限树")
     @GetMapping("/tree")
     public SaResult tree() {
         List<SysMenu> sysMenuList =sysMenuService.list();
@@ -66,6 +68,7 @@ public class SysRoleController {
      * @return 如果更新成功，返回一个表示成功的SaResult对象。
      */
     @OperationLog(type = LogTypeEnum.SYS,msg = "更新角色权限",kind = OperationEnum.UPDATE)
+    @Operation(summary = "更新角色权限")
     @PostMapping("/update")
     public SaResult update(@RequestBody RolePromiseVO rolePromiseVO) {
         sysRolePermissionService.updateListByRoleId(rolePromiseVO.getRole(),rolePromiseVO.getPermissions());

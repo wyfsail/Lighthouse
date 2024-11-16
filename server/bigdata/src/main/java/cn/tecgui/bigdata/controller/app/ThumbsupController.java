@@ -14,6 +14,7 @@ import cn.tecgui.bigdata.service.app.AppPagesService;
 import cn.tecgui.bigdata.service.app.AppThumbsUpService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
@@ -41,6 +42,7 @@ public class ThumbsUpController {
      * @return 如果成功，返回SaResult.ok()；否则抛出异常。
      */
     @OperationLog(type = LogTypeEnum.THUMBSUP,msg = "点赞或取消",kind = OperationEnum.UPDATE)
+    @Operation(summary = "点赞或取消")
     @Transactional(rollbackFor = Exception.class)
     @PostMapping("/add")
     public SaResult addThumbsUp(@RequestBody ThumbsUpVO thumbsUpVO) {
@@ -94,6 +96,7 @@ public class ThumbsUpController {
      * @return 返回一个包含所有点赞信息的SaResult对象。
      */
     @OperationLog(type = LogTypeEnum.THUMBSUP,msg = "获取点赞列表",kind = OperationEnum.SELECT)
+    @Operation(summary = "点赞列表")
     @GetMapping("/list")
     public SaResult listThumbsUp() {
         List<AppThumbsUp> list = appThumbsUpService.list();

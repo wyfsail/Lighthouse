@@ -11,6 +11,7 @@ import cn.tecgui.bigdata.service.sys.SysMenuService;
 import cn.tecgui.bigdata.service.sys.UserExtraService;
 import cn.tecgui.bigdata.utils.UserInfoUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
@@ -35,6 +36,7 @@ public class UserController {
      * @return 返回一个包含用户菜单的SaResult对象。
      */
     @OperationLog(type = LogTypeEnum.USER,msg = "获取菜单")
+    @Operation(summary = "获取目录")
     @GetMapping("/menu")
     public SaResult getMenu(){
         List<SysMenuVO> list=sysMenuService.selectMenuListByUserId(StpUtil.getLoginIdAsLong());
@@ -46,6 +48,7 @@ public class UserController {
      * @return 返回一个包含用户菜单的SaResult对象。
      */
     @OperationLog(type = LogTypeEnum.USER,msg = "获取公共用户信息")
+    @Operation(summary = "获取用户公共信息")
     @GetMapping("/publicInfo")
     public SaResult getPublicInfo(String uid) throws JsonProcessingException {
         UserInfo userInfo=userInfoUtils.getUserInfo(uid);

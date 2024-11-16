@@ -13,6 +13,7 @@ import cn.tecgui.bigdata.utils.UUIDUtils;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -40,6 +41,7 @@ public class MessageController {
      * @return 如果消息发送成功，返回SaResult.ok()；否则抛出异常。
      */
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "发送消息",kind = OperationEnum.INSERT)
+    @Operation(summary = "发送消息")
     @PostMapping("/send")
     public SaResult sendMsg(@RequestBody MessageSSEVO msg) throws JsonProcessingException {
         // 处理消息
@@ -60,6 +62,7 @@ public class MessageController {
      * @return 如果消息发送成功，返回SaResult.ok()；否则抛出异常。
      */
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "已读消息",kind = OperationEnum.UPDATE)
+    @Operation(summary = "消息已读")
     @PostMapping("/read")
     public SaResult readMsg(@RequestBody MessageReadVO msg) {
         boolean flag=appMessageService.updateReadStatusByUidAndMessageId(msg.getUid(),msg.getMessageId());
@@ -75,6 +78,7 @@ public class MessageController {
      * @return 如果消息发送成功，返回SaResult.ok()；否则抛出异常。
      */
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "删除消息",kind = OperationEnum.DELETE)
+    @Operation(summary = "删除消息")
     @PostMapping("/delete")
     public SaResult delete(@RequestBody String id) {
         QueryWrapper<AppMessage> appMessageQueryWrapper=new QueryWrapper<>();

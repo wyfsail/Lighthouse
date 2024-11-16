@@ -11,6 +11,7 @@ import cn.tecgui.bigdata.service.sys.SysUserTypeService;
 import cn.tecgui.bigdata.service.sys.UserExtraService;
 import cn.tecgui.bigdata.utils.UserInfoUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -42,6 +43,7 @@ public class ConfigController {
      * @return 返回一个包含所有角色的SaResult对象，如果成功则状态为ok，数据为角色列表；否则返回错误信息。
      */
     @OperationLog(type = LogTypeEnum.SYS,kind = OperationEnum.SELECT,msg = "获取角色列表")
+    @Operation(summary = "获取角色列表")
     @GetMapping("/role")
     public SaResult getRoleList() {
         return SaResult.ok().setData(sysRoleService.list());
@@ -52,6 +54,7 @@ public class ConfigController {
      * @return 返回一个包含所有用户类型的SaResult对象，如果成功则状态码为200，否则为其他错误码。
      */
     @OperationLog(type = LogTypeEnum.SYS, kind = OperationEnum.SELECT, msg = "获取用户类型列表")
+    @Operation(summary = "获取类型列表")
     @GetMapping("/type")
     public SaResult getTypeList() {
         return SaResult.ok().setData(sysUserTypeService.list());
@@ -61,6 +64,7 @@ public class ConfigController {
      * 获取用户概要信息列表
      */
     @OperationLog(type = LogTypeEnum.SYS, kind = OperationEnum.SELECT, msg = "获取用户概要信息列表")
+    @Operation(summary = "获取用户概要信息列表")
     @GetMapping("/userList")
     public SaResult getUserList() throws JsonProcessingException {
         List<UserExtra> list=userExtraService.list();

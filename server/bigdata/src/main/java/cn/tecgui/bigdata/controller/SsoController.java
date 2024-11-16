@@ -19,6 +19,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
@@ -79,7 +80,8 @@ public class SsoController {
      * @return 返回SaSsoClientProcessor实例的dister方法的结果。
      */
     @OperationLog(type = LogTypeEnum.SSO,msg = "SSO相关操作")
-    @RequestMapping("/sso/*")
+    @Operation(summary = "SSO")
+    @RequestMapping(value = "/sso/*",method = {RequestMethod.GET,RequestMethod.POST})
     public Object ssoRequest() {
         return SaSsoClientProcessor.instance.dister();
     }
@@ -89,6 +91,7 @@ public class SsoController {
      * @return 返回一个包含用户信息的Map对象，其中包含apiType和loginId两个键值对。如果获取成功，会打印出"sso-server 返回的信息："以及返回的数据；否则抛出异常。
      */
     @OperationLog(type = LogTypeEnum.SSO,msg = "获取用户信息")
+    @Operation(summary = "用户信息")
     @GetMapping("/sso/userinfo")
     public SaResult myInfo() throws JsonProcessingException {
         Map<String, Object> map = new HashMap<>();

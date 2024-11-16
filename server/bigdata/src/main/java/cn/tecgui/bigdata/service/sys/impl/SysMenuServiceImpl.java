@@ -42,7 +42,6 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu>
         }
         for (SysMenu sysMenu : sysMenus) {
             for (SysMenuVO sysMenuVO : sysMenuVOList) {
-                log.info("id:{},parent:{},result:{}",sysMenuVO.getId(),sysMenu.getParent(),Objects.equals(sysMenuVO.getId(), sysMenu.getParent()));
                 if (Objects.equals(sysMenuVO.getId(), sysMenu.getParent())) {
                     sysMenuVO.putChildren(new SysMenuVO(sysMenu));
                 }

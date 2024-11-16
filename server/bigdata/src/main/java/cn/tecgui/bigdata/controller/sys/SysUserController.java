@@ -16,6 +16,7 @@ import cn.tecgui.bigdata.service.sys.UserExtraService;
 import cn.tecgui.bigdata.utils.ObjectUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
@@ -49,6 +50,7 @@ public class SysUserController {
      * @return 返回一个包含用户信息的SaResult对象，如果成功，则数据字段包含用户信息列表；否则抛出JsonProcessingException异常。
      */
     @OperationLog(type = LogTypeEnum.SYS,msg = "获取用户列表",kind = OperationEnum.SELECT)
+    @Operation(summary = "获取用户列表")
     @GetMapping("/infoList")
     public SaResult getUserList(int current,int size) throws JsonProcessingException {
         Map<String, Object> map = new HashMap<>();
@@ -92,6 +94,7 @@ public class SysUserController {
      * 更新用户角色
      * @return 如果更新成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
+    @Operation(summary = "更新角色")
     @OperationLog(type = LogTypeEnum.SSO,msg = "更新角色",kind = OperationEnum.UPDATE)
     @PostMapping("/updateRole")
     public SaResult updateUserRole(@RequestBody UserUpdateRoleVo user) {
@@ -113,6 +116,7 @@ public class SysUserController {
      * @return 如果更新成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
     @OperationLog(type = LogTypeEnum.SYS,msg = "更新类型",kind = OperationEnum.UPDATE)
+    @Operation(summary = "更新类型")
     @PostMapping("/updateType")
     public SaResult updateUserType(@RequestBody UserUpdateTypeVo user) {
         if(user.getUserId().isEmpty()){

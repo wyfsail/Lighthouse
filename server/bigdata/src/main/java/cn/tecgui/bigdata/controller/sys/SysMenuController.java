@@ -7,6 +7,7 @@ import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.sys.SysMenu;
 import cn.tecgui.bigdata.service.sys.SysMenuService;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,6 +29,7 @@ public class SysMenuController {
      * @return 返回一个包含所有系统菜单的列表，封装在SaResult对象中。
      */
     @OperationLog(type = LogTypeEnum.SYS,msg = "获取菜单列表",kind = OperationEnum.SELECT)
+    @Operation(summary = "菜单列表")
     @GetMapping("/list")
     public SaResult getMenuList() {
         List<SysMenu> sysMenuServiceList=sysMenuService.list();
@@ -40,6 +42,7 @@ public class SysMenuController {
      * @return 如果更新成功，返回"修改成功"；否则返回"修改失败"。
      */
     @OperationLog(type = LogTypeEnum.SYS,msg = "更新菜单信息",kind = OperationEnum.UPDATE)
+    @Operation(summary = "更新菜单信息")
     @PostMapping("/update")
     public SaResult updateMenu(@RequestBody SysMenu sysMenu) {
         UpdateWrapper<SysMenu> updateWrapper = new UpdateWrapper<>();
@@ -58,6 +61,7 @@ public class SysMenuController {
      * @return 如果添加成功，返回"添加成功"；否则返回"添加失败"。
      */
     @OperationLog(type = LogTypeEnum.SYS,msg = "添加菜单",kind = OperationEnum.INSERT)
+    @Operation(summary = "添加菜单")
     @PostMapping("/add")
     public SaResult addMenu(@RequestBody SysMenu sysMenu) {
         boolean flag=sysMenuService.save(sysMenu);
@@ -74,6 +78,7 @@ public class SysMenuController {
      * @return 如果删除成功，返回"删除成功"的消息；否则返回"删除失败"的消息。
      */
     @OperationLog(type = LogTypeEnum.SYS,msg = "删除菜单",kind = OperationEnum.DELETE)
+    @Operation(summary = "删除菜单")
     @PostMapping("/delete")
     public SaResult deleteMenu(@RequestBody SysMenu sysMenu) {
         boolean flag=sysMenuService.removeById(sysMenu.getId());

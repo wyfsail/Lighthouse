@@ -10,6 +10,7 @@ import cn.tecgui.bigdata.entity.vo.app.CommonVO;
 import cn.tecgui.bigdata.service.app.AppCommentsService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,12 +22,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
-@RequestMapping("/common")
+@RequestMapping("/comments")
 @Tag(name = "评论接口")
-public class CommonController {
+public class CommentController {
     private final AppCommentsService appCommentsService;
 
-    public CommonController(AppCommentsService appCommentsService) {
+    public CommentController(AppCommentsService appCommentsService) {
         this.appCommentsService = appCommentsService;
     }
 
@@ -35,6 +36,7 @@ public class CommonController {
      * @return 如果添加成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
     @OperationLog(type = LogTypeEnum.COMMON,msg = "添加评论",kind = OperationEnum.INSERT)
+    @Operation(summary = "添加评论")
     @PostMapping("/add")
     public SaResult add(AppComments appComments){
         if(appComments.getContent().isEmpty()){
@@ -58,6 +60,7 @@ public class CommonController {
      * @return 返回一个包含请求结果的SaResult对象。
      */
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "获取文章列表",kind = OperationEnum.SELECT)
+    @Operation(summary = "获取评论列表")
     @GetMapping("/list")
     public SaResult list(int current,int size){
         Page<AppComments> list= appCommentsService.page(new Page<AppComments>(current,size));
@@ -69,6 +72,7 @@ public class CommonController {
      * @return 返回一个表示成功的SaResult对象。
      */
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "更新文章",kind = OperationEnum.UPDATE)
+    @Operation(summary = "更新评论")
     @PostMapping("/update")
     public SaResult update(AppComments appComments){
         if(appComments.getContent().isEmpty()){
@@ -89,6 +93,7 @@ public class CommonController {
      * @return 返回一个表示操作成功的SaResult对象。
      */
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "删除文章",kind = OperationEnum.DELETE)
+    @Operation(summary = "删除评论")
     @PostMapping("/delete")
     public SaResult delete(String id){
         if(appCommentsService.removeById(id)){
@@ -104,6 +109,7 @@ public class CommonController {
      * @return 如果成功，返回包含页面列表的SaResult对象；否则抛出异常。
      */
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "指定{id}文章列表",kind = OperationEnum.OTHER)
+    @Operation(summary = "获取文章评论列表")
     @GetMapping("/pageList")
     public SaResult pageList(@Param("id") String id){
         List<CommonVO> list= appCommentsService.selectCommonByPageId(id);
