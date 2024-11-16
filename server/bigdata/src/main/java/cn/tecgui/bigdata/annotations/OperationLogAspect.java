@@ -42,7 +42,7 @@ public class OperationLogAspect {
         MethodSignature signature = (MethodSignature) joinPoint.getSignature();
         OperationLog operationLog = signature.getMethod().getAnnotation(OperationLog.class);
         LogTypeEnum type=operationLog.type();
-        OperationEnum operation=operationLog.kind();
+        OPerationEnum operation=operationLog.kind();
         String msg=operationLog.msg();
         SysLog sysLog = new SysLog();
         String clientIp="";

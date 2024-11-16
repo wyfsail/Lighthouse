@@ -2,7 +2,7 @@ package cn.tecgui.bigdata.controller.app;
 
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
-import cn.tecgui.bigdata.annotations.OperationEnum;
+import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppUserPageMethod;
 import cn.tecgui.bigdata.entity.vo.app.AppUserPageMethodVO;
@@ -28,7 +28,7 @@ public class UserPageMethodController {
      * 添加用户页面方法。
      * @return 如果添加成功，返回一个包含"添加成功"消息的SaResult对象。
      */
-    @OperationLog(type = LogTypeEnum.DATA,msg = "行为数据上传",kind = OperationEnum.UPLOAD)
+    @OperationLog(type = LogTypeEnum.DATA,msg = "行为数据上传",kind = OPerationEnum.UPLOAD)
     @Operation(summary = "行为数据上传")
     @PostMapping("/add")
     public SaResult addUserPageMethod(@RequestBody AppUserPageMethodVO appUserPageMethodVO) {
@@ -45,7 +45,7 @@ public class UserPageMethodController {
      * 获取用户页面方法列表。
      * @return 返回一个包含所有用户页面方法的列表，如果成功则返回SaResult.ok()。
      */
-    @OperationLog(type = LogTypeEnum.SYS,msg = "行为数据列表获取",kind = OperationEnum.SELECT)
+    @OperationLog(type = LogTypeEnum.SYS,msg = "行为数据列表获取",kind = OPerationEnum.SELECT)
     @Operation(summary = "行为数据列表")
     @GetMapping("/list")
     public SaResult getUserPageMethodList() {

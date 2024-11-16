@@ -3,7 +3,7 @@ package cn.tecgui.bigdata.controller.app;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
-import cn.tecgui.bigdata.annotations.OperationEnum;
+import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppComments;
 import cn.tecgui.bigdata.domain.app.AppPages;
@@ -24,13 +24,13 @@ import java.util.List;
 @RestController
 @RequestMapping("/app/thumbsUp")
 @Tag(name = "点赞相关接口")
-public class ThumbsUpController {
+public class ThumbsupController {
     
     private final AppCommentsService appCommentsService;
     private final AppPagesService appPagesService;
     private final AppThumbsUpService appThumbsUpService;
 
-    public ThumbsUpController(AppCommentsService appCommentsService, AppPagesService appPagesService, AppThumbsUpService appThumbsUpService) {
+    public ThumbsupController(AppCommentsService appCommentsService, AppPagesService appPagesService, AppThumbsUpService appThumbsUpService) {
         this.appCommentsService = appCommentsService;
         this.appPagesService = appPagesService;
         this.appThumbsUpService = appThumbsUpService;
@@ -41,7 +41,7 @@ public class ThumbsUpController {
      * 如果已经点赞则减少，没有点赞则增加
      * @return 如果成功，返回SaResult.ok()；否则抛出异常。
      */
-    @OperationLog(type = LogTypeEnum.THUMBSUP,msg = "点赞或取消",kind = OperationEnum.UPDATE)
+    @OperationLog(type = LogTypeEnum.THUMBSUP,msg = "点赞或取消",kind = OPerationEnum.UPDATE)
     @Operation(summary = "点赞或取消")
     @Transactional(rollbackFor = Exception.class)
     @PostMapping("/add")
@@ -95,7 +95,7 @@ public class ThumbsUpController {
      * 获取点赞列表。
      * @return 返回一个包含所有点赞信息的SaResult对象。
      */
-    @OperationLog(type = LogTypeEnum.THUMBSUP,msg = "获取点赞列表",kind = OperationEnum.SELECT)
+    @OperationLog(type = LogTypeEnum.THUMBSUP,msg = "获取点赞列表",kind = OPerationEnum.SELECT)
     @Operation(summary = "点赞列表")
     @GetMapping("/list")
     public SaResult listThumbsUp() {

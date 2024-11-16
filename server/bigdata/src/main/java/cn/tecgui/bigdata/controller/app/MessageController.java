@@ -2,7 +2,7 @@ package cn.tecgui.bigdata.controller.app;
 
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
-import cn.tecgui.bigdata.annotations.OperationEnum;
+import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.components.SseClient;
 import cn.tecgui.bigdata.domain.app.AppMessage;
@@ -40,7 +40,7 @@ public class MessageController {
      * @param msg 需要发送的消息内容。
      * @return 如果消息发送成功，返回SaResult.ok()；否则抛出异常。
      */
-    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "发送消息",kind = OperationEnum.INSERT)
+    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "发送消息",kind = OPerationEnum.INSERT)
     @Operation(summary = "发送消息")
     @PostMapping("/send")
     public SaResult sendMsg(@RequestBody MessageSSEVO msg) throws JsonProcessingException {
@@ -61,7 +61,7 @@ public class MessageController {
      * @param msg 需要发送的消息内容。
      * @return 如果消息发送成功，返回SaResult.ok()；否则抛出异常。
      */
-    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "已读消息",kind = OperationEnum.UPDATE)
+    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "已读消息",kind = OPerationEnum.UPDATE)
     @Operation(summary = "消息已读")
     @PostMapping("/read")
     public SaResult readMsg(@RequestBody MessageReadVO msg) {
@@ -77,7 +77,7 @@ public class MessageController {
      * 发送消息。
      * @return 如果消息发送成功，返回SaResult.ok()；否则抛出异常。
      */
-    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "删除消息",kind = OperationEnum.DELETE)
+    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "删除消息",kind = OPerationEnum.DELETE)
     @Operation(summary = "删除消息")
     @PostMapping("/delete")
     public SaResult delete(@RequestBody String id) {

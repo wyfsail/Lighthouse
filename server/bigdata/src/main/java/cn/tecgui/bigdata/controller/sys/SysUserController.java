@@ -4,7 +4,7 @@ import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
-import cn.tecgui.bigdata.annotations.OperationEnum;
+import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.entity.PageResult;
 import cn.tecgui.bigdata.entity.vo.sys.UserUpdateRoleVo;
@@ -49,7 +49,7 @@ public class SysUserController {
      * @param size 每页显示的记录数。
      * @return 返回一个包含用户信息的SaResult对象，如果成功，则数据字段包含用户信息列表；否则抛出JsonProcessingException异常。
      */
-    @OperationLog(type = LogTypeEnum.SYS,msg = "获取用户列表",kind = OperationEnum.SELECT)
+    @OperationLog(type = LogTypeEnum.SYS,msg = "获取用户列表",kind = OPerationEnum.SELECT)
     @Operation(summary = "获取用户列表")
     @GetMapping("/infoList")
     public SaResult getUserList(int current,int size) throws JsonProcessingException {
@@ -95,7 +95,7 @@ public class SysUserController {
      * @return 如果更新成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
     @Operation(summary = "更新角色")
-    @OperationLog(type = LogTypeEnum.SSO,msg = "更新角色",kind = OperationEnum.UPDATE)
+    @OperationLog(type = LogTypeEnum.SSO,msg = "更新角色",kind = OPerationEnum.UPDATE)
     @PostMapping("/updateRole")
     public SaResult updateUserRole(@RequestBody UserUpdateRoleVo user) {
         if(user.getUserId().isEmpty()){
@@ -115,7 +115,7 @@ public class SysUserController {
      * 更新用户类型。
      * @return 如果更新成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
-    @OperationLog(type = LogTypeEnum.SYS,msg = "更新类型",kind = OperationEnum.UPDATE)
+    @OperationLog(type = LogTypeEnum.SYS,msg = "更新类型",kind = OPerationEnum.UPDATE)
     @Operation(summary = "更新类型")
     @PostMapping("/updateType")
     public SaResult updateUserType(@RequestBody UserUpdateTypeVo user) {

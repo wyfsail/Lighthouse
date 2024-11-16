@@ -1,7 +1,7 @@
 package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.bigdata.annotations.OperationEnum;
+import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.sys.SysUserExtra;
 import cn.tecgui.bigdata.entity.UserInfo;
@@ -42,7 +42,7 @@ public class ConfigController {
      * 获取角色列表。
      * @return 返回一个包含所有角色的SaResult对象，如果成功则状态为ok，数据为角色列表；否则返回错误信息。
      */
-    @OperationLog(type = LogTypeEnum.SYS,kind = OperationEnum.SELECT,msg = "获取角色列表")
+    @OperationLog(type = LogTypeEnum.SYS,kind = OPerationEnum.SELECT,msg = "获取角色列表")
     @Operation(summary = "获取角色列表")
     @GetMapping("/role")
     public SaResult getRoleList() {
@@ -53,7 +53,7 @@ public class ConfigController {
      * 获取用户类型列表。
      * @return 返回一个包含所有用户类型的SaResult对象，如果成功则状态码为200，否则为其他错误码。
      */
-    @OperationLog(type = LogTypeEnum.SYS, kind = OperationEnum.SELECT, msg = "获取用户类型列表")
+    @OperationLog(type = LogTypeEnum.SYS, kind = OPerationEnum.SELECT, msg = "获取用户类型列表")
     @Operation(summary = "获取类型列表")
     @GetMapping("/type")
     public SaResult getTypeList() {
@@ -63,7 +63,7 @@ public class ConfigController {
     /**
      * 获取用户概要信息列表
      */
-    @OperationLog(type = LogTypeEnum.SYS, kind = OperationEnum.SELECT, msg = "获取用户概要信息列表")
+    @OperationLog(type = LogTypeEnum.SYS, kind = OPerationEnum.SELECT, msg = "获取用户概要信息列表")
     @Operation(summary = "获取用户概要信息列表")
     @GetMapping("/userList")
     public SaResult getUserList() throws JsonProcessingException {

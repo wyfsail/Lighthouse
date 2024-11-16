@@ -2,7 +2,7 @@ package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
-import cn.tecgui.bigdata.annotations.OperationEnum;
+import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppComments;
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
@@ -39,7 +39,7 @@ public class AnalysisController {
      * 获取分析数据。
      * @return 返回一个包含四个键值对的Map，分别是：commonTotal（通用数量），pagesTotal（页面数量），userTotal（用户数量）和userActiveTotal（活跃用户数量）。这些数据通过调用对应的服务方法获取。
      */
-    @OperationLog(type = LogTypeEnum.SYS,msg = "获取分析数据",kind = OperationEnum.SELECT)
+    @OperationLog(type = LogTypeEnum.SYS,msg = "获取分析数据",kind = OPerationEnum.SELECT)
     @Operation(summary = "分析数据")
     @GetMapping("/numbers")
     public SaResult getAnalysis() {
@@ -62,7 +62,7 @@ public class AnalysisController {
     /**
      * 获取一周内曲线
      */
-    @OperationLog(type = LogTypeEnum.SYS,msg = "获取一周内曲线",kind = OperationEnum.SELECT)
+    @OperationLog(type = LogTypeEnum.SYS,msg = "获取一周内曲线",kind = OPerationEnum.SELECT)
     @Operation(summary = "7日内数据列表")
     @GetMapping("/weekly/common")
     public SaResult getWeeklyCommonList() {

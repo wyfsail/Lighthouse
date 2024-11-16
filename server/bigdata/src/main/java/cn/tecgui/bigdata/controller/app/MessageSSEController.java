@@ -1,7 +1,7 @@
 package cn.tecgui.bigdata.controller.app;
 
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
-import cn.tecgui.bigdata.annotations.OperationEnum;
+import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.components.SseClient;
 import cn.tecgui.bigdata.service.app.AppMessageService;
@@ -32,7 +32,7 @@ public class MessageSSEController {
      * @return 返回"success"字符串，表示消息创建成功。
      */
     @GetMapping("/create")
-    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "创建消息连接",kind = OperationEnum.OTHER)
+    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "创建消息连接",kind = OPerationEnum.OTHER)
     @Operation(summary = "建立消息连接")
     public SseEmitter createClient(@Param("uid") String uid) {
         return sseClient.createSse(uid);
@@ -42,7 +42,7 @@ public class MessageSSEController {
      * 创建消息。
      * @return 返回"success"字符串，表示消息创建成功。
      */
-    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "关闭消息连接",kind = OperationEnum.OTHER)
+    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "关闭消息连接",kind = OPerationEnum.OTHER)
     @Operation(summary = "关闭消息连接")
     @GetMapping("/close")
     public String closeClient(@Param("uid") String uid) {
