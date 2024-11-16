@@ -8,7 +8,7 @@ import cn.tecgui.bigdata.entity.UserInfo;
 import cn.tecgui.bigdata.entity.vo.sys.SysMenuVO;
 import cn.tecgui.bigdata.entity.vo.sys.UserPublicInfoVO;
 import cn.tecgui.bigdata.service.sys.SysMenuService;
-import cn.tecgui.bigdata.service.sys.UserExtraService;
+import cn.tecgui.bigdata.service.sys.SysUserExtraService;
 import cn.tecgui.bigdata.utils.UserInfoUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
@@ -22,12 +22,12 @@ import java.util.List;
 @Tag(name = "系统配置")
 public class UserController {
     private final UserInfoUtils userInfoUtils;
-    private final UserExtraService userExtraService;
+    private final SysUserExtraService sysUserExtraService;
     private final SysMenuService sysMenuService;
 
-    public UserController(UserInfoUtils userInfoUtils, UserExtraService userExtraService, SysMenuService sysMenuService) {
+    public UserController(UserInfoUtils userInfoUtils, SysUserExtraService sysUserExtraService, SysMenuService sysMenuService) {
         this.userInfoUtils = userInfoUtils;
-        this.userExtraService = userExtraService;
+        this.sysUserExtraService = sysUserExtraService;
         this.sysMenuService = sysMenuService;
     }
 

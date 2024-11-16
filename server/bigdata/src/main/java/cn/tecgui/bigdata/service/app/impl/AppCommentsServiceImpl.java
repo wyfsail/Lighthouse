@@ -3,7 +3,7 @@ package cn.tecgui.bigdata.service.app.impl;
 import cn.tecgui.bigdata.domain.app.AppComments;
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import cn.tecgui.bigdata.entity.vo.app.CommonVO;
-import cn.tecgui.bigdata.mapper.app.AppCommonMapper;
+import cn.tecgui.bigdata.mapper.app.AppCommentsMapper;
 import cn.tecgui.bigdata.service.app.AppCommentsService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
@@ -18,13 +18,13 @@ import java.util.stream.Collectors;
  * @createDate 2024-10-30 14:25:34
  */
 @Service
-public class AppCommentsServiceImpl extends ServiceImpl<AppCommonMapper, AppComments>
+public class AppCommentsServiceImpl extends ServiceImpl<AppCommentsMapper, AppComments>
         implements AppCommentsService {
 
-    private final AppCommonMapper appCommonMapper;
+    private final AppCommentsMapper appCommentsMapper;
 
-    public AppCommentsServiceImpl(AppCommonMapper appCommonMapper) {
-        this.appCommonMapper = appCommonMapper;
+    public AppCommentsServiceImpl(AppCommentsMapper appCommentsMapper) {
+        this.appCommentsMapper = appCommentsMapper;
     }
 
     /**
@@ -35,7 +35,7 @@ public class AppCommentsServiceImpl extends ServiceImpl<AppCommonMapper, AppComm
      */
     @Override
     public List<CommonVO> selectCommonByPageId(String id) {
-        List<AppComments> appCommentsList = appCommonMapper.selectListByPageId(id);
+        List<AppComments> appCommentsList = appCommentsMapper.selectListByPageId(id);
         List<CommonVO> result = new ArrayList<>();
         Map<String, CommonVO> parentMap = new HashMap<>();
         for (AppComments appComments : appCommentsList) {
@@ -62,8 +62,8 @@ public class AppCommentsServiceImpl extends ServiceImpl<AppCommonMapper, AppComm
      */
     @Override
     public List<LabelValueBO> selectWeeklyCount() {
-        appCommonMapper.selectWeeklyCount();
-        List<LabelValueBO> dbResults = appCommonMapper.selectWeeklyCount();
+        appCommentsMapper.selectWeeklyCount();
+        List<LabelValueBO> dbResults = appCommentsMapper.selectWeeklyCount();
 
         Map<LocalDate, Integer> commentsByDateMap = dbResults.stream()
                 .collect(Collectors.toMap(

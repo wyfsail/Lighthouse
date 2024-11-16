@@ -12,7 +12,7 @@ import cn.tecgui.bigdata.entity.vo.sys.UserUpdateTypeVo;
 import cn.tecgui.bigdata.service.sys.SysMenuService;
 import cn.tecgui.bigdata.service.sys.SysRoleService;
 import cn.tecgui.bigdata.service.sys.SysUserTypeService;
-import cn.tecgui.bigdata.service.sys.UserExtraService;
+import cn.tecgui.bigdata.service.sys.SysUserExtraService;
 import cn.tecgui.bigdata.utils.ObjectUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -33,13 +33,13 @@ public class SysUserController {
     private final SysMenuService sysMenuService;
     private final SysRoleService sysRoleService;
     private final SysUserTypeService sysUserTypeService;
-    private final UserExtraService userExtraService;
+    private final SysUserExtraService sysUserExtraService;
 
-    public SysUserController(SysMenuService sysMenuService, SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, UserExtraService userExtraService) {
+    public SysUserController(SysMenuService sysMenuService, SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, SysUserExtraService sysUserExtraService) {
         this.sysMenuService = sysMenuService;
         this.sysRoleService = sysRoleService;
         this.sysUserTypeService = sysUserTypeService;
-        this.userExtraService = userExtraService;
+        this.sysUserExtraService = sysUserExtraService;
     }
 
 
@@ -75,7 +75,7 @@ public class SysUserController {
             Map<String,Object> t= ObjectUtils.objectToMap(user);
             idList.add((long)t.get("uid"));
         }
-        List<Map<String,Object>> userExtraList=userExtraService.selectListByIds(idList);
+        List<Map<String,Object>> userExtraList= sysUserExtraService.selectListByIds(idList);
         for (Object user:userInfo.getRecords()){
             for(Map<String,Object> userExtra:userExtraList){
                 Map<String,Object> t=ObjectUtils.objectToMap(user);
@@ -104,7 +104,7 @@ public class SysUserController {
         if(user.getRoleId().isEmpty()){
             return SaResult.error("角色为空");
         }
-        if(userExtraService.updateRoleByUid(user.getUserId(),user.getRoleId())>0){
+        if(sysUserExtraService.updateRoleByUid(user.getUserId(),user.getRoleId())>0){
             return SaResult.ok("更新成功");
         }else{
             return SaResult.error("更新失败");
@@ -125,7 +125,7 @@ public class SysUserController {
         if(user.getTypeId().isEmpty()){
             return SaResult.error("typeId为空");
         }
-        if(userExtraService.updateTypeByUid(user.getUserId(),user.getTypeId())>0){
+        if(sysUserExtraService.updateTypeByUid(user.getUserId(),user.getTypeId())>0){
             return SaResult.ok("更新成功");
         }else{
             return SaResult.error("更新失败");

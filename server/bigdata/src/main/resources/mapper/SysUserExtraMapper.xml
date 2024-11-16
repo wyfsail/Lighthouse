@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="cn.tecgui.bigdata.mapper.sys.UserExtraMapper">
+<mapper namespace="cn.tecgui.bigdata.mapper.sys.SysUserExtraMapper">
 
-    <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.app.UserExtra">
+    <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.sys.SysUserExtra">
         <id property="uid" column="uid" jdbcType="BIGINT"/>
         <result property="userRole" column="user_role" jdbcType="BIGINT"/>
         <result property="userPermission" column="user_permission" jdbcType="BIGINT"/>

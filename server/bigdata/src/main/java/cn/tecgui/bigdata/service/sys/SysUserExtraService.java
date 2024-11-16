@@ -1,6 +1,6 @@
 package cn.tecgui.bigdata.service.sys;
 
-import cn.tecgui.bigdata.domain.app.UserExtra;
+import cn.tecgui.bigdata.domain.sys.SysUserExtra;
 import com.baomidou.mybatisplus.extension.service.IService;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +13,7 @@ import java.util.Map;
 * @createDate 2024-10-28 20:00:42
 */
 @Service
-public interface UserExtraService extends IService<UserExtra> {
+public interface SysUserExtraService extends IService<SysUserExtra> {
 
     int updateRoleByUid(String userId,String roleId);
 

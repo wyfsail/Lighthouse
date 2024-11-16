@@ -1,6 +1,6 @@
 package cn.tecgui.bigdata.mapper.sys;
 
-import cn.tecgui.bigdata.domain.app.UserExtra;
+import cn.tecgui.bigdata.domain.sys.SysUserExtra;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.MapKey;
 import org.apache.ibatis.annotations.Mapper;
@@ -15,7 +15,7 @@ import java.util.Map;
 * @Entity cn.tecgui.bigdata.domain.app.UserExtra
 */
 @Mapper
-public interface UserExtraMapper extends BaseMapper<UserExtra> {
+public interface SysUserExtraMapper extends BaseMapper<SysUserExtra> {
 
     @MapKey(value = "uid")
     List<Map<String, Object>> selectMapByIds(List<Long> idList);

@@ -9,7 +9,7 @@ import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.entity.UserInfo;
-import cn.tecgui.bigdata.service.sys.UserExtraService;
+import cn.tecgui.bigdata.service.sys.SysUserExtraService;
 import cn.tecgui.bigdata.utils.ObjectUtils;
 import com.dtflys.forest.Forest;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -31,10 +31,10 @@ import java.util.Map;
 @RestController
 @Tag(name="sso认证接口")
 public class SsoController {
-    private final UserExtraService userExtraService;
+    private final SysUserExtraService sysUserExtraService;
 
-    public SsoController(UserExtraService userExtraService) {
-        this.userExtraService = userExtraService;
+    public SsoController(SysUserExtraService sysUserExtraService) {
+        this.sysUserExtraService = sysUserExtraService;
     }
 
     /**
@@ -103,10 +103,10 @@ public class SsoController {
         SaResult temp=o.readValue((String)resData,SaResult.class);
         String json=o.writeValueAsString(temp.getData());
         UserInfo userInfo=o.readValue(json,UserInfo.class);
-        userExtraService.notExitSave(Long.valueOf(userInfo.getUid()));
+        sysUserExtraService.notExitSave(Long.valueOf(userInfo.getUid()));
         Map<String, Object> result = ObjectUtils.objectToMap(userInfo);
-        String role=userExtraService.selectRoleById(StpUtil.getLoginIdAsLong());
-        String type=userExtraService.selectTypeById(StpUtil.getLoginIdAsLong());
+        String role= sysUserExtraService.selectRoleById(StpUtil.getLoginIdAsLong());
+        String type= sysUserExtraService.selectTypeById(StpUtil.getLoginIdAsLong());
         result.put("type",type);
         result.put("role",role);
         result.put("id",String.valueOf(result.get("id")));

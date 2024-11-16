@@ -1,8 +1,8 @@
 package cn.tecgui.bigdata.service.sys.impl;
 
-import cn.tecgui.bigdata.domain.app.UserExtra;
-import cn.tecgui.bigdata.mapper.sys.UserExtraMapper;
-import cn.tecgui.bigdata.service.sys.UserExtraService;
+import cn.tecgui.bigdata.domain.sys.SysUserExtra;
+import cn.tecgui.bigdata.mapper.sys.SysUserExtraMapper;
+import cn.tecgui.bigdata.service.sys.SysUserExtraService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -17,12 +17,12 @@ import java.util.Map;
 * @createDate 2024-10-28 20:00:42
 */
 @Service
-public class UserExtraServiceImpl extends ServiceImpl<UserExtraMapper, UserExtra>
-    implements UserExtraService{
-    private final UserExtraMapper userExtraMapper;
+public class SysUserExtraServiceImpl extends ServiceImpl<SysUserExtraMapper, SysUserExtra>
+    implements SysUserExtraService {
+    private final SysUserExtraMapper sysUserExtraMapper;
 
-    public UserExtraServiceImpl(UserExtraMapper userExtraMapper) {
-        this.userExtraMapper = userExtraMapper;
+    public SysUserExtraServiceImpl(SysUserExtraMapper sysUserExtraMapper) {
+        this.sysUserExtraMapper = sysUserExtraMapper;
     }
 
     /**
@@ -33,9 +33,9 @@ public class UserExtraServiceImpl extends ServiceImpl<UserExtraMapper, UserExtra
      */
     @Override
     public int updateRoleByUid(String userId,String roleId) {
-        UpdateWrapper<UserExtra> updateWrapper = new UpdateWrapper<>();
+        UpdateWrapper<SysUserExtra> updateWrapper = new UpdateWrapper<>();
         updateWrapper.eq("uid", userId).set("user_role", roleId);
-        return  userExtraMapper.update(updateWrapper);
+        return  sysUserExtraMapper.update(updateWrapper);
     }
 
     /**
@@ -46,9 +46,9 @@ public class UserExtraServiceImpl extends ServiceImpl<UserExtraMapper, UserExtra
      */
     @Override
     public int updateTypeByUid(String userId, String typeId) {
-        UpdateWrapper<UserExtra> updateWrapper = new UpdateWrapper<>();
+        UpdateWrapper<SysUserExtra> updateWrapper = new UpdateWrapper<>();
         updateWrapper.eq("uid", userId).set("user_type", typeId);
-        return  userExtraMapper.update(updateWrapper);
+        return  sysUserExtraMapper.update(updateWrapper);
     }
 
     /**
@@ -58,7 +58,7 @@ public class UserExtraServiceImpl extends ServiceImpl<UserExtraMapper, UserExtra
      */
     @Override
     public List<Map<String,Object>> selectListByIds(List<Long> idList) {
-        return userExtraMapper.selectMapByIds(idList);
+        return sysUserExtraMapper.selectMapByIds(idList);
     }
 
     /**
@@ -67,28 +67,28 @@ public class UserExtraServiceImpl extends ServiceImpl<UserExtraMapper, UserExtra
      */
     @Override
     public void notExitSave(Long uid) {
-        QueryWrapper<UserExtra> queryWrapper = new QueryWrapper<>();
+        QueryWrapper<SysUserExtra> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("uid", uid);
-        UserExtra userExtra = userExtraMapper.selectOne(queryWrapper);
-        if(userExtra == null) {
-          UserExtra user = new UserExtra(uid,1,1,1);
-         userExtraMapper.insert(user);
+        SysUserExtra sysUserExtra = sysUserExtraMapper.selectOne(queryWrapper);
+        if(sysUserExtra == null) {
+          SysUserExtra user = new SysUserExtra(uid,1,1,1);
+         sysUserExtraMapper.insert(user);
         }
     }
 
     @Override
     public String selectTypeById(Long id) {
-        return userExtraMapper.selectRoleById(id);
+        return sysUserExtraMapper.selectRoleById(id);
     }
 
     @Override
     public String selectRoleById(Long id) {
-        return userExtraMapper.selectTypeById(id);
+        return sysUserExtraMapper.selectTypeById(id);
     }
 
     @Override
     public long selectNumberWeeklyActive() {
-        return userExtraMapper.selectNumberWeeklyActive();
+        return sysUserExtraMapper.selectNumberWeeklyActive();
     }
 }
 

@@ -1,4 +1,4 @@
-package cn.tecgui.bigdata.domain.app;
+package cn.tecgui.bigdata.domain.sys;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -13,7 +13,7 @@ import java.io.Serializable;
  */
 @TableName(value ="sys_user_extra")
 @Data
-public class UserExtra implements Serializable {
+public class SysUserExtra implements Serializable {
     /**
      * 
      */
@@ -41,7 +41,7 @@ public class UserExtra implements Serializable {
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 
-    public UserExtra(Long uid, long role, long type, long permission) {
+    public SysUserExtra(Long uid, long role, long type, long permission) {
         this.uid = uid;
         this.userRole=role;
         this.userType=type;

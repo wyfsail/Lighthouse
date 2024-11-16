@@ -3,12 +3,12 @@ package cn.tecgui.bigdata.controller.sys;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.OperationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
-import cn.tecgui.bigdata.domain.app.UserExtra;
+import cn.tecgui.bigdata.domain.sys.SysUserExtra;
 import cn.tecgui.bigdata.entity.UserInfo;
 import cn.tecgui.bigdata.entity.vo.common.NameValueVO;
 import cn.tecgui.bigdata.service.sys.SysRoleService;
 import cn.tecgui.bigdata.service.sys.SysUserTypeService;
-import cn.tecgui.bigdata.service.sys.UserExtraService;
+import cn.tecgui.bigdata.service.sys.SysUserExtraService;
 import cn.tecgui.bigdata.utils.UserInfoUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,13 +28,13 @@ public class ConfigController {
 
     private final SysRoleService sysRoleService;
     private final SysUserTypeService sysUserTypeService;
-    private final UserExtraService userExtraService;
+    private final SysUserExtraService sysUserExtraService;
     private final UserInfoUtils userInfoUtils;
 
-    public ConfigController(SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, UserExtraService userExtraService, UserInfoUtils userInfoUtils) {
+    public ConfigController(SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, SysUserExtraService sysUserExtraService, UserInfoUtils userInfoUtils) {
         this.sysRoleService = sysRoleService;
         this.sysUserTypeService = sysUserTypeService;
-        this.userExtraService = userExtraService;
+        this.sysUserExtraService = sysUserExtraService;
         this.userInfoUtils = userInfoUtils;
     }
 
@@ -67,13 +67,13 @@ public class ConfigController {
     @Operation(summary = "获取用户概要信息列表")
     @GetMapping("/userList")
     public SaResult getUserList() throws JsonProcessingException {
-        List<UserExtra> list=userExtraService.list();
+        List<SysUserExtra> list= sysUserExtraService.list();
         List<NameValueVO> result=new ArrayList<>();
-        for(UserExtra userExtra:list){
-            UserInfo user=userInfoUtils.getUserInfo(String.valueOf(userExtra.getUid()));
+        for(SysUserExtra sysUserExtra :list){
+            UserInfo user=userInfoUtils.getUserInfo(String.valueOf(sysUserExtra.getUid()));
             NameValueVO userNameUidVO = new NameValueVO(
                     user.getNickName().isEmpty()?user.getUserName():user.getNickName(),
-                    String.valueOf(userExtra.getUid()));
+                    String.valueOf(sysUserExtra.getUid()));
             result.add(userNameUidVO);
         }
         return SaResult.ok().setData(result);

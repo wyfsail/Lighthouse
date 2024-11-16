@@ -14,7 +14,7 @@ import java.util.List;
 * @Entity cn.tecgui.bigdata.domain.app.AppCommon
 */
 @Mapper
-public interface AppCommonMapper extends BaseMapper<AppComments> {
+public interface AppCommentsMapper extends BaseMapper<AppComments> {
 
     List<AppComments> selectListByPageId(String id);
 

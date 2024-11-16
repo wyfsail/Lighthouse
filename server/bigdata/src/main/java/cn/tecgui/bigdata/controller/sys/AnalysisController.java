@@ -8,7 +8,7 @@ import cn.tecgui.bigdata.domain.app.AppComments;
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import cn.tecgui.bigdata.service.app.AppCommentsService;
 import cn.tecgui.bigdata.service.app.AppPagesService;
-import cn.tecgui.bigdata.service.sys.UserExtraService;
+import cn.tecgui.bigdata.service.sys.SysUserExtraService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -27,12 +27,12 @@ public class AnalysisController {
 
     private final AppCommentsService appCommentsService;
     private final AppPagesService appPagesService;
-    private final UserExtraService userExtraService;
+    private final SysUserExtraService sysUserExtraService;
 
-    public AnalysisController(AppCommentsService appCommentsService, AppPagesService appPagesService, UserExtraService userExtraService) {
+    public AnalysisController(AppCommentsService appCommentsService, AppPagesService appPagesService, SysUserExtraService sysUserExtraService) {
         this.appCommentsService = appCommentsService;
         this.appPagesService = appPagesService;
-        this.userExtraService = userExtraService;
+        this.sysUserExtraService = sysUserExtraService;
     }
 
     /**
@@ -49,8 +49,8 @@ public class AnalysisController {
         queryWrapper.last(" WHERE TO_DAYS(NOW()) - TO_DAYS(create_time) = 1");
         long commonLastDay= appCommentsService.count(queryWrapper);
         long pagesNumber=appPagesService.count();
-        long userNumber=userExtraService.count();
-        long userActiveNumber=userExtraService.selectNumberWeeklyActive();
+        long userNumber= sysUserExtraService.count();
+        long userActiveNumber= sysUserExtraService.selectNumberWeeklyActive();
         result.put("commonTotal",commonNumber);
         result.put("commonLastDay",commonLastDay);
         result.put("pagesTotal",pagesNumber);
