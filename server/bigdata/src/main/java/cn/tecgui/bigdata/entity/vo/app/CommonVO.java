@@ -1,6 +1,6 @@
 package cn.tecgui.bigdata.entity.vo.app;
 
-import cn.tecgui.bigdata.domain.app.AppCommon;
+import cn.tecgui.bigdata.domain.app.AppComments;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,15 +24,15 @@ public class CommonVO implements Serializable {
     private LocalDateTime createTime;
     private List<CommonVO> children;
 
-    public CommonVO(AppCommon appCommon) {
-        this.id = appCommon.getId();
-        this.pageId = appCommon.getPageId();
-        this.parent = appCommon.getParent();
-        this.content = appCommon.getContent();
-        this.forUser = appCommon.getForUser();
-        this.thumbsUp = appCommon.getThumbsUp();
-        this.updateTime = appCommon.getUpdateTime();
-        this.createTime = appCommon.getCreateTime();
+    public CommonVO(AppComments appComments) {
+        this.id = appComments.getId();
+        this.pageId = appComments.getPageId();
+        this.parent = appComments.getParent();
+        this.content = appComments.getContent();
+        this.forUser = appComments.getForUser();
+        this.thumbsUp = appComments.getThumbsUp();
+        this.updateTime = appComments.getUpdateTime();
+        this.createTime = appComments.getCreateTime();
         this.children = new ArrayList<>();
     }
 }

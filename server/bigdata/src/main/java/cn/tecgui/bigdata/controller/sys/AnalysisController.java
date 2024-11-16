@@ -4,9 +4,9 @@ import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OperationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
-import cn.tecgui.bigdata.domain.app.AppCommon;
+import cn.tecgui.bigdata.domain.app.AppComments;
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
-import cn.tecgui.bigdata.service.app.AppCommonService;
+import cn.tecgui.bigdata.service.app.AppCommentsService;
 import cn.tecgui.bigdata.service.app.AppPagesService;
 import cn.tecgui.bigdata.service.sys.UserExtraService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -24,12 +24,12 @@ import java.util.Map;
 @Tag(name="首页数据分析")
 public class AnalysisController {
 
-    private final AppCommonService appCommonService;
+    private final AppCommentsService appCommentsService;
     private final AppPagesService appPagesService;
     private final UserExtraService userExtraService;
 
-    public AnalysisController(AppCommonService appCommonService, AppPagesService appPagesService, UserExtraService userExtraService) {
-        this.appCommonService = appCommonService;
+    public AnalysisController(AppCommentsService appCommentsService, AppPagesService appPagesService, UserExtraService userExtraService) {
+        this.appCommentsService = appCommentsService;
         this.appPagesService = appPagesService;
         this.userExtraService = userExtraService;
     }
@@ -42,10 +42,10 @@ public class AnalysisController {
     @GetMapping("/numbers")
     public SaResult getAnalysis() {
         Map<String,Object> result=new HashMap<>();
-        long commonNumber=appCommonService.count();
-        QueryWrapper<AppCommon> queryWrapper=new QueryWrapper<>();
+        long commonNumber= appCommentsService.count();
+        QueryWrapper<AppComments> queryWrapper=new QueryWrapper<>();
         queryWrapper.last(" WHERE TO_DAYS(NOW()) - TO_DAYS(create_time) = 1");
-        long commonLastDay=appCommonService.count(queryWrapper);
+        long commonLastDay= appCommentsService.count(queryWrapper);
         long pagesNumber=appPagesService.count();
         long userNumber=userExtraService.count();
         long userActiveNumber=userExtraService.selectNumberWeeklyActive();
@@ -63,7 +63,7 @@ public class AnalysisController {
     @OperationLog(type = LogTypeEnum.SYS,msg = "获取一周内曲线",kind = OperationEnum.SELECT)
     @GetMapping("/weekly/common")
     public SaResult getWeeklyCommonList() {
-        List<LabelValueBO> nums=appCommonService.selectWeeklyCount();
+        List<LabelValueBO> nums= appCommentsService.selectWeeklyCount();
         return SaResult.ok().setData(nums);
     }
 }

@@ -12,11 +12,11 @@ import java.time.LocalDateTime;
  * 评论管理
  * @TableName app_common
  */
-@TableName(value ="app_common")
+@TableName(value ="app_comments")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class AppCommon implements Serializable {
+public class AppComments implements Serializable {
     /**
      * 唯一id
      */

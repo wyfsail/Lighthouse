@@ -5,9 +5,9 @@ import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OperationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
-import cn.tecgui.bigdata.domain.app.AppCommon;
+import cn.tecgui.bigdata.domain.app.AppComments;
 import cn.tecgui.bigdata.entity.vo.app.CommonVO;
-import cn.tecgui.bigdata.service.app.AppCommonService;
+import cn.tecgui.bigdata.service.app.AppCommentsService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,10 +24,10 @@ import java.util.List;
 @RequestMapping("/common")
 @Tag(name = "评论接口")
 public class CommonController {
-    private final AppCommonService appCommonService;
+    private final AppCommentsService appCommentsService;
 
-    public CommonController(AppCommonService appCommonService) {
-        this.appCommonService = appCommonService;
+    public CommonController(AppCommentsService appCommentsService) {
+        this.appCommentsService = appCommentsService;
     }
 
     /**
@@ -36,15 +36,15 @@ public class CommonController {
      */
     @OperationLog(type = LogTypeEnum.COMMON,msg = "添加评论",kind = OperationEnum.INSERT)
     @PostMapping("/add")
-    public SaResult add(AppCommon appCommon){
-        if(appCommon.getContent().isEmpty()){
+    public SaResult add(AppComments appComments){
+        if(appComments.getContent().isEmpty()){
             return SaResult.error("评论内容不能为空");
         }
-        appCommon.setUserUid(StpUtil.getLoginIdAsLong());
+        appComments.setUserUid(StpUtil.getLoginIdAsLong());
         //敏感词替换
-        appCommon.setContent(SensitiveWordHelper.replace(appCommon.getContent()));
-        appCommon.setCreateTime(LocalDateTime.now());
-        if(appCommonService.save(appCommon)){
+        appComments.setContent(SensitiveWordHelper.replace(appComments.getContent()));
+        appComments.setCreateTime(LocalDateTime.now());
+        if(appCommentsService.save(appComments)){
             return SaResult.ok("评论成功");
         }else{
             return SaResult.error("评论失败");
@@ -60,7 +60,7 @@ public class CommonController {
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "获取文章列表",kind = OperationEnum.SELECT)
     @GetMapping("/list")
     public SaResult list(int current,int size){
-        Page<AppCommon> list=appCommonService.page(new Page<AppCommon>(current,size));
+        Page<AppComments> list= appCommentsService.page(new Page<AppComments>(current,size));
         return SaResult.ok().setData(list);
     }
     
@@ -70,14 +70,14 @@ public class CommonController {
      */
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "更新文章",kind = OperationEnum.UPDATE)
     @PostMapping("/update")
-    public SaResult update(AppCommon appCommon){
-        if(appCommon.getContent().isEmpty()){
+    public SaResult update(AppComments appComments){
+        if(appComments.getContent().isEmpty()){
             return SaResult.error("评论内容不能为空");
         }
-        appCommon.setUserUid(StpUtil.getLoginIdAsLong());
+        appComments.setUserUid(StpUtil.getLoginIdAsLong());
         //敏感词替换
-        appCommon.setContent(SensitiveWordHelper.replace(appCommon.getContent()));
-        if(appCommonService.updateById(appCommon)){
+        appComments.setContent(SensitiveWordHelper.replace(appComments.getContent()));
+        if(appCommentsService.updateById(appComments)){
             return SaResult.ok("更新失败");
         }else{
             return SaResult.error("更新成功");
@@ -91,7 +91,7 @@ public class CommonController {
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "删除文章",kind = OperationEnum.DELETE)
     @PostMapping("/delete")
     public SaResult delete(String id){
-        if(appCommonService.removeById(id)){
+        if(appCommentsService.removeById(id)){
             return SaResult.ok();
         }else{
             return SaResult.error();
@@ -106,7 +106,7 @@ public class CommonController {
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "指定{id}文章列表",kind = OperationEnum.OTHER)
     @GetMapping("/pageList")
     public SaResult pageList(@Param("id") String id){
-        List<CommonVO> list=appCommonService.selectCommonByPageId(id);
+        List<CommonVO> list= appCommentsService.selectCommonByPageId(id);
         return SaResult.ok().setData(list);
     }
 }

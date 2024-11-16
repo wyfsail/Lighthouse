@@ -5,11 +5,11 @@ import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OperationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
-import cn.tecgui.bigdata.domain.app.AppCommon;
+import cn.tecgui.bigdata.domain.app.AppComments;
 import cn.tecgui.bigdata.domain.app.AppPages;
 import cn.tecgui.bigdata.domain.app.AppThumbsUp;
 import cn.tecgui.bigdata.entity.vo.app.ThumbsUpVO;
-import cn.tecgui.bigdata.service.app.AppCommonService;
+import cn.tecgui.bigdata.service.app.AppCommentsService;
 import cn.tecgui.bigdata.service.app.AppPagesService;
 import cn.tecgui.bigdata.service.app.AppThumbsUpService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -25,12 +25,12 @@ import java.util.List;
 @Tag(name = "点赞相关接口")
 public class ThumbsUpController {
     
-    private final AppCommonService appCommonService;
+    private final AppCommentsService appCommentsService;
     private final AppPagesService appPagesService;
     private final AppThumbsUpService appThumbsUpService;
 
-    public ThumbsUpController(AppCommonService appCommonService, AppPagesService appPagesService, AppThumbsUpService appThumbsUpService) {
-        this.appCommonService = appCommonService;
+    public ThumbsUpController(AppCommentsService appCommentsService, AppPagesService appPagesService, AppThumbsUpService appThumbsUpService) {
+        this.appCommentsService = appCommentsService;
         this.appPagesService = appPagesService;
         this.appThumbsUpService = appThumbsUpService;
     }
@@ -69,18 +69,18 @@ public class ThumbsUpController {
             queryWrapper.eq("for_type","common").eq("user",StpUtil.getLoginIdAsLong()).eq("for_uid",thumbsUpVO.getId());
             AppThumbsUp appThumbsUp = appThumbsUpService.getOne(queryWrapper);
             if(appThumbsUp == null){
-                UpdateWrapper<AppCommon> updateWrapper = new UpdateWrapper<>();
+                UpdateWrapper<AppComments> updateWrapper = new UpdateWrapper<>();
                 updateWrapper.eq("user_uid",StpUtil.getLoginIdAsLong()).eq("id",thumbsUpVO.getId());
                 updateWrapper.setSql("thumbs_up_num=thumbs_up_num+1");
-                appCommonService.update(updateWrapper);
+                appCommentsService.update(updateWrapper);
                 AppThumbsUp _appThumbsUp = new AppThumbsUp(StpUtil.getLoginIdAsLong(),"page",thumbsUpVO.getId());
                 appThumbsUpService.save(_appThumbsUp);
                 return SaResult.ok("成功").setData(true);
             }else{
-                UpdateWrapper<AppCommon> updateWrapper = new UpdateWrapper<>();
+                UpdateWrapper<AppComments> updateWrapper = new UpdateWrapper<>();
                 updateWrapper.eq("user_uid",StpUtil.getLoginIdAsLong()).eq("id",thumbsUpVO.getId());
                 updateWrapper.setSql("thumbs_up_num=thumbs_up_num-1");
-                appCommonService.update(updateWrapper);
+                appCommentsService.update(updateWrapper);
                 appThumbsUpService.remove(queryWrapper);
                 return SaResult.ok("取消点赞").setData(false);
             }

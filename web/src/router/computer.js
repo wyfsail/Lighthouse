@@ -1,4 +1,4 @@
-import MainView from "@/pages/computer/prime/Index.vue";
+import MainView from "@/pages/computer/page/Index.vue";
 
 /**
  * @description 导出pc端路由
@@ -16,7 +16,7 @@ const computerRoutes = [
     },
     {
         path: "/page",
-        name: "prime-pc",
+        name: "page-pc",
         component: MainView,
         children: [
             {
@@ -31,7 +31,7 @@ const computerRoutes = [
             {
                 path: "announcement",
                 name: "announcement-pc",
-                component: () => import("@/pages/computer/prime/announcement/Announcement.vue"),
+                component: () => import("@/pages/computer/page/notice/Notice.vue"),
                 meta: {
                     auth: true,
                     role: "sys:notice"
@@ -40,7 +40,7 @@ const computerRoutes = [
             {
                 path: "user",
                 name: "user-pc",
-                component: () => import("@/pages/computer/prime/user/User.vue"),
+                component: () => import("@/pages/computer/page/user/User.vue"),
                 meta: {
                     auth: true,
                     role: "sys:user:manager"
@@ -49,7 +49,7 @@ const computerRoutes = [
             {
                 path: "pages",
                 name: "pages-pc",
-                component: () => import("@/pages/computer/prime/pages/Pages.vue"),
+                component: () => import("@/pages/computer/page/pages/Pages.vue"),
                 meta: {
                     auth: true,
                     role: "sys:page:manager"
@@ -58,7 +58,7 @@ const computerRoutes = [
             {
                 path: "comments",
                 name: "comments-pc",
-                component: () => import("@/pages/computer/prime/comments/Comments.vue"),
+                component: () => import("@/pages/computer/page/comments/Comments.vue"),
                 meta: {
                     auth: true,
                     role: "sys:common:manager"
@@ -67,25 +67,16 @@ const computerRoutes = [
             {
                 path: "carte",
                 name: "carte-pc",
-                component: () => import("@/pages/computer/prime/menu/Menu.vue"),
+                component: () => import("@/pages/computer/page/menu/Menu.vue"),
                 meta: {
                     auth: true,
                     role: "sys:list:manager"
                 }
             },
             {
-                path: "operation",
-                name: "operation-pc",
-                component: () => import("@/pages/computer/prime/log/operation/Operation.vue"),
-                meta: {
-                    auth: true,
-                    role: "sys:log:opt"
-                }
-            },
-            {
                 path: "logs",
                 name: "logs-pc",
-                component: () => import("@/pages/computer/prime/log/logs/Logs.vue"),
+                component: () => import("@/pages/computer/page/log/Log.vue"),
                 meta: {
                     auth: true,
                     role: "sys:log:login"
@@ -94,7 +85,7 @@ const computerRoutes = [
             {
                 path: "permission",
                 name: "permission-pc",
-                component: () => import("@/pages/computer/prime/permission/Permission.vue"),
+                component: () => import("@/pages/computer/page/permission/Permission.vue"),
                 meta: {
                     auth: true,
                     role: "sys:role:permission"
@@ -103,7 +94,7 @@ const computerRoutes = [
             {
                 path: "role",
                 name: "role-pc",
-                component: () => import("@/pages/computer/prime/role/Role.vue"),
+                component: () => import("@/pages/computer/page/role/Role.vue"),
                 meta: {
                     auth: true,
                     role: "sys:role:manager"
@@ -112,7 +103,7 @@ const computerRoutes = [
             {
                 path: "topic",
                 name: "topic-pc",
-                component: () => import("@/pages/computer/prime/topic/Topic.vue"),
+                component: () => import("@/pages/computer/page/topic/Topic.vue"),
                 meta: {
                     auth: true,
                     role: "sys:topic:manager"
@@ -121,7 +112,7 @@ const computerRoutes = [
             {
                 path: "type",
                 name: "type-pc",
-                component: () => import("@/pages/computer/prime/type/Type.vue"),
+                component: () => import("@/pages/computer/page/type/Type.vue"),
                 meta: {
                     auth: true,
                     role: "sys:type:manager"
@@ -130,7 +121,7 @@ const computerRoutes = [
             {
                 path: "question",
                 name: "question-pc",
-                component: () => import("@/pages/computer/prime/question/Question.vue"),
+                component: () => import("@/pages/computer/page/question/Question.vue"),
                 meta: {
                     auth: true,
                     role: "sys:question"
@@ -139,7 +130,7 @@ const computerRoutes = [
             {
                 path: "report",
                 name: "report-pc",
-                component: () => import("@/pages/computer/prime/report/Report.vue"),
+                component: () => import("@/pages/computer/page/report/Report.vue"),
                 meta: {
                     auth: true,
                     role: "sys:test:self"

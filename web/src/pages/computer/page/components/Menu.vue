@@ -94,6 +94,9 @@ const iconMap = {
           :key="menu.id"
           :title="menu.name"
       >
+        <template #icon>
+          <component :is="iconMap[menu.icon]" />
+        </template>
         <template v-for="children in menu.children" :key="children.id">
           <a-menu-item
               :url="children.url"

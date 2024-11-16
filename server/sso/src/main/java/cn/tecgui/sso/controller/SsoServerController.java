@@ -123,12 +123,12 @@ public class SsoServerController {
         result.put("userName", sysUser.getUsername());
         result.put("sex", sysUser.getSex());
         result.put("age", sysUser.getAge());
-        result.put("avatar", sysUser.getAvatar());
-        result.put("area", sysUser.getArea());
-        result.put("email", sysUser.getEmail());
-        result.put("phone", sysUser.getPhone());
-        result.put("address", sysUser.getAddress());
-        result.put("description", sysUser.getDescription());
+        result.put("avatar", sysUser.getAvatar().isEmpty()?"未填写":sysUser.getAvatar());
+        result.put("area", sysUser.getArea().isEmpty()?"未填写":sysUser.getArea());
+        result.put("email", sysUser.getEmail().isEmpty()?"未填写":sysUser.getEmail());
+        result.put("phone", sysUser.getPhone().isEmpty()?"未填写":sysUser.getPhone());
+        result.put("address", sysUser.getAddress().isEmpty()?"未填写":sysUser.getAddress());
+        result.put("description", sysUser.getDescription().isEmpty()?"未填写":sysUser.getDescription());
         return SaResult.ok().setData(result);
     }
 

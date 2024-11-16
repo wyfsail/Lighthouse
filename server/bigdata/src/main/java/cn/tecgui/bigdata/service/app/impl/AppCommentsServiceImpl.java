@@ -1,10 +1,10 @@
 package cn.tecgui.bigdata.service.app.impl;
 
-import cn.tecgui.bigdata.domain.app.AppCommon;
+import cn.tecgui.bigdata.domain.app.AppComments;
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import cn.tecgui.bigdata.entity.vo.app.CommonVO;
 import cn.tecgui.bigdata.mapper.app.AppCommonMapper;
-import cn.tecgui.bigdata.service.app.AppCommonService;
+import cn.tecgui.bigdata.service.app.AppCommentsService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
@@ -18,12 +18,12 @@ import java.util.stream.Collectors;
  * @createDate 2024-10-30 14:25:34
  */
 @Service
-public class AppCommonServiceImpl extends ServiceImpl<AppCommonMapper, AppCommon>
-        implements AppCommonService {
+public class AppCommentsServiceImpl extends ServiceImpl<AppCommonMapper, AppComments>
+        implements AppCommentsService {
 
     private final AppCommonMapper appCommonMapper;
 
-    public AppCommonServiceImpl(AppCommonMapper appCommonMapper) {
+    public AppCommentsServiceImpl(AppCommonMapper appCommonMapper) {
         this.appCommonMapper = appCommonMapper;
     }
 
@@ -35,12 +35,12 @@ public class AppCommonServiceImpl extends ServiceImpl<AppCommonMapper, AppCommon
      */
     @Override
     public List<CommonVO> selectCommonByPageId(String id) {
-        List<AppCommon> appCommons = appCommonMapper.selectListByPageId(id);
+        List<AppComments> appCommentsList = appCommonMapper.selectListByPageId(id);
         List<CommonVO> result = new ArrayList<>();
         Map<String, CommonVO> parentMap = new HashMap<>();
-        for (AppCommon appCommon : appCommons) {
-            CommonVO commonVO = new CommonVO(appCommon);
-            Long parentId = appCommon.getParent();
+        for (AppComments appComments : appCommentsList) {
+            CommonVO commonVO = new CommonVO(appComments);
+            Long parentId = appComments.getParent();
             if (parentId == 0) {
                 result.add(commonVO);
             } else {
@@ -51,7 +51,7 @@ public class AppCommonServiceImpl extends ServiceImpl<AppCommonMapper, AppCommon
                     result.add(commonVO);
                 }
             }
-            parentMap.put(String.valueOf(appCommon.getId()), commonVO);
+            parentMap.put(String.valueOf(appComments.getId()), commonVO);
         }
         return result;
     }

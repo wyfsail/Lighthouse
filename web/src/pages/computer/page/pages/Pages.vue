@@ -45,7 +45,7 @@
     </a-table>
   </div>
 
-<!--查看-->
+  <!--查看-->
   <a-modal v-model:visible="revise" @ok="handleOk">
     <template #title>
       帖子内容
