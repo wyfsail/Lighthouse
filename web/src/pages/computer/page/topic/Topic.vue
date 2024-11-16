@@ -119,7 +119,7 @@ span {
 
 .set {
   display: flex;
-  margin-top: 5vh;
+  margin-top: 3vh;
 }
 
 .form {

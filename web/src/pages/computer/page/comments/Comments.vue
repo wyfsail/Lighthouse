@@ -95,6 +95,7 @@ const delOk = () => {
 </script>
 
 <template>
+  <div class="comments">
   <div class="top">
     <div>
       <span>用户名称：</span>
@@ -151,10 +152,13 @@ const delOk = () => {
       </a-form-item>
     </a-form>
   </a-modal>
-
+  </div>
 </template>
 
 <style scoped lang="scss">
+.comments{
+  margin: 30px;
+}
 span {
   color: black;
 }
@@ -170,7 +174,7 @@ span {
 }
 .set{
   display: flex;
-  margin-top: 5vh;
+  margin-top: 3vh;
 }
 .form {
   margin-top: 3vh;

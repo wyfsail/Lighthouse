@@ -1,78 +1,76 @@
 <template>
-
-  <div class="top">
-    <div>
-      <span>标题：</span>
-      <a-input :style="{width:'200px'}" button placeholder="请输入标题"/>
-    </div>
-    <div>
-      <span>操作人员：</span>
-      <a-input :style="{width:'200px'}" button placeholder="请输入名字"/>
-    </div>
-    <div>
-      <span>公告类型：</span>
-      <a-select :style="{width:'200px'}" placeholder="Please select ...">
-        <a-option>公告</a-option>
-        <a-option>通知</a-option>
-      </a-select>
-    </div>
-    <div>
-      <a-button type="primary">搜索</a-button>
-      <a-button>重置</a-button>
-      <a-button type="primary" @click="handleClick">发布</a-button>
-    </div>
-  </div>
-
-
-  <!--发布公告表单-->
-  <a-modal v-model:visible="visible" @cancel="handleCancel" @ok="handleOk">
-    <template #title>
-      发布内容
-    </template>
-    <a-form :model="form" :style="{ width: '400px' }">
-      <a-form-item field="title" label="公告标题">
-        <a-input placeholder="请输入标题..."/>
-      </a-form-item>
-
-      <a-form-item field="type" label="类型">
-        <a-select allow-clear placeholder="请选择类型">
+  <div class="notice">
+    <div class="top">
+      <div>
+        <span>标题：</span>
+        <a-input :style="{width:'200px'}" button placeholder="请输入标题"/>
+      </div>
+      <div>
+        <span>操作人员：</span>
+        <a-input :style="{width:'200px'}" button placeholder="请输入名字"/>
+      </div>
+      <div>
+        <span>公告类型：</span>
+        <a-select :style="{width:'200px'}" placeholder="Please select ...">
           <a-option>公告</a-option>
           <a-option>通知</a-option>
         </a-select>
-      </a-form-item>
+      </div>
+      <div>
+        <a-button type="primary">搜索</a-button>
+        <a-button>重置</a-button>
+        <a-button type="primary" @click="handleClick">发布</a-button>
+      </div>
+    </div>
 
-      <a-form-item field="post" label="Post">
-        <a-textarea :max-length="80" :style="{height: '100px'}" allow-clear placeholder="请输入内容..."
-                    show-word-limit/>
-      </a-form-item>
-    </a-form>
-  </a-modal>
-
-  <div class="form">
-    <a-table :bordered="{cell:true}" :row-selection="rowSelection">
-      <template #columns>
-        <a-table-column align="center" data-index="id" title="序号"></a-table-column>
-        <a-table-column align="center" data-index="title" title="标题"></a-table-column>
-        <a-table-column align="center" data-index="" title="类型"></a-table-column>
-        <a-table-column align="center" data-index="" title="内容"></a-table-column>
-        <a-table-column align="center" data-index="" title="创建者"></a-table-column>
-        <a-table-column align="center" data-index="create_time" title="创建时间"></a-table-column>
-        <a-table-column align="center" data-index="optional" title="操作" width="200">
-          <template #cell="{record}" class="option">
-            <a-space>
-              <a-button type="primary">查看</a-button>
-              <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
-              </a-popconfirm>
-            </a-space>
-          </template>
-        </a-table-column>
+    <!--发布公告表单-->
+    <a-modal v-model:visible="visible" @cancel="handleCancel" @ok="handleOk">
+      <template #title>
+        发布内容
       </template>
-    </a-table>
+      <a-form :model="form" :style="{ width: '400px' }">
+        <a-form-item field="title" label="公告标题">
+          <a-input placeholder="请输入标题..."/>
+        </a-form-item>
+
+        <a-form-item field="type" label="类型">
+          <a-select allow-clear placeholder="请选择类型">
+            <a-option>公告</a-option>
+            <a-option>通知</a-option>
+          </a-select>
+        </a-form-item>
+
+        <a-form-item field="post" label="Post">
+          <a-textarea :max-length="80" :style="{height: '100px'}" allow-clear placeholder="请输入内容..."
+                      show-word-limit/>
+        </a-form-item>
+      </a-form>
+    </a-modal>
+
+    <div class="form">
+      <a-table :bordered="{cell:true}" :row-selection="rowSelection">
+        <template #columns>
+          <a-table-column align="center" data-index="id" title="序号"></a-table-column>
+          <a-table-column align="center" data-index="title" title="标题"></a-table-column>
+          <a-table-column align="center" data-index="" title="类型"></a-table-column>
+          <a-table-column align="center" data-index="" title="内容"></a-table-column>
+          <a-table-column align="center" data-index="" title="创建者"></a-table-column>
+          <a-table-column align="center" data-index="create_time" title="创建时间"></a-table-column>
+          <a-table-column align="center" data-index="optional" title="操作" width="200">
+            <template #cell="{record}" class="option">
+              <a-space>
+                <a-button type="primary">查看</a-button>
+                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
+                  <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+                </a-popconfirm>
+              </a-space>
+            </template>
+          </a-table-column>
+        </template>
+      </a-table>
+    </div>
 
   </div>
-
-
 </template>
 
 <script setup>
@@ -113,8 +111,12 @@ const delOk = () => {
 </script>
 
 <style scoped>
+.notice {
+  margin: 30px;
+}
+
 .form {
-  margin-top: 3vh;
+  margin-top: 5vh;
 }
 
 .top {

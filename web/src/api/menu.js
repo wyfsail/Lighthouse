@@ -17,8 +17,8 @@ export const addMenuAPI=async(data)=>{
 /**
  更新菜单
  */
-export const updateMenuAPI=async({id:id})=>{
-    return http.post("/sys/menu/update", {id:id})
+export const updateMenuAPI=async(data)=>{
+    return http.post("/sys/menu/update", data)
 }
 
 /**

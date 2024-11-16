@@ -23,7 +23,8 @@
           <a-table-column align="center" data-index="id" title="id" width="100"></a-table-column>
           <a-table-column align="center" data-index="topic" title="角色"></a-table-column>
           <a-table-column align="center" data-index="permission" title="权限代码"></a-table-column>
-          <a-table-column :sortable="sortable" align="center" data-index="create_time" title="创建时间"></a-table-column>
+          <a-table-column :sortable="sortable" align="center" data-index="create_time"
+                          title="创建时间"></a-table-column>
           <a-table-column align="center" data-index="optional" title="操作" width="150">
             <template #cell="{record}" class="option">
               <a-space>
@@ -120,7 +121,7 @@ span {
 
 .set {
   display: flex;
-  margin-top: 5vh;
+  margin-top: 3vh;
 }
 
 .form {

@@ -68,75 +68,84 @@ const delOk = () => {
 </script>
 
 <template>
+  <div class="user">
+    <div class="top">
+      <div>
+        <span>用户名称：</span>
+        <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
+      </div>
 
-  <div class="top">
-    <div>
-      <span>用户名称：</span>
-      <a-input :style="{width:'200px'}" placeholder="请输入用户名称" button/>
+      <div>
+        <span>账号：</span>
+        <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
+      </div>
+      <div>
+        <span>手机号码：</span>
+        <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
+      </div>
+      <div>
+        <a-button type="primary">搜索</a-button>
+        <a-button>重置</a-button>
+      </div>
     </div>
 
-    <div>
-      <span>账号：</span>
-      <a-input :style="{width:'200px'}" placeholder="请输入用户名称" button/>
+    <div class="form">
+      <a-table :bordered="{cell:true}" :data="tableData" @page-change="handleChangePage">
+        <template #columns>
+          <a-table-column align="center" data-index="nickname" title="姓名" width="80"></a-table-column>
+          <a-table-column align="center" data-index="username" title="账号" width="100"></a-table-column>
+          <a-table-column align="center" data-index="phone" title="手机号"></a-table-column>
+          <a-table-column align="center" data-index="email" title="邮箱"></a-table-column>
+          <a-table-column align="center" data-index="address" title="地址" width="200"></a-table-column>
+          <a-table-column align="center" data-index="area" title="地区" width="150"></a-table-column>
+          <a-table-column #cell="{record}" align="center" data-index="role" title="角色" width="130">
+            <a-select v-model="record.role" placeholder="role" @change="(newRoleId)=>reviseRole(newRoleId, record)">
+              <a-option v-for="(item,index) in roleList" :key="index" :label="item.role" :value="item.id"></a-option>
+            </a-select>
+          </a-table-column>
+          <a-table-column #cell="{record}" align="center" data-index="type" title="用户类型" width="120">
+            <a-select v-model="record.type" placeholder="type" @change="(newTypeId)=>reviseType(newTypeId, record)">
+              <a-option v-for="(item,index) in typeList" :key="index" :label="item.name" :value="item.id"></a-option>
+            </a-select>
+          </a-table-column>
+          <a-table-column align="center" data-index="optional" title="操作" width="100">
+            <template #cell="{record}" class="option">
+              <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
+                <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+              </a-popconfirm>
+            </template>
+          </a-table-column>
+        </template>
+      </a-table>
     </div>
-    <div>
-      <span>手机号码：</span>
-      <a-input :style="{width:'200px'}" placeholder="请输入用户名称" button/>
-    </div>
-    <div>
-      <a-button type="primary">搜索</a-button>
-      <a-button>重置</a-button>
-    </div>
+
   </div>
-
-  <div class="form">
-    <a-table :bordered="{cell:true}" :data="tableData" @page-change="handleChangePage">
-      <template #columns>
-        <a-table-column align="center" data-index="nickname" title="姓名" width="80"></a-table-column>
-        <a-table-column align="center" data-index="username" title="账号" width="100"></a-table-column>
-        <a-table-column align="center" data-index="phone" title="手机号"></a-table-column>
-        <a-table-column align="center" data-index="email" title="邮箱"></a-table-column>
-        <a-table-column align="center" data-index="address" title="地址" width="200"></a-table-column>
-        <a-table-column align="center" data-index="area" title="地区" width="150"></a-table-column>
-        <a-table-column #cell="{record}" align="center" data-index="role" title="角色" width="130">
-          <a-select v-model="record.role" placeholder="role" @change="(newRoleId)=>reviseRole(newRoleId, record)">
-            <a-option v-for="(item,index) in roleList" :key="index" :label="item.role" :value="item.id"></a-option>
-          </a-select>
-        </a-table-column>
-        <a-table-column #cell="{record}" align="center" data-index="type" title="用户类型" width="120">
-          <a-select v-model="record.type" placeholder="type" @change="(newTypeId)=>reviseType(newTypeId, record)">
-            <a-option v-for="(item,index) in typeList" :key="index" :label="item.name" :value="item.id"></a-option>
-          </a-select>
-        </a-table-column>
-        <a-table-column align="center" data-index="optional" title="操作" width="100">
-          <template #cell="{record}" class="option">
-            <a-popconfirm content="此操作不可逆，你确定要删除吗？" type="warning" position="tr">
-              <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
-            </a-popconfirm>
-          </template>
-        </a-table-column>
-      </template>
-    </a-table>
-  </div>
-
-
 </template>
 
 <style scoped>
+.user {
+  margin: 30px;
+}
+
+.form {
+  margin-top: 5vh;
+}
+
 span {
   color: black;
 }
+
 .top {
   display: flex;
   align-items: center;
+
   div {
     margin-left: 30px;
   }
+
   button {
     margin-left: 10px;
   }
 }
-.form {
-  margin-top: 50px;
-}
+
 </style>
