@@ -1,16 +1,16 @@
 <script setup>
-import { Chart } from '@antv/g2';
 
+import UserType from "@/pages/computer/home/data/userType.vue";
+import PageType from "@/pages/computer/home/data/pageType.vue";
 </script>
 
 <template>
 
   <div class="top">
     <a-space size="large">
-      <div class="chart" id="chart">
-
+      <div class="chart">
+        <userType></userType>
       </div>
-
       <a-card :style="{ width: '200px' }" hoverable title="文章发布量">
         <a-statistic :value="12670" show-group-separator/>
         <br>
@@ -46,14 +46,19 @@ import { Chart } from '@antv/g2';
     </a-space>
   </div>
 
+  <div class="pageType">
+    <page-type></page-type>
+  </div>
+
 </template>
 
 <style scoped>
 .top {
   margin: 20px;
 }
-.chart{
-  height: 200px;
-  width: 200px;
+.pageType {
+  display: flex;
+  justify-content: center;
 }
+
 </style>
