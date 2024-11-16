@@ -125,7 +125,7 @@ const delOk = async (record) => {
           <a-table-column align="center" data-index="name" title="菜单名称" width="120"></a-table-column>
           <a-table-column align="center" data-index="type" title="类型"></a-table-column>
           <a-table-column align="center" data-index="url" title="链接" width="200"></a-table-column>
-          <a-table-column align="center" data-index="permission" title="角色" width="200"></a-table-column>
+          <a-table-column align="center" data-index="permission" title="权限标识" width="200"></a-table-column>
           <a-table-column align="center" data-index="icon" title="图标" width="150"></a-table-column>
           <a-table-column align="center" data-index="parent" title="父菜单id"></a-table-column>
           <a-table-column title="操作" data-index="optional" width="150" align="center">

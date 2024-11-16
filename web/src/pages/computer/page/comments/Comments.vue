@@ -98,8 +98,8 @@ const delOk = () => {
   <div class="comments">
   <div class="top">
     <div>
-      <span>用户名称：</span>
-      <a-input :style="{width:'200px'}" placeholder="请输入用户名称" button/>
+      <span>文章id：</span>
+      <a-input :style="{width:'200px'}" placeholder="请输入文章id" button/>
     </div>
     <div>
       <span>评论地区：</span>
@@ -116,8 +116,8 @@ const delOk = () => {
   <div class="form">
     <a-table :bordered="{cell:true}" row-key="id" @select="handleSelect" :size="'small'" v-model:selectedKeys="selectedKeys" :data="commentsData" :row-selection="rowSelection" @page-change="handleChangePage">
       <template #columns>
-        <a-table-column align="center" data-index="page_id" title="ID" :width="100"></a-table-column>
-        <a-table-column align="center" data-index="for_user" title="回复对象" :width="150"></a-table-column>
+        <a-table-column align="center" data-index="id" title="ID" :width="100"></a-table-column>
+        <a-table-column align="center" data-index="pageId" title="回复文章id" :width="150"></a-table-column>
         <a-table-column align="center" data-index="content" title="内容"></a-table-column>
         <a-table-column :sortable="sortable" align="center" data-index="thumbsUp" title="点赞量"
                         :width="100"></a-table-column>

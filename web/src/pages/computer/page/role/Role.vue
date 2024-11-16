@@ -1,48 +1,7 @@
-<!--帖子管理-->
-
-<template>
-  <div class="role">
-    <div class="top">
-      <div>
-        <span>类型：</span>
-        <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
-      </div>
-      <div>
-        <a-button type="primary">搜索</a-button>
-        <a-button>重置</a-button>
-      </div>
-    </div>
-
-    <div class="set">
-      <a-button status="danger">批量删除</a-button>
-    </div>
-
-    <div class="form">
-      <a-table :bordered="{cell:true}" :data="topicData" :row-selection="rowSelection" @page-change="handleChangePage">
-        <template #columns>
-          <a-table-column align="center" data-index="id" title="id" width="100"></a-table-column>
-          <a-table-column align="center" data-index="topic" title="角色"></a-table-column>
-          <a-table-column :sortable="sortable" align="center" data-index="create_time"
-                          title="创建时间"></a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" width="150">
-            <template #cell="{record}" class="option">
-              <a-space>
-                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                  <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
-                </a-popconfirm>
-              </a-space>
-            </template>
-          </a-table-column>
-        </template>
-      </a-table>
-    </div>
-
-  </div>
-</template>
-
+<!--角色管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {pagesInfoListApi} from "@/api/page.js";
+import {getRoleListAPI} from "@/api/system.js";
 
 const rowSelection = reactive({
   type: 'checkbox',
@@ -60,18 +19,17 @@ const status = reactive({
   current: 0,
   size: 10
 })
-const handleChangePage = (current) => {
-  status.current = current;
-  pagesInfoListApi(status).then((res) => {
-    topicData.value = res.data.records
+const roleData = ref([])
+const handleChangePage = (status) => {
+  getRoleListAPI(status).then((res) => {
+    roleData.value = res.data.records
   })
 }
 //表格数据
-const topicData = ref([])
-
-
 onMounted(() => {
-
+  getRoleListAPI().then((res) => {
+    roleData.value = res.data
+  })
 })
 
 //查看操作
@@ -95,6 +53,47 @@ const delOk = () => {
 };
 
 </script>
+
+<template>
+  <div class="role">
+    <div class="top">
+      <div>
+        <span>角色类型：</span>
+        <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
+      </div>
+      <div>
+        <a-button type="primary">搜索</a-button>
+        <a-button>重置</a-button>
+      </div>
+    </div>
+
+    <div class="set">
+      <a-button status="danger">批量删除</a-button>
+    </div>
+
+    <div class="form">
+      <a-table :bordered="{cell:true}" :data="roleData" :row-selection="rowSelection" @page-change="handleChangePage">
+        <template #columns>
+          <a-table-column align="center" data-index="id" title="id" width="100"></a-table-column>
+          <a-table-column align="center" data-index="role" title="角色"></a-table-column>
+          <a-table-column :sortable="sortable" align="center" data-index="create_time"
+                          title="创建时间"></a-table-column>
+          <a-table-column align="center" data-index="optional" title="操作" width="150">
+            <template #cell="{record}" class="option">
+              <a-space>
+                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
+                  <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+                </a-popconfirm>
+              </a-space>
+            </template>
+          </a-table-column>
+        </template>
+      </a-table>
+    </div>
+
+  </div>
+</template>
+
 
 <style scoped>
 .role {

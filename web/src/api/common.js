@@ -4,7 +4,7 @@ import {http} from "@/utils/http.js";
  * @Description 获取评论列表
  */
 export const commentsInfoListApi=async ({current:current,size:size})=>{
-    return http.get("/common/list",{current:current,size:size})
+    return http.get("/comments/list",{current:current,size:size})
 }
 
 /**

@@ -27,11 +27,11 @@
           <a-table-column align="center" data-index="id" title="id" width="100"></a-table-column>
           <a-table-column align="center" data-index="topic" title="话题"></a-table-column>
           <a-table-column align="center" data-index="title" title="标题"></a-table-column>
-          <a-table-column :sortable="sortable" align="center" data-index="common_num" title="评论数"
+          <a-table-column :sortable="sortable" align="center" data-index="commonNum" title="评论数"
                           width="100"></a-table-column>
-          <a-table-column :sortable="sortable" align="center" data-index="thumbs_up_num" title="点赞数"
+          <a-table-column :sortable="sortable" align="center" data-index="thumbsUpNum" title="点赞数"
                           width="100"></a-table-column>
-          <a-table-column :sortable="sortable" align="center" data-index="create_time" title="创建时间"
+          <a-table-column :sortable="sortable" align="center" data-index="createTime" title="创建时间"
                           width="200"></a-table-column>
           <a-table-column align="center" data-index="type" title="类型" width="150"></a-table-column>
           <a-table-column align="center" data-index="optional" title="操作" width="150">
