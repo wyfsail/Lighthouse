@@ -2,6 +2,7 @@ package cn.tecgui.bigdata.domain.app;
 
 import cn.tecgui.bigdata.entity.vo.app.AppCreatePageVo;
 import com.baomidou.mybatisplus.annotation.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -70,6 +71,7 @@ public class AppPages implements Serializable {
      * 逻辑删除
      */
     @TableLogic
+    @JsonIgnore
     @TableField(value = "deleted")
     private Integer deleted;
 

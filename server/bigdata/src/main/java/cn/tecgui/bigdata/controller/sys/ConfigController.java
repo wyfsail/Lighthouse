@@ -9,7 +9,7 @@ import cn.tecgui.bigdata.entity.vo.common.NameValueVO;
 import cn.tecgui.bigdata.service.sys.SysRoleService;
 import cn.tecgui.bigdata.service.sys.SysUserTypeService;
 import cn.tecgui.bigdata.service.sys.SysUserExtraService;
-import cn.tecgui.bigdata.utils.UserInfoUtils;
+import cn.tecgui.bigdata.utils.AppInfoUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -29,13 +29,13 @@ public class ConfigController {
     private final SysRoleService sysRoleService;
     private final SysUserTypeService sysUserTypeService;
     private final SysUserExtraService sysUserExtraService;
-    private final UserInfoUtils userInfoUtils;
+    private final AppInfoUtils appInfoUtils;
 
-    public ConfigController(SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, SysUserExtraService sysUserExtraService, UserInfoUtils userInfoUtils) {
+    public ConfigController(SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, SysUserExtraService sysUserExtraService, AppInfoUtils appInfoUtils) {
         this.sysRoleService = sysRoleService;
         this.sysUserTypeService = sysUserTypeService;
         this.sysUserExtraService = sysUserExtraService;
-        this.userInfoUtils = userInfoUtils;
+        this.appInfoUtils = appInfoUtils;
     }
 
     /**
@@ -70,7 +70,7 @@ public class ConfigController {
         List<SysUserExtra> list= sysUserExtraService.list();
         List<NameValueVO> result=new ArrayList<>();
         for(SysUserExtra sysUserExtra :list){
-            UserInfo user=userInfoUtils.getUserInfo(String.valueOf(sysUserExtra.getUid()));
+            UserInfo user= appInfoUtils.getUserInfo(String.valueOf(sysUserExtra.getUid()));
             NameValueVO userNameUidVO = new NameValueVO(
                     user.getNickName().isEmpty()?user.getUserName():user.getNickName(),
                     String.valueOf(sysUserExtra.getUid()));

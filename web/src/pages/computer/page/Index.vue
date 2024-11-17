@@ -1,5 +1,6 @@
 
 <template>
+  <a-spin class="load" :loading="store.loading" tip="数据加载中...">
   <a-layout class="layout-demo">
     <!--导航栏-->
     <a-layout-sider hide-trigger collapsible :collapsed="collapsed">
@@ -34,6 +35,7 @@
       </a-layout>
     </a-layout>
   </a-layout>
+  </a-spin>
 </template>
 
 <script setup>
@@ -65,7 +67,10 @@ onMounted(()=>{
 </script>
 
 <style scoped>
-
+.load{
+  width: 100%;
+  height: 100%;
+}
 .layout-demo {
   height: calc(100vh - 2px);
   background: var(--color-fill-2);

@@ -3,7 +3,9 @@ package cn.tecgui.bigdata.utils;
 import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.domain.app.AppPages;
 import cn.tecgui.bigdata.entity.UserInfo;
+import cn.tecgui.bigdata.service.app.AppPagesService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;
@@ -13,11 +15,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 @Component
-public class UserInfoUtils {
+public class AppInfoUtils {
     private final RedisUtils redisUtils;
+    private final AppPagesService appPagesService;
 
-    public UserInfoUtils(RedisUtils redisUtils) {
+    public AppInfoUtils(RedisUtils redisUtils, AppPagesService appPagesService) {
         this.redisUtils = redisUtils;
+        this.appPagesService = appPagesService;
     }
 
     /**
@@ -69,5 +73,14 @@ public class UserInfoUtils {
         user.setArea(String.valueOf(userInfo.get("area")));
         user.setSex(String.valueOf(userInfo.get("sex")));
         return user;
+    }
+
+    /**
+     * 获取指定用户的应用页面。
+     * @param uid 需要查询的用户的唯一标识符。
+     * @return 如果找到该用户，返回其应用页面；否则抛出异常。
+     */
+    public AppPages getAppPages(String uid) {
+        return appPagesService.getById(uid);
     }
 }
