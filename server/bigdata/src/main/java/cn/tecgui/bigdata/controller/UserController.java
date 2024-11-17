@@ -9,7 +9,7 @@ import cn.tecgui.bigdata.entity.vo.sys.SysMenuVO;
 import cn.tecgui.bigdata.entity.vo.sys.UserPublicInfoVO;
 import cn.tecgui.bigdata.service.sys.SysMenuService;
 import cn.tecgui.bigdata.service.sys.SysUserExtraService;
-import cn.tecgui.bigdata.utils.UserInfoUtils;
+import cn.tecgui.bigdata.utils.AppInfoUtils;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -21,12 +21,12 @@ import java.util.List;
 @RestController
 @Tag(name = "系统配置")
 public class UserController {
-    private final UserInfoUtils userInfoUtils;
+    private final AppInfoUtils appInfoUtils;
     private final SysUserExtraService sysUserExtraService;
     private final SysMenuService sysMenuService;
 
-    public UserController(UserInfoUtils userInfoUtils, SysUserExtraService sysUserExtraService, SysMenuService sysMenuService) {
-        this.userInfoUtils = userInfoUtils;
+    public UserController(AppInfoUtils appInfoUtils, SysUserExtraService sysUserExtraService, SysMenuService sysMenuService) {
+        this.appInfoUtils = appInfoUtils;
         this.sysUserExtraService = sysUserExtraService;
         this.sysMenuService = sysMenuService;
     }
@@ -51,7 +51,7 @@ public class UserController {
     @Operation(summary = "获取用户公共信息")
     @GetMapping("/publicInfo")
     public SaResult getPublicInfo(String uid) throws JsonProcessingException {
-        UserInfo userInfo=userInfoUtils.getUserInfo(uid);
+        UserInfo userInfo= appInfoUtils.getUserInfo(uid);
         UserPublicInfoVO user=new UserPublicInfoVO();
         user.setAddress(userInfo.getAddress());
         user.setAvatar(userInfo.getAvatar());

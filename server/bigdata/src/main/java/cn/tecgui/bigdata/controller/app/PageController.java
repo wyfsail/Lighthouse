@@ -11,7 +11,7 @@ import cn.tecgui.bigdata.entity.vo.app.AppCreatePageVo;
 import cn.tecgui.bigdata.entity.vo.app.PagePublicVo;
 import cn.tecgui.bigdata.service.app.AppPagesService;
 import cn.tecgui.bigdata.utils.RedisUtils;
-import cn.tecgui.bigdata.utils.UserInfoUtils;
+import cn.tecgui.bigdata.utils.AppInfoUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -30,12 +30,12 @@ import java.util.concurrent.TimeUnit;
 @RequestMapping("/page")
 @Tag(name="文章接口")
 public class PageController {
-    private final UserInfoUtils userInfoUtils;
+    private final AppInfoUtils appInfoUtils;
     private final RedisUtils redisUtils;
     private final AppPagesService appPagesService;
 
-    public PageController(UserInfoUtils userInfoUtils, RedisUtils redisUtils, AppPagesService appPagesService) {
-        this.userInfoUtils = userInfoUtils;
+    public PageController(AppInfoUtils appInfoUtils, RedisUtils redisUtils, AppPagesService appPagesService) {
+        this.appInfoUtils = appInfoUtils;
         this.redisUtils = redisUtils;
         this.appPagesService = appPagesService;
     }
@@ -178,7 +178,7 @@ public class PageController {
     @GetMapping("/detail")
     public SaResult detail(Integer id) throws JsonProcessingException {
         AppPages page = appPagesService.getById(id);
-        UserInfo userInfo=userInfoUtils.getUserInfo(String.valueOf(page.getUserUid()));
+        UserInfo userInfo= appInfoUtils.getUserInfo(String.valueOf(page.getUserUid()));
         PagePublicVo vo = new PagePublicVo(page);
         vo.getUser().setName(userInfo.getNickName());
         vo.getUser().setAvatar(userInfo.getAvatar());

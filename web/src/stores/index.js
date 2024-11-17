@@ -28,6 +28,10 @@ export const useDataStore=defineStore("users", ()=>{
         userName: ""
     })
     /**
+     * @description 全局加载
+     */
+    const loading = ref(false);
+    /**
      * @description 随机值
      */
     const key="9VFi16yIChCv0aD5"
@@ -67,12 +71,20 @@ export const useDataStore=defineStore("users", ()=>{
     const setMobileMessage=(data)=>{
         mobileMessage.value=data
     }
+    /**
+     * @description 设置全局加载
+     */
+    const setLoading=(data)=>{
+        loading.value=data
+    }
     return {
         user,
         key,
         token,
         mobilePageMenu,
         mobileMessage,
+        loading,
+        setLoading,
         setMobilePageMenu,
         setRandom,
         setUser,
