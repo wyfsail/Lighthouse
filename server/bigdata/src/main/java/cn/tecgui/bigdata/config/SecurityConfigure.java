@@ -33,6 +33,7 @@ public class SecurityConfigure {
                 .addExclude("/swagger-resources/**")
                 .addExclude("/webjars/**")
                 .addExclude("/v3/api-docs/**")
+                .addExclude("/webTrack/put")
                 .addExclude("/key/put")
                 // 认证函数: 每次请求执行
                 .setAuth(obj -> {

@@ -1,5 +1,6 @@
 package cn.tecgui.bigdata.controller;
 
+import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.sso.config.SaSsoClientConfig;
 import cn.dev33.satoken.sso.model.SaCheckTicketResult;
 import cn.dev33.satoken.sso.processor.SaSsoClientProcessor;
@@ -41,6 +42,7 @@ public class SsoController {
      * 检查用户是否登录。
      * @return 如果用户已登录，返回true；否则返回false。
      */
+    @SaIgnore
     @OperationLog(type = LogTypeEnum.SSO,msg = "检查登录状态")
     @Operation(summary = "检查用户是否登录")
     @GetMapping("/sso/isLogin")

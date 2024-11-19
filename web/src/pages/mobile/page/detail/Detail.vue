@@ -6,7 +6,7 @@ import {useRoute} from "vue-router";
 import {formatDate} from "@/utils/date.js";
 import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 import {Input} from "@/components/mobile/components"
-import {addCommonApi, commonPageListApi,} from "@/api/appCommon.js";
+import {addCommonApi, commonPageListApi,} from "@/api/appComments.js";
 import {Message} from "@arco-design/web-vue";
 import {pageMethodAPI} from "@/api/page.js";
 import {appThumbsUpAPI} from "@/api/common.js";
