@@ -1,22 +1,29 @@
 /**
  * @description 移动端组件注册
  */
-import {Button} from "vant";
-import {Picker} from 'vant';
-import {Field} from "vant";
-import { Search } from 'vant';
-import { Collapse, CollapseItem } from 'vant';
-import {Popup,
+import {
+    BackTop,
     Badge,
-    TextEllipsis,
+    Button,
+    Collapse,
+    CollapseItem,
+    Field,
+    Image as VanImage,
+    Picker,
     Popover,
+    Popup,
     PullRefresh,
+    Search,
     Swipe,
+    SwipeCell,
     SwipeItem,
     Switch,
-    BackTop,
-    Image as VanImage,
-    SwipeCell} from "vant";
+    TextEllipsis
+} from "vant";
+/**
+ * @Description 导入数据埋点依赖
+ */
+import WebTracing from '@web-tracing/vue3'
 
 export const install = (app) => {
     app.use(Button)
@@ -36,4 +43,24 @@ export const install = (app) => {
     app.use(Search)
     app.use(Collapse);
     app.use(CollapseItem);
+
+
+    // app.use(WebTracing, {
+    //     dsn: '/api/webTrack/put',
+    //     appName: 'TECGUI',
+    //     debug: true,
+    //     pv: true,
+    //     performance: true,
+    //     error: true,
+    //     event: true,
+    //     cacheMaxLength: 10,
+    //     cacheWatingTime: 1000,
+    //     /**
+    //      * @Description 忽略请求路径
+    //      */
+    //     ignoreRequest: [
+    //     ],
+    //     afterSendData(data) {
+    //     }
+    // })
 }
