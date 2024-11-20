@@ -45,7 +45,7 @@ isLoginApi().then((res)=>{
 
   <a-space size="large" class="tx">
     <a-dropdown>
-      <a-avatar :size="45" shape="square" :image-url="store.user.avatar">arco</a-avatar>
+      <a-avatar :size="45" shape="square" :image-url="store.user.avatar"></a-avatar>
       <template #content>
         <a-doption>个人中心</a-doption>
         <a-doption @click="handleLogout()">退出登录</a-doption>

@@ -13,10 +13,12 @@ import {
   IconFindReplace,
   IconEdit,
   IconCalendarClock,
+  IconSettings,
+  IconCompass,
 }
 from '@arco-design/web-vue/es/icon';
 
-import {defineModel, defineProps,onMounted,ref} from "vue";
+import {defineModel, defineProps,onMounted,ref,reactive} from "vue";
 import {userMenuList} from "@/api/system.js";
 import {Message} from '@arco-design/web-vue';
 import {router} from '@/router/index.js'
@@ -28,7 +30,6 @@ defineProps({
 
 const onClickMenuItem = (menu)=>{
   if (menu.url) {
-    console.log(menu.url)
     router.push(menu.url);
   } else {
     Message.warning('该菜单项没有配置跳转地址');
@@ -37,9 +38,13 @@ const onClickMenuItem = (menu)=>{
 
 // 定义响应式菜单数据
 const menuData = ref([]);
+const loading = ref(true);
+
+
 onMounted(() => {
   userMenuList().then(res => {
       menuData.value = res.data;
+      loading.value = false;  // 数据加载完成
   })
 })
 
@@ -58,6 +63,8 @@ const iconMap = {
   findReplace: IconFindReplace,
   edit: IconEdit,
   CalendarClock: IconCalendarClock,
+  settings: IconSettings,
+  compass: IconCompass,
 };
 
 </script>
@@ -69,6 +76,10 @@ const iconMap = {
     <img src="@/assets/images/computer/logo/logo1.png">
     <span>管理分析平台</span>
   </div>
+
+
+  <a-spin :loading="loading" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%)" />
+
 
   <a-menu
       :defaultOpenKeys="['1']"

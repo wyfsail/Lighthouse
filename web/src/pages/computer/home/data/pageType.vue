@@ -13,31 +13,51 @@ function renderBarChart(container) {
 
   // 准备数据
   const data = [
-    { name: '文本类', 星期: '周一', 数量: 18 },
-    { name: '文本类', 星期: '周二', 数量: 28 },
-    { name: '文本类', 星期: '周三', 数量: 39 },
-    { name: '文本类', 星期: '周四', 数量: 41 },
-    { name: '文本类', 星期: '周五', 数量: 47 },
-    { name: '文本类', 星期: '周六', 数量: 20 },
-    { name: '文本类', 星期: '周日', 数量: 24 },
-    { name: '图文类', 星期: '周一', 数量: 35 },
-    { name: '图文类', 星期: '周二', 数量: 12 },
-    { name: '图文类', 星期: '周三', 数量: 23 },
-    { name: '图文类', 星期: '周四', 数量: 34 },
-    { name: '图文类', 星期: '周五', 数量: 29 },
-    { name: '图文类', 星期: '周六', 数量: 32 },
-    { name: '图文类', 星期: '周日', 数量: 35 },
+    { 日期: '1', type: '访问人次', 数量: 70 },
+    { 日期: '2', type: '访问人次', 数量: 39 },
+    { 日期: '3', type: '访问人次', 数量: 69 },
+    { 日期: '4', type: '访问人次', 数量: 42 },
+    { 日期: '5', type: '访问人次', 数量: 55 },
+    { 日期: '6', type: '访问人次', 数量: 67 },
+    { 日期: '7', type: '访问人次', 数量: 45 },
+    { 日期: '1', type: '内容发布量', 数量: 25 },
+    { 日期: '2', type: '内容发布量', 数量: 67 },
+    { 日期: '3', type: '内容发布量', 数量: 45 },
+    { 日期: '4', type: '内容发布量', 数量: 64 },
+    { 日期: '5', type: '内容发布量', 数量: 45 },
+    { 日期: '6', type: '内容发布量', 数量: 82 },
+    { 日期: '7', type: '内容发布量', 数量: 77 },
+    { 日期: '1', type: '评论总量', 数量: 41 },
+    { 日期: '2', type: '评论总量', 数量: 56 },
+    { 日期: '3', type: '评论总量', 数量: 75 },
+    { 日期: '4', type: '评论总量', 数量: 41 },
+    { 日期: '5', type: '评论总量', 数量: 68 },
+    { 日期: '6', type: '评论总量', 数量: 66 },
+    { 日期: '7', type: '评论总量', 数量: 81 },
   ];
 
   // 声明可视化
+  // 使用 line 和 point 组合绘制折线和点
   chart
-      .interval()
+      .line()
       .data(data)
-      .encode('x', '星期')
+      .encode('x', '日期')
       .encode('y', '数量')
-      .encode('color', 'name')
-      .transform({ type: 'dodgeX' , duration: 1000 })
-      .interaction('elementHighlight', { background: true });
+      .encode('color', 'type')
+      .encode('shape', 'smooth')
+      .scale('x', { nice: true })
+      .scale('y', { nice: true })
+      .animate('enter', { type: 'pathIn', duration: 1500 })
+
+  chart
+      .point()  // 添加散点
+      .data(data)
+      .encode('x', '日期')
+      .encode('y', '数量')
+      .encode('color', 'type')
+      .encode('shape', 'circle')  // 设置数据点为圆形
+      .encode('size', 3)  // 点的大小
+      .encode('shape', 'point').tooltip(false);
 
 
   // 渲染可视化
@@ -53,7 +73,7 @@ onMounted(() => {
 
 <template>
   <div ref="pc-home-common-echarts" class="chart">
-    <span>内容发布比例</span>
+    <span>内容数据</span>
 
   </div>
 </template>
