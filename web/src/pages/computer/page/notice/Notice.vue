@@ -1,3 +1,46 @@
+<!--公告-->
+<script setup>
+import {onMounted, reactive, ref} from "vue";
+
+/*表格数据选择*/
+const rowSelection = reactive({
+  type: 'checkbox',
+  showCheckedAll: true,
+});
+
+const loading = ref(true);
+onMounted(() => {
+
+})
+
+/*表单创建*/
+const form = reactive({
+  title: '',
+  type: '',
+  post: '',
+})
+const visible = ref(false);
+const handleClick = () => {
+  visible.value = true;
+};
+const handleOk = () => {
+  visible.value = false;
+};
+const handleCancel = () => {
+  visible.value = false;
+}
+
+/*删除操作*/
+const del = ref(false);
+const delClick = () => {
+  del.value = true;
+};
+const delOk = () => {
+  del.value = false;
+};
+
+</script>
+
 <template>
   <div class="notice">
     <div class="top">
@@ -48,7 +91,7 @@
     </a-modal>
 
     <div class="form">
-      <a-table :bordered="{cell:true}" :row-selection="rowSelection">
+      <a-table v-model:loading="loading" :bordered="{cell:true}" :row-selection="rowSelection">
         <template #columns>
           <a-table-column align="center" data-index="id" title="序号"></a-table-column>
           <a-table-column align="center" data-index="title" title="标题"></a-table-column>
@@ -73,42 +116,6 @@
   </div>
 </template>
 
-<script setup>
-import {reactive, ref} from "vue";
-
-/*表格数据选择*/
-const rowSelection = reactive({
-  type: 'checkbox',
-  showCheckedAll: true,
-});
-
-/*表单创建*/
-const form = reactive({
-  title: '',
-  type: '',
-  post: '',
-})
-const visible = ref(false);
-const handleClick = () => {
-  visible.value = true;
-};
-const handleOk = () => {
-  visible.value = false;
-};
-const handleCancel = () => {
-  visible.value = false;
-}
-
-/*删除操作*/
-const del = ref(false);
-const delClick = () => {
-  del.value = true;
-};
-const delOk = () => {
-  del.value = false;
-};
-
-</script>
 
 <style scoped>
 .notice {

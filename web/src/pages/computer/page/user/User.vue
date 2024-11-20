@@ -22,9 +22,11 @@ const handleChangePage = (current) => {
 //用户角色数据
 const roleList = ref()
 const typeList = ref()
+const loading = ref(true);
 onMounted(() => {
   userInfoListApi(status).then((res) => {
     tableData.value = res.data.records
+    loading.value = false;
   })
   getRoleListAPI().then((res) => {
     roleList.value = res.data
@@ -90,7 +92,7 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table :bordered="{cell:true}" :data="tableData" @page-change="handleChangePage">
+      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="tableData" @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="nickname" title="姓名" width="80"></a-table-column>
           <a-table-column align="center" data-index="username" title="账号" width="100"></a-table-column>

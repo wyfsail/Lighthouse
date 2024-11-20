@@ -26,9 +26,11 @@ const handleChangePage = (status) => {
   })
 }
 //表格数据
+const loading = ref(true);
 onMounted(() => {
   getRoleListAPI().then((res) => {
     roleData.value = res.data
+    loading.value = false;
   })
 })
 
@@ -64,15 +66,13 @@ const delOk = () => {
       <div>
         <a-button type="primary">搜索</a-button>
         <a-button>重置</a-button>
+        <a-button status="danger">批量删除</a-button>
       </div>
     </div>
 
-    <div class="set">
-      <a-button status="danger">批量删除</a-button>
-    </div>
-
     <div class="form">
-      <a-table :bordered="{cell:true}" :data="roleData" :row-selection="rowSelection" @page-change="handleChangePage">
+      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="roleData" :row-selection="rowSelection"
+               @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="id" title="id" width="100"></a-table-column>
           <a-table-column align="center" data-index="role" title="角色"></a-table-column>
@@ -115,11 +115,6 @@ const delOk = () => {
 
 span {
   color: black;
-}
-
-.set {
-  display: flex;
-  margin-top: 3vh;
 }
 
 .form {

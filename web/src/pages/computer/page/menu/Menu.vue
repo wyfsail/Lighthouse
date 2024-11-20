@@ -1,7 +1,7 @@
 <script setup>
 import {reactive, ref, onMounted, getCurrentInstance} from "vue";
 import {Message} from '@arco-design/web-vue';
-import {addMenuAPI, getMenuList, updateMenuAPI,deleteMenuAPI} from "@/api/menu.js";
+import {addMenuAPI, getMenuList, updateMenuAPI, deleteMenuAPI} from "@/api/menu.js";
 
 //上下文
 const {proxy} = getCurrentInstance();
@@ -20,9 +20,11 @@ const handleChangePage = () => {
 
 //菜单列表数据
 const menuList = ref()
+const loading = ref(true);
 onMounted(() => {
   getMenuList().then((res) => {
     menuList.value = res.data
+    loading.value = false;
   })
 })
 
@@ -44,7 +46,7 @@ const menuAddClick = async () => {
   addMenu.value = true;
 };
 const addOk = async () => {
-  addMenuAPI(newMenu).then((res)=>{
+  addMenuAPI(newMenu).then((res) => {
     if (res.code === 200) {
       Message.success(res.msg)
       //更新菜单
@@ -77,14 +79,14 @@ const updateMenuClick = async (record) => {
   updateMenu.value = true;
 };
 const updateOk = () => {
-  updateMenuAPI(updateMenuData).then((res)=>{
-    if(res.code === 200){
+  updateMenuAPI(updateMenuData).then((res) => {
+    if (res.code === 200) {
       Message.success(res.msg)
       //更新菜单
       getMenuList().then((res) => {
         menuList.value = res.data
       })
-    }else {
+    } else {
       Message.error(res.msg)
     }
   })
@@ -97,7 +99,7 @@ const delClick = () => {
   del.value = true;
 };
 const delOk = async (record) => {
-  deleteMenuAPI({id:record.id}).then((res)=>{
+  deleteMenuAPI({id: record.id}).then((res) => {
     if (res.code === 200) {
       Message.success(res.msg)
       //更新菜单
@@ -115,11 +117,11 @@ const delOk = async (record) => {
 <template>
   <div class="menu">
     <div class="top">
-      <a-button type="primary" @click="menuAddClick" >新增</a-button>
+      <a-button type="primary" @click="menuAddClick">新增</a-button>
     </div>
 
     <div class="form">
-      <a-table :bordered="{cell:true}" :data="menuList" @page-change="handleChangePage">
+      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="menuList" @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="id" title="ID"></a-table-column>
           <a-table-column align="center" data-index="name" title="菜单名称" width="120"></a-table-column>
@@ -128,11 +130,11 @@ const delOk = async (record) => {
           <a-table-column align="center" data-index="permission" title="权限标识" width="200"></a-table-column>
           <a-table-column align="center" data-index="icon" title="图标" width="150"></a-table-column>
           <a-table-column align="center" data-index="parent" title="父菜单id"></a-table-column>
-          <a-table-column title="操作" data-index="optional" width="150" align="center">
-            <template #cell="{record}" class="option" >
+          <a-table-column align="center" data-index="optional" title="操作" width="150">
+            <template #cell="{record}" class="option">
               <a-space>
                 <a-button type="primary" @click="updateMenuClick(record)">修改</a-button>
-                <a-popconfirm content="此操作不可逆，你确定要删除吗？" type="warning" position="tr"  @ok="delOk(record)">
+                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
                   <a-button status="danger" @click="delClick()">删除</a-button>
                 </a-popconfirm>
               </a-space>
@@ -210,10 +212,12 @@ const delOk = async (record) => {
 .menu {
   margin: 30px;
 }
-.top{
+
+.top {
   margin-right: 70vw;
   margin-top: 3vh;
 }
+
 .form {
   margin: 20px;
 }

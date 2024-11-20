@@ -16,9 +16,9 @@ import {
   IconSettings,
   IconCompass,
 }
-from '@arco-design/web-vue/es/icon';
+  from '@arco-design/web-vue/es/icon';
 
-import {defineModel, defineProps,onMounted,ref,reactive} from "vue";
+import {defineModel, defineProps, onMounted, ref, reactive} from "vue";
 import {userMenuList} from "@/api/system.js";
 import {Message} from '@arco-design/web-vue';
 import {router} from '@/router/index.js'
@@ -28,7 +28,7 @@ defineProps({
   onClickMenuItem: Function
 })
 
-const onClickMenuItem = (menu)=>{
+const onClickMenuItem = (menu) => {
   if (menu.url) {
     router.push(menu.url);
   } else {
@@ -40,11 +40,10 @@ const onClickMenuItem = (menu)=>{
 const menuData = ref([]);
 const loading = ref(true);
 
-
 onMounted(() => {
   userMenuList().then(res => {
-      menuData.value = res.data;
-      loading.value = false;  // 数据加载完成
+    menuData.value = res.data;
+    loading.value = false;  // 数据加载完成
   })
 })
 
@@ -78,48 +77,48 @@ const iconMap = {
   </div>
 
 
-  <a-spin :loading="loading" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%)" />
+  <a-spin :loading="loading" :size="28" class="loading">
 
+    <a-menu
+        :defaultOpenKeys="['1']"
+        :defaultSelectedKeys="['0_3']"
+        :style="{ width: '100%' }"
+    >
+      <!--左侧列表-->
+      <template v-for="menu in menuData" :key="menu.id">
+        <!-- 动态渲染菜单项 -->
+        <a-menu-item
+            v-if="menu.type === 'menu'"
+            :key="menu.id"
+            :url="menu.url"
+            @click="onClickMenuItem(menu)"
+        >
+          <component :is="iconMap[menu.icon]"/>
+          {{ menu.name }}
+        </a-menu-item>
 
-  <a-menu
-      :defaultOpenKeys="['1']"
-      :defaultSelectedKeys="['0_3']"
-      :style="{ width: '100%' }"
-  >
-    <!--左侧列表-->
-    <template v-for="menu in menuData" :key="menu.id">
-      <!-- 动态渲染菜单项 -->
-      <a-menu-item
-          v-if="menu.type === 'menu'"
-          :key="menu.id"
-          :url="menu.url"
-          @click="onClickMenuItem(menu)"
-      >
-        <component :is="iconMap[menu.icon]" />
-        {{ menu.name }}
-      </a-menu-item>
+        <!-- 处理子菜单 -->
+        <a-sub-menu
+            v-if="menu.children && menu.children.length > 0"
+            :key="menu.id"
+            :title="menu.name"
+        >
+          <template #icon>
+            <component :is="iconMap[menu.icon]"/>
+          </template>
+          <template v-for="children in menu.children" :key="children.id">
+            <a-menu-item
+                :url="children.url"
+                @click="onClickMenuItem(children)">
+              <component :is="iconMap[children.icon]"/>
+              {{ children.name }}
+            </a-menu-item>
+          </template>
+        </a-sub-menu>
+      </template>
 
-      <!-- 处理子菜单 -->
-      <a-sub-menu
-          v-if="menu.children && menu.children.length > 0"
-          :key="menu.id"
-          :title="menu.name"
-      >
-        <template #icon>
-          <component :is="iconMap[menu.icon]" />
-        </template>
-        <template v-for="children in menu.children" :key="children.id">
-          <a-menu-item
-              :url="children.url"
-              @click="onClickMenuItem(children)">
-            <component :is="iconMap[children.icon]" />
-            {{ children.name }}
-          </a-menu-item>
-        </template>
-      </a-sub-menu>
-    </template>
-
-  </a-menu>
+    </a-menu>
+  </a-spin>
 
 </template>
 
@@ -130,6 +129,7 @@ const iconMap = {
   justify-content: center;
   overflow: hidden;
   font-size: 16px;
+
   img {
     margin-left: 15px;
   }
@@ -137,5 +137,10 @@ const iconMap = {
   span {
     margin-top: 25px;
   }
+}
+
+.loading {
+  width: 100%;
+  height: 80%;
 }
 </style>

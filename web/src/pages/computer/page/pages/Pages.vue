@@ -1,4 +1,72 @@
 <!--帖子管理-->
+<script setup>
+import {getCurrentInstance, onMounted, reactive, ref} from "vue";
+import {pageDetailAPI, pagesInfoListApi} from "@/api/page.js";
+
+const rowSelection = reactive({
+  type: 'checkbox',
+  showCheckedAll: true,
+});
+
+const sortable = reactive({
+  sortDirections: ['ascend', 'descend']
+})
+
+//上下文
+const {proxy} = getCurrentInstance();
+//分页器状态
+const status = reactive({
+  current: 0,
+  size: 10
+})
+const handleChangePage = (current) => {
+  status.current = current;
+  pagesInfoListApi(status).then((res) => {
+    pageData.value = res.data.records
+  })
+}
+//表格数据
+const pageData = ref([])
+//帖子数据
+const detailList = ref({
+  title: '',
+  content: '',
+})
+
+const loading = ref(true);
+onMounted(() => {
+  pagesInfoListApi(status).then((res) => {
+    pageData.value = res.data.records;
+    loading.value = false;
+  })
+})
+
+//查看操作
+const revise = ref(false);
+const handleClick = async (record) => {
+  pageDetailAPI({id: record.id}).then((res) => {
+    detailList.value = res.data
+  })
+  revise.value = true;
+};
+const handleOk = () => {
+  detailList.value = {
+    title: '',
+    content: ''
+  };
+  revise.value = false;
+};
+
+//删除操作
+const del = ref(false);
+const delClick = () => {
+  del.value = true;
+};
+const delOk = () => {
+  del.value = false;
+};
+
+</script>
 
 <template>
   <div class="pages">
@@ -14,15 +82,14 @@
       <div>
         <a-button type="primary">搜索</a-button>
         <a-button>重置</a-button>
+        <a-button status="danger">批量删除</a-button>
       </div>
     </div>
 
-    <div class="set">
-      <a-button status="danger">批量删除</a-button>
-    </div>
 
     <div class="form">
-      <a-table :bordered="{cell:true}" :data="pageData" :row-selection="rowSelection" @page-change="handleChangePage">
+      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="pageData" :row-selection="rowSelection"
+               @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="id" title="id" width="100"></a-table-column>
           <a-table-column align="center" data-index="topic" title="话题"></a-table-column>
@@ -66,73 +133,6 @@
   </div>
 </template>
 
-<script setup>
-import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {pageDetailAPI, pagesInfoListApi} from "@/api/page.js";
-
-const rowSelection = reactive({
-  type: 'checkbox',
-  showCheckedAll: true,
-});
-
-const sortable = reactive({
-  sortDirections: ['ascend', 'descend']
-})
-
-//上下文
-const {proxy} = getCurrentInstance();
-//分页器状态
-const status = reactive({
-  current: 0,
-  size: 10
-})
-const handleChangePage = (current) => {
-  status.current = current;
-  pagesInfoListApi(status).then((res) => {
-    pageData.value = res.data.records
-  })
-}
-//表格数据
-const pageData = ref([])
-//帖子数据
-const detailList = ref({
-  title: '',
-  content: '',
-})
-
-onMounted(() => {
-  pagesInfoListApi(status).then((res) => {
-    pageData.value = res.data.records;
-  })
-})
-
-//查看操作
-const revise = ref(false);
-const handleClick = async (record) => {
-  pageDetailAPI({id: record.id}).then((res) => {
-    detailList.value = res.data
-  })
-  revise.value = true;
-};
-const handleOk = () => {
-  detailList.value = {
-    title: '',
-    content: ''
-  };
-  revise.value = false;
-};
-
-//删除操作
-const del = ref(false);
-const delClick = () => {
-  del.value = true;
-};
-const delOk = () => {
-  del.value = false;
-};
-
-</script>
-
 <style scoped>
 .pages {
   margin: 30px;
@@ -141,6 +141,7 @@ const delOk = () => {
 .top {
   display: flex;
   align-items: center;
+
   div {
     margin-left: 30px
   }
