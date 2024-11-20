@@ -19,7 +19,10 @@ const request = axios.create({
   headers: {
     "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
     "cn-tecgui": localStorage.getItem("cn-tecgui"),
+    "Access-Control-Allow-Origin": "*",
+    'Accept': 'application/json',
   },
+  responseType: "json",
 });
 
 /**

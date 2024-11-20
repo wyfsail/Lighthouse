@@ -14,7 +14,7 @@ import org.springframework.context.annotation.Configuration;
  */
 @Configuration
 @Slf4j
-public class SecurityConfigure {
+public class SecurityConfig {
 
     /**
      * 注入SaServletFilter实例。
@@ -33,16 +33,18 @@ public class SecurityConfigure {
                 .addExclude("/swagger-resources/**")
                 .addExclude("/webjars/**")
                 .addExclude("/v3/api-docs/**")
-                .addExclude("/webTrack/put")
+                .addExclude("/sys/webTrack/put")
                 .addExclude("/key/put")
-                // 认证函数: 每次请求执行
+//                 认证函数: 每次请求执行
                 .setAuth(obj -> {
+                    log.error("---------- 进入Sa-Token全局处理 -----------");
                     SaRouter.match("/**", "/sso/login", StpUtil::checkLogin);
                 })
 
                 // 异常处理函数：每次认证函数发生异常时执行此函数
                 .setError(e -> {
                     log.error("---------- 进入Sa-Token异常处理 -----------");
+                    log.error(e.getMessage());
                     return SaResult.error(e.getMessage());
                 })
 
@@ -50,15 +52,13 @@ public class SecurityConfigure {
                 .setBeforeAuth(r -> {
                     // ---------- 设置一些安全响应头 ----------
                     SaHolder.getResponse()
-                            // 服务器名称
                             .setServer("tecgui-bigdata")
                             // 是否可以在iframe显示视图： DENY=不可以 | SAMEORIGIN=同域下可以 | ALLOW-FROM uri=指定域名下可以
                             .setHeader("X-Frame-Options", "SAMEORIGIN")
                             // 是否启用浏览器默认XSS防护： 0=禁用 | 1=启用 | 1; mode=block 启用, 并在检查到XSS攻击时，停止渲染页面
                             .setHeader("X-XSS-Protection", "1; mode=block")
                             // 禁用浏览器内容嗅探
-                            .setHeader("X-Content-Type-Options", "nosniff")
-                    ;
+                            .setHeader("X-Content-Type-Options", "nosniff");
                 });
     }
 

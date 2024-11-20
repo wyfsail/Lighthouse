@@ -29,6 +29,7 @@ import plugins from "@/plugins/index.js";
 import ArcoVue, {Message} from "@arco-design/web-vue";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon/index.js";
 import {createPinia} from "pinia";
+import {eventUpload} from "@/api/public.js";
 
 const pinia=createPinia()
 
@@ -58,22 +59,29 @@ export const install = (app) => {
     Message._context = app._context;
 
 
-    // app.use(WebTracing, {
-    //     dsn: '/api/webTrack/put',
-    //     appName: 'TECGUI',
-    //     debug: true,
-    //     pv: true,
-    //     performance: true,
-    //     error: true,
-    //     event: true,
-    //     cacheMaxLength: 10,
-    //     cacheWatingTime: 1000,
-    //     /**
-    //      * @Description 忽略请求路径
-    //      */
-    //     ignoreRequest: [
-    //     ],
-    //     afterSendData(data) {
-    //     }
-    // })
+    app.use(WebTracing, {
+        dsn: '/api/sys/webTrack/put',
+        appName: 'TECGUI',
+        debug: false,
+        pv: true,
+        performance: true,
+        error: true,
+        event: true,
+        cacheMaxLength: 10,
+        cacheWatingTime: 1000,
+        /**
+         * @Description 忽略请求路径
+         */
+        ignoreRequest: [
+        ],
+        beforeSendData(data) {
+            console.log(data)
+            eventUpload(data).then(res =>
+            console.log(res))
+            // return false
+            return false
+        },
+        afterSendData(data) {
+        }
+    })
 }

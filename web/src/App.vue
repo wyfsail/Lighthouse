@@ -21,7 +21,7 @@ const store=useDataStore()
  * @description 加载页面时处理不同设备的路由
  */
 onMounted(()=>{
-  putKeyApi(store)
+  // putKeyApi(store)
     if(isMobile()){
       if(!window.location.pathname.startsWith("/m"))
         window.location.pathname=window.location.pathname==='/'?'/m':'/m'+window.location.pathname

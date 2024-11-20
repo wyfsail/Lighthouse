@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class MybatisPlusConfigure {
+public class MybatisPlusConfig {
 
     /**
      * 创建MybatisPlusInterceptor实例并配置相关拦截器。

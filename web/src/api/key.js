@@ -5,5 +5,9 @@ export const putKeyApi = (store) => {
     let data=generateRandomKey()
     let key=store.key
     let enData=sm4Encrypt(JSON.stringify({key:data}),key)
-    return http.put("/key/put",enData)
+    let _data={
+        key:true,
+        text:enData
+    }
+    return http.put("/key/put",_data)
 }

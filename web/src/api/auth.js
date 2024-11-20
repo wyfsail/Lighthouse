@@ -32,6 +32,6 @@ export const logoutApi=async () => {
  * @description 退出登录请求
  */
 export const getUserInfo=async (data) => {
-    return await http.get("/sso/userinfo", data);
+    return await http.get("/user/userinfo", data);
 }
 

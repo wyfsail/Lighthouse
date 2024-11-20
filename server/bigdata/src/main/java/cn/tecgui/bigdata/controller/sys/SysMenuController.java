@@ -1,5 +1,6 @@
 package cn.tecgui.bigdata.controller.sys;
 
+import cn.dev33.satoken.annotation.SaCheckLogin;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OPerationEnum;
@@ -16,6 +17,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/sys/menu")
 @Tag(name="菜单接口")
+@SaCheckLogin
 public class SysMenuController {
 
     private final SysMenuService sysMenuService;
