@@ -1,4 +1,6 @@
-// 从url中查询到指定名称的参数值
+/**
+ * @Description 从url中查询到指定名称的参数值
+  */
 export const getParam = function(name, defaultValue){
     const query = window.location.search.substring(1);
     const vars = query.split("&");

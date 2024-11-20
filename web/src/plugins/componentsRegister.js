@@ -24,8 +24,20 @@ import {
  * @Description 导入数据埋点依赖
  */
 import WebTracing from '@web-tracing/vue3'
+import {router} from "@/router/index.js";
+import plugins from "@/plugins/index.js";
+import ArcoVue, {Message} from "@arco-design/web-vue";
+import ArcoVueIcon from "@arco-design/web-vue/es/icon/index.js";
+import {createPinia} from "pinia";
+
+const pinia=createPinia()
 
 export const install = (app) => {
+    app.use(router)
+    app.use(plugins)
+    app.use(pinia)
+    app.use(ArcoVue);
+    app.use(ArcoVueIcon);
     app.use(Button)
     app.use(Picker)
     app.use(Field)
@@ -43,6 +55,7 @@ export const install = (app) => {
     app.use(Search)
     app.use(Collapse);
     app.use(CollapseItem);
+    Message._context = app._context;
 
 
     // app.use(WebTracing, {
