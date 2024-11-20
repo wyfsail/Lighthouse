@@ -162,3 +162,14 @@ knife4j:
 key:
   http: 9VFi16yIChCv0aD5
   iv: ZkR_SiNoSOFT=568
+# DataSource Config
+mongo-plus:
+  data:
+    mongodb:
+      host: 175.178.229.11   #ip
+      port: 27017   #端口
+      database: web.log    #数据库名
+      username: admin    #用户名，没有可不填（若账号中出现@,!等等符号，不需要再进行转码！！！）
+      password: Lin021219    #密码，同上（若密码中出现@,!等等符号，不需要再进行转码！！！）
+      authenticationDatabase: system.users     #验证数据库
+      connectTimeoutMS: 50000   #在超时之前等待连接打开的最长时间（以毫秒为单位）
