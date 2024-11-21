@@ -42,7 +42,10 @@ const newMenu = reactive({
 });
 const addMenu = ref(false);
 const menuAddClick = async () => {
-
+  getMenuList().then((res) => {
+    menuList.value = res.data
+  })
+  console.log(menuList.value)
   addMenu.value = true;
 };
 const addOk = async () => {
@@ -152,9 +155,6 @@ const delOk = async (record) => {
       新增菜单
     </template>
     <a-form :model="newMenu" :style="{ width: '450px' }">
-      <a-form-item field="id" label="ID">
-        <a-input v-model="newMenu.id"/>
-      </a-form-item>
       <a-form-item field="name" label="菜单名称">
         <a-input v-model="newMenu.name"/>
       </a-form-item>
@@ -171,7 +171,10 @@ const delOk = async (record) => {
         <a-input v-model="newMenu.icon"/>
       </a-form-item>
       <a-form-item field="parent" label="父菜单id">
-        <a-input v-model="newMenu.parent"/>
+        <a-select v-model="newMenu.parent">
+          <a-option :title="`ID: 0, 无父菜单`">0</a-option>
+          <a-option v-for="(item) in menuList" :title="`ID: ${item.id}, 菜单名称: ${item.name}`">{{ item.id }}</a-option>
+        </a-select>
       </a-form-item>
     </a-form>
   </a-modal>
@@ -182,9 +185,6 @@ const delOk = async (record) => {
       修改菜单
     </template>
     <a-form :model="updateMenuData" :style="{ width: '450px' }">
-      <a-form-item field="id" label="ID">
-        <a-input v-model="updateMenuData.id" disabled/>
-      </a-form-item>
       <a-form-item field="name" label="菜单名称">
         <a-input v-model="updateMenuData.name"/>
       </a-form-item>
@@ -201,7 +201,10 @@ const delOk = async (record) => {
         <a-input v-model="updateMenuData.icon"/>
       </a-form-item>
       <a-form-item field="parent" label="父菜单id">
-        <a-input v-model="updateMenuData.parent"/>
+        <a-select v-model="updateMenuData.parent">
+          <a-option :title="`ID: 0, 无父菜单`">0</a-option>
+          <a-option v-for="(item) in menuList" :title="`ID: ${item.id}, 菜单名称: ${item.name}`">{{ item.id }}</a-option>
+        </a-select>
       </a-form-item>
     </a-form>
   </a-modal>

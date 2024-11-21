@@ -101,12 +101,12 @@ const delOk = () => {
           <a-table-column align="center" data-index="address" title="地址" width="200"></a-table-column>
           <a-table-column align="center" data-index="area" title="地区" width="150"></a-table-column>
           <a-table-column #cell="{record}" align="center" data-index="role" title="角色" width="130">
-            <a-select v-model="record.role" placeholder="role" @change="(newRoleId)=>reviseRole(newRoleId, record)">
+            <a-select v-model="record.role" @change="(newRoleId)=>reviseRole(newRoleId, record)">
               <a-option v-for="(item,index) in roleList" :key="index" :label="item.role" :value="item.id"></a-option>
             </a-select>
           </a-table-column>
           <a-table-column #cell="{record}" align="center" data-index="type" title="用户类型" width="120">
-            <a-select v-model="record.type" placeholder="type" @change="(newTypeId)=>reviseType(newTypeId, record)">
+            <a-select v-model="record.type" @change="(newTypeId)=>reviseType(newTypeId, record)">
               <a-option v-for="(item,index) in typeList" :key="index" :label="item.name" :value="item.id"></a-option>
             </a-select>
           </a-table-column>
