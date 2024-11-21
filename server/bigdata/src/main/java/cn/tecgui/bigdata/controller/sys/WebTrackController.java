@@ -9,6 +9,7 @@ import cn.tecgui.bigdata.entity.vo.strcing.EventInfo;
 import cn.tecgui.bigdata.entity.vo.strcing.WebEventInfo;
 import cn.tecgui.bigdata.service.MongoPlusService;
 import com.alibaba.fastjson.JSONObject;
+import com.anwen.mongo.annotation.collection.CollectionName;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.web.bind.annotation.PostMapping;
