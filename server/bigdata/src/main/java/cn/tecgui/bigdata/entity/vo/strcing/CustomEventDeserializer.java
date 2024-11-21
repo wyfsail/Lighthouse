@@ -17,8 +17,13 @@ public class CustomEventDeserializer extends JsonDeserializer<EventInfo> {
     public EventInfo deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JsonProcessingException {
         JsonNode node = p.getCodec().readTree(p);
 
+
         String eventType = node.get("eventType").asText();
         String eventId = node.get("eventId").asText();
+
+        if (eventType == null || eventId == null) {
+            throw new IllegalArgumentException("Missing required fields: eventType or eventId");
+        }
 
         switch (eventType) {
             case "performance":
