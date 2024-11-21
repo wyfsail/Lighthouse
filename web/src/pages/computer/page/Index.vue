@@ -55,7 +55,7 @@ const store = useDataStore()
 
 onMounted(()=>{
   isLoginApi().then((res)=>{
-    if(!res.data&&getExtPath()){
+    if(!res.data.isLogin&&getExtPath()){
       handleLogin()
     }else if(res.data){
       getUserInfo().then(res=>{

@@ -1,10 +1,16 @@
 import {http} from "@/utils/http";
+import {setUserUUID} from "@/utils/auth.js";
 
 /**
  * @description 登录判断
  */
 export const isLoginApi=async (data) => {
-    return await http.get("/sso/isLogin", data);
+    return await http.get("/sso/isLogin", data).then(res=>{
+        if(res.code===200){
+            setUserUUID(res.data.uid);
+        }
+        return res;
+    });
 }
 
 /**

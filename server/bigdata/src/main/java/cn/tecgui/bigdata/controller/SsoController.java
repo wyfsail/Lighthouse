@@ -43,7 +43,14 @@ public class SsoController {
     @Operation(summary = "检查用户是否登录")
     @GetMapping("/sso/isLogin")
     public Object isLogin() {
-        return SaResult.data(StpUtil.isLogin());
+        Map<String, Object> result = new HashMap<>();
+        if(StpUtil.isLogin()) {
+            result.put("isLogin", true);
+            result.put("uid",StpUtil.getLoginId());
+        }else{
+            result.put("isLogin", false);
+        }
+        return SaResult.ok().setData(result);
     }
 
     /**

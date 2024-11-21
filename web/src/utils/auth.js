@@ -3,6 +3,8 @@ import {router} from "@/router/index.js";
 import {logoutApi} from "@/api/auth.js";
 import {Message} from "@arco-design/web-vue";
 
+import { options } from '@web-tracing/vue3'
+
 const extRoute=["/login","/register"];
 const loginUrl =  '/login?back=' + location.href.replace('/login', '/prime');
 // 单点注销地址
@@ -33,4 +35,12 @@ export const handleLogout = () => {
  */
 export const getExtPath=()=>{
     return !extRoute.includes(router.currentRoute.value.path)
+}
+
+/**
+ * 设置用户id
+ */
+export const setUserUUID=(data)=>{
+    console.log(options)
+    options.value.userUuid=data
 }

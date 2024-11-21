@@ -76,8 +76,7 @@ export const install = (app) => {
         ],
         beforeSendData(data) {
             console.log(data)
-            eventUpload(data).then(res =>
-            console.log(res))
+            eventUpload(data).then(_res =>{})
             // return false
             return false
         },
