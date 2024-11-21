@@ -20,3 +20,10 @@ export const homePageListApi= (data) => {
 export const pageDetailApi= (data) => {
     return http.get("/page/detail",data)
 }
+
+/**
+ * @description 我的帖子
+ */
+export const myPageApi= (data) => {
+    return http.get("/page/myPageList",data)
+}

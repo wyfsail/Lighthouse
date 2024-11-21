@@ -9,6 +9,9 @@ const showSelf=ref(['1'])
 const handleToSetting=()=>{
   router.push("/m/setting")
 }
+const handleToPath=(data)=>{
+  router.push(data)
+}
 </script>
 
 <template>
@@ -33,7 +36,7 @@ const handleToSetting=()=>{
   </div>
   <div class="grid-container">
     <div class="grid-item">
-      <Icon class="icon" name="mobile-page"></Icon>
+      <Icon class="icon" @click="handleToPath('/m/mypage')" name="mobile-page"></Icon>
       <span>发表</span>
     </div>
     <div class="grid-item">
