@@ -2,11 +2,19 @@
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
 import {pageDetailAPI, pagesInfoListApi} from "@/api/page.js";
+import {formatDate} from "@/utils/date.js";
 
+//选择器配置
 const rowSelection = reactive({
   type: 'checkbox',
   showCheckedAll: true,
 });
+//选择行数据
+const selectedKeys = ref([]);
+//选择数据
+const handleSelect = (rowKeys, rowKey, record) => {
+  console.log(rowKeys, rowKey, record)
+}
 
 const sortable = reactive({
   sortDirections: ['ascend', 'descend']
@@ -88,7 +96,9 @@ const delOk = () => {
 
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="pageData" :row-selection="rowSelection"
+      <a-table v-model:loading="loading" v-model:selectedKeys="selectedKeys"
+               :size="'small'" row-key="id" @select="handleSelect"
+               :bordered="{cell:true}" :data="pageData" :row-selection="rowSelection"
                @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="id" title="id" width="100"></a-table-column>
@@ -99,7 +109,11 @@ const delOk = () => {
           <a-table-column :sortable="sortable" align="center" data-index="thumbsUpNum" title="点赞数"
                           width="100"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="createTime" title="创建时间"
-                          width="200"></a-table-column>
+                          width="200">
+            <template #cell="{record}">
+              {{ formatDate(record.createTime) }}
+            </template>
+          </a-table-column>
           <a-table-column align="center" data-index="type" title="类型" width="150"></a-table-column>
           <a-table-column align="center" data-index="optional" title="操作" width="150">
             <template #cell="{record}" class="option">
