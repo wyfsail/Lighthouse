@@ -30,18 +30,11 @@ import java.util.Map;
 @Tag(name = "系统用户管理")
 public class SysUserController {
 
-    private final SysMenuService sysMenuService;
-    private final SysRoleService sysRoleService;
-    private final SysUserTypeService sysUserTypeService;
     private final SysUserExtraService sysUserExtraService;
 
-    public SysUserController(SysMenuService sysMenuService, SysRoleService sysRoleService, SysUserTypeService sysUserTypeService, SysUserExtraService sysUserExtraService) {
-        this.sysMenuService = sysMenuService;
-        this.sysRoleService = sysRoleService;
-        this.sysUserTypeService = sysUserTypeService;
+    public SysUserController(SysUserExtraService sysUserExtraService) {
         this.sysUserExtraService = sysUserExtraService;
     }
-
 
     /**
      * 获取用户信息列表。

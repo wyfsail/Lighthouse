@@ -4,21 +4,14 @@ import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.util.SaResult;
 import cn.hutool.core.lang.Snowflake;
 import cn.tecgui.bigdata.domain.mongo.IBaseInfo;
-import cn.tecgui.bigdata.domain.mongo.WebLog;
-import cn.tecgui.bigdata.entity.vo.strcing.EventInfo;
 import cn.tecgui.bigdata.entity.vo.strcing.WebEventInfo;
 import cn.tecgui.bigdata.service.MongoPlusService;
-import com.alibaba.fastjson.JSONObject;
-import com.anwen.mongo.annotation.collection.CollectionName;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 @RestController

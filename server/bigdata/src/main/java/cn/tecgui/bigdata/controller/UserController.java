@@ -7,6 +7,7 @@ import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.entity.UserInfo;
+import cn.tecgui.bigdata.entity.vo.app.UserInfoVO;
 import cn.tecgui.bigdata.entity.vo.sys.SysMenuVO;
 import cn.tecgui.bigdata.entity.vo.sys.UserPublicInfoVO;
 import cn.tecgui.bigdata.service.sys.SysMenuService;
@@ -58,15 +59,15 @@ public class UserController {
     @Operation(summary = "获取用户公共信息")
     @GetMapping("/publicInfo")
     public SaResult getPublicInfo(String uid) throws JsonProcessingException {
-        UserInfo userInfo= appInfoUtils.getUserInfo(uid);
+        UserInfoVO userInfo= appInfoUtils.getUserInfo(uid);
         UserPublicInfoVO user=new UserPublicInfoVO();
         user.setAddress(userInfo.getAddress());
         user.setAvatar(userInfo.getAvatar());
         user.setEmail(userInfo.getEmail());
         user.setPhone(userInfo.getPhone());
-        user.setNickname(userInfo.getNickName());
-        user.setUid(userInfo.getUid());
-        user.setUsername(userInfo.getUserName());
+        user.setNickname(userInfo.getNickname());
+        user.setUid(String.valueOf(userInfo.getUid()));
+        user.setUsername(userInfo.getUsername());
         user.setDescription(userInfo.getDescription());
         user.setAge(userInfo.getAge());
         user.setArea(userInfo.getArea());

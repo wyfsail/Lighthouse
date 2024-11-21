@@ -5,6 +5,7 @@ import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.sys.SysUserExtra;
 import cn.tecgui.bigdata.entity.UserInfo;
+import cn.tecgui.bigdata.entity.vo.app.UserInfoVO;
 import cn.tecgui.bigdata.entity.vo.common.NameValueVO;
 import cn.tecgui.bigdata.service.sys.SysRoleService;
 import cn.tecgui.bigdata.service.sys.SysUserTypeService;
@@ -70,9 +71,9 @@ public class ConfigController {
         List<SysUserExtra> list= sysUserExtraService.list();
         List<NameValueVO> result=new ArrayList<>();
         for(SysUserExtra sysUserExtra :list){
-            UserInfo user= appInfoUtils.getUserInfo(String.valueOf(sysUserExtra.getUid()));
+            UserInfoVO user= appInfoUtils.getUserInfo(String.valueOf(sysUserExtra.getUid()));
             NameValueVO userNameUidVO = new NameValueVO(
-                    user.getNickName().isEmpty()?user.getUserName():user.getNickName(),
+                    user.getNickname().isEmpty()?user.getUsername():user.getNickname(),
                     String.valueOf(sysUserExtra.getUid()));
             result.add(userNameUidVO);
         }

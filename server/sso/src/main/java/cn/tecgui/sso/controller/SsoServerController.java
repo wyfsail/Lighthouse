@@ -13,6 +13,7 @@ import cn.dev33.satoken.util.SaResult;
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
 import cn.tecgui.sso.domain.SysUser;
+import cn.tecgui.sso.domain.SysUserVO;
 import cn.tecgui.sso.service.SysUserService;
 import cn.tecgui.sso.utils.SecureUtils;
 import cn.tecgui.sso.utils.ServletUtils;
@@ -20,6 +21,8 @@ import cn.tecgui.sso.utils.ip.IPInfo;
 import cn.tecgui.sso.utils.ip.IPService;
 import com.anji.captcha.model.vo.CaptchaVO;
 import com.dtflys.forest.Forest;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -114,22 +117,11 @@ public class SsoServerController {
      * @return 返回一个包含用户信息的SaResult对象，包括用户的UID、昵称、用户名、性别、年龄、头像、地区、邮箱、电话、地址和描述等信息。
      */
     @GetMapping("/sso/getUserData")
-    public SaResult getUserInfoData(String uid) {
+    public SaResult getUserInfoData(String uid) throws JsonProcessingException {
         SaSignUtil.checkRequest(SaHolder.getRequest());
         SysUser sysUser = sysUserService.selectUserByUserUid(Long.parseLong(uid));
-        Map<String, Object> result = new HashMap<>();
-        result.put("uid", sysUser.getUid());
-        result.put("nickName", sysUser.getNickname());
-        result.put("userName", sysUser.getUsername());
-        result.put("sex", sysUser.getSex());
-        result.put("age", sysUser.getAge());
-        result.put("avatar", sysUser.getAvatar().isEmpty()?"未填写":sysUser.getAvatar());
-        result.put("area", sysUser.getArea().isEmpty()?"未填写":sysUser.getArea());
-        result.put("email", sysUser.getEmail().isEmpty()?"未填写":sysUser.getEmail());
-        result.put("phone", sysUser.getPhone().isEmpty()?"未填写":sysUser.getPhone());
-        result.put("address", sysUser.getAddress().isEmpty()?"未填写":sysUser.getAddress());
-        result.put("description", sysUser.getDescription().isEmpty()?"未填写":sysUser.getDescription());
-        return SaResult.ok().setData(result);
+        SysUserVO sysUserVO = new SysUserVO(sysUser);
+        return SaResult.ok().setData(sysUserVO);
     }
 
     /**

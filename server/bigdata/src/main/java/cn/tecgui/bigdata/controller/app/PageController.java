@@ -9,6 +9,7 @@ import cn.tecgui.bigdata.domain.app.AppPages;
 import cn.tecgui.bigdata.entity.UserInfo;
 import cn.tecgui.bigdata.entity.vo.app.AppCreatePageVo;
 import cn.tecgui.bigdata.entity.vo.app.PagePublicVo;
+import cn.tecgui.bigdata.entity.vo.app.UserInfoVO;
 import cn.tecgui.bigdata.service.app.AppPagesService;
 import cn.tecgui.bigdata.utils.RedisUtils;
 import cn.tecgui.bigdata.utils.AppInfoUtils;
@@ -181,11 +182,11 @@ public class PageController {
     @GetMapping("/detail")
     public SaResult detail(Integer id) throws JsonProcessingException {
         AppPages page = appPagesService.getById(id);
-        UserInfo userInfo= appInfoUtils.getUserInfo(String.valueOf(page.getUserUid()));
+        UserInfoVO userInfo= appInfoUtils.getUserInfo(String.valueOf(page.getUserUid()));
         PagePublicVo vo = new PagePublicVo(page);
-        vo.getUser().setName(userInfo.getNickName());
+        vo.getUser().setName(userInfo.getNickname());
         vo.getUser().setAvatar(userInfo.getAvatar());
-        vo.getUser().setUid(userInfo.getUid());
+        vo.getUser().setUid(String.valueOf(userInfo.getUid()));
         return SaResult.ok().setData(vo);
     }
 }
