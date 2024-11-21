@@ -10,30 +10,28 @@ function renderBarChart(container) {
   const chart = new Chart({
     container,
     autoFit: true,
-    height: 150,  // 设置图表的高度
-    width: 180,  // 设置图表的宽度
+    height: 120,  // 设置图表的高度
+    width: 170,  // 设置图表的宽度
   });
 
   // 准备数据
   const data = [
-    {item: '学生', count: 40, percent: 0.4},
-    {item: '老师', count: 31, percent: 0.31},
-    {item: '家长', count: 29, percent: 0.29},
+    {item: '学生', 数量: 60, 占比: 0.6},
+    {item: '老师', 数量: 16, 占比: 0.16},
+    {item: '家长', 数量: 24, 占比: 0.24},
   ];
 
-  chart.coordinate({type: 'theta'})
+  chart.coordinate({type: 'theta', outerRadius: 0.8, innerRadius: 0.5})
 
   // 声明可视化
   chart
       .interval() // 创建一个 Interval 标记
       .data(data) // 绑定数据
       .transform({type: 'stackY'})
-      .encode('y', 'count') // 编码 y 通道
+      .encode('y', '占比') // 编码 y 通道
       .encode('color', 'item') // 指定 key
-      .legend('color', {position: 'bottom', layout: {justifyContent: 'center'}})
+      .legend('color', {position: 'right', layout: {justifyContent: 'center'}})
       .animate('enter', {type: 'waveIn', duration: 1000})
-      .label({position: 'outside', text: (data) => `${data.percent}`})
-      .tooltip((data) => ({name: data.item, value: `${data.count}人`,}));
 
 
   // 渲染可视化
@@ -49,15 +47,14 @@ onMounted(() => {
 
 <template>
   <div ref="pc-home-common-echarts" class="chart">
-    <span>用户比例</span>
 
   </div>
 </template>
 
 <style scoped>
 .chart {
-  margin-top: 20px;
-  width: 200px;
+  margin-top: -10px;
+  width: 180px;
 }
 
 span {

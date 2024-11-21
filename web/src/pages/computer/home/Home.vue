@@ -1,60 +1,92 @@
 <script setup>
 
-import UserType from "@/pages/computer/home/data/userType.vue";
-import PageType from "@/pages/computer/home/data/pageType.vue";
+import userType from "@/pages/computer/home/data/userType.vue";
+import pageType from "@/pages/computer/home/data/pageType.vue";
+import usersData from "@/pages/computer/home/data/usersData.vue";
+import pagesData from "@/pages/computer/home/data/pagesData.vue";
+import commentsData from "@/pages/computer/home/data/commentsData.vue";
+
 </script>
 
 <template>
 
   <div class="top">
-    <a-space size="large">
-<a-space class="card">
-      <div class="card1">
-          <div class="title">访问人次</div>
-          <a-statistic :value="12670" :value-style="{fontSize: '18px'}" show-group-separator/>
-          <br>
-          <span>较昨日</span>
-          <a-statistic :value="50" :value-style="{ color: '#0fbf60',fontSize: '12px' }">
-            <template #suffix>
-              <icon-arrow-rise/>
-            </template>
-          </a-statistic>
-      </div>
-
-      <div class="card2">
-          <div class="title">内容发布量</div>
-          <a-statistic :value="52164" :value-style="{fontSize: '18px'}" show-group-separator/>
-          <br>
-          <span>较昨日</span>
-          <a-statistic :value="4625" :value-style="{ color: '#0fbf60',fontSize: '12px' }">
-            <template #suffix>
-              <icon-arrow-rise/>
-            </template>
-          </a-statistic>
-      </div>
-
-      <div class="card3">
-          <div class="title">评论总量</div>
-          <a-statistic :value="5843" :value-style="{fontSize: '18px'}" show-group-separator/>
-          <br>
-          <span>较昨日</span>
-          <a-statistic :value="213" :value-style="{ color: '#0fbf60',fontSize: '12px' }">
-            <template #suffix>
-              <icon-arrow-rise/>
-            </template>
-          </a-statistic>
+    <div class="card">
+      <div class="arco-grid">
+        <div class="content1">
+          <div class="content">
+            <div class="title">访问人次</div>
+            <a-statistic :value="12670" :value-style="{fontSize: '18px'}" show-group-separator/>
+            <br>
+            <span>较昨日</span>
+            <a-statistic :value="50" :value-style="{ color: '#0fbf60',fontSize: '12px' }">
+              <template #suffix>
+                <icon-arrow-rise/>
+              </template>
+            </a-statistic>
+          </div>
+          <div class="chart">
+            <usersData></usersData>
+          </div>
         </div>
-</a-space>
 
-      <div class="userType">
-        <userType></userType>
+        <div class="content2">
+          <div class="content">
+            <div class="title">内容发布量</div>
+            <a-statistic :value="52164" :value-style="{fontSize: '18px'}" show-group-separator/>
+            <br>
+            <span>较昨日</span>
+            <a-statistic :value="625" :value-style="{ color: '#0fbf60',fontSize: '12px' }">
+              <template #suffix>
+                <icon-arrow-rise/>
+              </template>
+            </a-statistic>
+          </div>
+          <div class="chart">
+            <pagesData></pagesData>
+          </div>
+        </div>
+
+        <div class="content3">
+          <div class="content">
+            <div class="title">评论总量</div>
+            <a-statistic :value="5843" :value-style="{fontSize: '18px'}" show-group-separator/>
+            <br>
+            <span>较昨日</span>
+            <a-statistic :value="213" :value-style="{ color: '#0fbf60',fontSize: '12px' }">
+              <template #suffix>
+                <icon-arrow-rise/>
+              </template>
+            </a-statistic>
+          </div>
+          <div class="chart">
+            <commentsData></commentsData>
+          </div>
+        </div>
+
+        <div class="content4">
+          <div class="content">
+            <div class="title">用户分布</div>
+            <a-statistic :value="12670" :value-style="{fontSize: '18px'}" show-group-separator/>
+            <br>
+            <span>较昨日</span>
+            <a-statistic :value="50" :value-style="{ color: '#0fbf60',fontSize: '12px' }">
+              <template #suffix>
+                <icon-arrow-rise/>
+              </template>
+            </a-statistic>
+          </div>
+          <div class="chart">
+            <userType></userType>
+          </div>
+        </div>
+
       </div>
-
-    </a-space>
+    </div>
   </div>
 
   <div class="pageType">
-    <page-type></page-type>
+    <pageType></pageType>
   </div>
 
 </template>
@@ -63,52 +95,76 @@ import PageType from "@/pages/computer/home/data/pageType.vue";
 .top {
   margin: 20px;
 }
-.card{
-  margin-right: 100px;
+
+.card {
+  padding-bottom: 20px;
 }
+
+.arco-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(24, minmax(0px, 1fr));
+}
+
 div {
   color: black;
 }
 
-.pageType {
-  display: flex;
-  justify-content: center;
-}
+.content {
+  float: left;
+  width: 100px;
+  margin-top: 20px;
 
-.card1 {
-  width: 180px;
-  height: 100px;
-  margin-right: 30px;
-  background-color: #eaf5fe;
-  span{
+  span {
     font-size: 12px;
-  }
-}
-
-.card2 {
-  width: 180px;
-  height: 100px;
-  margin-right: 30px;
-  background-color: #edfef0;
-  span{
-    font-size: 12px;
-  }
-}
-
-.card3 {
-  width: 180px;
-  height: 100px;
-  margin-right: 30px;
-  background-color: #f0f0ff;
-  span{
-    font-size: 12px;
+    padding-right: 8px;
+    color: var(--color-text-2);
   }
 }
 
 .title {
-  margin: 8px;
-  font-size: 18px;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--color-text-2);
+  white-space: nowrap;
 }
 
+.chart {
+  float: right;
+  width: calc(100% - 108px);
+  left: -120px;
+  vertical-align: bottom;
+}
+
+.content1 {
+  grid-column: span 6 / span 6;
+  background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
+
+}
+
+.content2 {
+  grid-column: span 6 / span 6;
+  background: linear-gradient(rgb(245, 254, 242) 0%, rgb(230, 254, 238) 100%);
+
+}
+
+.content3 {
+  grid-column: span 6 / span 6;
+  background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
+
+}
+
+.content4 {
+  grid-column: span 6 / span 6;
+  background: linear-gradient(rgb(247, 247, 255) 0%, rgb(236, 236, 255) 100%);
+
+}
+
+
+.pageType {
+  margin-top: 20px;
+  margin-left: 20px;
+}
 
 </style>

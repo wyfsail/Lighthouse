@@ -9,6 +9,8 @@ function renderBarChart(container) {
   const chart = new Chart({
     container,
     autoFit: true,
+    width: 1200,
+    height: 320,
   });
 
   // 准备数据
@@ -57,7 +59,8 @@ function renderBarChart(container) {
       .encode('color', 'type')
       .encode('shape', 'circle')  // 设置数据点为圆形
       .encode('size', 3)  // 点的大小
-      .encode('shape', 'point').tooltip(false);
+      .encode('shape', 'point')
+      .tooltip(false);
 
 
   // 渲染可视化
@@ -74,14 +77,13 @@ onMounted(() => {
 <template>
   <div ref="pc-home-common-echarts" class="chart">
     <span>内容数据</span>
-
   </div>
 </template>
 
 <style scoped>
 .chart {
-  width: 1000px;
-  height: 300px;
+  width: 1200px;
+  height: 320px;
 }
 span{
   color: black;
