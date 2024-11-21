@@ -5,8 +5,12 @@ import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 import {myPageApi} from "@/api/appPages.js";
 import {formatDate} from "@/utils/date.js";
 import Icon from "@/components/global/Icon/index.vue";
+import {router} from "@/router/index.js";
 
 const pageList=ref()
+const toDetail=(data)=>{
+  router.push({name:'m-page-detail',query:{page:data}});
+}
 onMounted(()=>{
   myPageApi().then(res=>{
     console.log(res)
@@ -19,12 +23,12 @@ onMounted(()=>{
 <BackStatusBar title="我的文章"></BackStatusBar>
   <div class="my-page-container">
     <div class="page-list">
-      <div class="item" v-for="(item,index) in pageList" :key="index">
+      <div class="item" v-for="(item,index) in pageList" :key="index" @click="toDetail(item.id)">
         <div class="top">
           <span class="title">{{item.title}}</span>
           <span class="time">{{formatDate(item.createTime)}}</span>
         </div>
-        <van-text-ellipsis :content="item.content" expand-text="展开"  :rows="3" collapse-text="收起"/>
+        <van-text-ellipsis :content="item.content" :rows="3"/>
         <div class="footer">
           <div class="icon">
             <Icon :size="20" name="mobile-message"></Icon>
@@ -71,6 +75,9 @@ onMounted(()=>{
           margin-right: 10px;
           text-align: center;
           line-height: 20px;
+          display:flex;
+          align-items: center;
+          color:var(--arco-primary-1);
           span{
             height: 20px;
           }
