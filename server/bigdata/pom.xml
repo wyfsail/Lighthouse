@@ -130,13 +130,11 @@
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-context</artifactId>
-            <version>5.3.28</version>
         </dependency>
 
         <dependency>
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-all</artifactId>
-            <version>5.8.25</version>
         </dependency>
 
         <dependency>
@@ -148,6 +146,13 @@
             <groupId>com.gitee.anwena</groupId>
             <artifactId>mongo-plus-boot-starter</artifactId>
         </dependency>
+
+        <!--引入druid数据源-->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>druid-spring-boot-starter</artifactId>
+        </dependency>
+
 
     </dependencies>
 

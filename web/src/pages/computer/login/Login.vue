@@ -18,7 +18,7 @@ const message=ref("")
 // 页面加载后触发
 onMounted(() => {
   isLoginApi().then(res=>{
-    if(res.data){
+    if(res.data.isLogin){
       router.push("/page")
     }else{
       if(ticket) {

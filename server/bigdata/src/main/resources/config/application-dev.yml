@@ -34,14 +34,12 @@ spring:
         max-idle: 10
         # 连接池中的最小空闲连接
         min-idle: 0
-  #数据库配置
-  jpa:
-    database: mysql
   datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    username: bigdata_2024
-    password: project2024
-    url: jdbc:mysql://gz-cynosdbmysql-grp-r47yt4ij.sql.tencentcdb.com:23394/bigdata_2024?useUnicode=true&useSSL=false&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      username: bigdata_2024
+      password: project2024
+      url: jdbc:mysql://gz-cynosdbmysql-grp-r47yt4ij.sql.tencentcdb.com:23394/bigdata_2024?useUnicode=true&useSSL=false&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
   #文件上传配置
   servlet:
     multipart:
@@ -173,6 +171,5 @@ mongo-plus:
   configuration:
     auto-create-index: true #开启自动创建索引功能
     auto-create-time-series: true #开启自动创建时序集合功能
-  log: true
   format: true
   pretty: true

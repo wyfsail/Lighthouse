@@ -41,8 +41,6 @@ isLoginApi().then((res)=>{
     <IconCaretLeft v-else />
   </a-button>
 
-
-
   <a-space size="large" class="tx">
     <a-dropdown>
       <a-avatar :size="45" shape="square" :image-url="store.user.avatar"></a-avatar>

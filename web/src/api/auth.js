@@ -6,7 +6,7 @@ import {setUserUUID} from "@/utils/auth.js";
  */
 export const isLoginApi=async (data) => {
     return await http.get("/sso/isLogin", data).then(res=>{
-        if(res.code===200){
+        if(res.code===200&&res.data.isLogin){
             setUserUUID(res.data.uid);
         }
         return res;
