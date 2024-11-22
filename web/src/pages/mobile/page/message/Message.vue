@@ -37,8 +37,8 @@
 
 <style scoped lang="scss">
 .message-container {
-  width: calc(100% - 20px);
-  margin:20px 10px;
+  width: 100%;
+  margin:10px 0;
   border-radius: 10px;
   overflow:hidden;
   &:first-child{

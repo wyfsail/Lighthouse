@@ -20,7 +20,6 @@ onMounted(()=>{
 </script>
 
 <template>
-<BackStatusBar title="我的文章"></BackStatusBar>
   <div class="my-page-container">
     <div class="page-list">
       <div class="item" v-for="(item,index) in pageList" :key="index" @click="toDetail(item.id)">
@@ -49,9 +48,9 @@ onMounted(()=>{
   background: var(--color-fill-1);
   width: 100%;
   min-height: 100vh;
-  padding-top:20px;
+  padding-top:10px;
   .page-list{
-    margin: 20px 10px;
+    margin: 10px 10px;
     .item{
       padding: 10px;
       background-color: #fff;

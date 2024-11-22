@@ -37,7 +37,7 @@ public class SecurityConfig {
                 .addExclude("/key/put")
 //                 认证函数: 每次请求执行
                 .setAuth(obj -> {
-                    log.error("---------- 进入Sa-Token全局处理 -----------");
+                    log.info("---------- 进入Sa-Token全局处理 -----------");
                     SaRouter.match("/**", "/sso/login", StpUtil::checkLogin);
                 })
 

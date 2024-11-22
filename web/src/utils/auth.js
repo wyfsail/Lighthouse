@@ -41,6 +41,5 @@ export const getExtPath=()=>{
  * 设置用户id
  */
 export const setUserUUID=(data)=>{
-    console.log(options)
     options.value.userUuid=data
 }

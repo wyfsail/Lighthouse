@@ -44,27 +44,36 @@ const mobileRoutes=[
                 name:"m-page-me",
                 component:()=>import("@/pages/mobile/page/me/Me.vue")
             },
+            {
+                path:"editor",
+                name:"m-page-editor",
+                component:()=>import("@/pages/mobile/page/editor/Editor.vue")
+            },
+            {
+                path:"detail",
+                name:"m-page-detail",
+                meta:{
+                    title:"详情"
+                },
+                component:()=>import("@/pages/mobile/page/detail/Detail.vue")
+            },
+            {
+                path:"setting",
+                name:"m-page-setting",
+                meta:{
+                    title:"设置"
+                },
+                component:()=>import("@/pages/mobile/page/setting/Setting.vue")
+            },
+            {
+                path:"my",
+                name:"m-page-my",
+                meta:{
+                    title:"我的文章"
+                },
+                component:()=>import("@/pages/mobile/page/list/MyPage.vue")
+            },
         ]
-    },
-    {
-        path:"editor",
-        name:"m-page-editor",
-        component:()=>import("@/pages/mobile/page/editor/Editor.vue")
-    },
-    {
-        path:"detail",
-        name:"m-page-detail",
-        component:()=>import("@/pages/mobile/page/detail/Detail.vue")
-    },
-    {
-        path:"setting",
-        name:"m-page-setting",
-        component:()=>import("@/pages/mobile/page/setting/Setting.vue")
-    },
-    {
-        path:"mypage",
-        name:"m-page-mypapge",
-        component:()=>import("@/pages/mobile/page/list/MyPage.vue")
     },
 ]
 

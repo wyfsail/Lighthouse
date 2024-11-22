@@ -75,8 +75,8 @@ export const install = (app) => {
         ignoreRequest: [
         ],
         beforeSendData(data) {
-            console.log(data)
-            eventUpload(data).then(_res =>{})
+            // console.log(data)
+            // eventUpload(data).then(_res =>{})
             // return false
             return false
         },

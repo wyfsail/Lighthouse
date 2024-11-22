@@ -13,9 +13,6 @@ const logout=()=>{
 </script>
 
 <template>
-  <BackStatusBar class="status-bar" title="设置"></BackStatusBar>
-  <div class="content">
-  </div>
   <div class="setting-container">
     <div class="setting-item">
       <span>匿名使用</span>
@@ -37,14 +34,12 @@ const logout=()=>{
 
 <style scoped>
 .setting-container {
-  padding:10px 10px 0 10px;
-  width: 100%;
   min-height: calc(100vh - 50px);
   background: var(--color-fill-1);
   .setting-item{
     width: calc(100% - 40px);
     border-radius: 10px;
-    margin: 10px 0;
+    margin: 10px 10px;
     padding:0 10px;
     height: 40px;
     background: var(--color-bg-1);

@@ -7,7 +7,7 @@ import {useDataStore} from "@/stores/index.js";
 const store=useDataStore()
 const showSelf=ref(['1'])
 const handleToSetting=()=>{
-  router.push("/m/setting")
+  router.push("/m/page/setting")
 }
 const handleToPath=(data)=>{
   router.push(data)
@@ -36,7 +36,7 @@ const handleToPath=(data)=>{
   </div>
   <div class="grid-container">
     <div class="grid-item">
-      <Icon class="icon" @click="handleToPath('/m/mypage')" name="mobile-page"></Icon>
+      <Icon class="icon" @click="handleToPath('/m/page/my')" name="mobile-page"></Icon>
       <span>发表</span>
     </div>
     <div class="grid-item">

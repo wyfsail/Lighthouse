@@ -1,61 +1,83 @@
 <script setup>
 import Navbar from "@/pages/mobile/page/components/Navbar.vue";
 import StatusBar from "@/pages/mobile/page/components/StatusBar.vue"
-import {onMounted} from "vue";
+import {computed, onMounted, ref} from "vue";
 import {getUserInfo, isLoginApi} from "@/api/auth.js";
 import {getExtPath, handleLogin} from "@/utils/auth.js";
-
 import {useDataStore} from "@/stores/index.js";
+import {useEventStore} from "@/stores/event.js";
+import {myMessageListAPI} from "@/api/appMessage.js";
+import {router} from "@/router/index.js";
+import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 
-const store=useDataStore()
-
-onMounted(()=>{
-  isLoginApi().then((res)=>{
-    if(!res.data&&getExtPath()){
+const eventStore = useEventStore();
+const store = useDataStore()
+const bottomShowList=ref(["/m/page/setting","/m/page/detail","/m/page/my","/m/page/editor"])
+const topShowList=ref(["/m/page/setting","/m/page/detail","/m/page/my","/m/page/editor"])
+const getCurrentBottomShow=computed(()=>{
+  return !bottomShowList.value.includes(router.currentRoute.value.path);
+})
+const getCurrentTopShow=computed(()=>{
+  return !topShowList.value.includes(router.currentRoute.value.path);
+})
+onMounted(() => {
+  isLoginApi().then((res) => {
+    if (!res.data.isLogin && getExtPath()) {
       handleLogin()
-    }else if(res.data){
-      getUserInfo().then(res=>{
-        console.log(res.data)
+    } else if (res.data) {
+      getUserInfo().then(res => {
         store.setUser(res.data)
-      })
+      }).then(() => {
+        myMessageListAPI().then(res=>{
+          eventStore.setMessageList(res.data)
+        })
+      }).then(() => {
+            eventStore.createEventSource(store)
+          })
     }
   })
 })
 </script>
 
 <template>
-  <StatusBar class="status-bar-wrapper">
-  </StatusBar>
-  <div class="content">
+  <StatusBar class="status-bar-wrapper" v-if="getCurrentTopShow"></StatusBar>
+  <BackStatusBar :title="router.currentRoute.value.meta.title" v-else></BackStatusBar>
+  <div class="content" :id="getCurrentBottomShow?'content':'full-content'">
     <RouterView></RouterView>
   </div>
-  <Navbar class="navbar-wrapper">
-  </Navbar>
+  <Navbar class="navbar-wrapper" v-if="getCurrentBottomShow"></Navbar>
 </template>
 
 <style scoped>
-.status-bar-wrapper{
+.status-bar-wrapper {
   height: 50px;
   position: fixed;
   z-index: 401;
   background: var(--color-bg-1);
 }
-.content{
+
+.content {
   position: absolute;
   top: 50px;
   bottom: 60px;
   width: 100%;
-  height: calc(100vh - 100px);
   background: var(--color-fill-1);
   overflow-y: scroll;
   z-index: 100;
 }
-.navbar-wrapper{
+#content{
+  height: calc(100vh - 100px);
+}
+#full-content{
+  height: calc(100vh - 50px);
+}
+
+.navbar-wrapper {
   width: 100%;
   height: 30px;
   position: fixed;
   bottom: 0;
-  z-index:400;
+  z-index: 400;
   background: var(--color-bg-1);
 }
 </style>

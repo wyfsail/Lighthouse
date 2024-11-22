@@ -51,8 +51,8 @@ public class AnalysisController {
         long pagesNumber=appPagesService.count();
         long userNumber= sysUserExtraService.count();
         long userActiveNumber= sysUserExtraService.selectNumberWeeklyActive();
-        result.put("commonTotal",commonNumber);
-        result.put("commonLastDay",commonLastDay);
+        result.put("commentsTotal",commonNumber);
+        result.put("commentsLastDay",commonLastDay);
         result.put("pagesTotal",pagesNumber);
         result.put("userTotal",userNumber);
         result.put("userActiveTotal",userActiveNumber);
@@ -64,8 +64,8 @@ public class AnalysisController {
      */
     @OperationLog(type = LogTypeEnum.SYS,msg = "获取一周内曲线",kind = OPerationEnum.SELECT)
     @Operation(summary = "7日内数据列表")
-    @GetMapping("/weekly/common")
-    public SaResult getWeeklyCommonList() {
+    @GetMapping("/weekly/comments")
+    public SaResult getWeeklyCommentsList() {
         List<LabelValueBO> nums= appCommentsService.selectWeeklyCount();
         return SaResult.ok().setData(nums);
     }

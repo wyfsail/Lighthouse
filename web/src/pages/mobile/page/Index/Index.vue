@@ -98,6 +98,7 @@ onMounted(()=>{
   }
   line-height:18px;
   font-size:14px;
+  height:100%;
 
   .swipe-container{
     height: 150px;
