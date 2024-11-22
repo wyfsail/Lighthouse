@@ -16,4 +16,6 @@ public interface AppPagesService extends IService<AppPages> {
     List<AppPages> selectHomeList();
 
     List<PagePublicVo> selectMyPageList(long loginIdAsLong);
+
+    List<AppPages> flaskList(List<String> ids);
 }

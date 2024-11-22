@@ -173,3 +173,5 @@ mongo-plus:
       password: Lin021219    #密码，同上（若密码中出现@,!等等符号，不需要再进行转码！！！）
       authenticationDatabase: system.users     #验证数据库
       connectTimeoutMS: 50000   #在超时之前等待连接打开的最长时间（以毫秒为单位）
+flask:
+  url: http://localhost:3000/

@@ -9,6 +9,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -50,6 +51,11 @@ public class AppPagesServiceImpl extends ServiceImpl<AppPagesMapper, AppPages>
             pagePublicVoList.add(pagePublicVo);
         }
         return pagePublicVoList;
+    }
+
+    @Override
+    public List<AppPages> flaskList(List<String> ids) {
+        return mapper.flaskList(ids);
     }
 }
 

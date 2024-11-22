@@ -3,6 +3,7 @@ package cn.tecgui.bigdata.mapper.app;
 import cn.tecgui.bigdata.domain.app.AppPages;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -16,6 +17,8 @@ import java.util.List;
 public interface AppPagesMapper extends BaseMapper<AppPages> {
 
     List<AppPages> selectRandomList();
+
+    List<AppPages> flaskList(@Param("ids") List<String> ids);
 }
 
 

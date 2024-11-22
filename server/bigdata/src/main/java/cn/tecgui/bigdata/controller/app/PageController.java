@@ -8,7 +8,7 @@ import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppPageTopic;
 import cn.tecgui.bigdata.domain.app.AppPageType;
 import cn.tecgui.bigdata.domain.app.AppPages;
-import cn.tecgui.bigdata.entity.UserInfo;
+import cn.tecgui.bigdata.entity.bo.ModelPageBO;
 import cn.tecgui.bigdata.entity.vo.app.AppCreatePageVo;
 import cn.tecgui.bigdata.entity.vo.app.PagePublicVo;
 import cn.tecgui.bigdata.entity.vo.app.UserInfoVO;
@@ -19,7 +19,6 @@ import cn.tecgui.bigdata.service.app.AppPagesService;
 import cn.tecgui.bigdata.utils.RedisUtils;
 import cn.tecgui.bigdata.utils.AppInfoUtils;
 import com.anwen.mongo.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -27,7 +26,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -39,18 +43,23 @@ import java.util.concurrent.TimeUnit;
 @RequestMapping("/page")
 @Tag(name="文章接口")
 public class PageController {
+    @Value("${flask.url}")
+    private String flaskUrl;
+    
     private final AppInfoUtils appInfoUtils;
     private final RedisUtils redisUtils;
     private final AppPagesService appPagesService;
     private final AppPageTypeService appPageTypeService;
     private final AppPageTopicService appPageTopicService;
+    private final RestTemplate restTemplate;
 
-    public PageController(AppInfoUtils appInfoUtils, RedisUtils redisUtils, AppPagesService appPagesService, AppPageTypeService appPageTypeService, AppPageTopicService appPageTopicService) {
+    public PageController(AppInfoUtils appInfoUtils, RedisUtils redisUtils, AppPagesService appPagesService, AppPageTypeService appPageTypeService, AppPageTopicService appPageTopicService, RestTemplate restTemplate) {
         this.appInfoUtils = appInfoUtils;
         this.redisUtils = redisUtils;
         this.appPagesService = appPagesService;
         this.appPageTypeService = appPageTypeService;
         this.appPageTopicService = appPageTopicService;
+        this.restTemplate = restTemplate;
     }
 
     /**
@@ -141,7 +150,19 @@ public class PageController {
     @GetMapping("/home")
     public SaResult homeTenList() throws JsonProcessingException {
         Map<String, Object> map = new HashMap<>();
-        List<AppPages> result = appPagesService.selectHomeList();
+        Map<String, Object> params = new HashMap<>();
+        params.put("uid",StpUtil.getLoginIdAsLong());
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        HttpEntity<Map<String,Object>> entity = new HttpEntity<>(params, headers);
+        ModelPageBO flaskResult=restTemplate.postForObject(flaskUrl+"/page",entity,ModelPageBO.class);
+        System.out.println(flaskResult);
+        List<AppPages> result;
+        if(flaskResult==null){
+            result=appPagesService.selectHomeList();
+        }else{
+            result = appPagesService.flaskList(flaskResult.getIds());
+        }
         List<PagePublicVo> resultList = new ArrayList<>();
         for (AppPages pages : result) {
             String json = redisUtils.get("cache:info:" + String.valueOf(pages.getUserUid()));
