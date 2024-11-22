@@ -1,5 +1,12 @@
 <script setup>
 import {NavBar, NumberKeyboard, ConfigProvider} from "vant";
+import {onUnmounted} from "vue";
+import {useEventStore} from "@/stores/event.js";
+
+const eventStore = useEventStore();
+onUnmounted(() => {
+  eventStore.closeEventSource()
+})
 </script>
 
 <template>

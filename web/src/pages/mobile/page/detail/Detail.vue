@@ -164,7 +164,7 @@ onUnmounted(()=>{
 .detail-container {
   position: relative;
   height: calc(100vh - 110px);
-  padding: 10px;
+  padding: 10px 10px 0 10px;
   top:0;
   bottom:60px;
   overflow-y: scroll;
@@ -177,8 +177,8 @@ onUnmounted(()=>{
     align-items: center;
 
     .avatar {
-      width: 60px;
-      height: 60px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
     }
 
@@ -251,8 +251,8 @@ onUnmounted(()=>{
       align-items: center;
 
       .avatar {
-        width: 40px;
-        height: 40px;
+        width: 30px;
+        height: 30px;
         border-radius: 50%;
       }
     }
@@ -293,7 +293,7 @@ onUnmounted(()=>{
 }
 .common-input{
   background: var(--color-bg-1);
-  height: 40px;
+  height: 30px;
   width: calc(100% - 20px);
   padding:10px;
   position: fixed;

@@ -1,5 +1,6 @@
 package cn.tecgui.bigdata.controller.app;
 
+import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OPerationEnum;
@@ -15,10 +16,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/message")
@@ -71,6 +69,21 @@ public class MessageController {
         }else{
             return SaResult.error("失败");
         }
+    }
+
+
+    /**
+     * 获取消息列表。
+     * @return 返回一个包含所有消息的SaResult对象，消息按照创建时间降序排列，且接收者或发送者为当前登录用户。
+     */
+    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "消息列表",kind = OPerationEnum.UPDATE)
+    @Operation(summary = "我的消息列表")
+    @GetMapping("/my/list")
+    public SaResult list() {
+        QueryWrapper<AppMessage> queryWrapper=new QueryWrapper<>();
+        queryWrapper.orderByDesc("create_time");
+        queryWrapper.eq("receiver", StpUtil.getLoginId()).or().eq("sender",StpUtil.getLoginId());
+        return SaResult.ok().setData(appMessageService.list());
     }
 
     /**

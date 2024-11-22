@@ -4,7 +4,10 @@ import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.components.SseClient;
+import cn.tecgui.bigdata.entity.vo.app.MessageSSEVO;
 import cn.tecgui.bigdata.service.app.AppMessageService;
+import cn.tecgui.bigdata.utils.UUIDUtils;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -34,8 +37,12 @@ public class MessageSSEController {
     @GetMapping("/create")
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "创建消息连接",kind = OPerationEnum.OTHER)
     @Operation(summary = "建立消息连接")
-    public SseEmitter createClient(@Param("uid") String uid) {
-        return sseClient.createSse(uid);
+    public SseEmitter createClient(@Param("uid") String uid) throws JsonProcessingException {
+        SseEmitter sseEmitter =sseClient.createSse(uid);
+        MessageSSEVO messageSSEVO = new MessageSSEVO();
+        String message=objectMapper.writeValueAsString(messageSSEVO);
+        sseClient.sendMessage(uid, UUIDUtils.getUUID(),message);
+        return sseEmitter;
     }
 
     /**

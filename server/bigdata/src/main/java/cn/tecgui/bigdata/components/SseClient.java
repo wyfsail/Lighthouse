@@ -23,7 +23,7 @@ public class SseClient {
      */
     public SseEmitter createSse(String uid) {
         //默认30秒超时,设置为0L则永不超时
-        SseEmitter sseEmitter = new SseEmitter(60L);
+        SseEmitter sseEmitter = new SseEmitter(0L);
         //完成后回调
         sseEmitter.onCompletion(() -> {
             log.info("[{}]结束连接...................", uid);

@@ -10,7 +10,7 @@ public enum LogTypeEnum {
     THUMBSUP("thumbsup","点赞操作"),
     USER("user","用户操作"),
     SSO("sso","SSO相关操作"),
-    DATA("sso","数据相关操作"),
+    DATA("data","数据相关操作"),
     SYS("sys","系统管理");
 
     public final String code;

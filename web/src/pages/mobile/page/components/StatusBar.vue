@@ -2,9 +2,10 @@
 import Icon from "@/components/global/Icon/index.vue"
 import {router} from "@/router/index.js";
 import {computed,ref} from "vue"
+import SearchView from "./Search.vue"
 
 const handleAddPage=()=>{
-  router.push("/m/editor")
+  router.push("/m/page/editor")
 }
 const popoverShow=ref(false)
 const showPage=["/m/page"]
@@ -31,6 +32,7 @@ const searchValue=ref("")
 const onSelect=()=>{
 
 }
+const showSearch=ref(false)
 </script>
 
 <template>
@@ -39,17 +41,17 @@ const onSelect=()=>{
 
   </div>
   <div class="logo">
-    <van-search v-if="currentShow" v-model="searchValue" placeholder="请输入搜索关键词" />
+    <van-search v-if="currentShow" @focus="showSearch=true" @blur="showSearch=false" v-model="searchValue" placeholder="请输入搜索关键词" />
     <h4 v-else>{{props.title}}</h4>
   </div>
   <div class="add-btn">
     <van-popover v-model:show="popoverShow" @select="onSelect" placement="bottom-end">
       <div class="popover-item" @click="handleAddPage">
-        <Icon name="mobile-editor" :size="25"></Icon>
+        <Icon name="mobile-editor" :size="20"></Icon>
         <span>编辑</span>
       </div>
       <template #reference>
-        <Icon :size="25" name="mobile-addRound" v-if="currentShow"></Icon>
+        <Icon :size="20" name="mobile-addRound" v-if="currentShow"></Icon>
       </template>
     </van-popover>
   </div>
@@ -88,5 +90,11 @@ const onSelect=()=>{
   span{
     padding:5px 10px;
   }
+}
+.search{
+  position: fixed;
+  top:50px;
+  width: 100%;
+  z-index: 1000;
 }
 </style>
