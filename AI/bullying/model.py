@@ -7,7 +7,7 @@ import joblib
 
 # 加载CSV 文件的路径
 file_path = 'data/bully.csv'
-data = pd.read_csv(file_path, encoding='gbk')
+data = pd.read_csv(file_path, encoding='utf8')
 
 # 分割数据为训练集和测试集
 X_train, X_test, y_train, y_test = train_test_split(data['对话'], data['是否遭遇霸凌'], test_size=0.2, random_state=42)
