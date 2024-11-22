@@ -64,6 +64,7 @@ public class ConfigController {
     /**
      * 获取用户概要信息列表
      */
+    //fixme null报错
     @OperationLog(type = LogTypeEnum.SYS, kind = OPerationEnum.SELECT, msg = "获取用户概要信息列表")
     @Operation(summary = "获取用户概要信息列表")
     @GetMapping("/userList")

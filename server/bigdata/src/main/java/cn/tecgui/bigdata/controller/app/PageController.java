@@ -5,6 +5,7 @@ import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
+import cn.tecgui.bigdata.domain.app.AppPageTopic;
 import cn.tecgui.bigdata.domain.app.AppPageType;
 import cn.tecgui.bigdata.domain.app.AppPages;
 import cn.tecgui.bigdata.entity.UserInfo;
@@ -12,6 +13,7 @@ import cn.tecgui.bigdata.entity.vo.app.AppCreatePageVo;
 import cn.tecgui.bigdata.entity.vo.app.PagePublicVo;
 import cn.tecgui.bigdata.entity.vo.app.UserInfoVO;
 import cn.tecgui.bigdata.entity.vo.common.NameValueVO;
+import cn.tecgui.bigdata.service.app.AppPageTopicService;
 import cn.tecgui.bigdata.service.app.AppPageTypeService;
 import cn.tecgui.bigdata.service.app.AppPagesService;
 import cn.tecgui.bigdata.utils.RedisUtils;
@@ -41,12 +43,14 @@ public class PageController {
     private final RedisUtils redisUtils;
     private final AppPagesService appPagesService;
     private final AppPageTypeService appPageTypeService;
+    private final AppPageTopicService appPageTopicService;
 
-    public PageController(AppInfoUtils appInfoUtils, RedisUtils redisUtils, AppPagesService appPagesService, AppPageTypeService appPageTypeService) {
+    public PageController(AppInfoUtils appInfoUtils, RedisUtils redisUtils, AppPagesService appPagesService, AppPageTypeService appPageTypeService, AppPageTopicService appPageTopicService) {
         this.appInfoUtils = appInfoUtils;
         this.redisUtils = redisUtils;
         this.appPagesService = appPagesService;
         this.appPageTypeService = appPageTypeService;
+        this.appPageTopicService = appPageTopicService;
     }
 
     /**
@@ -209,6 +213,25 @@ public class PageController {
             NameValueVO vo = new NameValueVO();
             vo.setName(appPageType.getName());
             vo.setValue(String.valueOf(appPageType.getId()));
+            result.add(vo);
+        }
+        return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 获取文章详情。
+     * @return 返回一个包含所有文章类型的列表，每个类型包括名称和值（即ID）。
+     */
+    @OperationLog(type = LogTypeEnum.PAGE,msg = "获取文章话题列表")
+    @Operation(summary = "获取文章话题列表")
+    @GetMapping("/topic/list")
+    public SaResult topicList() {
+        List<AppPageTopic> typeList=appPageTopicService.list();
+        List<NameValueVO> result=new ArrayList<>();
+        for (AppPageTopic appPageTopic : typeList) {
+            NameValueVO vo = new NameValueVO();
+            vo.setName(appPageTopic.getName());
+            vo.setValue(String.valueOf(appPageTopic.getId()));
             result.add(vo);
         }
         return SaResult.ok().setData(result);
