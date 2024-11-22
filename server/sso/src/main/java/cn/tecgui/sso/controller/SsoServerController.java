@@ -13,7 +13,7 @@ import cn.dev33.satoken.util.SaResult;
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
 import cn.tecgui.sso.domain.SysUser;
-import cn.tecgui.sso.domain.SysUserVO;
+import cn.tecgui.sso.domain.SysUserVo;
 import cn.tecgui.sso.service.SysUserService;
 import cn.tecgui.sso.utils.SecureUtils;
 import cn.tecgui.sso.utils.ServletUtils;
@@ -22,7 +22,6 @@ import cn.tecgui.sso.utils.ip.IPService;
 import com.anji.captcha.model.vo.CaptchaVO;
 import com.dtflys.forest.Forest;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -120,7 +119,7 @@ public class SsoServerController {
     public SaResult getUserInfoData(String uid) throws JsonProcessingException {
         SaSignUtil.checkRequest(SaHolder.getRequest());
         SysUser sysUser = sysUserService.selectUserByUserUid(Long.parseLong(uid));
-        SysUserVO sysUserVO = new SysUserVO(sysUser);
+        SysUserVo sysUserVO = new SysUserVo(sysUser);
         return SaResult.ok().setData(sysUserVO);
     }
 

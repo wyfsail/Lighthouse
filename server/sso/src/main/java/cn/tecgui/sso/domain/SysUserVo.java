@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class SysUserVO{
+public class SysUserVo {
     private Long uid;
     private String username;
     private String nickname;
@@ -23,7 +23,7 @@ public class SysUserVO{
     private String insertTime;
     private String updateTime;
 
-    public SysUserVO(SysUser sysUser) {
+    public SysUserVo(SysUser sysUser) {
         this.uid = sysUser.getUid();
         this.username = sysUser.getUsername();
         this.nickname = sysUser.getNickname();

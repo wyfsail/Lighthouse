@@ -172,8 +172,8 @@ const delOk = async (record) => {
       </a-form-item>
       <a-form-item field="parent" label="父菜单id">
         <a-select v-model="newMenu.parent">
-          <a-option :title="`ID: 0, 无父菜单`">0</a-option>
-          <a-option v-for="(item) in menuList" :title="`ID: ${item.id}, 菜单名称: ${item.name}`">{{ item.id }}</a-option>
+          <a-option value="0">无父菜单</a-option>
+          <a-option v-for="(item) in menuList" :value="item.id">{{ item.name }}</a-option>
         </a-select>
       </a-form-item>
     </a-form>
@@ -202,8 +202,8 @@ const delOk = async (record) => {
       </a-form-item>
       <a-form-item field="parent" label="父菜单id">
         <a-select v-model="updateMenuData.parent">
-          <a-option :title="`ID: 0, 无父菜单`">0</a-option>
-          <a-option v-for="(item) in menuList" :title="`ID: ${item.id}, 菜单名称: ${item.name}`">{{ item.id }}</a-option>
+          <a-option value="0">无父菜单</a-option>
+          <a-option v-for="(item) in menuList" :value="item.id">{{ item.name }}</a-option>
         </a-select>
       </a-form-item>
     </a-form>
