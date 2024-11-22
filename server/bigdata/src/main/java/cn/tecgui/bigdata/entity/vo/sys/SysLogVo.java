@@ -1,20 +1,16 @@
 package cn.tecgui.bigdata.entity.vo.sys;
 
 import cn.tecgui.bigdata.domain.sys.SysLog;
-import cn.tecgui.bigdata.entity.UserInfo;
 import cn.tecgui.bigdata.entity.vo.app.UserInfoVO;
-import com.baomidou.mybatisplus.annotation.*;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor
-public class SysLogVO{
+public class SysLogVo {
     private Long id;
     private UserInfoVO user;
     private String msg;
@@ -30,7 +26,7 @@ public class SysLogVO{
     private Boolean status;
 
 
-    public SysLogVO(SysLog log,UserInfoVO user){
+    public SysLogVo(SysLog log, UserInfoVO user){
         this.id = log.getId();
         this.user =user;
         this.msg = log.getMsg();

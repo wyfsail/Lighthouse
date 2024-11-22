@@ -52,9 +52,10 @@ onMounted(() => {
 //查看操作
 const revise = ref(false);
 const handleClick = async (record) => {
-  pageDetailAPI({id: record.id}).then((res) => {
-    detailList.value = res.data
-  })
+    detailList.value = {
+      title: record.title,
+      content: record.content
+    }
   revise.value = true;
 };
 const handleOk = () => {
@@ -96,12 +97,14 @@ const delOk = () => {
 
 
     <div class="form">
-      <a-table v-model:loading="loading" v-model:selectedKeys="selectedKeys"
+      <a-table v-model:loading="loading"
+               v-model:selectedKeys="selectedKeys"
                :size="'small'" row-key="id" @select="handleSelect"
                :bordered="{cell:true}" :data="pageData" :row-selection="rowSelection"
                @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="id" title="id" width="100"></a-table-column>
+          <a-table-column align="center" data-index="type" title="类型" width="150"></a-table-column>
           <a-table-column align="center" data-index="topic" title="话题"></a-table-column>
           <a-table-column align="center" data-index="title" title="标题"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="commonNum" title="评论数"
@@ -114,7 +117,6 @@ const delOk = () => {
               {{ formatDate(record.createTime) }}
             </template>
           </a-table-column>
-          <a-table-column align="center" data-index="type" title="类型" width="150"></a-table-column>
           <a-table-column align="center" data-index="optional" title="操作" width="150">
             <template #cell="{record}" class="option">
               <a-space>
@@ -134,7 +136,7 @@ const delOk = () => {
       <template #title>
         帖子内容
       </template>
-      <a-form v-model="detailList" :style="{ width: '450px' }" disabled>
+      <a-form v-model="detailList" :style="{ width: '450px' }">
         <a-form-item field="title" label="帖子标题">
           <a-input v-model="detailList.title"/>
         </a-form-item>

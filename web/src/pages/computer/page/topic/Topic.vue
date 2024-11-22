@@ -59,11 +59,12 @@ const delOk = () => {
     <div class="top">
       <div>
         <span>话题：</span>
-        <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
+        <a-input :style="{width:'200px'}" button placeholder="请输入话题..."/>
       </div>
       <div>
         <a-button type="primary">搜索</a-button>
         <a-button>重置</a-button>
+        <a-button type="primary">新增话题</a-button>
         <a-button status="danger">批量删除</a-button>
       </div>
     </div>

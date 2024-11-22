@@ -2,10 +2,8 @@ package cn.tecgui.bigdata.controller.sys;
 
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.domain.sys.SysLog;
-import cn.tecgui.bigdata.entity.UserInfo;
 import cn.tecgui.bigdata.entity.vo.app.UserInfoVO;
-import cn.tecgui.bigdata.entity.vo.sys.SysLogVO;
-import cn.tecgui.bigdata.entity.vo.sys.UserPublicInfoVO;
+import cn.tecgui.bigdata.entity.vo.sys.SysLogVo;
 import cn.tecgui.bigdata.service.sys.SysLogService;
 import cn.tecgui.bigdata.utils.AppInfoUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -43,11 +41,11 @@ public class SysLogController {
     public SaResult list(int size, int current) throws JsonProcessingException {
         Page<SysLog> logPage=new Page<>(current,size);
         Page<SysLog> sysLogList=sysLogService.page(logPage);
-        Page<SysLogVO> voPage=new Page<SysLogVO>();
-        List<SysLogVO> result=new ArrayList<>();
+        Page<SysLogVo> voPage=new Page<SysLogVo>();
+        List<SysLogVo> result=new ArrayList<>();
         for (SysLog sysLog : sysLogList.getRecords()) {
             UserInfoVO user=appInfoUtils.getUserInfo(String.valueOf(sysLog.getUserUid()));
-            SysLogVO vo=new SysLogVO(sysLog,user);
+            SysLogVo vo=new SysLogVo(sysLog,user);
             result.add(vo);
         }
         voPage.setRecords(result);
