@@ -66,7 +66,11 @@ public class AnalysisController {
     @Operation(summary = "7日内数据列表")
     @GetMapping("/weekly/comments")
     public SaResult getWeeklyCommentsList() {
-        List<LabelValueBO> nums= appCommentsService.selectWeeklyCount();
-        return SaResult.ok().setData(nums);
+        Map<String,Object> result=new HashMap<>();
+        List<LabelValueBO> comments= appCommentsService.selectWeeklyCount();
+        List<LabelValueBO> pages=appPagesService.selectWeeklyCount();
+        result.put("comments",comments.size());
+        result.put("pages",pages.size());
+        return SaResult.ok().setData(result);
     }
 }

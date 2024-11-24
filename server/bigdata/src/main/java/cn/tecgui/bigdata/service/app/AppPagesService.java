@@ -1,6 +1,7 @@
 package cn.tecgui.bigdata.service.app;
 
 import cn.tecgui.bigdata.domain.app.AppPages;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import cn.tecgui.bigdata.entity.vo.app.PagePublicVo;
 import com.baomidou.mybatisplus.extension.service.IService;
 
@@ -18,4 +19,6 @@ public interface AppPagesService extends IService<AppPages> {
     List<PagePublicVo> selectMyPageList(long loginIdAsLong);
 
     List<AppPages> flaskList(List<String> ids);
+
+    List<LabelValueBO> selectWeeklyCount();
 }
