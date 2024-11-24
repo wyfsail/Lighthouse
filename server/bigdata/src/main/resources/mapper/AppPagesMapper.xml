@@ -41,10 +41,27 @@
         where id >= (SELECT floor(RAND() * (SELECT MAX(id) FROM app_pages)))
         ORDER BY id LIMIT 10;
     </select>
+
+
     <select id="flaskList" resultType="cn.tecgui.bigdata.domain.app.AppPages">
         select * from app_pages where id in
         <foreach item="item" index="index" collection="ids" open="(" separator="," close=")">
             #{item}
         </foreach>
+    </select>
+
+
+    <select id="selectWeeklyCount" resultType="cn.tecgui.bigdata.entity.bo.LabelValueBO">
+        SELECT
+            DATE(create_time) AS label,
+            COUNT(*) AS value
+        FROM
+            app_pages
+        WHERE
+            create_time BETWEEN DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND CURDATE()
+        GROUP BY
+            DATE(create_time)
+        ORDER BY
+            label;
     </select>
 </mapper>

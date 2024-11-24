@@ -1,6 +1,7 @@
 package cn.tecgui.bigdata.service.app.impl;
 
 import cn.tecgui.bigdata.domain.app.AppPages;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import cn.tecgui.bigdata.entity.vo.app.PagePublicVo;
 import cn.tecgui.bigdata.mapper.app.AppPagesMapper;
 import cn.tecgui.bigdata.service.app.AppPagesService;
@@ -8,9 +9,12 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
 * @author LL318
@@ -56,6 +60,29 @@ public class AppPagesServiceImpl extends ServiceImpl<AppPagesMapper, AppPages>
     @Override
     public List<AppPages> flaskList(List<String> ids) {
         return mapper.flaskList(ids);
+    }
+
+    @Override
+    public List<LabelValueBO> selectWeeklyCount() {
+        List<LabelValueBO> dbResults = mapper.selectWeeklyCount();
+
+        Map<LocalDate, Integer> commentsByDateMap = dbResults.stream()
+                .collect(Collectors.toMap(
+                        bo -> LocalDate.parse(bo.getLabel()),
+                        LabelValueBO::getValue,
+                        (existing, replacement) -> existing
+                ));
+        List<LocalDate> last7Days = new ArrayList<>();
+        for (int i = 0; i < 7; i++) {
+            last7Days.add(LocalDate.now().minusDays(i));
+        }
+        List<LabelValueBO> result = last7Days.stream()
+                .map(date -> new LabelValueBO(
+                        date.toString(),
+                        commentsByDateMap.getOrDefault(date, 0)
+                ))
+                .collect(Collectors.toList());
+        return result;
     }
 }
 

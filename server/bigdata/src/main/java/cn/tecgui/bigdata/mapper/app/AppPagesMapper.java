@@ -1,6 +1,7 @@
 package cn.tecgui.bigdata.mapper.app;
 
 import cn.tecgui.bigdata.domain.app.AppPages;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -19,6 +20,8 @@ public interface AppPagesMapper extends BaseMapper<AppPages> {
     List<AppPages> selectRandomList();
 
     List<AppPages> flaskList(@Param("ids") List<String> ids);
+
+    List<LabelValueBO> selectWeeklyCount();
 }
 
 

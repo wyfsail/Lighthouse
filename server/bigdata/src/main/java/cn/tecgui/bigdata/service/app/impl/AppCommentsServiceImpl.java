@@ -62,7 +62,6 @@ public class AppCommentsServiceImpl extends ServiceImpl<AppCommentsMapper, AppCo
      */
     @Override
     public List<LabelValueBO> selectWeeklyCount() {
-        appCommentsMapper.selectWeeklyCount();
         List<LabelValueBO> dbResults = appCommentsMapper.selectWeeklyCount();
 
         Map<LocalDate, Integer> commentsByDateMap = dbResults.stream()
