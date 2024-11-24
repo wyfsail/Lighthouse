@@ -1,15 +1,9 @@
 <script setup>
-import {reactive, ref, onMounted, getCurrentInstance} from "vue";
+import {reactive, ref, onMounted, } from "vue";
 import {Message} from '@arco-design/web-vue';
 import {addMenuAPI, getMenuList, updateMenuAPI, deleteMenuAPI} from "@/api/menu.js";
 
-//上下文
-const {proxy} = getCurrentInstance();
-//分页器状态
-const status = reactive({
-  current: 0,
-  size: 10
-})
+
 //表格数据
 const menuData = ref([])
 const handleChangePage = () => {
@@ -124,16 +118,18 @@ const delOk = async (record) => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="menuList" @page-change="handleChangePage">
+      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="menuList"
+               :size="'small'"
+               @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="id" title="ID"></a-table-column>
-          <a-table-column align="center" data-index="name" title="菜单名称" width="120"></a-table-column>
+          <a-table-column align="center" data-index="name" title="菜单名称" :width="120"></a-table-column>
           <a-table-column align="center" data-index="type" title="类型"></a-table-column>
-          <a-table-column align="center" data-index="url" title="链接" width="200"></a-table-column>
-          <a-table-column align="center" data-index="permission" title="权限标识" width="200"></a-table-column>
-          <a-table-column align="center" data-index="icon" title="图标" width="150"></a-table-column>
+          <a-table-column align="center" data-index="url" title="链接" :width="200"></a-table-column>
+          <a-table-column align="center" data-index="permission" title="权限标识" :width="200"></a-table-column>
+          <a-table-column align="center" data-index="icon" title="图标" :width="150"></a-table-column>
           <a-table-column align="center" data-index="parent" title="父菜单id"></a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" width="150">
+          <a-table-column align="center" data-index="optional" title="操作" :width="150">
             <template #cell="{record}" class="option">
               <a-space>
                 <a-button type="primary" @click="updateMenuClick(record)">修改</a-button>

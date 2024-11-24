@@ -1,12 +1,8 @@
 <!--帖子管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {pagesInfoListApi} from "@/api/page.js";
+import {getRoleTree} from "@/api/permission.js";
 
-const rowSelection = reactive({
-  type: 'checkbox',
-  showCheckedAll: true,
-});
 
 const sortable = reactive({
   sortDirections: ['ascend', 'descend']
@@ -19,17 +15,20 @@ const status = reactive({
   current: 0,
   size: 10
 })
-const handleChangePage = (current) => {
-  status.current = current;
-  pagesInfoListApi(status).then((res) => {
-    topicData.value = res.data.records
+
+const RoleTree = ref([])
+const handleChangePage = () => {
+  getRoleTree().then((res) => {
+    RoleTree.value = res.data.records
   })
 }
 //表格数据
-const topicData = ref([])
 const loading = ref(true);
 onMounted(() => {
-
+  getRoleTree().then((res) => {
+    RoleTree.value = res.data
+    loading.value = false;
+  })
 })
 
 //查看操作
@@ -69,15 +68,16 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="topicData" :row-selection="rowSelection"
+      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="RoleTree"
+               :size="'small'"
                @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="id" title="id" width="100"></a-table-column>
-          <a-table-column align="center" data-index="topic" title="角色"></a-table-column>
-          <a-table-column align="center" data-index="permission" title="权限代码"></a-table-column>
+          <a-table-column align="center" data-index="id" title="id" :width="100"></a-table-column>
+          <a-table-column align="center" data-index="name" title="角色"></a-table-column>
+          <a-table-column align="center" data-index="value" title="权限代码"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="create_time"
                           title="创建时间"></a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" width="150">
+          <a-table-column align="center" data-index="optional" title="操作" :width="150">
             <template #cell="{record}" class="option">
               <a-space>
                 <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
