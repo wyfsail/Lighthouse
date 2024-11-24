@@ -98,26 +98,26 @@ const delOk = () => {
 
     <div class="form">
       <a-table v-model:loading="loading"
-               v-model:selectedKeys="selectedKeys"
-               :size="'small'" row-key="id" @select="handleSelect"
+               v-model:selectedKeys="selectedKeys" :size="'small'"
+               row-key="id" @select="handleSelect"
                :bordered="{cell:true}" :data="pageData" :row-selection="rowSelection"
                @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="id" title="id" width="100"></a-table-column>
-          <a-table-column align="center" data-index="type" title="类型" width="150"></a-table-column>
+          <a-table-column align="center" data-index="id" title="id" :width="100"></a-table-column>
+          <a-table-column align="center" data-index="type" title="类型" :width="150"></a-table-column>
           <a-table-column align="center" data-index="topic" title="话题"></a-table-column>
           <a-table-column align="center" data-index="title" title="标题"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="commonNum" title="评论数"
-                          width="100"></a-table-column>
+                          :width="100"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="thumbsUpNum" title="点赞数"
-                          width="100"></a-table-column>
+                          :width="100"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="createTime" title="创建时间"
-                          width="200">
+                          :width="200">
             <template #cell="{record}">
               {{ formatDate(record.createTime) }}
             </template>
           </a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" width="150">
+          <a-table-column align="center" data-index="optional" title="操作" :width="150">
             <template #cell="{record}" class="option">
               <a-space>
                 <a-button type="primary" @click="handleClick(record)">查看</a-button>

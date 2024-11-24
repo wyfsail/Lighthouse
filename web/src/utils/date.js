@@ -13,8 +13,8 @@ export function formatDate(dateString) {
     } else if (date > subDays(new Date(), 7)) {
         return format(date, 'EEEE HH:mm', { locale: zhCN });
     } else if (date.getTime() > subDays(new Date(), 365).getTime()) {
-        return format(date, 'MM-dd HH:mm', { locale: zhCN });
+        return format(date, 'MM月dd日 HH:mm', { locale: zhCN });
     } else {
-        return format(date, 'yyyy-MM-dd HH:mm', { locale: zhCN });
+        return format(date, 'yyyy年MM月dd日 HH:mm', { locale: zhCN });
     }
 }

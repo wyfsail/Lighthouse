@@ -72,13 +72,14 @@ const delOk = () => {
 
     <div class="form">
       <a-table v-model:loading="loading" :bordered="{cell:true}" :data="roleData" :row-selection="rowSelection"
+               :size="'small'"
                @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="id" title="id" width="100"></a-table-column>
+          <a-table-column align="center" data-index="id" title="id" :width="100"></a-table-column>
           <a-table-column align="center" data-index="role" title="角色"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="create_time"
                           title="创建时间"></a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" width="150">
+          <a-table-column align="center" data-index="optional" title="操作" :width="150">
             <template #cell="{record}" class="option">
               <a-space>
                 <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">

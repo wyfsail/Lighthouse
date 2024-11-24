@@ -27,3 +27,16 @@ export const pageDeleteAPI=async ({id:id})=>{
 export const pageMethodAPI=async (data)=>{
     return await http.post("/user/page/method/add",data)
 }
+
+/**
+ * 获取文章话题列表
+ */
+export const pageTopicListAPI=async ()=>{
+    return await http.get("page/topic/list")
+}
+/**
+ * 获取文章类型列表
+ */
+export const pageTypeListApi=async ()=>{
+    return await http.get("/page/type/list")
+}
