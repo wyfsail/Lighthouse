@@ -1,7 +1,7 @@
 <!--角色管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {getRoleListAPI} from "@/api/system.js";
+import {getRoleListAPI, getRoleTree} from "@/api/system.js";
 
 const rowSelection = reactive({
   type: 'checkbox',
@@ -20,24 +20,43 @@ const status = reactive({
   size: 10
 })
 const roleData = ref([])
+const roleList = ref({
+  role: '',
+})
 const handleChangePage = (status) => {
   getRoleListAPI(status).then((res) => {
     roleData.value = res.data.records
   })
 }
+
 //表格数据
+const RoleTree = ref([]);
 const loading = ref(true);
 onMounted(() => {
   getRoleListAPI().then((res) => {
     roleData.value = res.data
     loading.value = false;
   })
+  getRoleTree().then((res) => {
+    RoleTree.value = res.data.map(item => ({
+      title: item.name,
+      key: item.value,
+      children: item.children ? item.children.map(child => ({
+        title: child.name,
+        key: child.value,
+        children: child.children || [],
+      })) : []
+    }))
+  })
 })
 
-//查看操作
-const revise = ref(false);
-const handleClick = async () => {
 
+//修改操作
+const revise = ref(false);
+const handleClick = async (record) => {
+  roleList.value = {
+    role: record.role,
+  }
   revise.value = true;
 };
 const handleOk = () => {
@@ -75,13 +94,14 @@ const delOk = () => {
                :size="'small'"
                @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="id" title="id" :width="100"></a-table-column>
+          <a-table-column :width="100" align="center" data-index="id" title="id"></a-table-column>
           <a-table-column align="center" data-index="role" title="角色"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="create_time"
                           title="创建时间"></a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" :width="150">
+          <a-table-column :width="150" align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-space>
+                <a-button type="primary" @click="handleClick(record)">修改</a-button>
                 <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
                   <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
                 </a-popconfirm>
@@ -91,6 +111,29 @@ const delOk = () => {
         </template>
       </a-table>
     </div>
+
+    <!--修改-->
+    <a-modal v-model:visible="revise" @ok="handleOk">
+      <template #title>
+        权限修改
+      </template>
+      <a-form v-model="roleList" :style="{ width: '450px' }">
+        <a-form-item field="role" label="角色名称">
+          <a-input v-model="roleList.role"></a-input>
+        </a-form-item>
+        <!-- 菜单权限树 -->
+        <a-form-item label="菜单权限">
+          <div style="height: 200px;width: 400px;border: #e8e2e2 solid 1px; border-radius: 5px">
+          <a-tree
+              :checkable="true"
+              :data="RoleTree"
+              :tree-check-strictly="true"
+              :virtualListProps="{height: 200}"
+          />
+          </div>
+        </a-form-item>
+      </a-form>
+    </a-modal>
 
   </div>
 </template>
@@ -121,4 +164,5 @@ span {
 .form {
   margin-top: 3vh;
 }
+
 </style>

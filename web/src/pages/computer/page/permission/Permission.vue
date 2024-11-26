@@ -73,10 +73,10 @@ const delOk = () => {
                @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="id" title="id" :width="100"></a-table-column>
-          <a-table-column align="center" data-index="name" title="角色"></a-table-column>
-          <a-table-column align="center" data-index="value" title="权限代码"></a-table-column>
+          <a-table-column align="center" data-index="name" title="角色" :width="200"></a-table-column>
+          <a-table-column align="center" data-index="value" title="权限代码" :width="200"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="create_time"
-                          title="创建时间"></a-table-column>
+                          title="创建时间" :width="200"></a-table-column>
           <a-table-column align="center" data-index="optional" title="操作" :width="150">
             <template #cell="{record}" class="option">
               <a-space>
