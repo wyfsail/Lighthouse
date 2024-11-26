@@ -9,6 +9,7 @@ import cn.tecgui.bigdata.domain.app.AppComments;
 import cn.tecgui.bigdata.entity.vo.app.CommonVO;
 import cn.tecgui.bigdata.service.app.AppCommentsService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -111,7 +112,7 @@ public class CommentController {
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "指定{id}文章列表",kind = OPerationEnum.OTHER)
     @Operation(summary = "获取文章评论列表")
     @GetMapping("/pageList")
-    public SaResult pageList(@Param("id") String id){
+    public SaResult pageList(@Param("id") String id) throws JsonProcessingException {
         List<CommonVO> list= appCommentsService.selectCommonByPageId(id);
         return SaResult.ok().setData(list);
     }

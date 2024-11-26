@@ -1,5 +1,5 @@
 <script setup>
-import {ref, onMounted, onUnmounted,reactive} from "vue";
+import {ref, onMounted, onUnmounted, reactive, useTemplateRef} from "vue";
 import Icon from "@/components/global/Icon/index.vue";
 import {pageDetailApi} from "@/api/appPages.js";
 import {useRoute} from "vue-router";
@@ -11,19 +11,30 @@ import {Message} from "@arco-design/web-vue";
 import {pageMethodAPI} from "@/api/page.js";
 import {appThumbsUpAPI} from "@/api/common.js";
 
+const commentRef=ref(null)
 const route = useRoute()
 const id = ref()
 const commonList = ref(null)
-const commonValue= ref("")
+const commonValue = ref("")
+
 /**
  * 页面行为状态
  */
-const pageMethodStatus=reactive({
-  startTime:0,
-  endTime:0,
-  isCommon:false,
-  isThumbsUp:false,
-  id:0
+const pageMethodStatus = reactive({
+  startTime: 0,
+  endTime: 0,
+  isCommon: false,
+  isThumbsUp: false,
+  id: 0
+})
+const commentStatus=reactive({
+  id: 0,
+  pageId: 0,
+  userUid: 0,
+  parent: 0,
+  content: "",
+  forUser: 0,
+  thumbsUp: 0
 })
 /**
  * 文章详情
@@ -48,29 +59,58 @@ const page = ref({
 /**
  * 提交评论
  */
-const handleSubmit=()=>{
-  let data={
-    content:commonValue.value,
-    pageId:id.value,
+const handleSubmit = () => {
+  let data = {
+    content: commonValue.value,
+    pageId: id.value,
   }
-  if(commonValue.value!==""){
-    addCommonApi(data).then(res=>{
-      if(res.code===200){
+  if (commonValue.value !== "") {
+    addCommonApi(data).then(res => {
+      if (res.code === 200) {
         Message.success(res.msg)
-        commonValue.value="";
-      }else{
+        commonValue.value = "";
+        pageMethodStatus.isCommon = true
+      } else {
         Message.warning(res.msg)
       }
       console.log(page)
     })
-  }else{
+  } else {
     Message.warning("请输入内容")
   }
 }
+/**
+ * 点击触发评论
+ * @param data
+ */
+const handleToComments=(data,flag)=>{
+  commentRef.value.focus()
+}
+
+const handleThumbsUp = (type) => {
+  let data = {
+    id: route.query.page,
+    type: type
+  }
+  appThumbsUpAPI(data).then(res => {
+    if (res.code === 200) {
+      if (res.data) {
+        page.isThumbsUp = true
+        page.thumbsUpNum += 1
+      } else {
+        page.isThumbsUp = false
+        page.thumbsUpNum -= 1
+      }
+    }
+  }).catch(() => {
+
+  })
+}
+
 onMounted(() => {
-  pageMethodStatus.startTime=new Date().getTime()
+  pageMethodStatus.startTime = new Date().getTime()
   id.value = route.query.page
-  pageMethodStatus.id=route.query.page
+  pageMethodStatus.id = route.query.page
   /**
    * 文章详情
    */
@@ -80,32 +120,13 @@ onMounted(() => {
   /**
    * 获取文章评论列表
    */
-  commonPageListApi({id: id.value}).then(res=>{
-    commonList.value=res.data
+  commonPageListApi({id: id.value}).then(res => {
+    commonList.value = res.data
   })
 })
-const handleThumbsUp=(type)=>{
-  let data={
-    id:route.query.page,
-    type:type
-  }
-  appThumbsUpAPI(data).then(res=>{
-    if(res.code===200){
-      if (res.data){
-        page.isThumbsUp=true
-        page.thumbsUpNum+=1
-      }else{
-        page.isThumbsUp=false
-        page.thumbsUpNum-=1
-      }
-    }
-  }).catch(()=>{
-
-  })
-}
-onUnmounted(()=>{
-  pageMethodStatus.endTime=new Date().getTime()
-  pageMethodAPI(pageMethodStatus).then(res=>{
+onUnmounted(() => {
+  pageMethodStatus.endTime = new Date().getTime()
+  pageMethodAPI(pageMethodStatus).then(res => {
     console.log(res)
   })
 })
@@ -132,30 +153,54 @@ onUnmounted(()=>{
         <span>{{ page.commonNum }}</span>
       </div>
       <div class="item">
-        <Icon @click="handleThumbsUp('page')" :class="page.isThumbsUp?'active':''" :size="20" name="mobile-thumbsup"></Icon>
+        <Icon @click="handleThumbsUp('page')" :class="page.isThumbsUp?'active':''" :size="20"
+              name="mobile-thumbsup"></Icon>
         <span>{{ page.thumbsUpNum }}</span>
       </div>
     </div>
     <div class="common-container">
-      <div class="common-item" v-for="(item,index) in 20" :key="index">
-        <div class="user-info">
-          <img :src="page.user.avatar" alt="avatar" class="avatar"/>
-        </div>
-        <div class="content">
-          <div class="top">
-            <div class="nickname">{{ page.user.name }}
-              <div class="tips">回复</div>
-              <div class="name">{{ page.user.name }}</div>
-            </div>
-            <div class="time">{{ page.updateTime == null ? formatDate(page.createTime) : formatDate(page.updateTime) }}</div>
+      <div class="comments" v-for="(item,index) in commonList" :key="index" @click="handleToComments(item.id)">
+        <div class="common-item">
+          <div class="user-info">
+            <img :src="page.user.avatar" alt="avatar" class="avatar"/>
           </div>
-          <div>content</div>
+          <div class="content">
+            <div class="top">
+              <div class="nickname">{{ item.user.username }}
+                <div class="tips" v-if="item.forUser!=null">回复</div>
+                <div class="name" v-if="item.forUser!=null">{{ item.forUser.username }}</div>
+              </div>
+              <div class="time">{{
+                  item.updateTime == null ? formatDate(item.createTime) : formatDate(item.updateTime)
+                }}
+              </div>
+            </div>
+            <div>content</div>
+          </div>
+        </div>
+        <div class="common-item item-coll" v-for="(it,index) in item.children" :key="index" @click="handleToComments(it.id)">
+          <div class="user-info">
+            <img :src="page.user.avatar" alt="avatar" class="avatar"/>
+          </div>
+          <div class="content">
+            <div class="top">
+              <div class="nickname">{{ it.user.username }}
+                <div class="tips" v-if="it.forUser!=null">回复</div>
+                <div class="name" v-if="it.forUser!=null">{{ it.forUser.username }}</div>
+              </div>
+              <div class="time">{{
+                  it.updateTime == null ? formatDate(it.createTime) : formatDate(it.updateTime)
+                }}
+              </div>
+            </div>
+            <div>content</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
   <div class="common-input">
-    <Input v-model:value="commonValue" placeholder="评论"/>
+    <Input ref="commentRef" v-model:value="commonValue" placeholder="评论"/>
     <van-button class="submit-btn" type="primary" @click="handleSubmit">发布</van-button>
   </div>
 </template>
@@ -165,8 +210,8 @@ onUnmounted(()=>{
   position: relative;
   height: calc(100vh - 110px);
   padding: 10px 10px 0 10px;
-  top:0;
-  bottom:60px;
+  top: 0;
+  bottom: 60px;
   overflow-y: scroll;
   background: var(--color-fill-1);
 
@@ -206,7 +251,7 @@ onUnmounted(()=>{
       text-overflow: ellipsis;
       text-indent: 2em;
       line-height: 20px;
-      font-size:14px;
+      font-size: 14px;
     }
   }
 }
@@ -237,12 +282,15 @@ onUnmounted(()=>{
 .common-container {
   width: 100%;
 
+  .item-coll{
+    padding-left:30px;
+  }
+
   .common-item {
     display: flex;
     justify-content: start;
     align-items: center;
     min-height: 70px;
-    width: 100%;
 
     .user-info {
       border-radius: 10px;
@@ -259,6 +307,7 @@ onUnmounted(()=>{
 
     .content {
       width: 100%;
+
       .top {
         width: 100%;
         display: flex;
@@ -273,42 +322,47 @@ onUnmounted(()=>{
           vertical-align: middle;
           font-size: 14px;
           font-weight: 600;
-          color:var(--color-neutral-8);
-          .tips{
+          color: var(--color-neutral-8);
+
+          .tips {
             margin-left: 12px;
-            color:var(--color-neutral-6);
+            color: var(--color-neutral-6);
           }
-          .name{
+
+          .name {
             margin-left: 12px;
-            color:var(--color-neutral-8);
+            color: var(--color-neutral-8);
           }
         }
-        .time{
-          padding:8px;
-          color:var(--color-neutral-4);
+
+        .time {
+          padding: 8px;
+          color: var(--color-neutral-4);
         }
       }
     }
   }
 }
-.common-input{
+
+.common-input {
   background: var(--color-bg-1);
   height: 30px;
   width: calc(100% - 20px);
-  padding:10px;
+  padding: 10px;
   position: fixed;
-  bottom:0;
+  bottom: 0;
   left: 0;
   display: flex;
-  align-items:center;
-  .submit-btn{
-    width:100px;
-    height:35px;
-    margin:  0 10px;
+  align-items: center;
+
+  .submit-btn {
+    width: 100px;
+    height: 35px;
+    margin: 0 10px;
   }
 }
 
-.active{
+.active {
   color: rgb(var(--primary-6));
 }
 </style>

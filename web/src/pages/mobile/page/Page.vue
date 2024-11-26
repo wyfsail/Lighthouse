@@ -24,14 +24,17 @@ onMounted(() => {
   isLoginApi().then((res) => {
     if (!res.data.isLogin && getExtPath()) {
       handleLogin()
-    } else if (res.data) {
-      getUserInfo().then(res => {
+    } else if (res.data.isLogin) {
+      getUserInfo()
+          .then(res => {
         store.setUser(res.data)
-      }).then(() => {
+      })
+          .then(() => {
         myMessageListAPI().then(res=>{
           eventStore.setMessageList(res.data)
         })
-      }).then(() => {
+      })
+          .then(() => {
             eventStore.createEventSource(store)
           })
     }

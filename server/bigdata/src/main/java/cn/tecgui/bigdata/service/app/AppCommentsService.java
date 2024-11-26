@@ -4,6 +4,7 @@ import cn.tecgui.bigdata.domain.app.AppComments;
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import cn.tecgui.bigdata.entity.vo.app.CommonVO;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.fasterxml.jackson.core.JsonProcessingException;
 
 import java.util.List;
 
@@ -14,7 +15,7 @@ import java.util.List;
 */
 public interface AppCommentsService extends IService<AppComments> {
 
-    List<CommonVO> selectCommonByPageId(String id);
+    List<CommonVO> selectCommonByPageId(String id) throws JsonProcessingException;
 
     List<LabelValueBO> selectWeeklyCount();
 }

@@ -150,18 +150,18 @@ public class PageController {
     @GetMapping("/home")
     public SaResult homeTenList() throws JsonProcessingException {
         Map<String, Object> map = new HashMap<>();
-        Map<String, Object> params = new HashMap<>();
-        params.put("uid",StpUtil.getLoginIdAsLong());
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        HttpEntity<Map<String,Object>> entity = new HttpEntity<>(params, headers);
-        ModelPageBO flaskResult=restTemplate.postForObject(flaskUrl+"/page",entity,ModelPageBO.class);
-        System.out.println(flaskResult);
         List<AppPages> result;
-        if(flaskResult==null){
-            result=appPagesService.selectHomeList();
-        }else{
+        try{
+            Map<String, Object> params = new HashMap<>();
+            params.put("uid",StpUtil.getLoginIdAsLong());
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            HttpEntity<Map<String,Object>> entity = new HttpEntity<>(params, headers);
+            ModelPageBO flaskResult=restTemplate.postForObject(flaskUrl+"/page",entity,ModelPageBO.class);
+            assert flaskResult != null;
             result = appPagesService.flaskList(flaskResult.getIds());
+        }catch (Exception e){
+            result=appPagesService.selectHomeList();
         }
         List<PagePublicVo> resultList = new ArrayList<>();
         for (AppPages pages : result) {

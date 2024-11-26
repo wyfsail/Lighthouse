@@ -18,7 +18,8 @@ public class CommonVO implements Serializable {
     private Long pageId;
     private Long parent;
     private String content;
-    private Long forUser;
+    private UserInfoVO forUser;
+    private UserInfoVO user;
     private Integer thumbsUp;
     private LocalDateTime updateTime;
     private LocalDateTime createTime;
@@ -29,7 +30,6 @@ public class CommonVO implements Serializable {
         this.pageId = appComments.getPageId();
         this.parent = appComments.getParent();
         this.content = appComments.getContent();
-        this.forUser = appComments.getForUser();
         this.thumbsUp = appComments.getThumbsUp();
         this.updateTime = appComments.getUpdateTime();
         this.createTime = appComments.getCreateTime();

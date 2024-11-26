@@ -5,7 +5,9 @@ import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import cn.tecgui.bigdata.entity.vo.app.CommonVO;
 import cn.tecgui.bigdata.mapper.app.AppCommentsMapper;
 import cn.tecgui.bigdata.service.app.AppCommentsService;
+import cn.tecgui.bigdata.utils.AppInfoUtils;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -22,9 +24,11 @@ public class AppCommentsServiceImpl extends ServiceImpl<AppCommentsMapper, AppCo
         implements AppCommentsService {
 
     private final AppCommentsMapper appCommentsMapper;
+    private final AppInfoUtils appInfoUtils;
 
-    public AppCommentsServiceImpl(AppCommentsMapper appCommentsMapper) {
+    public AppCommentsServiceImpl(AppCommentsMapper appCommentsMapper, AppInfoUtils appInfoUtils) {
         this.appCommentsMapper = appCommentsMapper;
+        this.appInfoUtils = appInfoUtils;
     }
 
     /**
@@ -34,12 +38,16 @@ public class AppCommentsServiceImpl extends ServiceImpl<AppCommentsMapper, AppCo
      * @return 如果找到匹配的评论，返回一个CommonVO列表；否则返回空列表。
      */
     @Override
-    public List<CommonVO> selectCommonByPageId(String id) {
+    public List<CommonVO> selectCommonByPageId(String id) throws JsonProcessingException {
         List<AppComments> appCommentsList = appCommentsMapper.selectListByPageId(id);
         List<CommonVO> result = new ArrayList<>();
         Map<String, CommonVO> parentMap = new HashMap<>();
         for (AppComments appComments : appCommentsList) {
             CommonVO commonVO = new CommonVO(appComments);
+            if(appComments.getForUser() != null) {
+                commonVO.setForUser(appInfoUtils.getUserInfo(String.valueOf(appComments.getForUser())));
+            }
+            commonVO.setUser(appInfoUtils.getUserInfo(String.valueOf(appComments.getUserUid())));
             Long parentId = appComments.getParent();
             if (parentId == 0) {
                 result.add(commonVO);
