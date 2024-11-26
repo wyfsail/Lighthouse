@@ -1,7 +1,8 @@
 <!--帖子管理-->
 <script setup>
-import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {pageDetailAPI, pagesInfoListApi} from "@/api/page.js";
+import {getCurrentInstance, onMounted, reactive, ref,} from "vue";
+import {pageDeleteAPI, pageDetailAPI, pagesInfoListApi,} from "@/api/page.js";
+import {Message} from '@arco-design/web-vue';
 import {formatDate} from "@/utils/date.js";
 
 //选择器配置
@@ -71,7 +72,15 @@ const del = ref(false);
 const delClick = () => {
   del.value = true;
 };
-const delOk = () => {
+
+const delOk = async (record) => {
+  pageDeleteAPI({id: record.id}).then((res) => {
+    if (res.code === 200) {
+      Message.success(res.msg)
+    }else{
+      Message.error(res.msg)
+    }
+  })
   del.value = false;
 };
 
@@ -121,8 +130,8 @@ const delOk = () => {
             <template #cell="{record}" class="option">
               <a-space>
                 <a-button type="primary" @click="handleClick(record)">查看</a-button>
-                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                  <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
+                  <a-button status="danger" @click="delClick" >删除</a-button>
                 </a-popconfirm>
               </a-space>
             </template>
@@ -169,11 +178,6 @@ const delOk = () => {
 
 span {
   color: black;
-}
-
-.set {
-  display: flex;
-  margin-top: 3vh;
 }
 
 .form {

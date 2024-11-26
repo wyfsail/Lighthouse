@@ -134,7 +134,7 @@ const delOk = async (record) => {
               <a-space>
                 <a-button type="primary" @click="updateMenuClick(record)">修改</a-button>
                 <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
-                  <a-button status="danger" @click="delClick()">删除</a-button>
+                  <a-button status="danger" @click="delClick">删除</a-button>
                 </a-popconfirm>
               </a-space>
             </template>

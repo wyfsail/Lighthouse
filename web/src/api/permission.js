@@ -6,3 +6,10 @@ import {http} from "@/utils/http.js";
 export const getRoleTree=async ()=>{
     return http.get("/sys/role/tree")
 }
+
+/**
+ * 更新角色权限
+ */
+export const updateRole=async ()=>{
+    return http.post("/sys/role/update")
+}

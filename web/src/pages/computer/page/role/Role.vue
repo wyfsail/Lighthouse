@@ -3,10 +3,6 @@
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
 import {getRoleListAPI, getRoleTree} from "@/api/system.js";
 
-const rowSelection = reactive({
-  type: 'checkbox',
-  showCheckedAll: true,
-});
 
 const sortable = reactive({
   sortDirections: ['ascend', 'descend']
@@ -85,7 +81,6 @@ const delOk = () => {
       <div>
         <a-button type="primary">搜索</a-button>
         <a-button>重置</a-button>
-        <a-button status="danger">批量删除</a-button>
       </div>
     </div>
 
