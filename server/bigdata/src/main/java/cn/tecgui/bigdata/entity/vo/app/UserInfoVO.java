@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class UserInfoVO{
     @JsonProperty("uid")
-    private Long uid;
+    private String uid;
     @JsonProperty("username")
     private String username;
     @JsonProperty("nickname")

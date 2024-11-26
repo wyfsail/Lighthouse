@@ -6,6 +6,7 @@ import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppComments;
+import cn.tecgui.bigdata.entity.vo.app.CommentCreateVo;
 import cn.tecgui.bigdata.entity.vo.app.CommonVO;
 import cn.tecgui.bigdata.service.app.AppCommentsService;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -14,10 +15,7 @@ import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.apache.ibatis.annotations.Param;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -39,15 +37,20 @@ public class CommentController {
     @OperationLog(type = LogTypeEnum.COMMON,msg = "添加评论",kind = OPerationEnum.INSERT)
     @Operation(summary = "添加评论")
     @PostMapping("/add")
-    public SaResult add(AppComments appComments){
-        if(appComments.getContent().isEmpty()){
+    public SaResult add(@RequestBody CommentCreateVo appComment){
+        if(appComment.getContent().isEmpty()){
             return SaResult.error("评论内容不能为空");
         }
-        appComments.setUserUid(StpUtil.getLoginIdAsLong());
         //敏感词替换
-        appComments.setContent(SensitiveWordHelper.replace(appComments.getContent()));
-        appComments.setCreateTime(LocalDateTime.now());
-        if(appCommentsService.save(appComments)){
+        String old=appComment.getContent();
+        String result= SensitiveWordHelper.replace(appComment.getContent());
+        appComment.setContent(result);
+        AppComments comments=new AppComments(appComment);
+        comments.setUserUid(StpUtil.getLoginIdAsLong());
+        if(appCommentsService.save(comments)){
+            if(!old.equals(result)){
+                return SaResult.ok("评论成功,已替换铭敏感词");
+            }
             return SaResult.ok("评论成功");
         }else{
             return SaResult.error("评论失败");
@@ -75,7 +78,7 @@ public class CommentController {
     @OperationLog(type = LogTypeEnum.MESSAGE,msg = "更新文章",kind = OPerationEnum.UPDATE)
     @Operation(summary = "更新评论")
     @PostMapping("/update")
-    public SaResult update(AppComments appComments){
+    public SaResult update(@RequestBody AppComments appComments){
         if(appComments.getContent().isEmpty()){
             return SaResult.error("评论内容不能为空");
         }

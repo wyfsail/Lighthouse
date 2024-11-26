@@ -11,11 +11,14 @@ import {Message} from "@arco-design/web-vue";
 import {pageMethodAPI} from "@/api/page.js";
 import {appThumbsUpAPI} from "@/api/common.js";
 
-const commentRef=ref(null)
+const commentRef = ref(null)
 const route = useRoute()
 const id = ref()
 const commonList = ref(null)
 const commonValue = ref("")
+const placeholder = ref("评论")
+const commentContainer=useTemplateRef("comment-container")
+const container=useTemplateRef("page")
 
 /**
  * 页面行为状态
@@ -27,14 +30,15 @@ const pageMethodStatus = reactive({
   isThumbsUp: false,
   id: 0
 })
-const commentStatus=reactive({
-  id: 0,
+/**
+ *评论相关状态
+ */
+const commentStatus = ref({
   pageId: 0,
-  userUid: 0,
-  parent: 0,
+  userUid: null,
+  parent: null,
   content: "",
-  forUser: 0,
-  thumbsUp: 0
+  forUser: null
 })
 /**
  * 文章详情
@@ -57,12 +61,30 @@ const page = ref({
   type: null
 })
 /**
+ * 点击事件
+ */
+const handleClick=(event)=>{
+  if (commentContainer.value && !commentContainer.value.contains(event.target)) {
+    commentStatus.value = {
+      pageId: 0,
+      userUid: null,
+      parent: null,
+      content: "",
+      forUser: null
+    }
+    console.log(commentStatus.value)
+    placeholder.value="评论"
+  }
+}
+/**
  * 提交评论
  */
 const handleSubmit = () => {
   let data = {
     content: commonValue.value,
     pageId: id.value,
+    forUser: commentStatus.value.forUser,
+    parent: commentStatus.value.parent,
   }
   if (commonValue.value !== "") {
     addCommonApi(data).then(res => {
@@ -70,10 +92,20 @@ const handleSubmit = () => {
         Message.success(res.msg)
         commonValue.value = "";
         pageMethodStatus.isCommon = true
+        commonPageListApi({id: id.value}).then(res => {
+          commonList.value = res.data
+        })
+        commentStatus.value= {
+          pageId: 0,
+          userUid: null,
+          parent: null,
+          content: "",
+          forUser: null
+        }
+        placeholder.value="评论"
       } else {
         Message.warning(res.msg)
       }
-      console.log(page)
     })
   } else {
     Message.warning("请输入内容")
@@ -81,10 +113,15 @@ const handleSubmit = () => {
 }
 /**
  * 点击触发评论
+ * @param uid
  * @param data
+ * @param flag
  */
-const handleToComments=(data,flag)=>{
+const handleToComments = (data, flag) => {
+  commentStatus.value.parent = data.id
   commentRef.value.focus()
+  commentStatus.value.forUser = data.user.uid;
+  placeholder.value = "回复" + data.user.username
 }
 
 const handleThumbsUp = (type) => {
@@ -130,9 +167,17 @@ onUnmounted(() => {
     console.log(res)
   })
 })
+onMounted(() => {
+  document.addEventListener('click', handleClick);
+});
+
+onUnmounted(() => {
+  document.removeEventListener('click', handleClick);
+});
 </script>
 
 <template>
+  <div id="detail" @click="handleClick">
   <BackStatusBar class="status-bar" title="详情"></BackStatusBar>
   <div class="detail-container">
     <div class="user-detail">
@@ -158,9 +203,9 @@ onUnmounted(() => {
         <span>{{ page.thumbsUpNum }}</span>
       </div>
     </div>
-    <div class="common-container">
-      <div class="comments" v-for="(item,index) in commonList" :key="index" @click="handleToComments(item.id)">
-        <div class="common-item">
+    <div class="common-container" ref="comment-container">
+      <div class="comments" v-for="(item,index) in commonList" :key="index">
+        <div class="common-item" @click="handleToComments(item,false)">
           <div class="user-info">
             <img :src="page.user.avatar" alt="avatar" class="avatar"/>
           </div>
@@ -175,10 +220,11 @@ onUnmounted(() => {
                 }}
               </div>
             </div>
-            <div>content</div>
+            <div>{{ item.content }}</div>
           </div>
         </div>
-        <div class="common-item item-coll" v-for="(it,index) in item.children" :key="index" @click="handleToComments(it.id)">
+        <div class="common-item item-coll" v-for="(it,index) in item.children" :key="index"
+             @click="handleToComments(it,true)">
           <div class="user-info">
             <img :src="page.user.avatar" alt="avatar" class="avatar"/>
           </div>
@@ -193,15 +239,16 @@ onUnmounted(() => {
                 }}
               </div>
             </div>
-            <div>content</div>
+            <div>{{ item.content }}</div>
           </div>
         </div>
       </div>
     </div>
   </div>
   <div class="common-input">
-    <Input ref="commentRef" v-model:value="commonValue" placeholder="评论"/>
+    <Input ref="commentRef" v-model:value="commonValue" :placeholder="placeholder"/>
     <van-button class="submit-btn" type="primary" @click="handleSubmit">发布</van-button>
+  </div>
   </div>
 </template>
 
@@ -282,8 +329,8 @@ onUnmounted(() => {
 .common-container {
   width: 100%;
 
-  .item-coll{
-    padding-left:30px;
+  .item-coll {
+    padding-left: 30px;
   }
 
   .common-item {

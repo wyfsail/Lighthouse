@@ -14,9 +14,9 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CommonVO implements Serializable {
-    private Long id;
-    private Long pageId;
-    private Long parent;
+    private String id;
+    private String pageId;
+    private String parent;
     private String content;
     private UserInfoVO forUser;
     private UserInfoVO user;
@@ -26,9 +26,9 @@ public class CommonVO implements Serializable {
     private List<CommonVO> children;
 
     public CommonVO(AppComments appComments) {
-        this.id = appComments.getId();
-        this.pageId = appComments.getPageId();
-        this.parent = appComments.getParent();
+        this.id = String.valueOf(appComments.getId());
+        this.pageId = String.valueOf(appComments.getPageId());
+        this.parent = String.valueOf(appComments.getParent());
         this.content = appComments.getContent();
         this.thumbsUp = appComments.getThumbsUp();
         this.updateTime = appComments.getUpdateTime();

@@ -34,7 +34,6 @@ const props = defineProps({
 })
 
 const focus=()=>{
-  console.log(inputRef.value)
   inputRef.value.focus()
 }
 

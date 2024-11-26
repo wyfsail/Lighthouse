@@ -1,6 +1,8 @@
 package cn.tecgui.bigdata.domain.app;
 
+import cn.tecgui.bigdata.entity.vo.app.CommentCreateVo;
 import com.baomidou.mybatisplus.annotation.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -75,9 +77,19 @@ public class AppComments implements Serializable {
      * 逻辑删除
      */
     @TableLogic
+    @JsonIgnore
     @TableField(value = "deleted")
     private Integer deleted;
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
+
+    public AppComments(CommentCreateVo appComment) {
+        this.pageId = Long.valueOf(appComment.getPageId());
+        this.parent = appComment.getParent() == null ?null:Long.valueOf(appComment.getParent());
+        this.content = appComment.getContent();
+        this.forUser = appComment.getForUser()==null?null:Long.valueOf(appComment.getForUser());
+        this.createTime = LocalDateTime.now();
+        this.thumbsUp=0;
+    }
 }
