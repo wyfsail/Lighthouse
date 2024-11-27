@@ -909,7 +909,12 @@ function updateBarChart(chart) {
 </script>
 
 <template>
-  <div>
     <div ref="container"></div>
-  </div>
 </template>
+
+<style scoped>
+div{
+  height: 33vh;
+}
+</style>
+
