@@ -5,34 +5,45 @@ import cn.tecgui.bigdata.annotations.LogTypeEnum;
 import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppComments;
+import cn.tecgui.bigdata.domain.app.AppUserPageMethod;
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
+import cn.tecgui.bigdata.entity.vo.sys.AppUserPageMethodVO;
 import cn.tecgui.bigdata.service.app.AppCommentsService;
 import cn.tecgui.bigdata.service.app.AppPagesService;
+import cn.tecgui.bigdata.service.app.AppUserPageMethodService;
 import cn.tecgui.bigdata.service.sys.SysUserExtraService;
+import cn.tecgui.bigdata.utils.AppInfoUtils;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/sys/analysis")
-@Tag(name="首页数据分析")
+@Tag(name="后台数据分析")
 public class AnalysisController {
 
     private final AppCommentsService appCommentsService;
     private final AppPagesService appPagesService;
+    private final AppUserPageMethodService appUserPageMethodService;
     private final SysUserExtraService sysUserExtraService;
+    private final AppInfoUtils appInfoUtils;
 
-    public AnalysisController(AppCommentsService appCommentsService, AppPagesService appPagesService, SysUserExtraService sysUserExtraService) {
+    public AnalysisController(AppCommentsService appCommentsService, AppPagesService appPagesService, AppUserPageMethodService appUserPageMethodService, SysUserExtraService sysUserExtraService, AppInfoUtils appInfoUtils) {
         this.appCommentsService = appCommentsService;
         this.appPagesService = appPagesService;
+        this.appUserPageMethodService = appUserPageMethodService;
         this.sysUserExtraService = sysUserExtraService;
+        this.appInfoUtils = appInfoUtils;
     }
 
     /**
@@ -71,6 +82,30 @@ public class AnalysisController {
         List<LabelValueBO> pages=appPagesService.selectWeeklyCount();
         result.put("comments",comments.size());
         result.put("pages",pages.size());
+        return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 获取页面用户行为列表
+     */
+    @OperationLog(type = LogTypeEnum.SYS,msg = "获取页面用户行为列表",kind = OPerationEnum.SELECT)
+    @Operation(summary = "用户行为列表")
+    @GetMapping("/method/user/page")
+    public SaResult getUserMethodListByPage(int page,int size,int current) throws JsonProcessingException {
+        Page<AppUserPageMethod> pageBO=new Page<>(current,size);
+        QueryWrapper<AppUserPageMethod> queryWrapper=new QueryWrapper<>();
+        queryWrapper.eq("page",page);
+        Page<AppUserPageMethod> temp=appUserPageMethodService.page(pageBO,queryWrapper);
+        Page<AppUserPageMethodVO> result=new Page<>();
+        List<AppUserPageMethodVO> list=new ArrayList<>();
+        for (AppUserPageMethod item : temp.getRecords()) {
+            AppUserPageMethodVO vo=new AppUserPageMethodVO(item,appInfoUtils.getUserInfo(String.valueOf(item.getUserUid())));
+            list.add(vo);
+        }
+        result.setCurrent(pageBO.getCurrent());
+        result.setSize(pageBO.getSize());
+        result.setTotal(temp.getTotal());
+        result.setRecords(list);
         return SaResult.ok().setData(result);
     }
 }

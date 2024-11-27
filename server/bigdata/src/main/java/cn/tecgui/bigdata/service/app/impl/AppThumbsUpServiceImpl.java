@@ -1,9 +1,9 @@
 package cn.tecgui.bigdata.service.app.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import cn.tecgui.bigdata.domain.app.AppThumbsUp;
-import cn.tecgui.bigdata.service.app.AppThumbsUpService;
 import cn.tecgui.bigdata.mapper.app.AppThumbsUpMapper;
+import cn.tecgui.bigdata.service.app.AppThumbsUpService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**

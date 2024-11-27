@@ -2,11 +2,10 @@ package cn.tecgui.bigdata.entity.vo.sys;
 
 import cn.tecgui.bigdata.domain.sys.SysLog;
 import cn.tecgui.bigdata.entity.vo.app.UserInfoVO;
-
-import java.time.LocalDateTime;
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
+
+import java.time.LocalDateTime;
 
 @Data
 @AllArgsConstructor

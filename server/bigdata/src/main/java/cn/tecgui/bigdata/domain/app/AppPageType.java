@@ -1,10 +1,10 @@
 package cn.tecgui.bigdata.domain.app;
 
 import com.baomidou.mybatisplus.annotation.*;
+import lombok.Data;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import lombok.Data;
 
 /**
  * 帖子类型

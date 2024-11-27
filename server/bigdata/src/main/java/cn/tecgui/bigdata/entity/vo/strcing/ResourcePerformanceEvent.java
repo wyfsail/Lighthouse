@@ -2,7 +2,6 @@ package cn.tecgui.bigdata.entity.vo.strcing;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
-import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor

@@ -1,6 +1,5 @@
 package cn.tecgui.bigdata.controller.app;
 
-import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.annotations.LogTypeEnum;
@@ -16,13 +15,10 @@ import cn.tecgui.bigdata.entity.vo.common.NameValueVO;
 import cn.tecgui.bigdata.service.app.AppPageTopicService;
 import cn.tecgui.bigdata.service.app.AppPageTypeService;
 import cn.tecgui.bigdata.service.app.AppPagesService;
-import cn.tecgui.bigdata.utils.RedisUtils;
 import cn.tecgui.bigdata.utils.AppInfoUtils;
-import com.anwen.mongo.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
+import cn.tecgui.bigdata.utils.RedisUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.houbb.sensitive.word.core.SensitiveWordHelper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -37,7 +33,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/page")

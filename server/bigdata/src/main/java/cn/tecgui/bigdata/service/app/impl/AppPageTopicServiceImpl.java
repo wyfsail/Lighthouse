@@ -1,9 +1,9 @@
 package cn.tecgui.bigdata.service.app.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import cn.tecgui.bigdata.domain.app.AppPageTopic;
-import cn.tecgui.bigdata.service.app.AppPageTopicService;
 import cn.tecgui.bigdata.mapper.app.AppPageTopicMapper;
+import cn.tecgui.bigdata.service.app.AppPageTopicService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**

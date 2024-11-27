@@ -1,6 +1,5 @@
 package cn.tecgui.bigdata.controller;
 
-import cn.dev33.satoken.annotation.SaCheckLogin;
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.sso.config.SaSsoClientConfig;
 import cn.dev33.satoken.sso.model.SaCheckTicketResult;
@@ -8,14 +7,7 @@ import cn.dev33.satoken.sso.processor.SaSsoClientProcessor;
 import cn.dev33.satoken.sso.template.SaSsoUtil;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.bigdata.annotations.LogTypeEnum;
-import cn.tecgui.bigdata.annotations.OperationLog;
-import cn.tecgui.bigdata.entity.UserInfo;
-import cn.tecgui.bigdata.service.sys.SysUserExtraService;
-import cn.tecgui.bigdata.utils.ObjectUtils;
 import com.dtflys.forest.Forest;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;

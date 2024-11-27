@@ -1,9 +1,9 @@
 package cn.tecgui.bigdata.service.sys.impl;
 
-import cn.tecgui.bigdata.service.sys.SysLogService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import cn.tecgui.bigdata.domain.sys.SysLog;
 import cn.tecgui.bigdata.mapper.sys.SysLogMapper;
+import cn.tecgui.bigdata.service.sys.SysLogService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**

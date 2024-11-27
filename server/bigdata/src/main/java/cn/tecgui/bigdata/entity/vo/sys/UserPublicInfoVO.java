@@ -1,6 +1,5 @@
 package cn.tecgui.bigdata.entity.vo.sys;
 
-import cn.tecgui.bigdata.entity.UserInfo;
 import cn.tecgui.bigdata.entity.vo.app.UserInfoVO;
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -1,9 +1,9 @@
 package cn.tecgui.bigdata.service.sys.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import cn.tecgui.bigdata.domain.sys.SysRolePermission;
-import cn.tecgui.bigdata.service.sys.SysRolePermissionService;
 import cn.tecgui.bigdata.mapper.sys.SysRolePermissionMapper;
+import cn.tecgui.bigdata.service.sys.SysRolePermissionService;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
