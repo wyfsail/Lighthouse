@@ -43,8 +43,8 @@ const detailList = ref({
 })
 
 //文章类型话题数据
-const pageTypeList = ref()
-const pageTopicList = ref()
+const pageTypeList = ref([])
+const pageTopicList = ref([])
 const loading = ref(true);
 onMounted(() => {
   pagesInfoListApi(status).then((res) => {
