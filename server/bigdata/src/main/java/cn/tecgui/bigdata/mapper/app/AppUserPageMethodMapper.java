@@ -1,8 +1,11 @@
 package cn.tecgui.bigdata.mapper.app;
 
 import cn.tecgui.bigdata.domain.app.AppUserPageMethod;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
 
 /**
 * @author LL318
@@ -13,6 +16,7 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface AppUserPageMethodMapper extends BaseMapper<AppUserPageMethod> {
 
+    List<LabelValueBO> selectWeeklyCount();
 }
 
 

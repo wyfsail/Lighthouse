@@ -54,6 +54,12 @@ public class AppUserPageMethod implements Serializable {
     private LocalDateTime endTime;
 
     /**
+     * 离开时间
+     */
+    @TableField(value = "create_time")
+    private LocalDateTime createTime;
+
+    /**
      * 总时长
      */
     @TableField(value = "total_time")
@@ -86,61 +92,6 @@ public class AppUserPageMethod implements Serializable {
         this.userUid= StpUtil.getLoginIdAsLong();
         this.isCommon=vo.isCommon()?1:0;
         this.isThumbsUp=vo.isThumbsUp()?1:0;
-    }
-    
-    @Override
-    public boolean equals(Object that) {
-        if (this == that) {
-            return true;
-        }
-        if (that == null) {
-            return false;
-        }
-        if (getClass() != that.getClass()) {
-            return false;
-        }
-        AppUserPageMethod other = (AppUserPageMethod) that;
-        return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
-            && (this.getPage() == null ? other.getPage() == null : this.getPage().equals(other.getPage()))
-            && (this.getUserUid() == null ? other.getUserUid() == null : this.getUserUid().equals(other.getUserUid()))
-            && (this.getStartTime() == null ? other.getStartTime() == null : this.getStartTime().equals(other.getStartTime()))
-            && (this.getEndTime() == null ? other.getEndTime() == null : this.getEndTime().equals(other.getEndTime()))
-            && (this.getTotalTime() == null ? other.getTotalTime() == null : this.getTotalTime().equals(other.getTotalTime()))
-            && (this.getIsCommon() == null ? other.getIsCommon() == null : this.getIsCommon().equals(other.getIsCommon()))
-            && (this.getIsThumbsUp() == null ? other.getIsThumbsUp() == null : this.getIsThumbsUp().equals(other.getIsThumbsUp()));
-    }
-
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((getId() == null) ? 0 : getId().hashCode());
-        result = prime * result + ((getPage() == null) ? 0 : getPage().hashCode());
-        result = prime * result + ((getUserUid() == null) ? 0 : getUserUid().hashCode());
-        result = prime * result + ((getStartTime() == null) ? 0 : getStartTime().hashCode());
-        result = prime * result + ((getEndTime() == null) ? 0 : getEndTime().hashCode());
-        result = prime * result + ((getTotalTime() == null) ? 0 : getTotalTime().hashCode());
-        result = prime * result + ((getIsCommon() == null) ? 0 : getIsCommon().hashCode());
-        result = prime * result + ((getIsThumbsUp() == null) ? 0 : getIsThumbsUp().hashCode());
-        return result;
-    }
-
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append("Hash = ").append(hashCode());
-        sb.append(", id=").append(id);
-        sb.append(", page=").append(page);
-        sb.append(", userUid=").append(userUid);
-        sb.append(", startTime=").append(startTime);
-        sb.append(", endTime=").append(endTime);
-        sb.append(", totalTime=").append(totalTime);
-        sb.append(", isCommon=").append(isCommon);
-        sb.append(", isThumbsUp=").append(isThumbsUp);
-        sb.append(", serialVersionUID=").append(serialVersionUID);
-        sb.append("]");
-        return sb.toString();
+        this.createTime=LocalDateTime.now();
     }
 }

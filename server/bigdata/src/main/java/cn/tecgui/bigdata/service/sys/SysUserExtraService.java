@@ -1,6 +1,8 @@
 package cn.tecgui.bigdata.service.sys;
 
 import cn.tecgui.bigdata.domain.sys.SysUserExtra;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
+import cn.tecgui.bigdata.entity.vo.common.NameValueVO;
 import com.baomidou.mybatisplus.extension.service.IService;
 import org.springframework.stereotype.Service;
 
@@ -28,4 +30,8 @@ public interface SysUserExtraService extends IService<SysUserExtra> {
     String selectRoleById(Long id);
 
     long selectNumberWeeklyActive();
+
+    List<NameValueVO> selectUserDistribution();
+
+    List<LabelValueBO> selectWeeklyCount();
 }

@@ -1,6 +1,8 @@
 package cn.tecgui.bigdata.service.sys.impl;
 
 import cn.tecgui.bigdata.domain.sys.SysUserExtra;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
+import cn.tecgui.bigdata.entity.vo.common.NameValueVO;
 import cn.tecgui.bigdata.mapper.sys.SysUserExtraMapper;
 import cn.tecgui.bigdata.service.sys.SysUserExtraService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
@@ -8,6 +10,7 @@ import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -89,6 +92,16 @@ public class SysUserExtraServiceImpl extends ServiceImpl<SysUserExtraMapper, Sys
     @Override
     public long selectNumberWeeklyActive() {
         return sysUserExtraMapper.selectNumberWeeklyActive();
+    }
+
+    @Override
+    public List<NameValueVO> selectUserDistribution() {
+        return sysUserExtraMapper.selectUserType();
+    }
+
+    @Override
+    public List<LabelValueBO> selectWeeklyCount() {
+        return sysUserExtraMapper.selectWeeklyCount();
     }
 }
 

@@ -10,6 +10,7 @@
             <result property="userUid" column="user_uid" jdbcType="BIGINT"/>
             <result property="startTime" column="start_time" jdbcType="TIMESTAMP"/>
             <result property="endTime" column="end_time" jdbcType="TIMESTAMP"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
             <result property="totalTime" column="total_time" jdbcType="BIGINT"/>
             <result property="isCommon" column="is_common" jdbcType="TINYINT"/>
             <result property="isThumbsUp" column="is_thumbs_up" jdbcType="TINYINT"/>
@@ -20,4 +21,18 @@
         start_time,end_time,total_time,
         is_common,is_thumbs_up
     </sql>
+
+    <select id="selectWeeklyCount" resultType="cn.tecgui.bigdata.entity.bo.LabelValueBO">
+        SELECT
+            DATE(create_time) AS label,
+            COUNT(*) AS value
+        FROM
+            app_user_page_method
+        WHERE
+            create_time BETWEEN DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND CURDATE()
+        GROUP BY
+            DATE(create_time)
+        ORDER BY
+            label;
+    </select>
 </mapper>
