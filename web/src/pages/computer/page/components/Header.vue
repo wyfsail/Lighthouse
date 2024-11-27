@@ -43,9 +43,9 @@ isLoginApi().then((res)=>{
 
   <a-space size="large" class="tx">
     <IconHome @click="router.push('/')" :size="25"/>
-    <span>{{store.user.nickName==null?store.user.userName:store.user.nickName}}</span>
+    <a-avatar :size="40" shape="square" :image-url="store.user.avatar"></a-avatar>
     <a-dropdown>
-      <a-avatar :size="40" shape="square" :image-url="store.user.avatar"></a-avatar>
+      <span>{{store.user.nickName==null?store.user.userName:store.user.nickName}}</span>
       <template #content>
         <a-doption @click="handleLogout()">退出登录</a-doption>
       </template>
@@ -53,9 +53,13 @@ isLoginApi().then((res)=>{
   </a-space>
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .collapse-btn{
   margin-left: 10px;
 }
-
+span{
+  &:hover{
+    cursor: pointer;
+  }
+}
 </style>
