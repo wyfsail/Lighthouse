@@ -42,10 +42,11 @@ isLoginApi().then((res)=>{
   </a-button>
 
   <a-space size="large" class="tx">
+    <IconHome @click="router.push('/')" :size="25"/>
+    <span>{{store.user.nickName==null?store.user.userName:store.user.nickName}}</span>
     <a-dropdown>
-      <a-avatar :size="45" shape="square" :image-url="store.user.avatar"></a-avatar>
+      <a-avatar :size="40" shape="square" :image-url="store.user.avatar"></a-avatar>
       <template #content>
-        <a-doption>个人中心</a-doption>
         <a-doption @click="handleLogout()">退出登录</a-doption>
       </template>
     </a-dropdown>

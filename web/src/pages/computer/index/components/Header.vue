@@ -1,8 +1,26 @@
 <script setup>
 import {router} from "@/router/index.js"
+import {onMounted} from "vue";
+import {getUserInfo, isLoginApi} from "@/api/auth.js";
+import {useDataStore} from "@/stores/index.js";
+
+const store=useDataStore()
 const handleLogin=()=>{
   router.push("/page")
 }
+const handleToView=()=>{
+  router.push("/visualization")
+}
+onMounted(()=>{
+  isLoginApi().then(res=>{
+    console.log(res)
+    if(res.data.isLogin){
+      getUserInfo().then(res=>{
+        store.setUser(res.data)
+      })
+    }
+  })
+})
 </script>
 
 <template>
@@ -12,9 +30,21 @@ const handleLogin=()=>{
     <span class="org">基于Hadoop校园行为分析平台</span>
   </div>
   <div class="menu">
-    <ul>
-      <li class="item" @click="handleLogin"><span>登录</span></li>
-    </ul>
+      <div class="item" @click="handleLogin" v-if="store.user.uid==null">
+        <span>登录</span>
+      </div>
+      <div class="item" @click="handleToView" v-if="store.user.uid!==null">
+         <span>可视化</span>
+      </div>
+    <div class="item" @click="handleLogin" v-if="store.user.uid!==null">
+      <span>管理系统</span>
+    </div>
+    <div class="item">
+      <span>{{store.user.nickName==null?store.user.userName:store.user.nickName}}</span>
+    </div>
+      <div class="item" v-if="store.user.uid!==null">
+        <a-avatar :size="40" shape="square" :image-url="store.user.avatar"></a-avatar>
+      </div>
   </div>
 </div>
 </template>
@@ -50,22 +80,16 @@ const handleLogin=()=>{
   display: flex;
   align-items: center;
   height: 24px;
-  font-family: PingFang SC;
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
   line-height: 14px;
-  ul{
-    li{
-      margin-left: 60px;
-      position: relative;
-      line-height: 24px;
-      color: #000;
-      span {
+  .item{
+    margin: 0 15px;
+    span{
+      &:hover{
+        color:rgb(var(--primary-6));
         cursor: pointer;
-        &:hover{
-          color:rgba(var(--blue-6));
-        }
       }
     }
   }
