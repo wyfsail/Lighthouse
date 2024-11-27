@@ -1,20 +1,14 @@
 <script setup>
-import {ref,reactive} from "vue"
-import {Textarea} from "@arco-design/web-vue";
-import {addPageApi} from "@/api/appPages.js";
+import {ref, reactive, onMounted} from "vue"
+import {Message, Textarea} from "@arco-design/web-vue";
+import {addPageApi, pageTypeListAPI} from "@/api/appPages.js";
 import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 import {Button} from "vant";
 
 const show = ref(false)
-const columns = [
-  {text: '杭州', value: 'Hangzhou'},
-  {text: '宁波', value: 'Ningbo'},
-  {text: '温州', value: 'Wenzhou'},
-  {text: '绍兴', value: 'Shaoxing'},
-  {text: '湖州', value: 'Huzhou'},
-];
+const columns =ref([])
 
-const page=reactive({
+const page=ref({
   title:"",
   content:"",
   type:"",
@@ -23,14 +17,49 @@ const page=reactive({
 
 const onConfirm = ({selectedOptions}) => {
   show.value = false;
-  page.type= selectedOptions[0].text;
+  page.value.type= selectedOptions[0].text;
 };
 
 const handleAddPage = () => {
-  addPageApi(page).then(res => {
-    console.log(res)
+  if(page.value.title===""){
+    Message.warning("标题为空")
+    return
+  }
+  if(page.value.content===""){
+    Message.warning("内容为空")
+    return
+  }
+  if(page.value.type===""){
+    Message.warning("分类为空")
+    return
+  }
+  addPageApi(page.value).then(res => {
+    if(res.code === 200) {
+      Message.success(res.msg)
+      page.value={
+        title:"",
+        content:"",
+        type:"",
+        topic:""
+      }
+    }else{
+      Message.error(res.msg)
+    }
   })
 }
+onMounted(()=>{
+  pageTypeListAPI().then(res=>{
+    columns.value=res.data
+    let data=[]
+    for(let i=0;i<res.data.length;i++){
+      data[i]={
+        text:res.data[i].name,
+        value:res.data[i].value
+      }
+    }
+    columns.value=data
+  })
+})
 </script>
 
 <template>

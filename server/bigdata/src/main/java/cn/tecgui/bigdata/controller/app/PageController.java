@@ -133,7 +133,7 @@ public class PageController {
     @OperationLog(type = LogTypeEnum.PAGE,msg = "删除文章")
     @Operation(summary = "删除文章")
     @PostMapping("/delete")
-    public SaResult delete(String id) {
+    public SaResult delete(@RequestBody String id) {
         if (appPagesService.removeById(id)) {
             return SaResult.ok("删除成功");
         } else {
@@ -165,25 +165,11 @@ public class PageController {
         }
         List<PagePublicVo> resultList = new ArrayList<>();
         for (AppPages pages : result) {
-            String json = redisUtils.get("cache:info:" + String.valueOf(pages.getUserUid()));
-            ObjectMapper om = new ObjectMapper();
-            Map<String, Object> userInfo = new HashMap<>();
-            if (json == null) {
-                map.put("uid", String.valueOf(pages.getUserUid()));
-                map.put("cn-tecgui", StpUtil.getTokenValue());
-                Object resData = SaSsoUtil.getData("/sso/getUserData", map);
-                SaResult temp = om.readValue((String) resData, SaResult.class);
-                json = om.writeValueAsString(temp.getData());
-                userInfo = om.readValue((String) json, Map.class);
-                long timeout = 1;
-                redisUtils.setEx("cache:info:" + String.valueOf(pages.getUserUid()), json, timeout, TimeUnit.HOURS);
-            } else {
-                userInfo = om.readValue((String) json, Map.class);
-            }
+           UserInfoVO userinfo=appInfoUtils.getUserInfo(String.valueOf(pages.getUserUid()));
             PagePublicVo vo = new PagePublicVo(pages);
-            vo.getUser().setName((String) userInfo.get("nickName"));
-            vo.getUser().setAvatar((String) userInfo.get("avatar"));
-            vo.getUser().setUid(String.valueOf(userInfo.get("id")));
+            vo.getUser().setName(userinfo.getNickname()==null? userinfo.getUsername():userinfo.getNickname());
+            vo.getUser().setAvatar(userinfo.getAvatar());
+            vo.getUser().setUid(String.valueOf(userinfo.getUid()));
             resultList.add(vo);
         }
         return SaResult.ok().setData(resultList);

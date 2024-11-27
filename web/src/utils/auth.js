@@ -18,6 +18,13 @@ export const handleLogin=()=>{
 }
 
 /**
+ * 登录(移动)
+ */
+export const handleLoginM=()=>{
+    window.location.href = "/m"+loginUrl;
+}
+
+/**
  * 注销登录
  */
 export const handleLogout = () => {

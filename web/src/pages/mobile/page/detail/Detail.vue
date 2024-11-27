@@ -132,10 +132,10 @@ const handleThumbsUp = (type) => {
   appThumbsUpAPI(data).then(res => {
     if (res.code === 200) {
       if (res.data) {
-        page.isThumbsUp = true
+        pageMethodStatus.isThumbsUp = true
         page.thumbsUpNum += 1
       } else {
-        page.isThumbsUp = false
+        pageMethodStatus.isThumbsUp = false
         page.thumbsUpNum -= 1
       }
     }

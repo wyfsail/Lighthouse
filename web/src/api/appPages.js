@@ -27,3 +27,17 @@ export const pageDetailApi= (data) => {
 export const myPageApi= (data) => {
     return http.get("/page/myPageList",data)
 }
+
+/**
+ * @description 帖子话题
+ */
+export const pageTopicListAPI= () => {
+    return http.get("/page/topic/list")
+}
+
+/**
+ * @description 帖子分类
+ */
+export const pageTypeListAPI= () => {
+    return http.get("/page/type/list")
+}

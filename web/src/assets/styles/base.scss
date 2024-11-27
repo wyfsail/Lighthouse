@@ -6,3 +6,32 @@ body,#app{
     box-sizing: border-box;
     font-family: "HarmonyOS_Sans_SC_Medium", serif;
 }
+
+:root(.windows){
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 1px;
+    }
+    ::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        background-color: var(--color-fill-4);
+        background-image:
+                -webkit-linear-gradient(
+                                45deg,
+                                rgba(255, 255, 255, .2) 25%,
+                                transparent 25%,
+                                transparent 50%,
+                                rgba(255, 255, 255, .2) 50%,
+                                rgba(255, 255, 255, .2) 75%,
+                                transparent 75%,
+                                transparent
+                );
+        &:hover{
+            cursor: pointer;
+        }
+    }
+    ::-webkit-scrollbar-track {
+        border-radius: 10px;
+        background: #ffffff;
+    }
+}

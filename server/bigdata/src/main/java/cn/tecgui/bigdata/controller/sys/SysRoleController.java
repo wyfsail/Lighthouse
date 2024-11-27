@@ -71,6 +71,7 @@ public class SysRoleController {
     @Operation(summary = "更新角色权限")
     @PostMapping("/update")
     public SaResult update(@RequestBody RolePromiseVO rolePromiseVO) {
+        System.out.println(rolePromiseVO.getPermissions());
         sysRolePermissionService.updateListByRoleId(rolePromiseVO.getRole(),rolePromiseVO.getPermissions());
         return SaResult.ok();
     }

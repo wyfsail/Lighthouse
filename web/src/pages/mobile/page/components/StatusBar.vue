@@ -2,7 +2,6 @@
 import Icon from "@/components/global/Icon/index.vue"
 import {router} from "@/router/index.js";
 import {computed,ref} from "vue"
-import SearchView from "./Search.vue"
 
 const handleAddPage=()=>{
   router.push("/m/page/editor")
@@ -16,7 +15,7 @@ const props=defineProps({
   },
   title:{
     type:String,
-    default:"TECGUI"
+    default:"灯塔"
   }
 })
 const currentShow=computed(()=>{

@@ -11,16 +11,15 @@ const loading = ref(false);
 const getPage=()=>{
   homePageListApi().then((res)=>{
     pageList.value = res.data;
+  }).then(()=>{
+    loading.value = false;
   })
 }
 const handleToDetail=(id)=>{
   router.push({name:"m-page-detail",query:{page:id}})
 }
 const onRefresh = () => {
-  setTimeout(() => {
     getPage()
-    loading.value = false;
-  }, 1000);
 };
 onMounted(()=>{
   getPage()
@@ -40,16 +39,17 @@ onMounted(()=>{
     </div>
       <div class="page-recommend">
         <h5>为您推荐</h5>
-        <div class="topic">
-          <span>话题</span>
-          <div class="topic-item"></div>
-        </div>
+<!--        <div class="topic">-->
+<!--          <span>话题</span>-->
+<!--          <div class="topic-item"></div>-->
+<!--        </div>-->
         <div class="content">
           <span>内容</span>
           <div class="content-item"></div>
         </div>
       </div>
-    <div class="page-list">
+
+    <div class="page-list" v-if="pageList.length > 0">
         <div class="page-content">
           <div class="page-item" @click="handleToDetail(item.id)" v-for="(item,index) in pageList" :key="index">
             <div class="header">
@@ -80,6 +80,7 @@ onMounted(()=>{
           </div>
         </div>
     </div>
+      <van-skeleton v-for="item in 5" v-else title avatar :row="3" />
       <van-back-top right="5vw" bottom="10vh"></van-back-top>
     </van-pull-refresh>
   </div>
@@ -112,7 +113,7 @@ onMounted(()=>{
   }
 
   .page-recommend{
-    height: 100px;
+    //height: 100px;
     width: calc( 100% - 20px);
     margin: 10px 10px;
     h5{

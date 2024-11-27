@@ -47,6 +47,9 @@ const mobileRoutes=[
             {
                 path:"editor",
                 name:"m-page-editor",
+                meta:{
+                    title:"编辑"
+                },
                 component:()=>import("@/pages/mobile/page/editor/Editor.vue")
             },
             {

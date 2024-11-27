@@ -20,6 +20,13 @@ import {
     Switch,
     TextEllipsis
 } from "vant";
+import {
+    Skeleton,
+    SkeletonTitle,
+    SkeletonImage,
+    SkeletonAvatar,
+    SkeletonParagraph,
+} from 'vant';
 /**
  * @Description 导入数据埋点依赖
  */
@@ -56,6 +63,11 @@ export const install = (app) => {
     app.use(Search)
     app.use(Collapse);
     app.use(CollapseItem);
+    app.use(Skeleton);
+    app.use(SkeletonTitle);
+    app.use(SkeletonImage);
+    app.use(SkeletonAvatar);
+    app.use(SkeletonParagraph);
     Message._context = app._context;
 
 
@@ -76,7 +88,7 @@ export const install = (app) => {
         ],
         beforeSendData(data) {
             // console.log(data)
-            // eventUpload(data).then(_res =>{})
+            eventUpload(data).then(_res =>{})
             // return false
             return false
         },

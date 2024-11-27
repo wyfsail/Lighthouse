@@ -23,7 +23,8 @@ const getCurrentTopShow=computed(()=>{
 onMounted(() => {
   isLoginApi().then((res) => {
     if (!res.data.isLogin && getExtPath()) {
-      handleLogin()
+      // handleLogin()
+      console.log(res.data.isLogin)
     } else if (res.data.isLogin) {
       getUserInfo()
           .then(res => {

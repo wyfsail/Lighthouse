@@ -29,9 +29,9 @@
     </delete>
 
     <insert id="updateListByRoleId">
-        <foreach collection="permissions" item="item" separator=";">
-            INSERT INTO sys_role_permission (role_id, permission)
-            VALUES (#{role}, #{item})
+        INSERT INTO sys_role_permission (role_id, permission) VALUES
+        <foreach collection="permissions" item="item" separator=",">
+             (#{role}, #{item})
         </foreach>
     </insert>
 </mapper>
