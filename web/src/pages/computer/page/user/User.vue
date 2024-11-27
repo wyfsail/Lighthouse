@@ -12,10 +12,12 @@ const status = reactive({
 })
 //表格数据
 const tableData = ref([])
+const totalRecords = ref(0);  // 用于保存总记录数
 const handleChangePage = (current) => {
   status.current = current;
   userInfoListApi(status).then((res) => {
-    tableData.value = res.data.records
+    tableData.value = res.data.records;
+    totalRecords.value = res.data.total;
   })
 }
 
@@ -25,7 +27,8 @@ const typeList = ref()
 const loading = ref(true);
 onMounted(() => {
   userInfoListApi(status).then((res) => {
-    tableData.value = res.data.records
+    tableData.value = res.data.records;
+    totalRecords.value = res.data.total;
     loading.value = false;
   })
   getRoleListAPI().then((res) => {
@@ -94,7 +97,8 @@ const delOk = () => {
     <div class="form">
       <a-table v-model:loading="loading" :bordered="{cell:true}" :data="tableData"
                :size="'small'"
-               @page-change="handleChangePage">
+               @page-change="handleChangePage"
+               :pagination="{total: totalRecords,showJumper: true}">
         <template #columns>
           <a-table-column align="center" data-index="nickname" title="姓名" :width="80"></a-table-column>
           <a-table-column align="center" data-index="username" title="账号" :width="100"></a-table-column>

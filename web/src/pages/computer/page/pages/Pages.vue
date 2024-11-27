@@ -28,14 +28,18 @@ const status = reactive({
   current: 0,
   size: 10
 })
+
+//存储表格数据
+const pageData = ref([])
+//分页保存总记录数
+const totalRecords = ref(0)
 const handleChangePage = (current) => {
   status.current = current;
   pagesInfoListApi(status).then((res) => {
-    pageData.value = res.data.records
+    pageData.value = res.data.records;
+    totalRecords.value = res.data.total;
   })
 }
-//表格数据
-const pageData = ref([])
 //帖子数据
 const detailList = ref({
   title: '',
@@ -49,6 +53,8 @@ const loading = ref(true);
 onMounted(() => {
   pagesInfoListApi(status).then((res) => {
     pageData.value = res.data.records;
+    // 获取总记录数
+    totalRecords.value = res.data.total;
     loading.value = false;
   })
   //获取文章类型列表
@@ -140,7 +146,8 @@ const delOk = async (record) => {
                v-model:selectedKeys="selectedKeys" :size="'small'"
                row-key="id" @select="handleSelect"
                :bordered="{cell:true}" :data="pageData" :row-selection="rowSelection"
-               @page-change="handleChangePage">
+               @page-change="handleChangePage"
+               :pagination="{total: totalRecords,showJumper: true}">
         <template #columns>
           <a-table-column align="center" data-index="id" title="id" :width="100"></a-table-column>
           <a-table-column align="center" data-index="type" title="类型" :width="150">
