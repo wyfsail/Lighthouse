@@ -24,7 +24,7 @@ export const useDataStore=defineStore("users", ()=>{
         role: "",
         sex: "",
         type: "",
-        uid: "",
+        uid: null,
         userName: ""
     })
     /**

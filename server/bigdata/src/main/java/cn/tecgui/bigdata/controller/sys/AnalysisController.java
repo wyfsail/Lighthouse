@@ -7,6 +7,7 @@ import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.app.AppComments;
 import cn.tecgui.bigdata.domain.app.AppUserPageMethod;
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
+import cn.tecgui.bigdata.entity.vo.common.NameValueVO;
 import cn.tecgui.bigdata.entity.vo.sys.AppUserPageMethodVO;
 import cn.tecgui.bigdata.service.app.AppCommentsService;
 import cn.tecgui.bigdata.service.app.AppPagesService;
@@ -57,7 +58,7 @@ public class AnalysisController {
         Map<String,Object> result=new HashMap<>();
         long commonNumber= appCommentsService.count();
         QueryWrapper<AppComments> queryWrapper=new QueryWrapper<>();
-        queryWrapper.last(" WHERE TO_DAYS(NOW()) - TO_DAYS(create_time) = 1");
+        queryWrapper.last("AND TO_DAYS(NOW()) - TO_DAYS(create_time) = 1");
         long commonLastDay= appCommentsService.count(queryWrapper);
         long pagesNumber=appPagesService.count();
         long userNumber= sysUserExtraService.count();
@@ -80,8 +81,10 @@ public class AnalysisController {
         Map<String,Object> result=new HashMap<>();
         List<LabelValueBO> comments= appCommentsService.selectWeeklyCount();
         List<LabelValueBO> pages=appPagesService.selectWeeklyCount();
-        result.put("comments",comments.size());
-        result.put("pages",pages.size());
+        List<LabelValueBO> user=appUserPageMethodService.selectWeeklyCount();
+        result.put("comments",comments);
+        result.put("pages",pages);
+        result.put("user",user);
         return SaResult.ok().setData(result);
     }
 
@@ -106,6 +109,17 @@ public class AnalysisController {
         result.setSize(pageBO.getSize());
         result.setTotal(temp.getTotal());
         result.setRecords(list);
+        return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 用户分布数
+     */
+    @OperationLog(type = LogTypeEnum.SYS,msg = "用户分布数",kind = OPerationEnum.SELECT)
+    @Operation(summary = "用户分布数")
+    @GetMapping("/method/user/distribution")
+    public SaResult getUserDistributionListByPage(){
+        List<NameValueVO> result=sysUserExtraService.selectUserDistribution();
         return SaResult.ok().setData(result);
     }
 }

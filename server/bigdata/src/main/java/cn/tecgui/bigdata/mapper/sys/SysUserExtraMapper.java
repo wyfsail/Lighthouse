@@ -1,6 +1,8 @@
 package cn.tecgui.bigdata.mapper.sys;
 
 import cn.tecgui.bigdata.domain.sys.SysUserExtra;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
+import cn.tecgui.bigdata.entity.vo.common.NameValueVO;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.MapKey;
 import org.apache.ibatis.annotations.Mapper;
@@ -25,6 +27,10 @@ public interface SysUserExtraMapper extends BaseMapper<SysUserExtra> {
     String selectTypeById(Long id);
 
     long selectNumberWeeklyActive();
+
+    List<NameValueVO> selectUserType();
+
+    List<LabelValueBO> selectWeeklyCount();
 }
 
 

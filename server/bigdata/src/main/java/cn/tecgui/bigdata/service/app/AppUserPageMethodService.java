@@ -1,7 +1,10 @@
 package cn.tecgui.bigdata.service.app;
 
 import cn.tecgui.bigdata.domain.app.AppUserPageMethod;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import com.baomidou.mybatisplus.extension.service.IService;
+
+import java.util.List;
 
 /**
 * @author LL318
@@ -10,4 +13,5 @@ import com.baomidou.mybatisplus.extension.service.IService;
 */
 public interface AppUserPageMethodService extends IService<AppUserPageMethod> {
 
+    List<LabelValueBO> selectWeeklyCount();
 }
