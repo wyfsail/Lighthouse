@@ -10,6 +10,6 @@ export const getRoleTree=async ()=>{
 /**
  * 更新角色权限
  */
-export const updateRole=async ()=>{
-    return http.post("/sys/role/update")
+export const updateRole=async (data)=>{
+    return http.post("/sys/role/update",data)
 }

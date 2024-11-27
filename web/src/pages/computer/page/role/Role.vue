@@ -2,6 +2,10 @@
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
 import {getRoleListAPI, getRoleTree} from "@/api/system.js";
+import {updateRole} from "@/api/permission.js";
+import {data} from "autoprefixer";
+import {Message} from "@arco-design/web-vue";
+import {getMenuList} from "@/api/menu.js";
 
 
 const sortable = reactive({
@@ -16,9 +20,6 @@ const status = reactive({
   size: 10
 })
 const roleData = ref([])
-const roleList = ref({
-  role: '',
-})
 const handleChangePage = (status) => {
   getRoleListAPI(status).then((res) => {
     roleData.value = res.data.records
@@ -49,14 +50,23 @@ onMounted(() => {
 
 //修改操作
 const revise = ref(false);
+const updatePermission = reactive({
+  role: "",
+  permissions: [],
+});
 const handleClick = async (record) => {
-  roleList.value = {
-    role: record.role,
-  }
+  Object.assign(updatePermission, record);
   revise.value = true;
+  updatePermission.role = record.id;
 };
 const handleOk = () => {
-
+  updateRole(updatePermission).then((res) => {
+    if (res.code === 200) {
+      Message.success(res.msg)
+    } else {
+      Message.error(res.msg)
+    }
+  })
   revise.value = false;
 };
 
@@ -85,7 +95,7 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="roleData" :row-selection="rowSelection"
+      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="roleData"
                :size="'small'"
                @page-change="handleChangePage">
         <template #columns>
@@ -112,14 +122,15 @@ const delOk = () => {
       <template #title>
         权限修改
       </template>
-      <a-form v-model="roleList" :style="{ width: '450px' }">
-        <a-form-item field="role" label="角色名称">
-          <a-input v-model="roleList.role"></a-input>
+      <a-form :model="updatePermission" :style="{ width: '450px' }">
+        <a-form-item field="role" label="角色ID">
+          <a-input v-model="updatePermission.role"></a-input>
         </a-form-item>
         <!-- 菜单权限树 -->
         <a-form-item label="菜单权限">
           <div style="height: 200px;width: 400px;border: #e8e2e2 solid 1px; border-radius: 5px">
           <a-tree
+              v-model:checked-keys="updatePermission.permissions"
               :checkable="true"
               :data="RoleTree"
               :tree-check-strictly="true"
