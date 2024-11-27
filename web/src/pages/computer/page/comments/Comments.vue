@@ -44,10 +44,12 @@ const status = reactive({
  * 切换页面
  * @param current
  */
+const totalRecords = ref(0);  // 用于保存总记录数
 const handleChangePage = (current) => {
   status.current = current;
   commentsInfoListApi(status).then((res) => {
-    commentsData.value = res.data.records
+    commentsData.value = res.data.records;
+    totalRecords.value = res.data.total;
   })
 }
 /**
@@ -63,7 +65,8 @@ const handleSelect = (rowKeys, rowKey, record) => {
 const loading = ref(true); //初始化加载动画
 onMounted(() => {
   commentsInfoListApi(status).then((res) => {
-    commentsData.value = res.data.records
+    commentsData.value = res.data.records;
+    totalRecords.value = res.data.total;
     loading.value = false;
   })
 })
@@ -119,7 +122,8 @@ const delOk = () => {
                :data="commentsData"
                :row-selection="rowSelection"
                :size="'small'" row-key="id" @select="handleSelect"
-               @page-change="handleChangePage">
+               @page-change="handleChangePage"
+               :pagination="{total: totalRecords,showJumper: true}">
         <template #columns>
           <a-table-column :width="100" align="center" data-index="id" title="ID"></a-table-column>
           <a-table-column :width="150" align="center" data-index="pageId" title="回复文章id"></a-table-column>
