@@ -1,8 +1,9 @@
 <script setup>
-import {Charts} from "@/components/visualization/components.ts"
+import WordCloud from "./components/WordCloud.vue"
 </script>
 
 <template>
+  <WordCloud></WordCloud>
 </template>
 
 <style scoped>

@@ -1,4 +1,5 @@
 import Home from "@/pages/visualization/home/Home.vue";
+import Page from "@/pages/visualization/page/Page.vue"
 
 /**
  * @description 导出可视化路由
@@ -9,7 +10,12 @@ const visualizationRoutes=[
         path:"",
         name:"visual-home",
         component:Home,
-    }
+    },
+    {
+        path:"page",
+        name:"visual-page",
+        component:Page,
+    },
 ]
 
 export {visualizationRoutes}
