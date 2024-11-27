@@ -1,7 +1,7 @@
 <!--帖子管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref,} from "vue";
-import {pageDeleteAPI, pageDetailAPI, pagesInfoListApi,} from "@/api/page.js";
+import {pageDeleteAPI, pageDetailAPI, pagesInfoListApi, pageTopicListAPI, pageTypeListApi,} from "@/api/page.js";
 import {Message} from '@arco-design/web-vue';
 import {formatDate} from "@/utils/date.js";
 
@@ -42,13 +42,43 @@ const detailList = ref({
   content: '',
 })
 
+//文章类型话题数据
+const pageTypeList = ref()
+const pageTopicList = ref()
 const loading = ref(true);
 onMounted(() => {
   pagesInfoListApi(status).then((res) => {
     pageData.value = res.data.records;
     loading.value = false;
   })
+  //获取文章类型列表
+  pageTypeListApi().then((res) => {
+    pageTypeList.value = res.data;
+  })
+  //获取文章话题列表
+  pageTopicListAPI().then((res) => {
+    pageTopicList.value = res.data;
+  })
 })
+
+/**
+ * 根据类型ID获取类型名称
+ * @param {number|string} typeId - 类型的ID
+ * @returns {string} - 返回对应的类型名称，如果未找到则返回 '未知类型'
+ */
+const getTypeName = (typeId) => {
+  const type = pageTypeList.value.find(item => item.value === typeId);
+  return type ? type.name : '未知类型';
+};
+/**
+ * 根据话题ID获取话题名称
+ * @param {number|string} topicId - 话题的ID
+ * @returns {string} - 返回对应的话题名称，如果未找到则返回 '未知话题'
+ */
+const getTopicName = (topicId) => {
+  const topic = pageTopicList.value.find(item => item.value === topicId);
+  return topic ? topic.name : '未知话题';
+};
 
 //查看操作
 const revise = ref(false);
@@ -113,8 +143,16 @@ const delOk = async (record) => {
                @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="id" title="id" :width="100"></a-table-column>
-          <a-table-column align="center" data-index="type" title="类型" :width="150"></a-table-column>
-          <a-table-column align="center" data-index="topic" title="话题"></a-table-column>
+          <a-table-column align="center" data-index="type" title="类型" :width="150">
+            <template #cell="{ record }">
+              {{ getTypeName(record.type) }}
+            </template>
+          </a-table-column>
+          <a-table-column align="center" data-index="topic" title="话题">
+            <template #cell="{ record }">
+              {{ getTopicName(record.topic) }}
+            </template>
+          </a-table-column>
           <a-table-column align="center" data-index="title" title="标题"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="commonNum" title="评论数"
                           :width="100"></a-table-column>
