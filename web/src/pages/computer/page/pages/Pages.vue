@@ -1,7 +1,7 @@
 <!--帖子管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref,} from "vue";
-import {pageDeleteAPI, pageDetailAPI, pagesInfoListApi, pageTopicListAPI, pageTypeListApi,} from "@/api/page.js";
+import {pageDeleteAPI, pagesInfoListApi, pageTopicListAPI, pageTypeListApi,} from "@/api/page.js";
 import {Message} from '@arco-design/web-vue';
 import {formatDate} from "@/utils/date.js";
 

@@ -15,6 +15,7 @@ import {
   IconCalendarClock,
   IconSettings,
   IconCompass,
+  IconCloud,
 }
   from '@arco-design/web-vue/es/icon';
 
@@ -64,6 +65,7 @@ const iconMap = {
   CalendarClock: IconCalendarClock,
   settings: IconSettings,
   compass: IconCompass,
+  cloud:IconCloud,
 };
 
 </script>
@@ -79,11 +81,7 @@ const iconMap = {
 
   <a-spin :loading="loading" :size="28" class="loading">
 
-    <a-menu
-        :defaultOpenKeys="['1']"
-        :defaultSelectedKeys="['0_3']"
-        :style="{ width: '100%' }"
-    >
+    <a-menu>
       <!--左侧列表-->
       <template v-for="menu in menuData" :key="menu.id">
         <!-- 动态渲染菜单项 -->

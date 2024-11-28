@@ -81,10 +81,7 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.chart {
-  width: 1200px;
-  height: 320px;
-}
+
 span{
   color: black;
 }
