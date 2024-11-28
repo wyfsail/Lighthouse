@@ -135,6 +135,15 @@ const computerRoutes = [
                     auth: true,
                     role: "sys:test:self"
                 }
+            },
+            {
+                path: "method",
+                name: "method-pc",
+                component:()=>import("@/pages/computer/page/method/Method.vue"),
+                meta: {
+                    auth: true,
+                    role: "sys:method:manager"
+                }
             }
         ]
     },

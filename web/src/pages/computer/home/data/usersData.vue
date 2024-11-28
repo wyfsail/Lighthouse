@@ -58,8 +58,6 @@ onMounted(() => {
 <style scoped>
 .chart {
   margin-top: 5px;
-  width: 380px;
-  height: 50px;
 }
 span{
   color: black;
