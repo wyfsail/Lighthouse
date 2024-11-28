@@ -1,5 +1,5 @@
 <script setup>
-
+import autofit from "autofit.js"
 import {router} from "@/router/index.js";
 import {onMounted, onUnmounted, ref} from "vue";
 
@@ -10,7 +10,7 @@ const nowTime = ref('')
 const complement = (value)=> {
   return value < 10 ? `0${value}` : value.toString()
 }
-const formateDate = () => {
+const formatDate = () => {
   const time = new Date()
   const year = time.getFullYear()
   const month = complement(time.getMonth() + 1)
@@ -27,7 +27,7 @@ let timer = 0
  */
 onMounted(() => {
   timer = setInterval(() => {
-    nowTime.value = formateDate()
+    nowTime.value = formatDate()
   }, 1000)
 })
 /**
@@ -51,23 +51,31 @@ const handleLoad = () => {
 // 在组件挂载时添加事件监听器
 onMounted(() => {
   window.addEventListener('load', handleLoad);
+  autofit.init({
+    dh: 1080,
+    dw: 1920,
+    el: "#app",
+    cssMode:"zoom",
+    resize: true
+  },false);
 });
 
 // 在组件卸载前移除事件监听器
 onUnmounted(() => {
   window.removeEventListener('load', handleLoad);
+  autofit.off()
 });
 </script>
 
 <template>
-<div class="container visualization">
+<div class="container"  id="visualization">
   <div class="header">
     <div class="left">
       <div class="time">{{nowTime}}</div>
     </div>
     <div class="center">
       <div class="title">
-        <span>代号"灯塔"</span>
+        <span>可视化大屏</span>
       </div>
     </div>
     <div class="right">
@@ -76,14 +84,15 @@ onUnmounted(() => {
       <div class="btn back" @click="toPath('/')">返回</div>
     </div>
   </div>
-  <RouterView></RouterView>
+  <div class="content">
+    <RouterView></RouterView>
+  </div>
 </div>
 </template>
 
 <style scoped lang="scss">
 .container{
-  width: 100vw;
-  height: 100vh;
+  height: 100%;
   background: url("@/assets/images/visualization/background/mainBackground.gif") no-repeat;
   background-size: 100% 100%;
   .header{
@@ -106,7 +115,7 @@ onUnmounted(() => {
       .title{
         width: 100%;
         height:40px;
-        line-height: 40px;
+        //line-height: 40px;
         color:var( --color-white);
         cursor: pointer;
         text-align: center;
@@ -128,21 +137,26 @@ onUnmounted(() => {
         cursor: pointer;
       }
       .back{
-        background: url("@/assets/images/visualization/border/border4.png") no-repeat;
+        background: url("@/assets/images/visualization/border/border5.png") no-repeat;
         background-size: 100% 100%;
       }
       .page{
-        background: url("@/assets/images/visualization/border/border4.png") no-repeat;
+        background: url("@/assets/images/visualization/border/border5.png") no-repeat;
         background-size: 100% 100%;
       }
       .home{
-        background: url("@/assets/images/visualization/border/border4.png") no-repeat;
+        background: url("@/assets/images/visualization/border/border5.png") no-repeat;
         background-size: 100% 100%;
       }
     }
     .info{
       width: 100px;
       height:40px;
+    }
+    .content{
+      overflow: hidden;
+      width: 100vw;
+      height: calc(100vh - 60px);
     }
   }
 }
