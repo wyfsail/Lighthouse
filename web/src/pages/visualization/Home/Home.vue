@@ -15,7 +15,8 @@ import AgeGroup from "@/pages/visualization/Home/components/AgeGroup.vue";
         </div>
       </div>
       <div class="center">
-
+        <div class="top"></div>
+        <div class="bottom"></div>
       </div>
       <div class="right">
         <div class="left-top"></div>
@@ -44,16 +45,37 @@ import AgeGroup from "@/pages/visualization/Home/components/AgeGroup.vue";
     justify-content: space-between;
 
     .left{
+      margin: 0 10px;
       flex:1;
       display: flex;
       flex-direction: column;
+      .left-top{
+        background: url("@/assets/images/visualization/border/border6.png") no-repeat;
+        background-size: 100% 100%;
+      }
+      .left-center{
+        background: url("@/assets/images/visualization/border/border6.png") no-repeat;
+        background-size: 100% 100%;
+      }
     }
     .center{
+      margin: 0 10px;
       flex:1;
       display: flex;
       flex-direction: column;
+      .top{
+        height: 50%;
+        width: 100%;
+      }
+      .bottom{
+        height: 50%;
+        width: 100%;
+        background: url("@/assets/images/visualization/background/center.png") no-repeat;
+        background-size: 100% 100%;
+      }
     }
     .right{
+      margin: 0 10px;
       flex:1;
       display: flex;
       flex-direction: column;

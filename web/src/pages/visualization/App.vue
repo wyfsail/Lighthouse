@@ -103,8 +103,9 @@ onUnmounted(() => {
     .left{
       flex:1;
       .time{
-        width: 250px;
+        width: 350px;
         text-align: center;
+        font-size: 20px;
         color:var( --color-white);
       }
     }
@@ -115,7 +116,6 @@ onUnmounted(() => {
       .title{
         width: 100%;
         height:40px;
-        //line-height: 40px;
         color:var( --color-white);
         cursor: pointer;
         text-align: center;

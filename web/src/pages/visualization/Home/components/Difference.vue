@@ -58,7 +58,6 @@ function renderBarChart(container) {
       .style('y', '50%')
       .style('dy', -25)
       .style('fontSize', 34)
-      .style('fill', '#8c8c8c')
       .style('textAlign', 'center');
 
   chart
@@ -70,7 +69,6 @@ function renderBarChart(container) {
       .style('dx', -25)
       .style('dy', 25)
       .style('fontSize', 44)
-      .style('fill', '#8c8c8c')
       .style('textAlign', 'center');
 
   chart
@@ -82,7 +80,6 @@ function renderBarChart(container) {
       .style('dx', 35)
       .style('dy', 25)
       .style('fontSize', 34)
-      .style('fill', '#8c8c8c')
       .style('textAlign', 'center');
   chart.render();
 

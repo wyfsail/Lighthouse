@@ -2,6 +2,7 @@
 
 import PageViewCounterSort from "./components/PageViewCounterSort.vue";
 import WordCloud from "./components/WordCloud.vue";
+import UserType from "@/pages/visualization/page/components/UserType.vue";
 </script>
 
 <template>
@@ -10,6 +11,7 @@ import WordCloud from "./components/WordCloud.vue";
       <PageViewCounterSort/>
     </div>
     <div class="item">
+      <UserType></UserType>
     </div>
 <!--    中部-->
     <div class="item"></div>
