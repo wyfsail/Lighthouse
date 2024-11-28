@@ -39,12 +39,12 @@ onMounted(()=>{
     <div class="item" @click="handleLogin" v-if="store.user.uid!==null">
       <span>管理系统</span>
     </div>
-    <div class="item">
-      <span>{{store.user.nickName==null?store.user.userName:store.user.nickName}}</span>
+    <div class="item" v-if="store.user.uid!==null">
+      <a-avatar :size="40" shape="square" :image-url="store.user.avatar"></a-avatar>
     </div>
-      <div class="item" v-if="store.user.uid!==null">
-        <a-avatar :size="40" shape="square" :image-url="store.user.avatar"></a-avatar>
-      </div>
+    <div class="item">
+      <p>{{store.user.nickName==null?store.user.userName:store.user.nickName}}</p>
+    </div>
   </div>
 </div>
 </template>
