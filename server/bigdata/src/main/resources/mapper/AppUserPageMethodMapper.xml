@@ -35,4 +35,33 @@
         ORDER BY
             label;
     </select>
+
+    <select id="selectTimeData" resultType="java.util.Map">
+        select MAX(total_time) as max,MIN(total_time) as min,ROUND(AVG(total_time)) AS avg FROM
+            app_user_page_method where page=#{page}
+    </select>
+
+    <select id="selectLikeData" resultType="java.util.Map">
+        SELECT
+            COUNT(*) AS total,
+            (SELECT COUNT(*)
+             FROM app_user_page_method
+             WHERE is_thumbs_up = 0 AND page = #{page}) AS no_like
+        FROM
+            app_user_page_method
+        WHERE
+            page = #{page}
+    </select>
+
+    <select id="selectCommentData" resultType="java.util.Map">
+        SELECT
+            COUNT(*) AS total,
+            (SELECT COUNT(*)
+             FROM app_user_page_method
+             WHERE is_common = 0 AND page = #{page}) AS no_comment
+        FROM
+            app_user_page_method
+        WHERE
+            page = #{page}
+    </select>
 </mapper>

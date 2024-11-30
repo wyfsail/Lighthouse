@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
+import java.util.Map;
 
 /**
 * @author LL318
@@ -17,6 +18,12 @@ import java.util.List;
 public interface AppUserPageMethodMapper extends BaseMapper<AppUserPageMethod> {
 
     List<LabelValueBO> selectWeeklyCount();
+
+    Map<String, Integer> selectTimeData(String page);
+
+    Map<String, Integer> selectLikeData(String page);
+
+    Map<String, Integer> selectCommentData(String page);
 }
 
 

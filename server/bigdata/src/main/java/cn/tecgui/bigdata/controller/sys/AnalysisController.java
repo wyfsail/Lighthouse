@@ -122,4 +122,31 @@ public class AnalysisController {
         List<NameValueVO> result=sysUserExtraService.selectUserDistribution();
         return SaResult.ok().setData(result);
     }
+
+    /**
+     * 文章用户行为汇总
+     */
+    @OperationLog(type = LogTypeEnum.SYS,msg = "文章用户行为汇总",kind = OPerationEnum.SELECT)
+    @Operation(summary = "文章用户行为汇总")
+    @GetMapping("/method/page/distribution")
+    public SaResult getUserDistributionListByPage(String page){
+        Map<String,Object> result=new HashMap<>();
+        Map<String,Integer> time=appUserPageMethodService.selectTimeData(page);
+        Map<String,Integer> like=appUserPageMethodService.selectLikeData(page);
+        Map<String,Integer> comment=appUserPageMethodService.selectCommentData(page);
+        Map<String,Object> timeList=new HashMap<>();
+        timeList.put("min", time.get("min"));
+        timeList.put("max", time.get("max"));
+        timeList.put("avg", time.get("avg"));
+        Map<String,Object> likeList=new HashMap<>();
+        likeList.put("total", like.get("total"));
+        likeList.put("noLike", like.get("no_like"));
+        Map<String,Object> commentList=new HashMap<>();
+        commentList.put("total", comment.get("total"));
+        commentList.put("noComment", comment.get("no_comment"));
+        result.put("time",timeList);
+        result.put("like",likeList);
+        result.put("comment",commentList);
+        return SaResult.ok().setData(result);
+    }
 }
