@@ -5,6 +5,7 @@ import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 import java.util.List;
+import java.util.Map;
 
 /**
 * @author LL318
@@ -14,4 +15,10 @@ import java.util.List;
 public interface AppUserPageMethodService extends IService<AppUserPageMethod> {
 
     List<LabelValueBO> selectWeeklyCount();
+
+    Map<String, Integer> selectTimeData(String page);
+
+    Map<String, Integer> selectLikeData(String page);
+
+    Map<String, Integer> selectCommentData(String page);
 }

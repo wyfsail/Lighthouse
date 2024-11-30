@@ -54,6 +54,33 @@ public class AppUserPageMethodServiceImpl extends ServiceImpl<AppUserPageMethodM
                 .collect(Collectors.toList());
         return result;
     }
+
+    /**
+     * 获取时间数据。
+     * @return 返回一个包含时间数据的Map，其中键是字符串类型，值也是字符串类型。
+     */
+    @Override
+    public Map<String, Integer> selectTimeData(String page) {
+        return appUserPageMethodMapper.selectTimeData(page);
+    }
+
+    /**
+     * 获取点赞的数据。
+     * @return 返回一个点赞数据的Map，其中键是数据的名称，值是对应的数据内容。
+     */
+    @Override
+    public Map<String, Integer> selectLikeData(String page) {
+        return appUserPageMethodMapper.selectLikeData(page);
+    }
+
+    /**
+     * 获取评论数据。
+     * @return 返回一个包含评论数据的Map，其中键是评论的ID，值是评论的内容。
+     */
+    @Override
+    public Map<String, Integer> selectCommentData(String page) {
+        return appUserPageMethodMapper.selectCommentData(page);
+    }
 }
 
 
