@@ -2,6 +2,7 @@
 import {getCurrentInstance, onMounted, reactive, ref,} from "vue";
 import {userMethodListAPI} from "@/api/method.js";
 import {formatDate} from "@/utils/date.js";
+import {pagesInfoListApi} from "@/api/page.js";
 
 //上下文
 const {proxy} = getCurrentInstance();
@@ -11,77 +12,206 @@ const status = reactive({
   size: 10
 })
 
+//设置加载
+const pageLoading = ref(true);
+const methodLoading = ref(true);
+
 //存储表格数据
 const methodData = ref([])
+const pagesList = ref([])
 //分页保存总记录数
-const totalRecords = ref(0)
-const handleChangePage = (current) => {
+const MethodtotalRecords = ref(0)
+const PagestotalRecords = ref(0)
+//文章分页
+const pagesChangePage = (current) => {
+  pageLoading.value = true;
+  status.current = current;
+  pagesInfoListApi(status).then((res) => {
+    pagesList.value = res.data.records;
+    PagestotalRecords.value = res.data.total;
+    pageLoading.value = false;
+  })
+}
+//表格分页
+const MethodChangePage = (current) => {
+  methodLoading.value = true;
   status.current = current;
   userMethodListAPI(status).then((res) => {
     methodData.value = res.data.records;
-    totalRecords.value = res.data.total;
+    MethodtotalRecords.value = res.data.total;
+    methodLoading.value = false;
   })
 }
 
 onMounted(() => {
   userMethodListAPI(status).then((res) => {
     methodData.value = res.data.records;
+    MethodtotalRecords.value = res.data.total;
+    methodLoading.value = false;
+  })
+  pagesInfoListApi(status).then((res) => {
+    pagesList.value = res.data.records;
+    PagestotalRecords.value = res.data.total;
+    pageLoading.value = false;
   })
 })
 
+//选中文章id
+const pageId = ref(null)
+//存储用户行为数据信息
+const userMethod = ref([])
+
+// 点击菜单项处理函数
+const handleMenuClick = (item) => {
+  pageId.value = item.id;
+  methodLoading.value = true;
+  userMethodListAPI(status).then((res) => {
+    methodData.value = res.data.records;
+    MethodtotalRecords.value = res.data.total;
+    methodLoading.value = false;
+  })
+  console.log("点击了文章：", item);
+
+};
 </script>
 
 <template>
 
- <div class="Method">
-   <div class="left">
-     <a-input-search :style="{width:'200px'}" placeholder="请输入用户名称"/>
-
-   </div>
-   <div class="right">
-   <div class="chart">
-     数据
-   </div>
-   <div class="form">
-     <a-table size="small">
-       <template #columns>
-         <a-table-column align="center" data-index="id" title="id" :width="100"></a-table-column>
-         <a-table-column align="center" data-index="type" title="类型" :width="150"></a-table-column>
-         <a-table-column align="center" data-index="topic" title="话题"></a-table-column>
-         <a-table-column align="center" data-index="title" title="标题"></a-table-column>
-         <a-table-column align="center" data-index="commonNum" title="评论数" :width="100"></a-table-column>
-         <a-table-column align="center" data-index="thumbsUpNum" title="点赞数" :width="100"></a-table-column>
-         <a-table-column align="center" data-index="createTime" title="创建时间" :width="200"></a-table-column>
-         <a-table-column align="center" data-index="optional" title="操作" :width="150"></a-table-column>
-       </template>
-     </a-table>
-   </div>
-   </div>
- </div>
+  <div class="Method">
+    <div class="left">
+      <a-input-search :style="{width:'180px'}" placeholder="请输入文章名称"/>
+      <a-spin :loading="pageLoading" class="loading">
+      <a-menu>
+        <!-- 动态渲染菜单项 -->
+        <a-menu-item
+            v-for="item in pagesList"
+            :key="item.id"
+            @click="handleMenuClick(item)"
+        >
+          {{ item.title }}
+        </a-menu-item>
+        <!-- 分页控件 -->
+        <a-pagination
+            :current="status.current"
+            :total="PagestotalRecords"
+            :page-size="status.size"
+            @change="pagesChangePage"
+        />
+      </a-menu>
+      </a-spin>
+    </div>
+    <div class="right">
+      <div class="chart">
+        <div class="arco-grid">
+          <div class="content1">
+            <div class="content">
+              用户查看平均时间
+            </div>
+          </div>
+          <div class="content2">
+            <div class="content">
+              用户点赞比例
+            </div>
+          </div>
+          <div class="content3">
+            <div class="content">
+              用户评论比例
+            </div>
+          </div>
+        </div>
+        当前选中的文章ID: {{ pageId }}
+      </div>
+      <div class="form">
+        <a-table :bordered="false" :data="methodData" :loading="methodLoading"
+                 size="small"
+                 :pagination="{total: MethodtotalRecords,showJumper: true}"
+                 @page-change="MethodChangePage"
+        >
+          <template #columns>
+            <a-table-column :width="80" align="center" data-index="id" title="id"></a-table-column>
+            <a-table-column :width="150" align="center" data-index="user.nickname" title="用户名称"></a-table-column>
+            <a-table-column :width="200" align="center" data-index="startTime" title="开始时间">
+              <template #cell="{record}">
+                {{ formatDate(record.startTime) }}
+              </template>
+            </a-table-column>
+            <a-table-column :width="200" align="center" data-index="endTime" title="结束时间">
+              <template #cell="{record}">
+                {{ formatDate(record.endTime) }}
+              </template>
+            </a-table-column>
+            <a-table-column :width="100" align="center" data-index="thumbsUp" title="是否点赞">
+              <template #cell="{ record }">
+                {{ record.ThumbsUp ? '已点赞' : '未点赞' }}
+              </template>
+            </a-table-column>
+            <a-table-column :width="100" align="center" data-index="common" title="是否评论">
+              <template #cell="{ record }">
+                {{ record.common ? '已评论' : '未评论' }}
+              </template>
+            </a-table-column>
+          </template>
+        </a-table>
+      </div>
+    </div>
+  </div>
 
 
 </template>
 
 <style scoped>
-.Method{
-  color:black;
+.Method {
+  color: black;
   display: flex;
 }
-.left{
+
+.left {
   padding: 10px;
-  width:200px;
-  height:80vh;
+  width: 200px;
+  height: 80vh;
 }
-.right{
+
+.loading {
+  width: 100%;
+  height: 70%;
+}
+
+.right {
   display: flex;
   padding: 10px;
   flex-direction: column;
   width: 80%;
 }
-.chart{
-  height: 100px;
+
+.arco-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(18, minmax(0px, 1fr));
 }
-.form{
+
+.content1 {
+  grid-column: span 6 / span 6;
+  background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
+}
+.content2 {
+  grid-column: span 6 / span 6;
+  background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
+}
+.content3 {
+  grid-column: span 6 / span 6;
+  background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
+}
+
+.content{
+  height: 150px;
+  padding-top: 10px;
+}
+
+.chart {
+  height: 180px;
+}
+
+.form {
 
 }
 
