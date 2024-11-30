@@ -13,6 +13,7 @@
     "@antv/g2": "^5.2.7",
     "@antv/g2-extension-ava": "^0.2.0",
     "@web-tracing/vue3": "^2.0.6",
+    "autofit.js": "^3.2.2",
     "autoprefixer": "^10.4.20",
     "axios": "^1.7.7",
     "current-device": "^0.10.2",

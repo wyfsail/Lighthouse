@@ -881,8 +881,7 @@ function renderBarChart(container) {
   const chart = new Chart({
     container,
     autoFit: true,
-    paddingTop: 40,
-    theme: 'classicDark',
+    theme: 'dark',
   });
 
   chart
@@ -909,12 +908,9 @@ function updateBarChart(chart) {
 </script>
 
 <template>
-    <div ref="container"></div>
+    <div class="item" ref="container"></div>
 </template>
 
 <style scoped>
-div{
-  height: 33vh;
-}
 </style>
 

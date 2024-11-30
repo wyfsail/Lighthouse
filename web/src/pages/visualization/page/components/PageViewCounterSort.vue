@@ -14,19 +14,18 @@ function renderBarChart(container) {
   const chart = new Chart({
     container,
     autoFit: true,
-    paddingTop: 40,
-    theme: 'classicDark',
+    theme: 'dark',
   });
 
   let data = [43, 2, 5, 24, 53, 78, 82, 63, 49, 6];
 
+  // 插入排序 - 降序
   function* insertionSort(arr) {
     const len = arr.length;
-    let preIndex, current;
     for (let i = 1; i < len; i++) {
-      preIndex = i - 1;
-      current = arr[i];
-      while (preIndex >= 0 && arr[preIndex] > current) {
+      let current = arr[i];
+      let preIndex = i - 1;
+      while (preIndex >= 0 && arr[preIndex] < current) { // 修改为降序比较
         arr[preIndex + 1] = arr[preIndex];
         preIndex--;
       }
@@ -36,7 +35,6 @@ function renderBarChart(container) {
         swap: index === preIndex + 1 || index === i,
       }));
     }
-    return arr;
   }
 
   const keyframe = chart.timingKeyframe();
@@ -44,6 +42,10 @@ function renderBarChart(container) {
   for (const frame of insertionSort(data)) {
     keyframe
         .interval()
+        .title({
+          title: '热度最高文章',
+        })
+        .theme({type:"dark"})
         .coordinate({ transform: [{ type: 'transpose', reverse: true }] })
         .data(frame.map((datum, index) => ({ index, ...datum })))
         .encode('x', 'index')
@@ -53,7 +55,11 @@ function renderBarChart(container) {
         .style('radiusTopLeft', 20)
         .style('radiusTopRight', 20)
         .style('radiusBottomRight', 0)
-        .style('radiusBottomLeft', 0);
+        .style('radiusBottomLeft', 0)
+        .tooltip({
+          title: (d)=>`文章:${d.index}`,
+          items: [{name:"访问量", channel: 'y' }],
+        });
   }
   chart.render();
 
@@ -63,7 +69,5 @@ function renderBarChart(container) {
 </script>
 
 <template>
-  <div>
-    <div ref="container"></div>
-  </div>
+    <div class="item" ref="container"></div>
 </template>

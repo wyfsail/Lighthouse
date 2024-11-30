@@ -2,14 +2,16 @@
 
 import PageViewCounterSort from "./components/PageViewCounterSort.vue";
 import WordCloud from "./components/WordCloud.vue";
+import UserType from "@/pages/visualization/page/components/UserType.vue";
 </script>
 
 <template>
-  <div class="container">
+  <div class="page-container">
     <div class="item">
       <PageViewCounterSort/>
     </div>
     <div class="item">
+      <UserType></UserType>
     </div>
 <!--    中部-->
     <div class="item"></div>
@@ -27,18 +29,18 @@ import WordCloud from "./components/WordCloud.vue";
 </template>
 
 <style scoped lang="scss">
-.container {
+.page-container {
   display: flex;
   justify-content: center;
 }
 .item {
   height: calc((100% - 60px ) / 3);
 }
-.item:nth-child(1),
-.item:nth-child(3) {
-  width:calc((100% - 20px)/3);
+.item:nth-child(1n),
+.item:nth-child(3n) {
+  width:calc((100%)/3);
 }
-.item:nth-child(2) {
+.item:nth-child(2n) {
   flex: 1.5;
 }
 </style>
