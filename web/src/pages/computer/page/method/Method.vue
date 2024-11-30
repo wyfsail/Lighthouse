@@ -1,6 +1,6 @@
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref,} from "vue";
-import {userMethodListAPI} from "@/api/method.js";
+import {pageMethodListAPI, userMethodListAPI} from "@/api/method.js";
 import {formatDate} from "@/utils/date.js";
 import {pagesInfoListApi} from "@/api/page.js";
 
@@ -8,20 +8,31 @@ import {pagesInfoListApi} from "@/api/page.js";
 const {proxy} = getCurrentInstance();
 //分页器状态
 const status = reactive({
-  current: 0,
-  size: 10
+  current: 1,
+  size: 10,
+})
+//未选中文章id
+const userStatus = reactive({
+  current: 1,
+  size: 10,
+})
+//选中文章id
+const pageId = ref(null)
+const pageStatus = reactive({
+  current: 1,
+  size: 10,
+  page:pageId.value
 })
 
 //设置加载
 const pageLoading = ref(true);
 const methodLoading = ref(true);
-
 //存储表格数据
-const methodData = ref([])
 const pagesList = ref([])
+const methodData = ref([])
 //分页保存总记录数
-const MethodtotalRecords = ref(0)
 const PagestotalRecords = ref(0)
+const MethodtotalRecords = ref(0)
 //文章分页
 const pagesChangePage = (current) => {
   pageLoading.value = true;
@@ -35,48 +46,52 @@ const pagesChangePage = (current) => {
 //表格分页
 const MethodChangePage = (current) => {
   methodLoading.value = true;
-  status.current = current;
-  userMethodListAPI(status).then((res) => {
-    methodData.value = res.data.records;
-    MethodtotalRecords.value = res.data.total;
-    methodLoading.value = false;
-  })
+  if(pageId.value === null){
+    userStatus.current = current;
+    userMethodListAPI(userStatus).then((res) => {
+      methodData.value = res.data.records;
+      MethodtotalRecords.value = res.data.total;
+      methodLoading.value = false;
+    })
+  }else {
+    pageStatus.current = current;
+    pageMethodListAPI(pageStatus).then((res) => {
+      methodData.value = res.data.records;
+      MethodtotalRecords.value = res.data.total;
+      methodLoading.value = false;
+    })
+  }
 }
 
 onMounted(() => {
-  userMethodListAPI(status).then((res) => {
-    methodData.value = res.data.records;
-    MethodtotalRecords.value = res.data.total;
-    methodLoading.value = false;
-  })
   pagesInfoListApi(status).then((res) => {
     pagesList.value = res.data.records;
     PagestotalRecords.value = res.data.total;
     pageLoading.value = false;
   })
+  if (pageId.value === null){
+    userMethodListAPI(userStatus).then((res) => {
+      methodData.value = res.data.records;
+      MethodtotalRecords.value = res.data.total;
+      methodLoading.value = false;
+    })
+  }
 })
-
-//选中文章id
-const pageId = ref(null)
-//存储用户行为数据信息
-const userMethod = ref([])
 
 // 点击菜单项处理函数
 const handleMenuClick = (item) => {
   pageId.value = item.id;
+  pageStatus.page = pageId.value;
   methodLoading.value = true;
-  userMethodListAPI(status).then((res) => {
+  pageMethodListAPI(pageStatus).then((res) => {
     methodData.value = res.data.records;
     MethodtotalRecords.value = res.data.total;
     methodLoading.value = false;
   })
-  console.log("点击了文章：", item);
-
 };
 </script>
 
 <template>
-
   <div class="Method">
     <div class="left">
       <a-input-search :style="{width:'180px'}" placeholder="请输入文章名称"/>
