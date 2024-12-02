@@ -1,8 +1,11 @@
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref,} from "vue";
-import {pageMethodListAPI, userMethodListAPI} from "@/api/method.js";
+import {distributionAPI, pageMethodListAPI, userMethodListAPI} from "@/api/method.js";
 import {formatDate} from "@/utils/date.js";
 import {pagesInfoListApi} from "@/api/page.js";
+import Time from "@/pages/computer/page/method/data/TimeData.vue"
+import ThumbsUp from "@/pages/computer/page/method/data/ThumbsUpData.vue";
+import Common from "@/pages/computer/page/method/data/CommentData.vue";
 
 //上下文
 const {proxy} = getCurrentInstance();
@@ -27,6 +30,10 @@ const pageStatus = reactive({
 //设置加载
 const pageLoading = ref(true);
 const methodLoading = ref(true);
+//存储文章用户行为数据
+const TimeData = ref([])
+const ThumbsUpData = ref([])
+const CommentData = ref([])
 //存储表格数据
 const pagesList = ref([])
 const methodData = ref([])
@@ -84,9 +91,15 @@ const handleMenuClick = (item) => {
   pageStatus.page = pageId.value;
   methodLoading.value = true;
   pageMethodListAPI(pageStatus).then((res) => {
+    MethodChangePage(1)
     methodData.value = res.data.records;
     MethodtotalRecords.value = res.data.total;
     methodLoading.value = false;
+  })
+  distributionAPI({page:pageId.value}).then((res) => {
+    TimeData.value = res.data.time;
+    ThumbsUpData.value = res.data.like;
+    CommentData.value = res.data.comment;
   })
 };
 </script>
@@ -121,20 +134,22 @@ const handleMenuClick = (item) => {
           <div class="content1">
             <div class="content">
               用户查看平均时间
+              <Time :TimeData="TimeData"></Time>
             </div>
           </div>
           <div class="content2">
             <div class="content">
               用户点赞比例
+              <ThumbsUp :ThumbsUpData="ThumbsUpData"></ThumbsUp>
             </div>
           </div>
           <div class="content3">
             <div class="content">
               用户评论比例
+              <Common :CommentData="CommentData"></Common>
             </div>
           </div>
         </div>
-        当前选中的文章ID: {{ pageId }}
       </div>
       <div class="form">
         <a-table :bordered="false" :data="methodData" :loading="methodLoading"
@@ -155,14 +170,14 @@ const handleMenuClick = (item) => {
                 {{ formatDate(record.endTime) }}
               </template>
             </a-table-column>
-            <a-table-column :width="100" align="center" data-index="thumbsUp" title="是否点赞">
+            <a-table-column :width="100" align="center" data-index="isThumbsUp" title="是否点赞">
               <template #cell="{ record }">
-                {{ record.ThumbsUp ? '已点赞' : '未点赞' }}
+                {{ record.isThumbsUp ? '已点赞' : '未点赞' }}
               </template>
             </a-table-column>
-            <a-table-column :width="100" align="center" data-index="common" title="是否评论">
+            <a-table-column :width="100" align="center" data-index="isCommon" title="是否评论">
               <template #cell="{ record }">
-                {{ record.common ? '已评论' : '未评论' }}
+                {{ record.isCommon ? '已评论' : '未评论' }}
               </template>
             </a-table-column>
           </template>
