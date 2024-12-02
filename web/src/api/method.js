@@ -13,3 +13,10 @@ export const userMethodListAPI = async ({current:current,size:size}) => {
 export const pageMethodListAPI = async ({current:current,size:size,page:pageId}) => {
     return await http.get("/sys/analysis/method/user/page",{current:current,size:size,page:pageId});
 }
+
+/**
+ * 文章用户行为汇总
+ */
+export const distributionAPI = async ({page:pageId})=>{
+    return await http.get("/sys/analysis/method/page/distribution",{page:pageId});
+}
