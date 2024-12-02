@@ -12,53 +12,58 @@ onMounted(() => {
 function renderBarChart(container) {
   const chart = new Chart({
     container,
-    theme: 'dark',
+    theme: 'custom',
     autoFit: true,
+    paddingRight:15,
   });
 
   const data = [
-    { month: 'Jan', city: 'Tokyo', temperature: 7 },
-    { month: 'Jan', city: 'London', temperature: 3.9 },
-    { month: 'Feb', city: 'Tokyo', temperature: 6.9 },
-    { month: 'Feb', city: 'London', temperature: 4.2 },
-    { month: 'Mar', city: 'Tokyo', temperature: 9.5 },
-    { month: 'Mar', city: 'London', temperature: 5.7 },
-    { month: 'Apr', city: 'Tokyo', temperature: 14.5 },
-    { month: 'Apr', city: 'London', temperature: 8.5 },
-    { month: 'May', city: 'Tokyo', temperature: 18.4 },
-    { month: 'May', city: 'London', temperature: 11.9 },
-    { month: 'Jun', city: 'Tokyo', temperature: 21.5 },
-    { month: 'Jun', city: 'London', temperature: 15.2 },
-    { month: 'Jul', city: 'Tokyo', temperature: 25.2 },
-    { month: 'Jul', city: 'London', temperature: 17 },
-    { month: 'Aug', city: 'Tokyo', temperature: 26.5 },
-    { month: 'Aug', city: 'London', temperature: 16.6 },
-    { month: 'Sep', city: 'Tokyo', temperature: 23.3 },
-    { month: 'Sep', city: 'London', temperature: 14.2 },
-    { month: 'Oct', city: 'Tokyo', temperature: 18.3 },
-    { month: 'Oct', city: 'London', temperature: 10.3 },
-    { month: 'Nov', city: 'Tokyo', temperature: 13.9 },
-    { month: 'Nov', city: 'London', temperature: 6.6 },
-    { month: 'Dec', city: 'Tokyo', temperature: 9.6 },
-    { month: 'Dec', city: 'London', temperature: 4.8 },
+    { country: 'Asia', year: '1750', value: 502 },
+    { country: 'Asia', year: '1800', value: 635 },
+    { country: 'Asia', year: '1850', value: 809 },
+    { country: 'Asia', year: '1900', value: 5268 },
+    { country: 'Asia', year: '1950', value: 4400 },
+    { country: 'Asia', year: '1999', value: 3634 },
+    { country: 'Asia', year: '2050', value: 947 },
+    { country: 'Africa', year: '1750', value: 106 },
+    { country: 'Africa', year: '1800', value: 107 },
+    { country: 'Africa', year: '1850', value: 111 },
+    { country: 'Africa', year: '1900', value: 1766 },
+    { country: 'Africa', year: '1950', value: 221 },
+    { country: 'Africa', year: '1999', value: 767 },
+    { country: 'Africa', year: '2050', value: 133 },
+    { country: 'Europe', year: '1750', value: 163 },
+    { country: 'Europe', year: '1800', value: 203 },
+    { country: 'Europe', year: '1850', value: 276 },
+    { country: 'Europe', year: '1900', value: 628 },
+    { country: 'Europe', year: '1950', value: 547 },
+    { country: 'Europe', year: '1999', value: 729 },
+    { country: 'Europe', year: '2050', value: 408 },
+    { country: 'Oceania', year: '1750', value: 200 },
+    { country: 'Oceania', year: '1800', value: 200 },
+    { country: 'Oceania', year: '1850', value: 200 },
+    { country: 'Oceania', year: '1900', value: 460 },
+    { country: 'Oceania', year: '1950', value: 230 },
+    { country: 'Oceania', year: '1999', value: 300 },
+    { country: 'Oceania', year: '2050', value: 300 },
   ];
+  chart.title({
+    size:1,
+    title:"年龄关系"
+  })
 
   chart
       .data(data)
-      .encode('x', 'month')
-      .encode('y', 'temperature')
-      .encode('color', 'city')
-      .scale('x', {
-        range: [0, 1],
-      })
-      .scale('y', {
-        nice: true,
-      })
-      .axis('y', { labelFormatter: (d) => d + '°C' });
+      .encode('x', 'year')
+      .encode('y', 'value')
+      .encode('color', 'country')
+      .axis('x', { title: false })
+      .axis('y', { title: false });
 
-  chart.line().encode('shape', 'smooth');
+  chart.area().style('fillOpacity', 0.3);
 
-  chart.point().encode('shape', 'point').tooltip(false);
+  chart.line().style('strokeWidth', 2).tooltip(false);
+
   chart.render();
 
   return chart;
@@ -69,3 +74,10 @@ function renderBarChart(container) {
 <template>
     <div ref="container" class="item"></div>
 </template>
+
+<style scoped>
+div{
+  background: url("@/assets/images/visualization/border/border8.png") no-repeat;
+  background-size: 100% 100%;
+}
+</style>

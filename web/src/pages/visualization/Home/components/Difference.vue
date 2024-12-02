@@ -21,7 +21,7 @@ function renderBarChart(container) {
   const chart = new Chart({
     container,
     autoFit: true,
-    theme: 'dark',
+    theme: 'custom',
   });
 
   const data = [
@@ -91,3 +91,10 @@ function renderBarChart(container) {
 <template>
     <div class="item" ref="container"></div>
 </template>
+
+<style scoped>
+div{
+  background: url("@/assets/images/visualization/border/border8.png") no-repeat;
+  background-size: 100% 100%;
+}
+</style>

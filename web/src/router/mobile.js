@@ -45,6 +45,14 @@ const mobileRoutes=[
                 component:()=>import("@/pages/mobile/page/me/Me.vue")
             },
             {
+                path:"vr",
+                name:"m-page-vr",
+                component:()=>import("@/pages/mobile/page/vr/Index.vue"),
+                meta:{
+                    title:"虚拟数字人"
+                }
+            },
+            {
                 path:"editor",
                 name:"m-page-editor",
                 meta:{
