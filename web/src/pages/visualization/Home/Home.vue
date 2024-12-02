@@ -50,11 +50,11 @@ import AgeGroup from "@/pages/visualization/Home/components/AgeGroup.vue";
       display: flex;
       flex-direction: column;
       .left-top{
-        background: url("@/assets/images/visualization/border/border6.png") no-repeat;
+        background: url("@/assets/images/visualization/border/border8.png") no-repeat;
         background-size: 100% 100%;
       }
       .left-center{
-        background: url("@/assets/images/visualization/border/border6.png") no-repeat;
+        background: url("@/assets/images/visualization/border/border8.png") no-repeat;
         background-size: 100% 100%;
       }
     }

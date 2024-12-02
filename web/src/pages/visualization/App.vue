@@ -1,5 +1,5 @@
 <script setup>
-//import autofit from "autofit.js"
+import autofit from "autofit.js"
 import {router} from "@/router/index.js";
 import {onMounted, onUnmounted, ref} from "vue";
 
