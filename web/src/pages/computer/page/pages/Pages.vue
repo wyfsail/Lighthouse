@@ -34,10 +34,12 @@ const pageData = ref([])
 //分页保存总记录数
 const totalRecords = ref(0)
 const handleChangePage = (current) => {
+  loading.value = true;
   status.current = current;
   pagesInfoListApi(status).then((res) => {
     pageData.value = res.data.records;
     totalRecords.value = res.data.total;
+    loading.value = false;
   })
 }
 //帖子数据

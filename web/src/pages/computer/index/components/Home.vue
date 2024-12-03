@@ -5,15 +5,15 @@
 <template>
 <section id="home">
   <div class="content">
-    <h4 class="org">Tecgui</h4>
-    <h5 class="desc">SSO多平台一键登录</h5>
+    <h4 class="org">"灯塔"</h4>
+    <h5 class="desc">基于Hadoop校园行为分析平台</h5>
   </div>
 </section>
 </template>
 
 <style scoped lang="scss">
 #home{
-  height:100vh;
+  height: calc(100vh - 60px);
   .content{
     position: relative;
     top:150px;

@@ -31,10 +31,12 @@ const status = reactive({
 const logData = ref([])
 const totalRecords = ref(0);  // 用于保存总记录数
 const handleChangePage = (current) => {
+  loading.value = true;
   status.current = current;
   sysLogListAPI(status).then((res) => {
     logData.value = res.data.records;
     totalRecords.value = res.data.total;
+    loading.value = false;
   })
 }
 

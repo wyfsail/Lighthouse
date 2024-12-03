@@ -46,10 +46,12 @@ const status = reactive({
  */
 const totalRecords = ref(0);  // 用于保存总记录数
 const handleChangePage = (current) => {
+  loading.value = true;
   status.current = current;
   commentsInfoListApi(status).then((res) => {
     commentsData.value = res.data.records;
     totalRecords.value = res.data.total;
+    loading.value = false;
   })
 }
 /**
