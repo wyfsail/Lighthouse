@@ -23,7 +23,7 @@ const itemList=ref([
   },
   {
     name:"模拟交流",
-    icon:"mobile-chat",
+    icon:"mobile-vr",
     color:"",
     url:""
   },

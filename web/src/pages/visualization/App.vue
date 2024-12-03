@@ -1,7 +1,13 @@
 <script setup>
-import autofit from "autofit.js"
 import {router} from "@/router/index.js";
 import {onMounted, onUnmounted, ref} from "vue";
+import Theme from "@/assets/json/g2-theme.json"
+import * as G2 from "@antv/g2";
+
+const theme =()=>{
+  return {...Theme}
+};
+G2.register('theme.custom', theme);
 
 const toPath=(data)=>{
   router.push(data)
@@ -51,13 +57,6 @@ const handleLoad = () => {
 // 在组件挂载时添加事件监听器
 onMounted(() => {
   window.addEventListener('load', handleLoad);
-  autofit.init({
-    dh: 1080,
-    dw: 1920,
-    el: "#app",
-    cssMode:"zoom",
-    resize: true
-  },false);
 });
 
 // 在组件卸载前移除事件监听器
@@ -92,7 +91,8 @@ onUnmounted(() => {
 
 <style scoped lang="scss">
 .container{
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   background: url("@/assets/images/visualization/background/mainBackground.gif") no-repeat;
   background-size: 100% 100%;
   .header{
@@ -105,7 +105,7 @@ onUnmounted(() => {
       .time{
         width: 350px;
         text-align: center;
-        font-size: 20px;
+        font-size: 15px;
         color:var( --color-white);
       }
     }
@@ -119,7 +119,7 @@ onUnmounted(() => {
         color:var( --color-white);
         cursor: pointer;
         text-align: center;
-        font-size: 25px;
+        font-size: 20px;
       }
     }
     .right{
@@ -129,10 +129,11 @@ onUnmounted(() => {
 
       .btn{
         width: 100px;
-        height:40px;
+        height:30px;
         margin: 0 5px;
         text-align: center;
         line-height: 40px;
+        font-size: 15px;
         color:var( --color-white);
         cursor: pointer;
       }
