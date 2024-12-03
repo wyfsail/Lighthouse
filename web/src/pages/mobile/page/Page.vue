@@ -3,7 +3,7 @@ import Navbar from "@/pages/mobile/page/components/Navbar.vue";
 import StatusBar from "@/pages/mobile/page/components/StatusBar.vue"
 import {computed, onMounted, ref} from "vue";
 import {getUserInfo, isLoginApi} from "@/api/auth.js";
-import {getExtPath, handleLogin} from "@/utils/auth.js";
+import {getExtPath} from "@/utils/auth.js";
 import {useDataStore} from "@/stores/index.js";
 import {useEventStore} from "@/stores/event.js";
 import {myMessageListAPI} from "@/api/appMessage.js";
@@ -12,8 +12,8 @@ import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 
 const eventStore = useEventStore();
 const store = useDataStore()
-const bottomShowList=ref(["/m/page/setting","/m/page/detail","/m/page/my","/m/page/editor"])
-const topShowList=ref(["/m/page/setting","/m/page/detail","/m/page/my","/m/page/editor"])
+const bottomShowList=ref(["/m/page/setting","/m/page/detail","/m/page/my","/m/page/editor","/m/page/vr"])
+const topShowList=ref(["/m/page/setting","/m/page/detail","/m/page/my","/m/page/editor","/m/page/vr"])
 const getCurrentBottomShow=computed(()=>{
   return !bottomShowList.value.includes(router.currentRoute.value.path);
 })

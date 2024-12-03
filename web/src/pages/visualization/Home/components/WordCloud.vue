@@ -881,7 +881,7 @@ function renderBarChart(container) {
   const chart = new Chart({
     container,
     autoFit: true,
-    theme: 'dark',
+    theme: 'custom',
   });
 
   chart
@@ -891,7 +891,7 @@ function renderBarChart(container) {
       })
       .layout({
         spiral: 'rectangular',
-        fontSize: [20, 100],
+        fontSize: [10, 40],
       })
       .encode('color', 'text');
 
@@ -912,5 +912,9 @@ function updateBarChart(chart) {
 </template>
 
 <style scoped>
+div{
+  background: url("@/assets/images/visualization/border/border8.png") no-repeat;
+  background-size: 100% 100%;
+}
 </style>
 

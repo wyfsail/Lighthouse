@@ -2,7 +2,11 @@
   "padding": "auto",
   "margin": 16,
   "size": 1,
-  "color": "#1783FF",
+  "colorBlack": "#fff",
+  "colorWhite": "#000",
+  "colorStroke": "#FFFFFF",
+  "colorDefault": "#FFFFFF",
+  "colorBackground": "transparent",
   "category10": [
     "#1783FF",
     "#00C9C9",
@@ -150,7 +154,7 @@
   "text": {
     "text": {
       "fill": "#1D2129",
-      "fontSize": 12,
+      "fontSize": 20,
       "lineWidth": 0,
       "connectorStroke": "#416180",
       "connectorStrokeOpacity": 0.45,
@@ -386,7 +390,7 @@
   },
   "label": {
     "fill": "#fff",
-    "fillOpacity": 0.65,
+    "fillOpacity": 0.8,
     "fontSize": 12,
     "fontWeight": "normal",
     "offset": 12,
@@ -449,7 +453,7 @@
     "spacing": 8,
     "titleFill": "#fff",
     "titleFillOpacity": 0.9,
-    "titleFontSize": 16,
+    "titleFontSize": 14,
     "titleFontWeight": "bold",
     "titleTextBaseline": "top",
     "subtitleFill": "#fff",
