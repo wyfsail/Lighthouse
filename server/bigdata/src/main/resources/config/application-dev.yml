@@ -175,3 +175,6 @@ mongo-plus:
   pretty: true
 flask:
   url: http://localhost:5000/
+coze:
+  kid: qBv50n76YIt7wfpy10wSkU7BOUyTctYUUKnTawL7vLM
+  pem: coze_key.pem

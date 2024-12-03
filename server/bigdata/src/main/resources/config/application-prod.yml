@@ -175,3 +175,6 @@ mongo-plus:
       connectTimeoutMS: 50000   #在超时之前等待连接打开的最长时间（以毫秒为单位）
 flask:
   url: http://localhost:3000/
+coze:
+  kid: qBv50n76YIt7wfpy10wSkU7BOUyTctYUUKnTawL7vLM
+  pem: coze_key.pem
