@@ -38,11 +38,11 @@ function renderBarChart(container) {
   const chart = new Chart({
     container,
     autoFit: true,
-    height: 120,  // 设置图表的高度
-    width: 170,  // 设置图表的宽度
+    height: 150,  // 设置图表的高度
+    width: 200,  // 设置图表的宽度
   });
 
-  chart.coordinate({type: 'theta', outerRadius: 0.8, innerRadius: 0.5})
+  chart.coordinate({type: 'theta', outerRadius: 0.8, innerRadius: 0.4})
 
   // 声明可视化
   chart

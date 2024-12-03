@@ -26,7 +26,7 @@ onMounted(()=>{
 <template>
 <div class="navbar">
   <div class="topside">
-    <img class="logo" alt="logo" src="">
+    <img class="logo" alt="logo" src="@/assets/images/computer/logo/logo2.png"/>
     <span class="org">基于Hadoop校园行为分析平台</span>
   </div>
   <div class="menu">
@@ -62,16 +62,19 @@ onMounted(()=>{
   border: 1px solid hsla(0, 0%, 100%, .08);
   background: rgba(255,255,255,.6);
   .logo{
-    height:24px;
+    height:48px;
   }
   .org{
-    margin-left: 64px;
+    position:absolute;
+    font-size:18px;
+    width:300px;
+    top: 16px;
   }
 }
 .topside{
   position: absolute;
-  top: 22px;
-  left: 56px;
+  top: 5px;
+  left: 16px;
 }
 .menu{
   position: absolute;

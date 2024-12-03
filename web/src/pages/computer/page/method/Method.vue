@@ -109,7 +109,7 @@ const handleMenuClick = (item) => {
     <div class="left">
       <a-input-search :style="{width:'180px'}" placeholder="请输入文章名称"/>
       <a-spin :loading="pageLoading" class="loading">
-      <a-menu>
+      <a-menu class="menu">
         <!-- 动态渲染菜单项 -->
         <a-menu-item
             v-for="item in pagesList"
@@ -120,6 +120,7 @@ const handleMenuClick = (item) => {
         </a-menu-item>
         <!-- 分页控件 -->
         <a-pagination
+            class="pagination"
             :current="status.current"
             :total="PagestotalRecords"
             :page-size="status.size"
@@ -199,6 +200,11 @@ const handleMenuClick = (item) => {
   padding: 10px;
   width: 200px;
   height: 80vh;
+}
+
+.pagination{
+  //position: fixed;
+  //bottom: 150px;
 }
 
 .loading {
