@@ -132,7 +132,7 @@ onUnmounted(() => {
         height:30px;
         margin: 0 5px;
         text-align: center;
-        line-height: 40px;
+        line-height: 30px;
         font-size: 15px;
         color:var( --color-white);
         cursor: pointer;

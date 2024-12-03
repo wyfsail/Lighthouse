@@ -1,6 +1,7 @@
 <script setup>
 import {ref} from "vue"
 import Icon from "@/components/global/Icon/index.vue"
+import {router} from "@/router/index.js";
 
 const itemList=ref([
   {
@@ -23,17 +24,21 @@ const itemList=ref([
   },
   {
     name:"模拟交流",
-    icon:"mobile-vr",
+    icon:"mobile-chat",
     color:"",
-    url:""
+    url:"/m/page/vr"
   },
 ])
+
+const handleToPath=(data)=>{
+  router.push(data)
+}
 </script>
 
 <template>
 <div class="app-container">
   <div class="item-list">
-    <div class="item" v-for="(item,index) in itemList" :key="index">
+    <div class="item" v-for="(item,index) in itemList" :key="index" @click="handleToPath(item.url)">
       <Icon :size="40" :name="item.icon"></Icon>
       <span>{{item.name}}</span>
     </div>

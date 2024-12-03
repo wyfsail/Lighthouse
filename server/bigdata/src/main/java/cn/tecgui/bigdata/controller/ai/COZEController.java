@@ -3,12 +3,16 @@ package cn.tecgui.bigdata.controller.ai;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.entity.WorkflowExecutionRequest;
 import cn.tecgui.bigdata.entity.WorkflowExecutionResponse;
+import cn.tecgui.bigdata.entity.vo.ai.CityInfo;
 import cn.tecgui.bigdata.utils.CozeClients;
 import cn.tecgui.bigdata.utils.JwtUtil;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +23,13 @@ public class COZEController {
     private final JwtUtil jwtUtil;
     @Resource
     private CozeClients cozeClients;
+    
+    private ObjectMapper objectMapper;
+
+    @PostConstruct
+    public void init() {
+        this.objectMapper=new ObjectMapper();
+    }
 
     public COZEController(JwtUtil jwtUtil) {
         this.jwtUtil = jwtUtil;
@@ -29,13 +40,14 @@ public class COZEController {
      * @return 返回工作流执行的结果。
      */
     @PostMapping("/city")
-    public SaResult city() {
+    public SaResult city() throws JsonProcessingException {
         WorkflowExecutionRequest request = new WorkflowExecutionRequest();
         Map<String,Object> params = new HashMap<>();
         params.put("city","蒙自市");
         request.setWorkflow_id("7444014930313445415");
         request.setParameters(params);
         WorkflowExecutionResponse response= cozeClients.workFlowRequest(request);
-        return SaResult.ok().setData(response.getData());
+        CityInfo result=objectMapper.readValue(response.getData(),CityInfo.class);
+        return SaResult.ok().setData(result);
     }
 }

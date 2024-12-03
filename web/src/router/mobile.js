@@ -53,6 +53,14 @@ const mobileRoutes=[
                 }
             },
             {
+                path:"chat",
+                name:"m-page-chat",
+                component:()=>import("@/pages/mobile/page/chat/Chat.vue"),
+                meta:{
+                    title:"虚拟陪伴"
+                }
+            },
+            {
                 path:"editor",
                 name:"m-page-editor",
                 meta:{
