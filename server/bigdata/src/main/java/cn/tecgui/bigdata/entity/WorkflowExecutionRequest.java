@@ -10,7 +10,7 @@ import java.util.Map;
 @NoArgsConstructor
 @AllArgsConstructor
 public class WorkflowExecutionRequest {
-    private String workflowId;
+    private String workflow_id;
     private Map<String, Object> parameters;
     private String botId;
     private Map<String, String> ext;
