@@ -169,11 +169,16 @@ mongo-plus:
     mongodb:
       host: 175.178.229.11   #ip
       port: 27017   #端口
-      database: web.log    #数据库名
-      username: admin    #用户名，没有可不填（若账号中出现@,!等等符号，不需要再进行转码！！！）
+      database: web    #数据库名
+      username: root    #用户名，没有可不填（若账号中出现@,!等等符号，不需要再进行转码！！！）
       password: Lin021219    #密码，同上（若密码中出现@,!等等符号，不需要再进行转码！！！）
-      authenticationDatabase: system.users     #验证数据库
+      authenticationDatabase: admin     #验证数据库
       connectTimeoutMS: 50000   #在超时之前等待连接打开的最长时间（以毫秒为单位）
+  configuration:
+    auto-create-index: true #开启自动创建索引功能
+    auto-create-time-series: true #开启自动创建时序集合功能
+  format: true
+  pretty: true
 flask:
   url: http://localhost:3000/
 coze:

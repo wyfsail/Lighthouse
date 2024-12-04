@@ -5,8 +5,18 @@ import {onMounted} from "vue"
 import {homePageListApi} from "@/api/appPages.js";
 import {formatDate} from "@/utils/date.js";
 import {router} from "@/router/index.js";
+import {cityInfo} from "@/api/ai.js";
 
-const pageList = ref([])
+const pageList=ref([])
+const cityInfos = ref({
+  "city": "蒙自市",
+  "condition": "晴",
+  "date": "12月3日周二",
+  "img": "https://s.coze.cn/t/CrRP737ETvUNsbEi/",
+  "poetry": "晴日高悬暖蒙自，微风轻拂岁月诗。\n晨露未消寒意在，暖阳相伴心亦知。",
+  "temp_high": "23",
+  "temp_low": "10"
+})
 const loading = ref(false);
 const getPage=()=>{
   homePageListApi().then((res)=>{
@@ -23,6 +33,9 @@ const onRefresh = () => {
 };
 onMounted(()=>{
   getPage()
+  cityInfo().then(res=>{
+    cityInfos.value = res.data
+  })
 })
 </script>
 
@@ -30,23 +43,28 @@ onMounted(()=>{
   <div class="home-container">
     <van-pull-refresh v-model="loading" @refresh="onRefresh" lazy-render>
     <div class="swipe-container">
-      <van-swipe class="my-swipe" :autoplay="5000" indicator-color="white">
-        <van-swipe-item class="swipe-item">1</van-swipe-item>
-        <van-swipe-item class="swipe-item">2</van-swipe-item>
-        <van-swipe-item class="swipe-item">3</van-swipe-item>
-        <van-swipe-item class="swipe-item">4</van-swipe-item>
-      </van-swipe>
+          <van-image width="100%" height="200px" :src="cityInfos.img">
+          <template v-slot:loading>
+            <van-loading type="spinner" size="20" />
+          </template>
+          </van-image>
+      <div class="info">
+        <span class="city">{{cityInfos.city}}</span>
+        <span class="date">{{cityInfos.date}}</span>
+        <span class="temp">{{cityInfos.temp_low}}℃ - {{cityInfos.temp_high}}℃</span>
+      </div>
+      <div class="text">{{cityInfos.poetry}}</div>
     </div>
       <div class="page-recommend">
-        <h5>为您推荐</h5>
+<!--        <h5>为您推荐</h5>-->
 <!--        <div class="topic">-->
 <!--          <span>话题</span>-->
 <!--          <div class="topic-item"></div>-->
 <!--        </div>-->
-        <div class="content">
-          <span>内容</span>
-          <div class="content-item"></div>
-        </div>
+<!--        <div class="content">-->
+<!--          <span>内容</span>-->
+<!--          <div class="content-item"></div>-->
+<!--        </div>-->
       </div>
 
     <div class="page-list" v-if="pageList.length > 0">
@@ -58,7 +76,7 @@ onMounted(()=>{
                 <span class="nickname">{{item.user.name}}</span>
               </div>
               <div class="tag">
-                #{{item.topic}}
+                {{item.topic}}
               </div>
             </div>
             <div class="body">
@@ -102,13 +120,29 @@ onMounted(()=>{
   height:100%;
 
   .swipe-container{
-    height: 150px;
+    height: 270px;
     width: calc( 100% - 20px);
     padding: 10px 10px;
-    .swipe-item {
-      height: 150px;
-      text-align:center;
-      border-radius: 10px;
+    background:#fff;
+    .info{
+      line-height:30px;
+      text-align: center;
+      .city{
+        font-size:22px;
+      }
+      .date{
+        font-size:18px;
+        margin-left: 20px;
+        color:var(--color-neutral-8);
+      }
+      .temp{
+        font-size:18px;
+        margin-left: 20px;
+        color:var(--color-neutral-6);
+      }
+    }
+    .text{
+      text-indent: 2em;
     }
   }
 

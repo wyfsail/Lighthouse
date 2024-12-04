@@ -15,7 +15,7 @@ import { random, sm4Encrypt, sm4Decrypt } from "@/utils/data";
  */
 const request = axios.create({
   baseURL: "/api",
-  timeout: 15000,
+  timeout: 30000,
   headers: {
     "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
     "cn-tecgui": localStorage.getItem("cn-tecgui"),

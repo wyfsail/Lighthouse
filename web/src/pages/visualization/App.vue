@@ -126,11 +126,13 @@ onUnmounted(() => {
       flex:1;
       display: flex;
       justify-content: end;
+
       .btn{
         width: 100px;
         height:30px;
         margin: 0 5px;
-        line-height: 40px;
+        text-align: center;
+        line-height: 30px;
         font-size: 15px;
         color:var( --color-white);
         cursor: pointer;
