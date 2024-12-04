@@ -4,17 +4,29 @@ import {Message, Textarea} from "@arco-design/web-vue";
 import {addPageApi, pageTypeListAPI} from "@/api/appPages.js";
 import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 import {Button} from "vant";
+import {titleContentAPI} from "@/api/ai.js";
 
 const show = ref(false)
 const columns =ref([])
-
+const aiText=ref()
+const showState=ref({
+  text:false,
+  load:false
+})
 const page=ref({
   title:"",
   content:"",
   type:"",
   topic:""
 })
-
+/**
+ * 插入内容
+ */
+const handleInsert=()=>{
+  page.value.content=aiText.value
+  showState.value.load=false
+  showState.value.text=false
+}
 const onConfirm = ({selectedOptions}) => {
   show.value = false;
   page.value.type= selectedOptions[0].text;
@@ -47,6 +59,18 @@ const handleAddPage = () => {
     }
   })
 }
+const getContent=()=>{
+  if(page.title===""){
+    return
+  }
+  showState.value.load=true;
+  titleContentAPI({title:page.value.title}).then(res=>{
+    showState.value.load=false;
+    aiText.value=res.data.content;
+  }).then(()=>{
+    showState.value.text=true;
+  })
+}
 onMounted(()=>{
   pageTypeListAPI().then(res=>{
     columns.value=res.data
@@ -67,7 +91,7 @@ onMounted(()=>{
   <section id="editor">
     <div class="editor-container">
       <div class="input-container">
-        <input class="title-input" v-model="page.title" placeholder="请输入标题">
+        <input class="title-input" v-model="page.title" @blur="getContent" placeholder="请输入标题">
         <Textarea class="content-input arco-textarea-focus" v-model="page.content" :auto-size="{minRows:5,maxRows:15}" placeholder="请输入内容"
                   :max-length="500" show-word-limit></Textarea>
         <van-field
@@ -88,6 +112,15 @@ onMounted(()=>{
 
         <div class="topic-input-container">
           <span class="label">话题</span><input class="topic-input" placeholder="#" v-model="page.topic"/>
+        </div>
+      </div>
+      <div class="ai-text" v-if="showState.text||showState.load">
+        <div id="loading-text" v-if="showState.load">AI联想中...
+          <p class="tips">正在根据你的标题联想发布内容</p>
+        </div>
+        <div class="ai-content" v-if="showState.text">
+          <p>{{ aiText }}</p>
+          <p class="insert" @click="handleInsert">插入</p>
         </div>
       </div>
     </div>
@@ -189,5 +222,50 @@ onMounted(()=>{
     width: 80%;
     border-radius: 10px;
   }
+}
+.ai-text{
+  margin-top: 10px;
+  p{
+    margin-block-start: 0;
+    margin-block-end: 0;
+  }
+  #loading-text{
+    p{
+      font-size: 10px;
+    }
+  }
+  .ai-content{
+    padding:10px;
+    border-radius: 10px;
+    background: #ffffff;
+    text-indent: 2em;
+    .insert{
+      position: relative;
+      right:0;
+      bottom:0;
+      text-align: right;
+      color: rgb(var(--primary-6));
+    }
+  }
+}
+@keyframes text-load {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+#loading-text {
+  padding: 20px;
+  font-size: 16px;
+  background-image: linear-gradient(to right ,#A9AEB8,#A9AEB8, black);
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-size: 200% 100%;
+  color: transparent;
+  animation: text-load 3s infinite linear;
+  text-align: center;
 }
 </style>
