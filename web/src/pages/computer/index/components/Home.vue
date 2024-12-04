@@ -9,10 +9,7 @@
     <h5 class="desc">Dispel the haze, guard every heart</h5>
   </div>
   <div class="bottom">
-    <div>言语霸凌</div>
-    <div>身体霸凌</div>
-    <div>网络霸凌</div>
-    <div>社交霸凌</div>
+    content
   </div>
 </section>
 </template>
@@ -53,9 +50,9 @@
     justify-content: space-around;
     align-items: center;
     div{
-      border: chartreuse 1px solid;
-      height: 100px;
-      width: 100px;
+      margin-top:20px;
+      height: 100%;
+      width: 100%;
     }
   }
 }

@@ -1,11 +1,10 @@
 <script setup>
 import {ref, onMounted, useTemplateRef,watch} from "vue";
-import {Chart} from '@antv/g2';
 
 // 接收父组件传递的 props 数据
 const props = defineProps({
   TimeData: {
-    type: Array,
+    type: Object,
     default:()=>({
       min: 0,
       avg: 0,
@@ -14,65 +13,47 @@ const props = defineProps({
   }
 });
 
-let chart;
-const container = useTemplateRef("pc-home-common-echarts");
-
-// 监听 props.TimeData 的变化，动态更新图表数据
-watch(() => props.TimeData, (newData) => {
-  if (chart) {
-    chart.changeData(transformData(newData));  // 更新图表数据
+// 转换秒数为 "时:分:秒" 格式
+function formatTime(seconds) {
+  // 如果没有传入值（undefined 或 null），则设置默认值为 0
+  if (seconds == null) {
+    seconds = 0;
   }
-}, { immediate: true });
+  const hours = Math.floor(seconds / 3600); // 获取小时
+  const minutes = Math.floor((seconds % 3600) / 60); // 获取分钟
+  const sec = seconds % 60; // 获取秒数
 
-// 将 props.TimeData 转换为图表需要的格式
-function transformData(data) {
-  return [
-    { item: '最小值', 数量: data.min, 占比: (data.min / (data.min + data.avg + data.max)) },
-    { item: '平均值', 数量: data.avg, 占比: (data.avg / (data.min + data.avg + data.max))},
-    { item: '最大值', 数量: data.max, 占比: (data.max / (data.min + data.avg + data.max)) }
-  ];
+  // 格式化为 "时:分:秒" 格式
+  return `${hours}小时${minutes}分钟${sec}秒`;
 }
 
-// 渲染条形图
-function renderBarChart(container) {
-  const chart = new Chart({
-    container,
-    autoFit: true,
-    height: 150,  // 设置图表的高度
-    width: 200,  // 设置图表的宽度
-  });
-
-  chart.coordinate({type: 'theta', outerRadius: 0.8, innerRadius: 0.4})
-
-  // 声明可视化
-  chart
-      .interval() // 创建一个 Interval 标记
-      .data(transformData(props.TimeData)) // 绑定数据
-      .transform({type: 'stackY'})
-      .encode('y', '数量') // 编码 y 通道
-      .encode('color', 'item') // 指定 key
-      .legend('color', {position: 'right', layout: {justifyContent: 'center'}})
-      .animate('enter', {type: 'waveIn', duration: 1000})
-
-  // 渲染可视化
-  chart.render();
-
-  return chart;
-}
-
-onMounted(() => {
-  chart = renderBarChart(container.value);
-});
 </script>
 
 <template>
-  <div ref="pc-home-common-echarts" class="chart">
+  <div class="chart">
+    <div>
+      最小时长：{{formatTime(TimeData.min)}}
+    </div>
+    <div>
+      最大时长：{{formatTime(TimeData.max)}}
+    </div>
+    <div>
+      平均时长：{{formatTime(TimeData.avg)}}
+    </div>
   </div>
 </template>
 
 <style scoped>
 .chart {
-  margin-top: -10px;
+  margin-top: 10px;
+  margin-left: 20px;
+  display: flex;
+  flex-direction: column; /* 垂直排列 */
+  align-items: flex-start; /* 向左对齐 */
+  div{
+    margin-top: 10px;
+
+  }
 }
 
 span {
