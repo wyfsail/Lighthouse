@@ -14,55 +14,51 @@ function renderBarChart(container) {
     container,
     theme: 'custom',
     autoFit: true,
-    paddingRight:15,
   });
 
-  const data = [
-    { country: 'Asia', year: '1750', value: 502 },
-    { country: 'Asia', year: '1800', value: 635 },
-    { country: 'Asia', year: '1850', value: 809 },
-    { country: 'Asia', year: '1900', value: 5268 },
-    { country: 'Asia', year: '1950', value: 4400 },
-    { country: 'Asia', year: '1999', value: 3634 },
-    { country: 'Asia', year: '2050', value: 947 },
-    { country: 'Africa', year: '1750', value: 106 },
-    { country: 'Africa', year: '1800', value: 107 },
-    { country: 'Africa', year: '1850', value: 111 },
-    { country: 'Africa', year: '1900', value: 1766 },
-    { country: 'Africa', year: '1950', value: 221 },
-    { country: 'Africa', year: '1999', value: 767 },
-    { country: 'Africa', year: '2050', value: 133 },
-    { country: 'Europe', year: '1750', value: 163 },
-    { country: 'Europe', year: '1800', value: 203 },
-    { country: 'Europe', year: '1850', value: 276 },
-    { country: 'Europe', year: '1900', value: 628 },
-    { country: 'Europe', year: '1950', value: 547 },
-    { country: 'Europe', year: '1999', value: 729 },
-    { country: 'Europe', year: '2050', value: 408 },
-    { country: 'Oceania', year: '1750', value: 200 },
-    { country: 'Oceania', year: '1800', value: 200 },
-    { country: 'Oceania', year: '1850', value: 200 },
-    { country: 'Oceania', year: '1900', value: 460 },
-    { country: 'Oceania', year: '1950', value: 230 },
-    { country: 'Oceania', year: '1999', value: 300 },
-    { country: 'Oceania', year: '2050', value: 300 },
-  ];
   chart.title({
-    size:1,
-    title:"年龄关系"
+    size: 1,
+    title:"按不同年龄段分组，观察霸凌发生率的变化趋势"
   })
+
+  const data = [
+    { 年龄段: '6~9', 霸凌人数: 95, 霸凌发生率: 1.09, 总人数: 177 },
+    { 年龄段: '9~12', 霸凌人数: 95, 霸凌发生率: 0.85, 总人数: 219 },
+    { 年龄段: '12~15', 霸凌人数: 32683, 霸凌发生率: 1.37, 总人数: 67119 },
+    { 年龄段: '15~18', 霸凌人数: 46344, 霸凌发生率: 1.52, 总人数: 91794 },
+    { 年龄段: '18~21', 霸凌人数: 758, 霸凌发生率: 0.58, 总人数: 1310 },
+
+  ];
 
   chart
       .data(data)
-      .encode('x', 'year')
-      .encode('y', 'value')
-      .encode('color', 'country')
-      .axis('x', { title: false })
-      .axis('y', { title: false });
+      .encode('x', '年龄段')
+      .encode('y', '霸凌人数')
+      .scale('x', {
+        range: [0, 1],
+      })
 
-  chart.area().style('fillOpacity', 0.3);
+  // 第一条折线（对应第一个 Y 轴）
+  chart
+      .line()
+      .style({
+        lineWidth: 2, // 设置折线宽度
+        stroke: '#1890ff', // 设置折线颜色
+      })
+      .label({
+        text: '霸凌人数',
+        style: {
+          dx: -10,
+          dy: -12,
+        },
+      });
 
-  chart.line().style('strokeWidth', 2).tooltip(false);
+
+  chart
+      .point()
+      .style('fill', 'white')
+      .tooltip(false);
+
 
   chart.render();
 

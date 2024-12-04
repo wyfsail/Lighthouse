@@ -17,66 +17,35 @@ function renderBarChart(container) {
     theme: 'custom',
   });
 
-  const data = [
-    { item: '事例一', count: 40, percent: 0.4 },
-    { item: '事例二', count: 21, percent: 0.21 },
-    { item: '事例三', count: 17, percent: 0.17 },
-    { item: '事例四', count: 13, percent: 0.13 },
-    { item: '事例五', count: 9, percent: 0.09 },
-  ];
+  chart.title({
+    size: 1,
+    title:"性别在霸凌上的表现"
+  })
 
-  chart.coordinate({ type: 'theta', outerRadius: 0.8, innerRadius: 0.5 });
+  const data = [
+    { 性别: '男',  霸凌总数: 75730 },
+    { 性别: '女',  霸凌总数: 84889 },
+  ];
 
   chart
       .interval()
       .data(data)
-      .transform({ type: 'stackY' })
-      .encode('y', 'percent')
-      .encode('color', 'item')
-      .legend('color', { position: 'bottom', layout: { justifyContent: 'center' } })
+      .coordinate({ transform: [{ type: 'transpose' }] })
+      .encode('x', '性别')
+      .encode('y', '霸凌总数')
+      .encode('color', '性别')
+      .legend('color', { position: 'right', layout: { justifyContent: 'center' } })
+      .animate('enter', { type: 'scaleInY', duration: 1000 }) //添加过渡动画
       .label({
         position: 'outside',
-        text: (data) => `${data.item}: ${data.percent * 100}%`,
+        text: (data) => `${data.性别}: ${data.霸凌总数}`,
       })
       .tooltip((data) => ({
-        name: data.item,
-        value: `${data.percent * 100}%`,
+        name: data.性别,
+        value: `${data.霸凌总数}`,
       }));
 
-  chart
-      .text()
-      .style('text', '主机')
-      // Relative position
-      .style('x', '50%')
-      .style('y', '50%')
-      .style('dy', -25)
-      .style('fontSize', 34)
-      .style('fill', '#8c8c8c')
-      .style('textAlign', 'center');
 
-  chart
-      .text()
-      .style('text', '200')
-      // Relative position
-      .style('x', '50%')
-      .style('y', '50%')
-      .style('dx', -25)
-      .style('dy', 25)
-      .style('fontSize', 44)
-      .style('fill', '#8c8c8c')
-      .style('textAlign', 'center');
-
-  chart
-      .text()
-      .style('text', '台')
-      // Relative position
-      .style('x', '50%')
-      .style('y', '50%')
-      .style('dx', 35)
-      .style('dy', 25)
-      .style('fontSize', 34)
-      .style('fill', '#8c8c8c')
-      .style('textAlign', 'center');
   chart.render();
 
   return chart;

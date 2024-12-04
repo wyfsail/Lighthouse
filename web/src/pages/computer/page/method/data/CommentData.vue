@@ -26,8 +26,8 @@ watch(() => props.CommentData, (newData) => {
 // 将 props.CommentData 转换为图表需要的格式
 function transformData(data) {
   return [
-    { item: '点赞', 数量: data.total-data.noComment, 占比: ((data.total-data.noComment) / data.total) },
-    { item: '未点赞', 数量: data.noComment, 占比: (data.noComment / data.total) }
+    { item: '评论', 数量: data.total-data.noComment, 占比: ((data.total-data.noComment) / data.total) },
+    { item: '未评论', 数量: data.noComment, 占比: (data.noComment / data.total) }
   ];
 }
 

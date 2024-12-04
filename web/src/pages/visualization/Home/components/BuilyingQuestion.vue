@@ -17,16 +17,19 @@ function renderBarChart(container) {
   });
 
   const data = [
-    { item: '事例一', count: 40, percent: 0.4 },
-    { item: '事例二', count: 21, percent: 0.21 },
-    { item: '事例三', count: 17, percent: 0.17 },
-    { item: '事例四', count: 13, percent: 0.13 },
-    { item: '事例五', count: 9, percent: 0.09 },
+    { item: '感到孤独', count: 21, percent: 0.21 },
+    { item: '体重过重', count: 17, percent: 0.17 },
+    { item: '身体攻击', count: 17, percent: 0.17 },
+    { item: '身体对抗', count: 17, percent: 0.17 },
+    { item: '缺课或旷课', count: 9, percent: 0.09 },
+    { item: '肥胖', count: 40, percent: 0.4 },
+    { item: '体重过轻', count: 9, percent: 0.09 },
   ];
 
   chart.coordinate({ type: 'theta', outerRadius: 0.8, innerRadius: 0.5 });
+
   chart.title({
-    size:1,
+    size: 1,
     title:"霸凌问题显示"
   })
 
@@ -38,9 +41,10 @@ function renderBarChart(container) {
       .encode('color', 'item')
       .legend('color', {
         color: "#ffffff",
-        position: 'left',
+        position: 'right',
         layout: { justifyContent: 'center' }
       })
+      .animate('enter', { type: 'waveIn', duration: 1000 }) //添加过渡动画
       .label({
         position: 'outside',
         fontColor:"#ffffff",
@@ -55,37 +59,7 @@ function renderBarChart(container) {
         },
       }));
 
-  chart
-      .text()
-      .style('text', '主机')
-      // Relative position
-      .style('x', '50%')
-      .style('y', '50%')
-      .style('dy', -25)
-      .style('fill', '#ffffff')
-      .style('textAlign', 'center');
 
-  chart
-      .text()
-      .style('text', '200')
-      // Relative position
-      .style('x', '50%')
-      .style('y', '50%')
-      .style('dx', -25)
-      .style('dy', 25)
-      .style('fill', '#ffffff')
-      .style('textAlign', 'center');
-
-  chart
-      .text()
-      .style('text', '台')
-      // Relative position
-      .style('x', '50%')
-      .style('y', '50%')
-      .style('dx', 35)
-      .style('dy', 25)
-      .style('fill', '#ffffff')
-      .style('textAlign', 'center');
   chart.render();
 
   return chart;
