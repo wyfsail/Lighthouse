@@ -1,7 +1,6 @@
 <!--帖子管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {pagesInfoListApi} from "@/api/page.js";
 import {sysLogListAPI} from "@/api/log.js";
 import {formatDate} from "@/utils/date.js";
 
