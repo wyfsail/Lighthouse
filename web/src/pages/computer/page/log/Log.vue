@@ -1,7 +1,6 @@
 <!--帖子管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {pagesInfoListApi} from "@/api/page.js";
 import {sysLogListAPI} from "@/api/log.js";
 import {formatDate} from "@/utils/date.js";
 
@@ -93,7 +92,7 @@ const delOk = () => {
                @page-change="handleChangePage"
                :pagination="{total: totalRecords,showJumper: true}">
         <template #columns>
-          <a-table-column align="center" data-index="id" title="id" :width="100"></a-table-column>
+          <a-table-column align="center" data-index="id" title="id" :width="80"></a-table-column>
           <a-table-column align="center" data-index="user.nickname" title="用户名"></a-table-column>
           <a-table-column align="center" data-index="msg" title="日志内容" :width="200"></a-table-column>
           <a-table-column align="center" data-index="ip" title="IP地址"></a-table-column>

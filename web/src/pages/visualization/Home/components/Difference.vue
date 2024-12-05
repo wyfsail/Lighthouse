@@ -24,63 +24,49 @@ function renderBarChart(container) {
     theme: 'custom',
   });
 
+  chart.title({
+    size: 1,
+    title:"压力等特征分析"
+  })
+
   const data = [
-    { item: '事例一', count: 40, percent: 0.4 },
-    { item: '事例二', count: 21, percent: 0.21 },
-    { item: '事例三', count: 17, percent: 0.17 },
-    { item: '事例四', count: 13, percent: 0.13 },
-    { item: '事例五', count: 9, percent: 0.09 },
+    { 霸凌级别: '0~1', 指标名称: '压力级别', 数量: 36 },
+    { 霸凌级别: '0~1', 指标名称: '头痛', 数量: 109 },
+    { 霸凌级别: '0~1', 指标名称: '呼吸问题', 数量: 77 },
+
+    { 霸凌级别: '1~2', 指标名称: '压力级别', 数量: 38 },
+    { 霸凌级别: '1~2', 指标名称: '头痛', 数量: 405 },
+    { 霸凌级别: '1~2', 指标名称: '呼吸问题', 数量: 533 },
+
+    { 霸凌级别: '2~3', 指标名称: '压力级别', 数量: 165 },
+    { 霸凌级别: '2~3', 指标名称: '头痛', 数量: 422 },
+    { 霸凌级别: '2~3', 指标名称: '呼吸问题', 数量: 489 },
+
+    { 霸凌级别: '3~4', 指标名称: '压力级别', 数量: 197 },
+    { 霸凌级别: '3~4', 指标名称: '头痛', 数量: 494 },
+    { 霸凌级别: '3~4', 指标名称: '呼吸问题', 数量: 586 },
+
+    { 霸凌级别: '4~5', 指标名称: '压力级别', 数量: 660 },
+    { 霸凌级别: '4~5', 指标名称: '头痛', 数量: 1329 },
+    { 霸凌级别: '4~5', 指标名称: '呼吸问题', 数量: 1488 },
+
   ];
 
-  chart.coordinate({ type: 'theta', outerRadius: 0.8, innerRadius: 0.5 });
 
   chart
       .interval()
       .data(data)
-      .transform({ type: 'stackY' })
-      .encode('y', 'percent')
-      .encode('color', 'item')
-      .legend('color', { position: 'bottom', layout: { justifyContent: 'center' } })
-      .label({
-        position: 'outside',
-        text: (data) => `${data.item}: ${data.percent * 100}%`,
-      })
+      .encode('x', '霸凌级别')
+      .encode('y', '数量')
+      .encode('color', '指标名称')
+      .transform({ type: 'dodgeX' })
+      .interaction('elementHighlight', { background: true })
+      .animate('enter', { type: 'scaleInY', duration: 1000 })
       .tooltip((data) => ({
-        name: data.item,
-        value: `${data.percent * 100}%`,
+        name: data.指标名称,
+        value: `${data.数量}`,
       }));
 
-  chart
-      .text()
-      .style('text', '主机')
-      // Relative position
-      .style('x', '50%')
-      .style('y', '50%')
-      .style('dy', -25)
-      .style('fontSize', 34)
-      .style('textAlign', 'center');
-
-  chart
-      .text()
-      .style('text', '200')
-      // Relative position
-      .style('x', '50%')
-      .style('y', '50%')
-      .style('dx', -25)
-      .style('dy', 25)
-      .style('fontSize', 44)
-      .style('textAlign', 'center');
-
-  chart
-      .text()
-      .style('text', '台')
-      // Relative position
-      .style('x', '50%')
-      .style('y', '50%')
-      .style('dx', 35)
-      .style('dy', 25)
-      .style('fontSize', 34)
-      .style('textAlign', 'center');
   chart.render();
 
   return chart;

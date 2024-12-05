@@ -6,7 +6,10 @@
 <section id="home">
   <div class="content">
     <h4 class="org">"灯塔"</h4>
-    <h5 class="desc">基于Hadoop校园行为分析平台</h5>
+    <h5 class="desc">Dispel the haze, guard every heart</h5>
+  </div>
+  <div class="bottom">
+    content
   </div>
 </section>
 </template>
@@ -15,8 +18,10 @@
 #home{
   height: calc(100vh - 60px);
   .content{
+    background: url("@/assets/images/computer/background.jpg");
+    background-size: 100% 100%;
+    height: 350px;
     position: relative;
-    top:150px;
     display:flex;
     justify-content: center;
     align-items: center;
@@ -38,6 +43,16 @@
       color:#fff;
       margin-bottom:20px;
       text-align:center;
+    }
+  }
+  .bottom{
+    display:flex;
+    justify-content: space-around;
+    align-items: center;
+    div{
+      margin-top:20px;
+      height: 100%;
+      width: 100%;
     }
   }
 }

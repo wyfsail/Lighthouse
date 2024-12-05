@@ -136,6 +136,12 @@ onUnmounted(() => {
         font-size: 15px;
         color:var( --color-white);
         cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .btn:hover{
+        background-color: #0056b3;
       }
       .back{
         background: url("@/assets/images/visualization/border/border5.png") no-repeat;

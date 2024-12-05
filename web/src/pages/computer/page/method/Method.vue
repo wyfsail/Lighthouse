@@ -97,10 +97,24 @@ const handleMenuClick = (item) => {
     methodLoading.value = false;
   })
   distributionAPI({page:pageId.value}).then((res) => {
-    TimeData.value = res.data.time;
-    ThumbsUpData.value = res.data.like;
-    CommentData.value = res.data.comment;
+      TimeData.value = res.data.time;
+      ThumbsUpData.value = res.data.like;
+      CommentData.value = res.data.comment;
   })
+    TimeData.value = [{
+      min: 0,
+      avg: 0,
+      max: 0
+    }];
+    ThumbsUpData.value = [{
+      total: 0,
+      noLike: 0,
+    }];
+    CommentData.value = [{
+      total: 0,
+      noComment: 0,
+    }];
+
 };
 </script>
 
@@ -132,9 +146,14 @@ const handleMenuClick = (item) => {
     <div class="right">
       <div class="chart">
         <div class="arco-grid">
+          <div class="content0">
+            <div class="content">
+              文章情感分析
+            </div>
+          </div>
           <div class="content1">
             <div class="content">
-              用户查看平均时间
+              用户查看文章时间
               <Time :TimeData="TimeData"></Time>
             </div>
           </div>
@@ -222,19 +241,24 @@ const handleMenuClick = (item) => {
 .arco-grid {
   display: grid;
   gap: 12px;
-  grid-template-columns: repeat(18, minmax(0px, 1fr));
+  grid-template-columns: repeat(16, minmax(0px, 1fr));
+}
+
+.content0 {
+  grid-column: span 4 / span 4;
+  background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
 }
 
 .content1 {
-  grid-column: span 6 / span 6;
+  grid-column: span 4 / span 4;
   background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
 }
 .content2 {
-  grid-column: span 6 / span 6;
+  grid-column: span 4 / span 4;
   background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
 }
 .content3 {
-  grid-column: span 6 / span 6;
+  grid-column: span 4 / span 4;
   background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
 }
 

@@ -18,7 +18,7 @@ import Help from "@/pages/visualization/Home/components/Help.vue";
           <BuilyingQuestion></BuilyingQuestion>
         </div>
         <div class="left-center">
-          <AgeGroup></AgeGroup>
+          <PressureCharacterizationAnalysis></PressureCharacterizationAnalysis>
         </div>
       </div>
       <div class="center">
@@ -26,15 +26,14 @@ import Help from "@/pages/visualization/Home/components/Help.vue";
           <DataNumber></DataNumber>
         </div>
         <div class="center"></div>
-        <div class="bottom">
-        </div>
+        <div class="bottom"></div>
       </div>
       <div class="right">
         <div class="right-top">
           <ProportionalAnalysis></ProportionalAnalysis>
         </div>
         <div class="right-center">
-          <PressureCharacterizationAnalysis></PressureCharacterizationAnalysis>
+          <WordCloud></WordCloud>
         </div>
       </div>
     </div>
@@ -46,7 +45,7 @@ import Help from "@/pages/visualization/Home/components/Help.vue";
         <Help></Help>
       </div>
       <div class="right-bottom">
-        <WordCloud></WordCloud>
+        <AgeGroup></AgeGroup>
       </div>
     </div>
   </div>
