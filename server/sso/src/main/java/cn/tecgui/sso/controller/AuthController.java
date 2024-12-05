@@ -166,7 +166,7 @@ public class AuthController {
      * @param request HttpServletRequest对象，包含了客户端请求的所有信息。
      * @return 如果"X-Forwarded-For"头部存在且不为空，返回该头部的值和"user-agent"头部的值的组合；否则返回远程地址和"user-agent"头部的值的组合。
      */
-    public static final String getRemoteId(HttpServletRequest request) {
+    public static String getRemoteId(HttpServletRequest request) {
         String xfwd = request.getHeader("X-Forwarded-For");
         String ip = getRemoteIpFromXfwd(xfwd);
         String ua = request.getHeader("user-agent");
