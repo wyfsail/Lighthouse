@@ -20,7 +20,7 @@ const itemList=ref([
     name:"调查问卷",
     icon:"mobile-questions",
     color:"",
-    url:""
+    url:"/m/page/survey"
   },
   {
     name:"模拟交流",

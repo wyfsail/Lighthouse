@@ -10,6 +10,8 @@ import {
     Field,
     Image as VanImage,
     Picker,
+    Radio,
+    RadioGroup,
     Popover,
     Popup,
     PullRefresh,
@@ -18,7 +20,11 @@ import {
     SwipeCell,
     SwipeItem,
     Switch,
-    TextEllipsis
+    TextEllipsis,
+    Progress,
+    Checkbox,
+    CheckboxGroup,
+    Form
 } from "vant";
 import {
     Skeleton,
@@ -68,6 +74,12 @@ export const install = (app) => {
     app.use(SkeletonImage);
     app.use(SkeletonAvatar);
     app.use(SkeletonParagraph);
+    app.use(Progress)
+    app.use(Radio)
+    app.use(RadioGroup)
+    app.use(Checkbox)
+    app.use(CheckboxGroup)
+    app.use(Form)
     Message._context = app._context;
 
 
