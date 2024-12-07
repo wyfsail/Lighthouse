@@ -14,9 +14,26 @@ function onClick() {
 }
 
 const data=[
-  { 体重状态: '正常',  被攻击记录数: 11731 },
-  { 体重状态: '过重',  被攻击记录数: 2712 },
-  { 体重状态: '过轻',  被攻击记录数: 159 },
+    {
+      "value": 11.739204307083542,
+      "text": "水是",
+      "name": "泰利斯"
+    },
+    {
+      "value": 9.23723855786,
+      "text": "之源",
+      "name": "泰利斯"
+    },
+    {
+      "value": 11.3865516372,
+      "text": "物质",
+      "name": "安纳克西曼德"
+    },
+    {
+      "value": 7.75434839431,
+      "text": "万物",
+      "name": "安纳克西曼德"
+    },
 ]
 
 // 渲染条形图
@@ -29,21 +46,18 @@ function renderBarChart(container) {
 
   chart.title({
     size: 1,
-    title:"不同身体类型受霸凌情况"
+    title:"词云"
   })
 
   chart
-      .interval()
+      .wordCloud()
       .data(data)
-      .encode('x', '体重状态')
-      .encode('y', '被攻击记录数')
-      .encode('color', '体重状态')
-      .legend('color', { position: 'right', layout: { justifyContent: 'center' } })
-      .animate('enter', { type: 'scaleInY', duration: 1000 }) //添加过渡动画
-      .tooltip((data) => ({
-        name: '数量',
-        value: `${data.被攻击记录数}`,
-      }));
+      .layout({
+        spiral: 'rectangular',
+        fontSize: [20, 50],
+      })
+      .encode('color', 'text');
+
 
   // 渲染可视化
   chart.render();

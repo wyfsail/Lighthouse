@@ -33,7 +33,7 @@ import Help from "@/pages/visualization/Home/components/Help.vue";
           <ProportionalAnalysis></ProportionalAnalysis>
         </div>
         <div class="right-center">
-          <WordCloud></WordCloud>
+          <AgeGroup></AgeGroup>
         </div>
       </div>
     </div>
@@ -45,7 +45,7 @@ import Help from "@/pages/visualization/Home/components/Help.vue";
         <Help></Help>
       </div>
       <div class="right-bottom">
-        <AgeGroup></AgeGroup>
+        <WordCloud></WordCloud>
       </div>
     </div>
   </div>
