@@ -145,6 +145,21 @@ springdoc:
     - group: 'all'
       paths-to-match: '/**'
       packages-to-scan: cn.tecgui.bigdata.controller
+    - group: 'ai接口'
+      paths-to-match: '/**'
+      packages-to-scan: cn.tecgui.bigdata.controller.ai
+    - group: '系统接口'
+      paths-to-match: '/**'
+      packages-to-scan: cn.tecgui.bigdata.controller.sys
+    - group: 'app接口'
+      paths-to-match: '/**'
+      packages-to-scan: cn.tecgui.bigdata.controller.app
+    - group: '通用接口'
+      paths-to-match: '/**'
+      packages-to-scan: cn.tecgui.bigdata.controller.common
+    - group: '可视化接口'
+      paths-to-match: '/**'
+      packages-to-scan: cn.tecgui.bigdata.controller.visualization
 #knife4j配置
 knife4j:
   #是否启用增强设置
