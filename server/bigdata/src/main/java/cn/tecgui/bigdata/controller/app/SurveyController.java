@@ -4,14 +4,14 @@ import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.domain.app.AppSurveyAnswer;
 import cn.tecgui.bigdata.service.app.AppSurveyService;
 import io.swagger.v3.oas.annotations.Operation;
-import org.springframework.beans.factory.annotation.Autowired;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/survey")
+@Tag(name="问卷接口")
 public class SurveyController {
 
     private final AppSurveyService surveyService;
