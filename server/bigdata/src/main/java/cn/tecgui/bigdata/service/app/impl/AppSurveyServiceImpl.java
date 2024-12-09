@@ -14,6 +14,12 @@ import java.util.Map;
 @Service
 public class AppSurveyServiceImpl extends ServiceImpl<AppSurveyMapper, AppSurveyAnswer> implements AppSurveyService {
 
+    private final AppSurveyMapper appSurveyMapper;
+
+    public AppSurveyServiceImpl(AppSurveyMapper appSurveyMapper) {
+        this.appSurveyMapper = appSurveyMapper;
+    }
+
     @Override
     @Transactional(rollbackFor = Exception.class)
     public void saveSurveyAnswers(List<AppSurveyAnswer> answers) {
@@ -43,5 +49,15 @@ public class AppSurveyServiceImpl extends ServiceImpl<AppSurveyMapper, AppSurvey
         }
         
         return result;
+    }
+
+    /**
+     * 判断用户是否为作者。
+     * @param loginId 用户的登录ID。
+     * @return 如果用户是作者，返回1；否则返回0。
+     */
+    @Override
+    public int isWriter(String loginId) {
+        return appSurveyMapper.isWriter(loginId);
     }
 } 

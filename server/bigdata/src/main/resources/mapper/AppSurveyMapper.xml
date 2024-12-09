@@ -18,5 +18,8 @@
         FROM app_survey_answer
         GROUP BY question_id, answers
     </select>
-    
+    <select id="isWriter" resultType="java.lang.Integer">
+        select count(*) from app_survey_answer where user_id=#{user};
+    </select>
+
 </mapper> 

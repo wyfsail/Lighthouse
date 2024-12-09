@@ -16,4 +16,6 @@ public interface AppSurveyMapper extends BaseMapper<AppSurveyAnswer> {
     
     // 批量插入答案
     int batchInsertAnswers(@Param("answers") List<AppSurveyAnswer> answers);
+
+    int isWriter(String user);
 }

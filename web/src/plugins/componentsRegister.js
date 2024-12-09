@@ -24,7 +24,8 @@ import {
     Progress,
     Checkbox,
     CheckboxGroup,
-    Form
+    Form,
+    Loading
 } from "vant";
 import {
     Skeleton,
@@ -80,6 +81,7 @@ export const install = (app) => {
     app.use(Checkbox)
     app.use(CheckboxGroup)
     app.use(Form)
+    app.use(Loading)
     Message._context = app._context;
 
 

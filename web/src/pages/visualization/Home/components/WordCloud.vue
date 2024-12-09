@@ -1,40 +1,52 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import { Chart } from '@antv/g2';
+import {wordCloudAPI} from "@/api/visualization/home.js";
 
 let chart;
+const data=ref([
+  {
+    "value": 11.739204307083542,
+    "text": "水是",
+    "name": "泰利斯"
+  },
+  {
+    "value": 9.23723855786,
+    "text": "之源",
+    "name": "泰利斯"
+  },
+  {
+    "value": 11.3865516372,
+    "text": "物质",
+    "name": "安纳克西曼德"
+  },
+  {
+    "value": 7.75434839431,
+    "text": "万物",
+    "name": "安纳克西曼德"
+  },
+])
 const container = ref(null);
 
 onMounted(() => {
-  chart = renderBarChart(container.value);
+  wordCloudAPI().then(res=>{
+    let _data=[]
+    for(let i=0;i<res.data.length;i++){
+      _data[i]={
+        value:res.data[i].value,
+        name:res.data[i].label,
+        text:res.data[i].label,
+      }
+    }
+    data.value = _data
+  }).then(()=>{
+    chart = renderBarChart(container.value);
+  })
 });
 
 function onClick() {
   updateBarChart(chart);
 }
-
-const data=[
-    {
-      "value": 11.739204307083542,
-      "text": "水是",
-      "name": "泰利斯"
-    },
-    {
-      "value": 9.23723855786,
-      "text": "之源",
-      "name": "泰利斯"
-    },
-    {
-      "value": 11.3865516372,
-      "text": "物质",
-      "name": "安纳克西曼德"
-    },
-    {
-      "value": 7.75434839431,
-      "text": "万物",
-      "name": "安纳克西曼德"
-    },
-]
 
 // 渲染条形图
 function renderBarChart(container) {
@@ -51,7 +63,7 @@ function renderBarChart(container) {
 
   chart
       .wordCloud()
-      .data(data)
+      .data(data.value)
       .layout({
         spiral: 'rectangular',
         fontSize: [20, 50],
