@@ -61,20 +61,20 @@ const handleToPath = (data) => {
 
 <style scoped lang="scss">
 .app-container {
-  margin: 20px 10px;
+  margin: 10px 10px;
   width: calc(100% - 20px);
   border-radius: 10px;
-  background: var(--color-bg-1);
 
   .item-list {
-    padding: 5px;
     display: flex;
     flex-wrap: wrap;
     flex-direction: column;
+    padding:20px 10px;
 
     .item {
       width: calc(100% - 20px);
       height: 80px;
+      padding:0 10px;
       text-align: center;
       display: flex;
       flex-direction: row;
