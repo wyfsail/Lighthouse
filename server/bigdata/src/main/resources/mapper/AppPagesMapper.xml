@@ -53,7 +53,7 @@
 
     <select id="selectWeeklyCount" resultType="cn.tecgui.bigdata.entity.bo.LabelValueBO">
         SELECT
-            DATE (create_time) AS label, COUNT (*) AS value
+            DATE (create_time) AS label, COUNT(*) AS value
         FROM
             app_pages
         WHERE

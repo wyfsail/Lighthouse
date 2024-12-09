@@ -25,7 +25,7 @@
 
     <select id="selectWeeklyCount" resultType="cn.tecgui.bigdata.entity.bo.LabelValueBO">
         SELECT
-            DATE (create_time) AS label, COUNT (*) AS value
+            DATE (create_time) AS label, COUNT(*) AS value
         FROM
             app_user_page_method
         WHERE
@@ -46,7 +46,7 @@
     </select>
 
     <select id="selectLikeData" resultType="java.util.Map">
-        SELECT COUNT(*)               AS total,
+        SELECT COUNT(*) AS total,
                (SELECT COUNT(*)
                 FROM app_user_page_method
                 WHERE is_thumbs_up = 0
