@@ -9,7 +9,7 @@
     <h5 class="desc">Dispel the haze, guard every heart</h5>
   </div>
   <div class="bottom">
-    content
+    
   </div>
 </section>
 </template>
@@ -20,7 +20,7 @@
   .content{
     background: url("@/assets/images/computer/background.jpg");
     background-size: 100% 100%;
-    height: 350px;
+    height: 100%;
     position: relative;
     display:flex;
     justify-content: center;

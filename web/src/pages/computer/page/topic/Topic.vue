@@ -63,7 +63,6 @@ const delOk = () => {
   <div class="type">
     <div class="top">
       <div>
-        <span>话题：</span>
         <a-input :style="{width:'200px'}" button placeholder="请输入话题..."/>
       </div>
       <div>
@@ -75,19 +74,24 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="topicData" :row-selection="rowSelection"
+      <a-table v-model:loading="loading" :bordered="{cell:false}" :data="topicData" :row-selection="rowSelection"
                :size="'small'"
                @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="value" title="id" :width="100"></a-table-column>
+          <a-table-column align="center" data-index="value" title="id"></a-table-column>
           <a-table-column align="center" data-index="name" title="话题"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="create_time"
                           title="创建时间"></a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" :width="150">
+          <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-space>
                 <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                  <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+                  <a-button class="delete-button" status="danger" type="text" @click="delClick" @ok="delOk">
+                    <template #icon>
+                      <icon-delete/>
+                    </template>
+                    删除
+                  </a-button>
                 </a-popconfirm>
               </a-space>
             </template>
@@ -101,28 +105,32 @@ const delOk = () => {
 
 
 <style scoped>
-.type {
-  margin: 30px;
-}
 
 .top {
   display: flex;
   align-items: center;
+  margin-top: 3vh;
+  margin-left: 10px;
 
   div {
-    margin-left: 40px
+    margin-left: 10px
   }
 
   button {
-    margin-left: 30px;
+    margin-left: 10px;
   }
 }
 
-span {
-  color: black;
+.form {
+  margin: 20px;
 }
 
-.form {
-  margin-top: 3vh;
+.delete-button {
+  color: rgb(var(--danger-6));
+
+  &:hover {
+    background-color: rgb(var(--danger-1));
+    color: rgb(var(--danger-7));
+  }
 }
 </style>

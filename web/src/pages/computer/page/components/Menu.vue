@@ -74,7 +74,7 @@ const iconMap = {
 
   <div class="system_logo">
     <!--      <img src="@/assets/images/logo.png" alt="logo">-->
-    <img src="@/assets/images/computer/logo/logo1.png">
+    <img src="@/assets/images/computer/logo/logo2.png">
     <span>管理分析平台</span>
   </div>
 
@@ -126,7 +126,7 @@ const iconMap = {
   display: flex;
   justify-content: center;
   overflow: hidden;
-  font-size: 16px;
+  font-size: 15px;
 
   img {
     margin-left: 15px;

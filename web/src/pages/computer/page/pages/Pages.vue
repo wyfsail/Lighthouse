@@ -91,10 +91,10 @@ const getTopicName = (topicId) => {
 //查看操作
 const revise = ref(false);
 const handleClick = async (record) => {
-    detailList.value = {
-      title: record.title,
-      content: record.content
-    }
+  detailList.value = {
+    title: record.title,
+    content: record.content
+  }
   revise.value = true;
 };
 const handleOk = () => {
@@ -115,7 +115,7 @@ const delOk = async (record) => {
   pageDeleteAPI({id: record.id}).then((res) => {
     if (res.code === 200) {
       Message.success(res.msg)
-    }else{
+    } else {
       Message.error(res.msg)
     }
   })
@@ -128,12 +128,10 @@ const delOk = async (record) => {
   <div class="pages">
     <div class="top">
       <div>
-        <span>用户名称：</span>
-        <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
+        <a-input :style="{width:'200px'}" button placeholder="请输入文章类型"/>
       </div>
       <div>
-        <span>发布地区：</span>
-        <a-input :style="{width:'200px'}" button placeholder="请输入发布地区"/>
+        <a-input :style="{width:'200px'}" button placeholder="请输入文章话题"/>
       </div>
       <div>
         <a-button type="primary">搜索</a-button>
@@ -145,14 +143,14 @@ const delOk = async (record) => {
 
     <div class="form">
       <a-table v-model:loading="loading"
-               v-model:selectedKeys="selectedKeys" :size="'small'"
-               row-key="id" @select="handleSelect"
-               :bordered="{cell:true}" :data="pageData" :row-selection="rowSelection"
-               @page-change="handleChangePage"
-               :pagination="{total: totalRecords,showJumper: true}">
+               v-model:selectedKeys="selectedKeys" :bordered="{cell:false}"
+               :data="pageData" :pagination="{total: totalRecords,showJumper: true}"
+               :row-selection="rowSelection" :size="'small'" row-key="id"
+               @select="handleSelect"
+               @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="id" title="id" :width="100"></a-table-column>
-          <a-table-column align="center" data-index="type" title="类型" :width="150">
+          <a-table-column align="center" data-index="id" title="id"></a-table-column>
+          <a-table-column align="center" data-index="type" title="类型">
             <template #cell="{ record }">
               {{ getTypeName(record.type) }}
             </template>
@@ -163,22 +161,29 @@ const delOk = async (record) => {
             </template>
           </a-table-column>
           <a-table-column align="center" data-index="title" title="标题"></a-table-column>
-          <a-table-column :sortable="sortable" align="center" data-index="commonNum" title="评论数"
-                          :width="100"></a-table-column>
-          <a-table-column :sortable="sortable" align="center" data-index="thumbsUpNum" title="点赞数"
-                          :width="100"></a-table-column>
-          <a-table-column :sortable="sortable" align="center" data-index="createTime" title="创建时间"
-                          :width="200">
+          <a-table-column :sortable="sortable" align="center" data-index="commonNum" title="评论数"></a-table-column>
+          <a-table-column :sortable="sortable" align="center" data-index="thumbsUpNum" title="点赞数"></a-table-column>
+          <a-table-column :sortable="sortable" align="center" data-index="createTime" title="创建时间">
             <template #cell="{record}">
               {{ formatDate(record.createTime) }}
             </template>
           </a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" :width="150">
+          <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-space>
-                <a-button type="primary" @click="handleClick(record)">查看</a-button>
+                <a-button class="edit-button" type="text" @click="handleClick(record)">
+                  <template #icon>
+                    <icon-search/>
+                  </template>
+                  查看
+                </a-button>
                 <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
-                  <a-button status="danger" @click="delClick" >删除</a-button>
+                  <a-button class="delete-button" status="danger" type="text" @click="delClick">
+                    <template #icon>
+                      <icon-delete/>
+                    </template>
+                    删除
+                  </a-button>
                 </a-popconfirm>
               </a-space>
             </template>
@@ -206,28 +211,41 @@ const delOk = async (record) => {
 </template>
 
 <style scoped>
-.pages {
-  margin: 30px;
-}
 
 .top {
   display: flex;
   align-items: center;
+  margin-top: 3vh;
+  margin-left: 10px;
 
   div {
-    margin-left: 30px
+    margin-left: 10px
   }
 
   button {
-    margin-left: 30px;
+    margin-left: 10px;
   }
 }
 
-span {
-  color: black;
+.form {
+  margin: 20px;
 }
 
-.form {
-  margin-top: 3vh;
+.edit-button {
+  color: rgb(var(--primary-6));
+
+  &:hover {
+    background-color: rgb(var(--primary-1));
+    color: rgb(var(--primary-7));
+  }
+}
+
+.delete-button {
+  color: rgb(var(--danger-6));
+
+  &:hover {
+    background-color: rgb(var(--danger-1));
+    color: rgb(var(--danger-7));
+  }
 }
 </style>

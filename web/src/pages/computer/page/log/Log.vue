@@ -75,7 +75,6 @@ const delOk = () => {
   <div class="type">
     <div class="top">
       <div>
-        <span>用户名称：</span>
         <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
       </div>
       <div>
@@ -86,28 +85,33 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="logData" :size="'small'"
-               v-model:selectedKeys="selectedKeys" row-key="id" @select="handleSelect"
-               :row-selection="rowSelection"
-               @page-change="handleChangePage"
-               :pagination="{total: totalRecords,showJumper: true}">
+      <a-table v-model:loading="loading" v-model:selectedKeys="selectedKeys" :bordered="{cell:false}" :data="logData"
+               :pagination="{total: totalRecords,showJumper: true}" :row-selection="rowSelection" :size="'small'"
+               row-key="id"
+               @select="handleSelect"
+               @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="id" title="id" :width="80"></a-table-column>
+          <a-table-column align="center" data-index="id" title="id"></a-table-column>
           <a-table-column align="center" data-index="user.nickname" title="用户名"></a-table-column>
-          <a-table-column align="center" data-index="msg" title="日志内容" :width="200"></a-table-column>
+          <a-table-column align="center" data-index="msg" title="日志内容"></a-table-column>
           <a-table-column align="center" data-index="ip" title="IP地址"></a-table-column>
           <a-table-column align="center" data-index="ipType" title="IP类型"></a-table-column>
           <a-table-column align="center" data-index="ipRegion" title="IP地区"></a-table-column>
-          <a-table-column align="center" data-index="createTime" title="创建时间" :width="200">
+          <a-table-column align="center" data-index="createTime" title="创建时间">
             <template #cell="{record}">
               {{ formatDate(record.createTime) }}
             </template>
           </a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" :width="150">
+          <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-space>
                 <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                  <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+                  <a-button class="delete-button" status="danger" type="text" @click="delClick" @ok="delOk">
+                    <template #icon>
+                      <icon-delete/>
+                    </template>
+                    删除
+                  </a-button>
                 </a-popconfirm>
               </a-space>
             </template>
@@ -120,28 +124,31 @@ const delOk = () => {
 
 
 <style scoped>
-.type {
-  margin: 30px;
-}
-
 .top {
   display: flex;
   align-items: center;
+  margin-top: 3vh;
+  margin-left: 10px;
 
   div {
-    margin-left: 40px
+    margin-left: 10px
   }
 
   button {
-    margin-left: 30px;
+    margin-left: 10px;
   }
 }
 
-span {
-  color: black;
+.form {
+  margin: 20px;
 }
 
-.form {
-  margin-top: 3vh;
+.delete-button {
+  color: rgb(var(--danger-6));
+
+  &:hover {
+    background-color: rgb(var(--danger-1));
+    color: rgb(var(--danger-7));
+  }
 }
 </style>

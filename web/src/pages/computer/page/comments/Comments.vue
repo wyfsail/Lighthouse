@@ -105,11 +105,9 @@ const delOk = () => {
   <div class="comments">
     <div class="top">
       <div>
-        <span>文章id：</span>
         <a-input :style="{width:'200px'}" button placeholder="请输入文章id"/>
       </div>
       <div>
-        <span>评论地区：</span>
         <a-input :style="{width:'200px'}" button placeholder="请输入评论地区"/>
       </div>
       <div>
@@ -120,30 +118,40 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" v-model:selectedKeys="selectedKeys" :bordered="{cell:true}"
+      <a-table v-model:loading="loading" v-model:selectedKeys="selectedKeys" :bordered="{cell:false}"
                :data="commentsData"
-               :row-selection="rowSelection"
-               :size="'small'" row-key="id" @select="handleSelect"
-               @page-change="handleChangePage"
-               :pagination="{total: totalRecords,showJumper: true}">
+               :pagination="{total: totalRecords,showJumper: true}"
+               :row-selection="rowSelection" :size="'small'" row-key="id"
+               @select="handleSelect"
+               @page-change="handleChangePage">
         <template #columns>
-          <a-table-column :width="100" align="center" data-index="id" title="ID"></a-table-column>
-          <a-table-column :width="150" align="center" data-index="pageId" title="回复文章id"></a-table-column>
+          <a-table-column align="center" data-index="id" title="ID"></a-table-column>
+          <a-table-column align="center" data-index="pageId" title="回复文章id"></a-table-column>
           <a-table-column align="center" data-index="content" title="内容"></a-table-column>
-          <a-table-column :sortable="sortable" :width="100" align="center" data-index="thumbsUp"
+          <a-table-column :sortable="sortable" align="center" data-index="thumbsUp"
                           title="点赞量"></a-table-column>
-          <a-table-column :sortable="sortable" :width="200" align="center" data-index="createTime"
+          <a-table-column :sortable="sortable" align="center" data-index="createTime"
                           title="评论时间">
             <template #cell="{record}">
               {{ formatDate(record.createTime) }}
             </template>
           </a-table-column>
-          <a-table-column :width="150" align="center" data-index="optional" title="操作">
+          <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-space>
-                <a-button type="primary" @click="handleClick">查看</a-button>
+                <a-button class="edit-button" type="text" @click="handleClick">
+                  <template #icon>
+                    <icon-search/>
+                  </template>
+                  查看
+                </a-button>
                 <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                  <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+                  <a-button class="delete-button" status="danger" type="text" @click="delClick" @ok="delOk">
+                    <template #icon>
+                      <icon-delete/>
+                    </template>
+                    删除
+                  </a-button>
                 </a-popconfirm>
               </a-space>
             </template>
@@ -167,32 +175,41 @@ const delOk = () => {
 </template>
 
 <style lang="scss" scoped>
-.comments {
-  margin: 30px;
-}
-
-span {
-  color: black;
-}
 
 .top {
   display: flex;
   align-items: center;
+  margin-top: 3vh;
+  margin-left: 10px;
 
   div {
-    margin-left: 30px;
+    margin-left: 10px;
   }
 
   button {
-    margin-left: 20px;
+    margin-left: 10px;
   }
 }
 
 .form {
-  margin-top: 3vh;
+  margin: 20px;
+}
 
-  button {
-    margin-left: 15px;
+.edit-button {
+  color: rgb(var(--primary-6));
+
+  &:hover {
+    background-color: rgb(var(--primary-1));
+    color: rgb(var(--primary-7));
+  }
+}
+
+.delete-button {
+  color: rgb(var(--danger-6));
+
+  &:hover {
+    background-color: rgb(var(--danger-1));
+    color: rgb(var(--danger-7));
   }
 }
 </style>
