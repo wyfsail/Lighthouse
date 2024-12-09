@@ -2,7 +2,6 @@ package cn.tecgui.bigdata.utils;
 
 import cn.tecgui.bigdata.entity.WorkflowExecutionRequest;
 import cn.tecgui.bigdata.entity.WorkflowExecutionResponse;
-import com.dtflys.forest.annotation.Body;
 import com.dtflys.forest.annotation.JSONBody;
 import com.dtflys.forest.annotation.Post;
 

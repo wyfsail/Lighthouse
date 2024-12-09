@@ -1,6 +1,8 @@
 package cn.tecgui.bigdata.service.visualization.impl;
 
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
+import cn.tecgui.bigdata.entity.vo.BodyDataVO;
+import cn.tecgui.bigdata.entity.vo.GenderBullyingVO;
 import cn.tecgui.bigdata.mapper.visualization.BaseSelectMapper;
 import cn.tecgui.bigdata.service.visualization.BaseSelectService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -24,5 +26,30 @@ public class BaseSelectServiceImpl extends ServiceImpl<BaseSelectMapper, Object>
     @Override
     public List<LabelValueBO> getWordsList() {
         return baseSelectMapper.getWordsList();
+    }
+
+    /**
+     * 获取性别数量。
+     * @return 返回一个LabelValueBO列表。
+     */
+    @Override
+    public List<GenderBullyingVO> getGenderNumber() {
+        List<GenderBullyingVO> result= baseSelectMapper.getGenderNumber();
+        result.get(0).setGender("男");
+        result.get(1).setGender("女");
+        return result;
+    }
+
+    /**
+     * 获取身体数据列表。
+     * @return 返回一个空的身体数据列表。
+     */
+    @Override
+    public List<BodyDataVO> getBodyNumber() {
+        List<BodyDataVO> result= baseSelectMapper.getBodyNumber();
+        result.get(0).setStatus("正常");
+        result.get(1).setStatus("过轻");
+        result.get(2).setStatus("过重");
+        return baseSelectMapper.getBodyNumber();
     }
 }

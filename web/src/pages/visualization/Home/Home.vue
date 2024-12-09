@@ -7,7 +7,7 @@ import DataNumber from "@/pages/visualization/Home/components/DataNumber.vue";
 import ProportionalAnalysis from "@/pages/visualization/Home/components/ProportionalAnalysis.vue";
 import PressureCharacterizationAnalysis
   from "@/pages/visualization/Home/components/PressureCharacterizationAnalysis.vue";
-import Help from "@/pages/visualization/Home/components/Help.vue";
+import Help from "@/pages/visualization/Home/components/Gender.vue";
 </script>
 
 <template>
@@ -42,6 +42,7 @@ import Help from "@/pages/visualization/Home/components/Help.vue";
         <Difference></Difference>
       </div>
       <div class="center-bottom">
+        <Help></Help>
         <Help></Help>
       </div>
       <div class="right-bottom">
@@ -119,6 +120,7 @@ import Help from "@/pages/visualization/Home/components/Help.vue";
     .left-bottom{
     }
     .center-bottom{
+      display: flex;
     }
     .right-bottom{
     }

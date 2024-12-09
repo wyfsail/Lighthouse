@@ -1,9 +1,15 @@
 package cn.tecgui.bigdata.service.visualization;
 
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
+import cn.tecgui.bigdata.entity.vo.BodyDataVO;
+import cn.tecgui.bigdata.entity.vo.GenderBullyingVO;
 
 import java.util.List;
 
 public interface BaseSelectService {
     List<LabelValueBO> getWordsList();
+
+    List<GenderBullyingVO> getGenderNumber();
+
+    List<BodyDataVO> getBodyNumber();
 }

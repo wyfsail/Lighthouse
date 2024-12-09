@@ -2,6 +2,8 @@ package cn.tecgui.bigdata.controller.visualization;
 
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
+import cn.tecgui.bigdata.entity.vo.BodyDataVO;
+import cn.tecgui.bigdata.entity.vo.GenderBullyingVO;
 import cn.tecgui.bigdata.service.visualization.BaseSelectService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -31,5 +33,27 @@ public class HomeController {
     public SaResult word() {
         List<LabelValueBO> words = baseSelectService.getWordsList();
         return SaResult.ok().setData(words);
+    }
+
+    /**
+     * 获取性别比例。
+     * @return 返回一个包含性别比例的SaResult对象，其中数据部分是一个LabelValueBO列表，每个元素代表一种性别及其对应的数量。
+     */
+    @GetMapping("/gender")
+    @Operation(summary = "性别比例")
+    public SaResult gender() {
+        List<GenderBullyingVO> result = baseSelectService.getGenderNumber();
+        return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 获取性别比例。
+     * @return 返回一个包含性别比例的SaResult对象，其中数据部分是一个LabelValueBO列表，每个元素代表一种性别及其对应的数量。
+     */
+    @GetMapping("/body")
+    @Operation(summary = "性别比例")
+    public SaResult body() {
+        List<BodyDataVO> result = baseSelectService.getBodyNumber();
+        return SaResult.ok().setData(result);
     }
 }

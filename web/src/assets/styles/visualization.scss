@@ -10,4 +10,10 @@
     height: calc((100vh - 60px)/3 - 40px);
     width: calc((100vw - 20px)/7*3 - 40px);
   }
+  .item-center-2{
+    margin: 10px 5px;
+    padding: 10px 0;
+    height: calc((100vh - 60px)/3 - 40px);
+    width: calc(((100vw - 20px)/7*3 - 40px)/2);
+  }
 }
