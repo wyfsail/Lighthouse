@@ -45,6 +45,11 @@ const handleAddPage = () => {
     Message.warning("分类为空")
     return
   }
+  for(let i=0;i<columns.value.length;i++){
+    if(page.value.type===columns.value[i].text){
+      page.value.type = columns.value[i].text
+    }
+  }
   addPageApi(page.value).then(res => {
     if (res.code === 200) {
       Message.success(res.msg)
@@ -112,7 +117,8 @@ onMounted(() => {
         </van-popup>
 
         <div class="topic-input-container">
-          <span class="label">话题</span><input class="topic-input" placeholder="#" v-model="page.topic"/>
+          <span class="label">话题</span>
+          <input class="topic-input" placeholder="#" v-model="page.topic"/>
         </div>
       </div>
       <div class="ai-text" v-if="showState.text||showState.load">

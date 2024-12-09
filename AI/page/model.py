@@ -23,14 +23,17 @@ def getPages(user):
     # 创建数据库连接
     connection = pymysql.connect(**db_config)
 
+    print(connection)
     # 从数据库中请求文章数据
     pages_query = """select id,user_uid,title,content,create_time,common_num,thumbs_up_num,
-  (select name from app_page_type where app_page_type.id=app_pages.type) as type,
-  (select name from app_page_topic where app_page_topic.id=app_pages.topic) as topic from app_pages;"""
+  type as type,
+  topic as topic from app_pages;"""
     with connection.cursor() as cursor:
         cursor.execute(pages_query)
         articles_data = cursor.fetchall()
     articles_df = pd.DataFrame(articles_data)
+
+    print(articles_df)
 
     # 从数据库中请求评论数据
     comments_query = """
@@ -42,12 +45,16 @@ def getPages(user):
         comments_data = cursor.fetchall()
     comments_df = pd.DataFrame(comments_data)
 
+    print(comments_df)
+
     # 从数据库中请求用户行为数据
     user_behavior_query = """select page as page_id,user_uid,total_time,is_common,is_thumbs_up from app_user_page_method"""
     with connection.cursor() as cursor:
         cursor.execute(user_behavior_query)
         user_behavior_data = cursor.fetchall()
     user_behavior_df = pd.DataFrame(user_behavior_data)
+
+    print(user_behavior_df)
 
     # 合并文章和评论内容
     articles_df['combined_content'] = articles_df['content'] + ' ' + comments_df.groupby('page_id')['content'].apply(
@@ -58,6 +65,7 @@ def getPages(user):
 
     # 提取用户最近查看的文章ID
     user_id = user  # 假设用户ID为1
+    print(user)
     user_behavior_df = user_behavior_df[user_behavior_df['user_uid'] == user_id]
 
     if user_behavior_df.empty:
