@@ -4,4 +4,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="cn.tecgui.bigdata.mapper.visualization.BaseSelectMapper">
 
+    <select id="getWordsList" resultType="cn.tecgui.bigdata.entity.bo.LabelValueBO">
+        select word as label,occurrence_count as value from result_bullying_words
+    </select>
 </mapper>

@@ -6,12 +6,6 @@ import MessageImg from "@/assets/images/mobile/mess.svg"
 import NotifyImg from "@/assets/images/mobile/noti.svg"
 
 const messageList=ref([
-  {
-    title:"公告",
-    content:"无",
-    time:"",
-    isRead:true,
-  }
 ])
 </script>
 
@@ -35,9 +29,8 @@ const messageList=ref([
           </div>
           <div class="content">
             <div class="text">
-              无
             </div>
-            <span class="tag">未读</span>
+            <span class="tag"></span>
           </div>
         </div>
       </div>
@@ -65,9 +58,9 @@ const messageList=ref([
           </div>
           <div class="content">
             <div class="text">
-              无
+
             </div>
-            <span class="tag">已读</span>
+            <span class="tag"></span>
           </div>
         </div>
       </div>

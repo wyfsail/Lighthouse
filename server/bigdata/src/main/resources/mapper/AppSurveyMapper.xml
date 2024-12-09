@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.tecgui.bigdata.mapper.app.AppSurveyMapper">
+
+    <insert id="batchInsertAnswers">
+        INSERT INTO app_survey_answer (user_id, question_id, answers, create_time)
+        VALUES
+        <foreach collection="answers" item="answer" separator=",">
+            (#{answer.userId}, #{answer.questionId}, #{answer.answers}, NOW())
+        </foreach>
+    </insert>
+
+    <select id="getAnswerStatistics" resultType="java.util.Map">
+        SELECT 
+            question_id,
+            answers,
+            COUNT(*) as count
+        FROM app_survey_answer
+        GROUP BY question_id, answers
+    </select>
+    <select id="isWriter" resultType="java.lang.Integer">
+        select count(*) from app_survey_answer where user_id=#{user};
+    </select>
+
+</mapper> 

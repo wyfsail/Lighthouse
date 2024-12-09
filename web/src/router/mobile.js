@@ -52,6 +52,14 @@ const mobileRoutes=[
                     title:"虚拟数字人"
                 }
             },
+                        {
+                path:"survey",
+                name:"m-page-survey",
+                component:()=>import("@/pages/mobile/page/survey/index.vue"),
+                meta:{
+                    title:"自测问卷"
+                }
+            },
             {
                 path:"chat",
                 name:"m-page-chat",

@@ -17,6 +17,7 @@ const cityInfos = ref({
   "temp_high": "23",
   "temp_low": "10"
 })
+const load=ref(false)
 const loading = ref(false);
 const getPage=()=>{
   homePageListApi().then((res)=>{
@@ -33,8 +34,10 @@ const onRefresh = () => {
 };
 onMounted(()=>{
   getPage()
+  load.value=false
   cityInfo().then(res=>{
     cityInfos.value = res.data
+    load.value=true
   })
 })
 </script>
@@ -42,7 +45,7 @@ onMounted(()=>{
 <template>
   <div class="home-container">
     <van-pull-refresh v-model="loading" @refresh="onRefresh" lazy-render>
-    <div class="swipe-container">
+    <div v-if="load" class="swipe-container">
           <van-image width="100%" height="200px" :src="cityInfos.img">
           <template v-slot:loading>
             <van-loading type="spinner" size="20" />
@@ -55,6 +58,11 @@ onMounted(()=>{
       </div>
       <div class="text">{{cityInfos.poetry}}</div>
     </div>
+      <div class="ai-text" v-if="!load">
+        <div id="loading-text">获取信息中...
+          <p class="tips">正在根据你的网络位置获取信息</p>
+        </div>
+      </div>
       <div class="page-recommend">
 <!--        <h5>为您推荐</h5>-->
 <!--        <div class="topic">-->
@@ -76,7 +84,7 @@ onMounted(()=>{
                 <span class="nickname">{{item.user.name}}</span>
               </div>
               <div class="tag">
-                {{item.topic}}
+                #{{item.topic}}
               </div>
             </div>
             <div class="body">
@@ -170,6 +178,7 @@ onMounted(()=>{
     min-height:60vh;
     .page-content {
       margin: 10px;
+      padding-bottom: 10px;
       min-height:60vh;
 
       .page-item {
@@ -257,5 +266,51 @@ onMounted(()=>{
       }
     }
   }
+}
+
+.ai-text{
+  margin-top: 10px;
+  p{
+    margin-block-start: 0;
+    margin-block-end: 0;
+  }
+  #loading-text{
+    p{
+      font-size: 10px;
+    }
+  }
+  .ai-content{
+    padding:10px;
+    border-radius: 10px;
+    background: #ffffff;
+    text-indent: 2em;
+    .insert{
+      position: relative;
+      right:0;
+      bottom:0;
+      text-align: right;
+      color: rgb(var(--primary-6));
+    }
+  }
+}
+@keyframes text-load {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+#loading-text {
+  padding: 20px;
+  font-size: 16px;
+  background-image: linear-gradient(to right ,#A9AEB8,#A9AEB8, black);
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-size: 200% 100%;
+  color: transparent;
+  animation: text-load 3s infinite linear;
+  text-align: center;
 }
 </style>

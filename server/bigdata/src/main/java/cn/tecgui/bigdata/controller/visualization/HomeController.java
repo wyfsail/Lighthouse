@@ -1,9 +1,35 @@
-//package cn.tecgui.bigdata.controller.visualization;
-//
-//import org.springframework.web.bind.annotation.RequestMapping;
-//import org.springframework.web.bind.annotation.RestController;
-//
-//@RequestMapping("/visualization/home")
-//@RestController
-//public class HomeController {
-//}
+package cn.tecgui.bigdata.controller.visualization;
+
+import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.bigdata.entity.bo.LabelValueBO;
+import cn.tecgui.bigdata.service.visualization.BaseSelectService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RequestMapping("/visualization/home")
+@RestController
+@Tag(name = "可视化首页接口")
+public class HomeController {
+    
+    private final BaseSelectService baseSelectService;
+
+    public HomeController(BaseSelectService baseSelectService) {
+        this.baseSelectService = baseSelectService;
+    }
+
+    /**
+     * 获取词云数据。
+     * @return 返回一个包含词云数据的SaResult对象，其中数据部分为LabelValueBO类型的列表，表示各个词及其对应的值。
+     */
+    @GetMapping("/word")
+    @Operation(summary = "词云")
+    public SaResult word() {
+        List<LabelValueBO> words = baseSelectService.getWordsList();
+        return SaResult.ok().setData(words);
+    }
+}

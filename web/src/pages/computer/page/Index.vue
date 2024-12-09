@@ -29,7 +29,7 @@
 
         <!--底部-->
         <a-layout-footer class="footer">
-          <div>CopyRight by &copy; </div>
+          <div class="footer">CopyRight by &copy; tecgui.cn</div>
         </a-layout-footer>
 
       </a-layout>
@@ -123,5 +123,8 @@ onMounted(()=>{
 .view-container{
   height: 100%;
   width: 100%;
+}
+.footer{
+  color:var(--color-text-2);
 }
 </style>
