@@ -8,6 +8,7 @@ import ProportionalAnalysis from "@/pages/visualization/Home/components/Proporti
 import PressureCharacterizationAnalysis
   from "@/pages/visualization/Home/components/PressureCharacterizationAnalysis.vue";
 import Help from "@/pages/visualization/Home/components/Gender.vue";
+import CenterView from "./components/Center.vue"
 </script>
 
 <template>
@@ -25,7 +26,9 @@ import Help from "@/pages/visualization/Home/components/Gender.vue";
         <div class="top">
           <DataNumber></DataNumber>
         </div>
-        <div class="center"></div>
+        <div class="center">
+          <CenterView></CenterView>
+        </div>
         <div class="bottom"></div>
       </div>
       <div class="right">
