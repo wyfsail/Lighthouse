@@ -10,7 +10,8 @@ const active = defineModel("active", {type: Boolean, default: false, required: t
 <template>
   <div class="header">
     <div class="logo">
-      <!--      <img src="@/assets/images/logo.png" alt="logo">-->
+      <img src="@/assets/images/computer/logo/logo2.png" alt="logo">
+      <span>代号“灯塔”</span>
     </div>
     <MenuButton v-model:active="active" direction="right"></MenuButton>
   </div>
@@ -34,6 +35,7 @@ const active = defineModel("active", {type: Boolean, default: false, required: t
     height: 100%;
     display: flex;
     justify-content: center;
+    align-items: center;
     overflow: hidden;
 
     img {
