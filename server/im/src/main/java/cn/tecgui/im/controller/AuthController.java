@@ -18,9 +18,9 @@ public class AuthController {
     // 当前是否登录
     @RequestMapping("/sso/isLogin")
     public SaResult isLogin() {
-        Map<String,Object> result=new HashMap<>();
-        result.put("login",StpUtil.isLogin());
-        result.put("token",StpUtil.getTokenValue());
+        Map<String, Object> result = new HashMap<>();
+        result.put("login", StpUtil.isLogin());
+        result.put("token", StpUtil.getTokenValue());
         return SaResult.ok().setData(result);
     }
 

@@ -11,7 +11,7 @@
       <t-form-item name="name">
         <t-input v-model="formData.name" :maxlength="11" size="large" placeholder="请输入您的用户名">
           <template #prefix-icon>
-            <t-icon name="user" />
+            <t-icon name="user"/>
           </template>
         </t-input>
       </t-form-item>
@@ -21,7 +21,7 @@
       <t-form-item name="email">
         <t-input v-model="formData.email" type="text" size="large" placeholder="请输入您的邮箱">
           <template #prefix-icon>
-            <t-icon name="mail" />
+            <t-icon name="mail"/>
           </template>
         </t-input>
       </t-form-item>
@@ -36,21 +36,22 @@
           placeholder="请输入登录密码"
       >
         <template #prefix-icon>
-          <t-icon name="lock-on" />
+          <t-icon name="lock-on"/>
         </template>
         <template #suffix-icon>
-          <t-icon :name="showPsw ? 'browse' : 'browse-off'" @click="showPsw = !showPsw" />
+          <t-icon :name="showPsw ? 'browse' : 'browse-off'" @click="showPsw = !showPsw"/>
         </template>
       </t-input>
     </t-form-item>
 
     <t-form-item class="check-container" name="checked">
-      <t-checkbox v-model="formData.checked" class="agree-label">我已阅读并同意 </t-checkbox> <span>Tecgui服务协议</span> 和
+      <t-checkbox v-model="formData.checked" class="agree-label">我已阅读并同意</t-checkbox>
+      <span>Tecgui服务协议</span> 和
       <span>Tecgui 隐私声明</span>
     </t-form-item>
 
     <t-form-item>
-      <t-button block size="large" type="submit"> 注册 </t-button>
+      <t-button block size="large" type="submit"> 注册</t-button>
     </t-form-item>
 
     <div class="switch-container">
@@ -63,8 +64,8 @@
 
 <script setup>
 import {http} from "./utils/http.js"
-import { MessagePlugin } from 'tdesign-vue-next';
-import { ref } from 'vue';
+import {MessagePlugin} from 'tdesign-vue-next';
+import {ref} from 'vue';
 
 const INITIAL_DATA = {
   name: '',
@@ -74,34 +75,34 @@ const INITIAL_DATA = {
   checked: false,
 };
 
-const FORM_RULES= {
+const FORM_RULES = {
   name: [
-      { required: true, message: '用户名必填', type: 'error' },
+    {required: true, message: '用户名必填', type: 'error'},
     {
-    min: 5,
-    message: '用户名至少5位',
-    type: 'error',
-  }],
+      min: 5,
+      message: '用户名至少5位',
+      type: 'error',
+    }],
   email: [
-    { required: true, message: '邮箱必填', type: 'error'},{
+    {required: true, message: '邮箱必填', type: 'error'}, {
       min: 4,
       message: '邮箱至少4位',
       type: 'error',
-    } ,
-    { email: true, message: '请输入正确的邮箱', type: 'warning' },
+    },
+    {email: true, message: '请输入正确的邮箱', type: 'warning'},
   ],
-  pwd: [{ required: true, message: '密码必填', type: 'error' },
-{
-    min: 6,
-    message: '密码至少6位',
-    type: 'error',
-  }],
+  pwd: [{required: true, message: '密码必填', type: 'error'},
+    {
+      min: 6,
+      message: '密码至少6位',
+      type: 'error',
+    }],
 };
 
 const type = ref('name');
 
 const form = ref();
-const formData = ref({ ...INITIAL_DATA });
+const formData = ref({...INITIAL_DATA});
 
 const showPsw = ref(false);
 
@@ -112,12 +113,12 @@ const onSubmit = (ctx) => {
     if (!formData.value.checked) {
       MessagePlugin.error('请同意Tecgui服务协议和Tecgui 隐私声明');
       return;
-    }else{
+    } else {
       http.post("/auth/sign", formData.value).then(res => {
-        if(res.code===200){
+        if (res.code === 200) {
           MessagePlugin.success(res.msg)
           emit('registerSuccess');
-        }else{
+        } else {
           MessagePlugin.error(res.msg)
         }
       }).catch((e) => {
@@ -135,7 +136,8 @@ const switchType = (val) => {
 
 <style lang="less" scoped>
 @import './static/index.less';
-.agree-label :deep(.t-checkbox__label){
-  color:var(--td-text-color-primary);
+
+.agree-label :deep(.t-checkbox__label) {
+  color: var(--td-text-color-primary);
 }
 </style>

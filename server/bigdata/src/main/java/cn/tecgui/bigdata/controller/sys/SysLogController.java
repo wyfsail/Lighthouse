@@ -21,7 +21,7 @@ import java.util.List;
 @RequestMapping("/sys/log")
 @Tag(name = "系统日志")
 public class SysLogController {
-    
+
     private final SysLogService sysLogService;
     private final AppInfoUtils appInfoUtils;
 
@@ -32,20 +32,21 @@ public class SysLogController {
 
     /**
      * 获取系统日志列表。
-     * @param size 当前页码。
+     *
+     * @param size    当前页码。
      * @param current 每页显示的记录数。
      * @return 返回一个包含系统日志信息的分页对象，如果处理过程中发生异常，则抛出JsonProcessingException。
      */
     @Operation(summary = "获取系统日志列表")
     @GetMapping("/list")
     public SaResult list(int size, int current) throws JsonProcessingException {
-        Page<SysLog> logPage=new Page<>(current,size);
-        Page<SysLog> sysLogList=sysLogService.page(logPage);
-        Page<SysLogVo> voPage=new Page<SysLogVo>();
-        List<SysLogVo> result=new ArrayList<>();
+        Page<SysLog> logPage = new Page<>(current, size);
+        Page<SysLog> sysLogList = sysLogService.page(logPage);
+        Page<SysLogVo> voPage = new Page<SysLogVo>();
+        List<SysLogVo> result = new ArrayList<>();
         for (SysLog sysLog : sysLogList.getRecords()) {
-            UserInfoVO user=appInfoUtils.getUserInfo(String.valueOf(sysLog.getUserUid()));
-            SysLogVo vo=new SysLogVo(sysLog,user);
+            UserInfoVO user = appInfoUtils.getUserInfo(String.valueOf(sysLog.getUserUid()));
+            SysLogVo vo = new SysLogVo(sysLog, user);
             result.add(vo);
         }
         voPage.setRecords(result);

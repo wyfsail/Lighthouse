@@ -1,21 +1,23 @@
 <template>
   <t-menu theme="light" default-value="/" :collapsed="collapsed" @change="changeHandler">
-      <t-menu-item :value="item.url" v-for="(item,index) in sysStore.menus" :key="index">
-        <template #icon>
-          <t-icon :name="item.icon" />
-        </template>
-        {{item.name}}
-      </t-menu-item>
+    <t-menu-item :value="item.url" v-for="(item,index) in sysStore.menus" :key="index">
+      <template #icon>
+        <t-icon :name="item.icon"/>
+      </template>
+      {{ item.name }}
+    </t-menu-item>
     <template #operations>
       <t-button class="t-demo-collapse-btn" variant="text" shape="square" @click="changeCollapsed">
-        <template #icon><t-icon name="view-list" /></template>
+        <template #icon>
+          <t-icon name="view-list"/>
+        </template>
       </t-button>
     </template>
   </t-menu>
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import {ref} from 'vue';
 import {useSysStore} from "@/store/index.js";
 import {router} from "@/router/index.js";
 

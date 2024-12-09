@@ -5,16 +5,25 @@ import {loginApi} from "@/api/user.js";
 import {ElMessage} from "element-plus";
 import {router} from "@/router/index.js";
 import Icon from "@/components/Icon.vue";
-const user=reactive({
-  username:"",
-  password:""
+
+const user = reactive({
+  username: "",
+  password: ""
 })
-const formRef=useTemplateRef("form")
-const rules=reactive({
-  username:[{min:5,message:"用户名至少为5位",trigger:'blur'},{required:true,message: "用户名为空",trigger:'blur'}],
-  password:[{min:6,message:"密码至少为5位",trigger:'blur'},{required:true,message: "密码为空",trigger:'blur'}],
+const formRef = useTemplateRef("form")
+const rules = reactive({
+  username: [{min: 5, message: "用户名至少为5位", trigger: 'blur'}, {
+    required: true,
+    message: "用户名为空",
+    trigger: 'blur'
+  }],
+  password: [{min: 6, message: "密码至少为5位", trigger: 'blur'}, {
+    required: true,
+    message: "密码为空",
+    trigger: 'blur'
+  }],
 })
-const handleLogin=async (formEl) => {
+const handleLogin = async (formEl) => {
   if (!formEl) return
   await formEl.validate((valid, fields) => {
     if (valid) {
@@ -81,7 +90,8 @@ const handleLogin=async (formEl) => {
               </el-input>
             </el-form-item>
             <el-form-item>
-              <el-button type="primary" style="width: 100%;height: 40px" round @click="handleLogin(formRef)">登录</el-button>
+              <el-button type="primary" style="width: 100%;height: 40px" round @click="handleLogin(formRef)">登录
+              </el-button>
             </el-form-item>
           </el-form>
         </div>
@@ -97,39 +107,45 @@ const handleLogin=async (formEl) => {
   background: url("@/assets/images/login-background.png") no-repeat, radial-gradient(153.25% 257.2% at 118.99% 181.67%, #3284ff33, #5278ff00), radial-gradient(123.54% 204.83% at 25.87% 195.17%, #6f4cfd26, #7a4cfd00 78.85%), linear-gradient(0deg, #005eeb08, #005eeb08), radial-gradient(109.58% 109.58% at 31.53% -36.58%, #005eeb4d, #005eeb00), #00398e0d;
 }
 
-.login-wrapper{
+.login-wrapper {
   padding-top: 8%;
   width: 80%;
   margin: 0 auto;
   display: flex;
-  .left{
+
+  .left {
     vertical-align: middle;
     text-align: right;
     width: 60%;
   }
-  .right{
+
+  .right {
     vertical-align: middle;
     width: 40%;
   }
-  .content{
+
+  .content {
     display: flex;
     justify-content: center;
     align-content: center;
     align-items: center;
     flex-direction: column;
   }
-  .login-title{
+
+  .login-title {
     margin-bottom: 20px;
     font-size: 35px;
     text-align: center;
     margin-right: 0;
-    span{
+
+    span {
       font-size: 35px;
       color: #005eeb;
       font-family: pingFangSC-Regular;
       font-weight: 600;
     }
   }
+
   .login-form-header {
     display: flex;
     margin-bottom: 30px;
@@ -141,6 +157,7 @@ const handleLogin=async (formEl) => {
       font-size: 25px;
     }
   }
+
   .login-container {
     width: 390px;
     height: 390px;
@@ -161,6 +178,7 @@ const handleLogin=async (formEl) => {
       border-radius: 0 !important;
       border-bottom: 1px solid #dcdfe6;
     }
+
     .el-input__inner {
       border-radius: 0px;
       border-top-width: 0px;

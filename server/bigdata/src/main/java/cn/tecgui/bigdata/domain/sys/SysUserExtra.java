@@ -9,13 +9,14 @@ import java.io.Serializable;
 
 /**
  * 用户拓展信息表
+ *
  * @TableName user_extra
  */
-@TableName(value ="sys_user_extra")
+@TableName(value = "sys_user_extra")
 @Data
 public class SysUserExtra implements Serializable {
     /**
-     * 
+     *
      */
     @TableId(value = "uid")
     private Long uid;
@@ -43,8 +44,8 @@ public class SysUserExtra implements Serializable {
 
     public SysUserExtra(Long uid, long role, long type, long permission) {
         this.uid = uid;
-        this.userRole=role;
-        this.userType=type;
-        this.userPermission=permission;
+        this.userRole = role;
+        this.userType = type;
+        this.userPermission = permission;
     }
 }

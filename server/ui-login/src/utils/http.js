@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const service = axios.create({
-    baseURL:'/api',
+    baseURL: '/api',
     headers: {
         Accept: "*",
         "Content-Type": "application/x-www-form-urlencoded",
@@ -15,21 +15,21 @@ service.interceptors.response.use((response) => {
     return response.data
 })
 export const http = {
-    get(url, params,headers) {
+    get(url, params, headers) {
         const config = {
             method: 'GET',
             url: url,
-            headers:headers,
+            headers: headers,
             params: params ? params : {}
         }
         return service(config)
     },
-    post(url, data,headers) {
+    post(url, data, headers) {
         const config = {
             method: 'POST',
             url: url,
             data: data,
-            headers:headers
+            headers: headers
         }
         return service(config)
     }

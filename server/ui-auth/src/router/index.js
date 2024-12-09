@@ -15,22 +15,22 @@ export const router = createRouter({
             path: "/",
             name: "index",
             component: Layout,
-            meta:{
-                name:"",
-                auth:false
+            meta: {
+                name: "",
+                auth: false
             },
-            children:[
+            children: [
                 {
-                    path:"/",
-                    name:"home",
-                    component:()=>import("@/views/index/index.vue"),
+                    path: "/",
+                    name: "home",
+                    component: () => import("@/views/index/index.vue"),
                 },
                 {
-                    path:"/user",
-                    name:"user",
-                    component:()=>import("@/views/user/user.vue"),
+                    path: "/user",
+                    name: "user",
+                    component: () => import("@/views/user/user.vue"),
                 }
-            ] ,
+            ],
         }
     ]
 })

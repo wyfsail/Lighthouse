@@ -31,15 +31,15 @@ public class AppSurveyServiceImpl extends ServiceImpl<AppSurveyMapper, AppSurvey
     public Map<Integer, Map<String, Integer>> getAnswerStatistics() {
         List<Map<String, Object>> statistics = baseMapper.getAnswerStatistics();
         Map<Integer, Map<String, Integer>> result = new HashMap<>();
-        
+
         // 处理统计数据
         for (Map<String, Object> stat : statistics) {
             Integer questionId = (Integer) stat.get("question_id");
             String answers = (String) stat.get("answers");
             Long count = (Long) stat.get("count");
-            
+
             result.computeIfAbsent(questionId, k -> new HashMap<>());
-            
+
             // 处理多选题的情况
             String[] answerArray = answers.split(",");
             for (String answer : answerArray) {
@@ -47,12 +47,13 @@ public class AppSurveyServiceImpl extends ServiceImpl<AppSurveyMapper, AppSurvey
                 questionStats.merge(answer, count.intValue(), Integer::sum);
             }
         }
-        
+
         return result;
     }
 
     /**
      * 判断用户是否为作者。
+     *
      * @param loginId 用户的登录ID。
      * @return 如果用户是作者，返回1；否则返回0。
      */

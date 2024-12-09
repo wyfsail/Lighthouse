@@ -25,6 +25,7 @@ public class RedisConfig extends CachingConfigurerSupport {
 
     /**
      * 创建并配置RedisTemplate。
+     *
      * @param factory Redis连接工厂，用于创建Redis连接。
      * @return 返回配置好的RedisTemplate实例。
      */

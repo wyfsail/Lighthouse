@@ -25,9 +25,9 @@ public class SysLogVo {
     private Boolean status;
 
 
-    public SysLogVo(SysLog log, UserInfoVO user){
+    public SysLogVo(SysLog log, UserInfoVO user) {
         this.id = log.getId();
-        this.user =user;
+        this.user = user;
         this.msg = log.getMsg();
         this.type = log.getType();
         this.ip = log.getIp();

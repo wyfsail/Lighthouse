@@ -18,18 +18,19 @@ public class EmotionVO {
 
     /**
      * 获取指定类型对应的值。
+     *
      * @param type 需要查询的类型。
      * @return 如果找到匹配的类型，返回对应的值；否则返回null。
      */
     public String getValue(Integer type) {
-        for (EmotionEnum em: EmotionEnum.values()) {
+        for (EmotionEnum em : EmotionEnum.values()) {
             if (Objects.equals(em.getType(), type)) {
                 return em.getValue();
             }
         }
         return null;
     }
-    
+
     public EmotionVO(EmotionBO result) {
         this.desc = result.getDesc();
         this.result = result.getResult();

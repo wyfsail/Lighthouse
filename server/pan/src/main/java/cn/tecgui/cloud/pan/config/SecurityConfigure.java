@@ -22,7 +22,7 @@ public class SecurityConfigure {
         return new SaServletFilter()
 
                 .addInclude("/**").addExclude("/favicon.ico")
-                .addExclude("/static/**","/v1/openapi/download","/")
+                .addExclude("/static/**", "/v1/openapi/download", "/")
                 .setAuth(obj -> {
                     System.out.println("---------- 进入Sa-Token全局认证 -----------");
                     SaRouter.match("/**", "/v1/auth/login", StpUtil::checkLogin);

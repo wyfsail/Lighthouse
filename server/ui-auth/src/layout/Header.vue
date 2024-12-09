@@ -1,34 +1,34 @@
 <script setup>
 import {useSysStore} from "@/store/index.js";
-import {ChevronDownIcon,PoweroffIcon, UserCircleIcon} from "tdesign-icons-vue-next";
+import {ChevronDownIcon, PoweroffIcon, UserCircleIcon} from "tdesign-icons-vue-next";
 import {DialogPlugin, MessagePlugin} from "tdesign-vue-next";
 
 import {logoutApi} from "@/api/auth.js"
 import {ref} from "vue";
 import {router} from "@/router/index.js";
 
-const dialog=ref()
+const dialog = ref()
 const store = useSysStore();
-const handleToUser=()=>{
+const handleToUser = () => {
   router.push("/user")
 }
 const handleLogout = () => {
-  dialog.value= DialogPlugin.confirm({
+  dialog.value = DialogPlugin.confirm({
     header: '退出登录',
     body: '您确定要退出登录吗？',
     type: 'warning',
     confirmBtn: '确定',
     cancelBtn: '取消',
     onConfirm: () => {
-      logoutApi().then(()=>{
+      logoutApi().then(() => {
         MessagePlugin.success("退出登录成功")
-        setTimeout(()=>{
+        setTimeout(() => {
           window.location.href = "/sso/auth"
-        },500)
+        }, 500)
         dialog.value.destroy()
       })
     },
-    onCancel:()=>{
+    onCancel: () => {
       dialog.value.hide()
     }
   })

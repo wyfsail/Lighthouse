@@ -9,11 +9,11 @@ import org.apache.ibatis.annotations.Param;
 import java.util.List;
 
 /**
-* @author LL318
-* @description 针对表【app_pages(贴子)】的数据库操作Mapper
-* @createDate 2024-10-30 14:25:34
-* @Entity cn.tecgui.bigdata.domain.app.AppPages
-*/
+ * @author LL318
+ * @description 针对表【app_pages(贴子)】的数据库操作Mapper
+ * @createDate 2024-10-30 14:25:34
+ * @Entity cn.tecgui.bigdata.domain.app.AppPages
+ */
 @Mapper
 public interface AppPagesMapper extends BaseMapper<AppPages> {
 

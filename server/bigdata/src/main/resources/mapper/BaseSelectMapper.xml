@@ -5,24 +5,24 @@
 <mapper namespace="cn.tecgui.bigdata.mapper.visualization.BaseSelectMapper">
 
     <select id="getWordsList" resultType="cn.tecgui.bigdata.entity.bo.LabelValueBO">
-        select word as label,occurrence_count as value from result_bullying_words
+        select word as label, occurrence_count as value
+        from result_bullying_words
     </select>
 
     <select id="getGenderNumber" resultType="cn.tecgui.bigdata.entity.vo.GenderBullyingVO">
-        select
-            gender as gender,
-               bullied_count as bullied,
-               total_count as total
-               ,bullying_incidence as incidence
+        select gender             as gender,
+               bullied_count      as bullied,
+               total_count        as total
+                ,
+               bullying_incidence as incidence
         from result_gender_bullying;
     </select>
 
     <select id="getBodyNumber" resultType="cn.tecgui.bigdata.entity.vo.BodyDataVO">
-        select
-            weight_status as status,
-            total_records as records,
-            attacked_count as attacked,
-            attacked_rate as rate
+        select weight_status  as status,
+               total_records  as records,
+               attacked_count as attacked,
+               attacked_rate  as rate
         from result_attacked_by_weight_status
     </select>
 

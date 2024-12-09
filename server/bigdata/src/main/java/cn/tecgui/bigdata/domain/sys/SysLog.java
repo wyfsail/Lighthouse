@@ -9,9 +9,10 @@ import java.time.LocalDateTime;
 
 /**
  * 系统日志表
+ *
  * @TableName sys_log
  */
-@TableName(value ="sys_log")
+@TableName(value = "sys_log")
 @Data
 @AllArgsConstructor
 public class SysLog implements Serializable {
@@ -79,13 +80,13 @@ public class SysLog implements Serializable {
     /**
      * 创建时间
      */
-    @TableField(value = "create_time",fill = FieldFill.INSERT)
+    @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
     /**
      * 更新时间
      */
-    @TableField(value = "update_time",fill = FieldFill.UPDATE)
+    @TableField(value = "update_time", fill = FieldFill.UPDATE)
     private LocalDateTime updateTime;
 
     /**
@@ -103,7 +104,7 @@ public class SysLog implements Serializable {
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
-    
+
     public SysLog() {
         this.createTime = LocalDateTime.now();
         this.deleted = 0;

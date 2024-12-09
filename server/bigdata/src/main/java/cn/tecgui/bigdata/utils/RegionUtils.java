@@ -48,9 +48,9 @@ public class RegionUtils {
         try {
             ip = ip.trim();
             // 3、执行查询
-            if(ip.equals("0:0:0:0:0:0:0:1")){
+            if (ip.equals("0:0:0:0:0:0:0:1")) {
                 return "内网ip";
-            }else{
+            } else {
                 String region = SEARCHER.search(ip);
                 return region.replace("0|", "").replace("|0", "");
             }

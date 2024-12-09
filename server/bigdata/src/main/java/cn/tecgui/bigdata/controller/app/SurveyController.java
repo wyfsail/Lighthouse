@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/app/survey")
-@Tag(name="问卷接口")
+@Tag(name = "问卷接口")
 public class SurveyController {
 
     private final AppSurveyService surveyService;
@@ -24,6 +24,7 @@ public class SurveyController {
 
     /**
      * 提交问卷答案。
+     *
      * @param answers 用户填写的问卷答案列表，每个答案都包含问题ID和用户的答案内容。
      * @return 如果问卷答案保存成功，返回操作成功的信息；否则抛出异常。
      */
@@ -40,6 +41,7 @@ public class SurveyController {
 
     /**
      * 获取问卷统计数据。
+     *
      * @return 返回一个包含问卷统计数据的SaResult对象，如果成功获取数据，则返回状态为ok，否则返回错误信息。
      */
     @GetMapping("/statistics")
@@ -50,15 +52,16 @@ public class SurveyController {
 
     /**
      * 检查用户是否填写问卷。
+     *
      * @return 如果用户已经填写过问卷，返回true；否则返回false。
      */
     @GetMapping("/isWriter")
     @Operation(summary = "是否填写问卷")
     public SaResult isWriter() {
-        int num=surveyService.isWriter(StpUtil.getLoginIdAsString());
-        if(num>0){
+        int num = surveyService.isWriter(StpUtil.getLoginIdAsString());
+        if (num > 0) {
             return SaResult.ok().setData(true);
-        }else{
+        } else {
             return SaResult.ok().setData(false);
         }
     }

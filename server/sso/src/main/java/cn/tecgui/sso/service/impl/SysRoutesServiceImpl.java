@@ -10,13 +10,13 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 /**
-* @author LL318
-* @description 针对表【sys_routes】的数据库操作Service实现
-* @createDate 2024-10-17 00:12:41
-*/
+ * @author LL318
+ * @description 针对表【sys_routes】的数据库操作Service实现
+ * @createDate 2024-10-17 00:12:41
+ */
 @Service
 public class SysRoutesServiceImpl extends ServiceImpl<SysRoutesMapper, SysRoutes>
-    implements SysRoutesService{
+        implements SysRoutesService {
     private final SysRoutesMapper sysRoutesMapper;
 
     public SysRoutesServiceImpl(SysRoutesMapper sysRoutesMapper) {

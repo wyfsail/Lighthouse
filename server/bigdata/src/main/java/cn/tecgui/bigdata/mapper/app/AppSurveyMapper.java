@@ -10,10 +10,10 @@ import java.util.Map;
 
 @Mapper
 public interface AppSurveyMapper extends BaseMapper<AppSurveyAnswer> {
-    
+
     // 获取每个问题的答案统计
     List<Map<String, Object>> getAnswerStatistics();
-    
+
     // 批量插入答案
     int batchInsertAnswers(@Param("answers") List<AppSurveyAnswer> answers);
 

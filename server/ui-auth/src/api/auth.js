@@ -1,20 +1,20 @@
 import {http} from "@/utils/http.js";
 
-export const roleApi = ()=>{
+export const roleApi = () => {
     return http.get("/auth/sys/role")
 }
-export const menuApi = ()=>{
+export const menuApi = () => {
     return http.get("/auth/sys/menu")
 }
-export const userInfoApi = ()=>{
+export const userInfoApi = () => {
     return http.get("/auth/getUserInfo")
 }
-export const logoutApi=()=>{
+export const logoutApi = () => {
     return http.get("/sso/signout")
 }
-export const isLoginApi=()=>{
+export const isLoginApi = () => {
     return http.get("/sso/isLogin")
 }
-export const updateUserInfoApi=(data)=>{
-    return http.post("/auth/updateUserInfo",data)
+export const updateUserInfoApi = (data) => {
+    return http.post("/auth/updateUserInfo", data)
 }

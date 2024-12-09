@@ -23,12 +23,13 @@ import java.util.Map;
  * Sa-Token-SSO Client端 Controller
  */
 @RestController
-@Tag(name="sso认证接口")
+@Tag(name = "sso认证接口")
 @SaIgnore
 public class SsoController {
 
     /**
      * 检查用户是否登录。
+     *
      * @return 如果用户已登录，返回true；否则返回false。
      */
     @SaIgnore
@@ -36,10 +37,10 @@ public class SsoController {
     @GetMapping("/sso/isLogin")
     public Object isLogin() {
         Map<String, Object> result = new HashMap<>();
-        if(StpUtil.isLogin()) {
+        if (StpUtil.isLogin()) {
             result.put("isLogin", true);
-            result.put("uid",StpUtil.getLoginId());
-        }else{
+            result.put("uid", StpUtil.getLoginId());
+        } else {
             result.put("isLogin", false);
         }
         return SaResult.ok().setData(result);
@@ -47,6 +48,7 @@ public class SsoController {
 
     /**
      * 获取SSO认证URL。
+     *
      * @param clientLoginUrl 客户端登录URL。
      * @return 返回服务器认证URL，封装在SaResult对象中。
      */
@@ -60,6 +62,7 @@ public class SsoController {
 
     /**
      * 通过票据进行登录。
+     *
      * @param ticket 需要验证的票据。
      * @return 如果票据有效，返回登录结果和token值；否则抛出异常。
      */
@@ -74,17 +77,19 @@ public class SsoController {
 
     /**
      * 处理SSO请求。
+     *
      * @return 返回SaSsoClientProcessor实例的dister方法的结果。
      */
     @SaIgnore
     @Operation(summary = "SSO")
-    @RequestMapping(value = "/sso/*",method = {RequestMethod.GET,RequestMethod.POST})
+    @RequestMapping(value = "/sso/*", method = {RequestMethod.GET, RequestMethod.POST})
     public Object ssoRequest() {
         return SaSsoClientProcessor.instance.dister();
     }
 
     /**
      * 配置单点登录（SSO）客户端。
+     *
      * @param ssoClient 需要配置的SSO客户端对象。
      */
     @Autowired

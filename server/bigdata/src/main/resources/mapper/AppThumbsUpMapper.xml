@@ -5,16 +5,17 @@
 <mapper namespace="cn.tecgui.bigdata.mapper.app.AppThumbsUpMapper">
 
     <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.app.AppThumbsUp">
-            <id property="id" column="id" jdbcType="BIGINT"/>
-            <result property="user" column="user" jdbcType="BIGINT"/>
-            <result property="forType" column="for_type" jdbcType="VARCHAR"/>
-            <result property="forUid" column="for_uid" jdbcType="INTEGER"/>
-            <result property="dateTime" column="date_time" jdbcType="TIMESTAMP"/>
-            <result property="deleted" column="deleted" jdbcType="VARCHAR"/>
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="user" column="user" jdbcType="BIGINT"/>
+        <result property="forType" column="for_type" jdbcType="VARCHAR"/>
+        <result property="forUid" column="for_uid" jdbcType="INTEGER"/>
+        <result property="dateTime" column="date_time" jdbcType="TIMESTAMP"/>
+        <result property="deleted" column="deleted" jdbcType="VARCHAR"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,user,for_type,
+        id
+        ,user,for_type,
         for_uid,date_time,delete
     </sql>
 </mapper>

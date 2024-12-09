@@ -10,16 +10,15 @@ import lombok.NoArgsConstructor;
 import java.io.Serializable;
 
 /**
- * 
  * @TableName sys_routes
  */
-@TableName(value ="sys_routes")
+@TableName(value = "sys_routes")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class SysRoutes implements Serializable {
     /**
-     * 
+     *
      */
     @TableId(value = "id")
     private Integer id;

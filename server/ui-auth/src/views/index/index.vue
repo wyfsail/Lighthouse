@@ -2,15 +2,15 @@
 import {onMounted, ref} from "vue";
 import {projectListApi} from "@/api/index.js";
 
-const projectList=ref([])
+const projectList = ref([])
 
-const handleClick=(value)=>{
-  window.location.href=value;
+const handleClick = (value) => {
+  window.location.href = value;
 }
 
-onMounted(()=>{
-  projectListApi().then(res=>{
-    projectList.value=res.data;
+onMounted(() => {
+  projectListApi().then(res => {
+    projectList.value = res.data;
   })
 })
 </script>
@@ -18,7 +18,8 @@ onMounted(()=>{
 <template>
   <div class="container">
     <div class="project-list">
-      <t-card class="item" :title="item.name" :bordered="false" shadow="always" :style="{ width: '230px' }" v-for="(item,index) in projectList">
+      <t-card class="item" :title="item.name" :bordered="false" shadow="always" :style="{ width: '230px' }"
+              v-for="(item,index) in projectList">
         {{ item.description }}
         <template #actions>
           <t-button theme="primary" size="small" @click="handleClick(item.url)">前往</t-button>
@@ -32,18 +33,21 @@ onMounted(()=>{
 </template>
 
 <style scoped lang="less">
-.container{
+.container {
   display: flex;
-  .project-list{
+
+  .project-list {
     flex: 8;
     width: 70%;
     height: 100%;
     display: flex;
-    .item{
+
+    .item {
       margin: 10px;
     }
   }
-  .details{
+
+  .details {
     flex: 2;
     width: 30%;
   }

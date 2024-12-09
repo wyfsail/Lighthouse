@@ -5,10 +5,10 @@ import cn.tecgui.sso.domain.SysUser;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 /**
-* @author LL318
-* @description 针对表【sys_user】的数据库操作Service
-* @createDate 2024-10-16 21:51:51
-*/
+ * @author LL318
+ * @description 针对表【sys_user】的数据库操作Service
+ * @createDate 2024-10-16 21:51:51
+ */
 public interface SysUserService extends IService<SysUser> {
     SysUser selectUserByUsername(String username);
 

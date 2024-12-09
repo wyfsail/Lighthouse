@@ -16,9 +16,10 @@ import java.time.LocalDateTime;
 
 /**
  * 用户行为
+ *
  * @TableName app_user_page_method
  */
-@TableName(value ="app_user_page_method")
+@TableName(value = "app_user_page_method")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -82,16 +83,17 @@ public class AppUserPageMethod implements Serializable {
 
     /**
      * 构造器
+     *
      * @param vo
      */
     public AppUserPageMethod(AppUserPageMethodVO vo) {
-        this.startTime= DateUtils.toLocalDateTime(Long.parseLong(vo.getStartTime()));
-        this.endTime=DateUtils.toLocalDateTime(Long.parseLong(vo.getEndTime()));
-        this.totalTime=Long.parseLong(vo.getEndTime())-Long.parseLong(vo.getStartTime());
-        this.page=vo.getId();
-        this.userUid= StpUtil.getLoginIdAsLong();
-        this.isCommon=vo.isCommon()?1:0;
-        this.isThumbsUp=vo.isThumbsUp()?1:0;
-        this.createTime=LocalDateTime.now();
+        this.startTime = DateUtils.toLocalDateTime(Long.parseLong(vo.getStartTime()));
+        this.endTime = DateUtils.toLocalDateTime(Long.parseLong(vo.getEndTime()));
+        this.totalTime = Long.parseLong(vo.getEndTime()) - Long.parseLong(vo.getStartTime());
+        this.page = vo.getId();
+        this.userUid = StpUtil.getLoginIdAsLong();
+        this.isCommon = vo.isCommon() ? 1 : 0;
+        this.isThumbsUp = vo.isThumbsUp() ? 1 : 0;
+        this.createTime = LocalDateTime.now();
     }
 }

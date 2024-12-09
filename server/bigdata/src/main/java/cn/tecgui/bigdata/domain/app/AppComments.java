@@ -12,9 +12,10 @@ import java.time.LocalDateTime;
 
 /**
  * 评论管理
+ *
  * @TableName app_common
  */
-@TableName(value ="app_comments")
+@TableName(value = "app_comments")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -86,10 +87,10 @@ public class AppComments implements Serializable {
 
     public AppComments(CommentCreateVo appComment) {
         this.pageId = Long.valueOf(appComment.getPageId());
-        this.parent = appComment.getParent() == null ?null:Long.valueOf(appComment.getParent());
+        this.parent = appComment.getParent() == null ? null : Long.valueOf(appComment.getParent());
         this.content = appComment.getContent();
-        this.forUser = appComment.getForUser()==null?null:Long.valueOf(appComment.getForUser());
+        this.forUser = appComment.getForUser() == null ? null : Long.valueOf(appComment.getForUser());
         this.createTime = LocalDateTime.now();
-        this.thumbsUp=0;
+        this.thumbsUp = 0;
     }
 }

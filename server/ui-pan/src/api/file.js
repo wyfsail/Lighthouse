@@ -5,8 +5,8 @@ import {http} from '@/utils/http'
  * @param path
  * @returns {*}
  */
-export const fileListApi=(path="/")=>{
-    return http.get('/v1/openapi/list',{path:path})
+export const fileListApi = (path = "/") => {
+    return http.get('/v1/openapi/list', {path: path})
 }
 
 /**
@@ -32,7 +32,7 @@ export const uploadFileApi = (file, path) => {
  * @returns {Promise<*>}
  */
 export const createDirectoryApi = (path) => {
-    return http.post('/v1/openapi/createDirectory', { path:path });
+    return http.post('/v1/openapi/createDirectory', {path: path});
 };
 
 /**
@@ -41,7 +41,7 @@ export const createDirectoryApi = (path) => {
  * @returns {Promise<*>}
  */
 export const createFileApi = (path) => {
-    return http.post('/v1/openapi/createFile', { path });
+    return http.post('/v1/openapi/createFile', {path});
 };
 
 /**
@@ -51,11 +51,11 @@ export const createFileApi = (path) => {
  * @returns {Promise<*>}
  */
 export const deleteFilesOrDirectoriesApi = (paths, recursive) => {
-    let data={
+    let data = {
         paths: paths,
         recursive: recursive
     }
-    return http.post('/v1/openapi/delete', data,{
+    return http.post('/v1/openapi/delete', data, {
         "content-type": "application/json; charset=utf-8"
     });
 };
@@ -66,8 +66,8 @@ export const deleteFilesOrDirectoriesApi = (paths, recursive) => {
  * @param destPaths - 目标路径列表
  * @returns {Promise<*>}
  */
-export const moveFilesOrDirectoriesApi = (srcPaths, destPaths,type) => {
-    return http.post('/v1/openapi/move', { srcPaths:srcPaths, destPaths:destPaths,types:type },{
+export const moveFilesOrDirectoriesApi = (srcPaths, destPaths, type) => {
+    return http.post('/v1/openapi/move', {srcPaths: srcPaths, destPaths: destPaths, types: type}, {
         "content-type": "application/json; charset=utf-8"
     });
 };
@@ -79,7 +79,7 @@ export const moveFilesOrDirectoriesApi = (srcPaths, destPaths,type) => {
  * @returns {Promise<*>}
  */
 export const checkMoveFilesOrDirectoriesApi = (srcPaths, destPaths) => {
-    return http.post('/v1/openapi/check', { srcPaths:srcPaths, destPaths:destPaths },{
+    return http.post('/v1/openapi/check', {srcPaths: srcPaths, destPaths: destPaths}, {
         "content-type": "application/json; charset=utf-8"
     });
 };
@@ -91,7 +91,7 @@ export const checkMoveFilesOrDirectoriesApi = (srcPaths, destPaths) => {
  * @returns {Promise<*>}
  */
 export const copyFilesOrDirectoriesApi = (srcPaths, destPaths) => {
-    return http.post('/v1/openapi/copy', { srcPaths:srcPaths, destPaths:destPaths },{
+    return http.post('/v1/openapi/copy', {srcPaths: srcPaths, destPaths: destPaths}, {
         "content-type": "application/json; charset=utf-8"
     });
 };
@@ -102,7 +102,7 @@ export const copyFilesOrDirectoriesApi = (srcPaths, destPaths) => {
  * @returns {Promise<*>}
  */
 export const readFileApi = (path) => {
-    return http.get('/v1/openapi/readFile', { path: path });
+    return http.get('/v1/openapi/readFile', {path: path});
 };
 
 /**
@@ -112,5 +112,5 @@ export const readFileApi = (path) => {
  * @returns {Promise<*>}
  */
 export const writeFileApi = (path, content) => {
-    return http.post('/v1/openapi/writeFile', { path:path,content: content });
+    return http.post('/v1/openapi/writeFile', {path: path, content: content});
 };

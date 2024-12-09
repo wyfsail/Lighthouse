@@ -10,8 +10,8 @@ import java.io.Serializable;
 @NoArgsConstructor
 @AllArgsConstructor
 public class CommonResponse implements Serializable {
-     private String ActionStatus;
-     private String ErrorInfo;
-     private String ErrorCode;
+    private String ActionStatus;
+    private String ErrorInfo;
+    private String ErrorCode;
 
 }

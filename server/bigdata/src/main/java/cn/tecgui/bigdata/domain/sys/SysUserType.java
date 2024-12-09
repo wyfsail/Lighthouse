@@ -7,23 +7,23 @@ import java.io.Serializable;
 import java.util.Date;
 
 /**
- * 
  * @TableName sys_user_type
  */
-@TableName(value ="sys_user_type")
+@TableName(value = "sys_user_type")
 @Data
 public class SysUserType implements Serializable {
     /**
-     * 
+     *
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
     /**
-     * 
+     *
      */
     @TableField(value = "name")
-    private String name;/**
+    private String name;
+    /**
      *
      */
     @TableField(value = "create_time")
@@ -58,7 +58,7 @@ public class SysUserType implements Serializable {
         }
         SysUserType other = (SysUserType) that;
         return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
-            && (this.getName() == null ? other.getName() == null : this.getName().equals(other.getName()));
+                && (this.getName() == null ? other.getName() == null : this.getName().equals(other.getName()));
     }
 
     @Override

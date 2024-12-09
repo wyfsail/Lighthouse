@@ -58,7 +58,7 @@ public class CustomRequestWrapper extends ContentCachingRequestWrapper {
         boolean var5 = false;
 
         int size;
-        while((size = bufin.read(temp)) != -1) {
+        while ((size = bufin.read(temp)) != -1) {
             out.write(temp, 0, size);
         }
 

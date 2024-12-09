@@ -34,15 +34,15 @@ public class IMController {
 
     @GetMapping("/login")
     public String test() throws JsonProcessingException {
-        Account account=new Account("18387422146","昵称","");
-        String url= URLUtils.getRequestUrl("im_open_login_svc","account_import");
-        ObjectMapper objectMapper=new ObjectMapper();
-        Map<String,Object> map=new HashMap<>();
-        map.put("UserID","18387422146");
-        map.put("Nick","昵称");
-        map.put("FaceUrl","");
-        String t=objectMapper.writeValueAsString(map);
-        String res=imRequestService.addAccount(url,t);
+        Account account = new Account("18387422146", "昵称", "");
+        String url = URLUtils.getRequestUrl("im_open_login_svc", "account_import");
+        ObjectMapper objectMapper = new ObjectMapper();
+        Map<String, Object> map = new HashMap<>();
+        map.put("UserID", "18387422146");
+        map.put("Nick", "昵称");
+        map.put("FaceUrl", "");
+        String t = objectMapper.writeValueAsString(map);
+        String res = imRequestService.addAccount(url, t);
         System.out.println(res);
         return res;
     }
@@ -53,28 +53,28 @@ public class IMController {
         map.put("apiType", "userinfo");
         map.put("loginId", StpUtil.getLoginId());
         Object resData = SaSsoUtil.getData(map);
-        ObjectMapper objectMapper=new ObjectMapper();
-        SaResult res=objectMapper.readValue((String) resData,SaResult.class);
-        Map<String,Object> ui=(Map<String, Object>)res.getData();
-        TLSSigAPIv2 t=new TLSSigAPIv2(Long.parseLong(IMConfig.sdkappid),IMConfig.key);
-        QueryWrapper<ImUser> queryWrapper=new QueryWrapper<>();
-        queryWrapper.eq("uid",StpUtil.getLoginId());
-        ImUser imUser= imUserService.getOne(queryWrapper);
-        if(imUser==null){
-            String url= URLUtils.getRequestUrl("im_open_login_svc","account_import");
-            ObjectMapper om=new ObjectMapper();
-            Map<String,Object> map1=new HashMap<>();
-            map1.put("UserID",ui.get("userName"));
-            map1.put("Nick",ui.get("nickName"));
-            map1.put("FaceUrl",ui.get("avatar"));
-            String data=om.writeValueAsString(map1);
-            ImUser imUser1=new ImUser(StpUtil.getLoginIdAsLong(),(String) ui.get("userName"));
+        ObjectMapper objectMapper = new ObjectMapper();
+        SaResult res = objectMapper.readValue((String) resData, SaResult.class);
+        Map<String, Object> ui = (Map<String, Object>) res.getData();
+        TLSSigAPIv2 t = new TLSSigAPIv2(Long.parseLong(IMConfig.sdkappid), IMConfig.key);
+        QueryWrapper<ImUser> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("uid", StpUtil.getLoginId());
+        ImUser imUser = imUserService.getOne(queryWrapper);
+        if (imUser == null) {
+            String url = URLUtils.getRequestUrl("im_open_login_svc", "account_import");
+            ObjectMapper om = new ObjectMapper();
+            Map<String, Object> map1 = new HashMap<>();
+            map1.put("UserID", ui.get("userName"));
+            map1.put("Nick", ui.get("nickName"));
+            map1.put("FaceUrl", ui.get("avatar"));
+            String data = om.writeValueAsString(map1);
+            ImUser imUser1 = new ImUser(StpUtil.getLoginIdAsLong(), (String) ui.get("userName"));
             imUserService.save(imUser1);
-            imRequestService.addAccount(url,data);
+            imRequestService.addAccount(url, data);
         }
-        Map<String,Object> result=new HashMap<>();
-        long expire=60 * 60 * 24 * 90;
-        result.put("usersign", t.genUserSig((String) ui.get("userName"),expire));
+        Map<String, Object> result = new HashMap<>();
+        long expire = 60 * 60 * 24 * 90;
+        result.put("usersign", t.genUserSig((String) ui.get("userName"), expire));
         result.put("username", ui.get("userName"));
         return SaResult.ok().setData(result);
     }

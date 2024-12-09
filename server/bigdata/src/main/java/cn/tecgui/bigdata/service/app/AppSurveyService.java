@@ -7,12 +7,12 @@ import java.util.List;
 import java.util.Map;
 
 public interface AppSurveyService extends IService<AppSurveyAnswer> {
-    
+
     /**
      * 保存问卷答案
      */
     void saveSurveyAnswers(List<AppSurveyAnswer> answers);
-    
+
     /**
      * 获取答案统计数据
      */

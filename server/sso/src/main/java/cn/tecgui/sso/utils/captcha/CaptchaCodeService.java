@@ -1,9 +1,9 @@
 package cn.tecgui.sso.utils.captcha;
 
 import cn.dev33.satoken.util.SaResult;
+import cn.tecgui.sso.utils.redis.RedisCache;
 import org.springframework.stereotype.Service;
 
-import cn.tecgui.sso.utils.redis.RedisCache;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
@@ -24,8 +24,8 @@ public class CaptchaCodeService {
         this.redisCache = redisCache;
     }
 
-    public SaResult generateCaptchaCode(){
-        Map<String,Object> map = new HashMap<>();
+    public SaResult generateCaptchaCode() {
+        Map<String, Object> map = new HashMap<>();
         Object[] objects = CodeUtils.createImage();
         //验证码字符串和图片BufferedImage对象
         //获取验证码字符串，全部转为小写
@@ -37,21 +37,21 @@ public class CaptchaCodeService {
         //构造缓存Key
         String cacheKey = captchaCodeConfig.getPrefix() + codeKey;
         //将数据存入缓存
-        redisCache.setCacheObject(cacheKey,codeStr, captchaCodeConfig.getTimeout(), TimeUnit.SECONDS);
+        redisCache.setCacheObject(cacheKey, codeStr, captchaCodeConfig.getTimeout(), TimeUnit.SECONDS);
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        try{
+        try {
             ImageIO.write(codeImg, captchaCodeConfig.getType(), baos);
-        }catch (IOException e){
+        } catch (IOException e) {
             e.printStackTrace();
             return SaResult.error(e.getMessage());
         }
         String codePic = new String(Base64.getEncoder().encode(baos.toByteArray()));
-        map.put("key",codeKey);
-        map.put("code",codePic);
+        map.put("key", codeKey);
+        map.put("code", codePic);
         return SaResult.ok().setMsg("验证码生成成功").setData(map);
     }
 
-    public boolean checkCaptchaCode(String codeKey,String inputCode){
+    public boolean checkCaptchaCode(String codeKey, String inputCode) {
         //构造缓存Key
         String cacheKey = captchaCodeConfig.getPrefix() + codeKey;
         //获取缓存Value

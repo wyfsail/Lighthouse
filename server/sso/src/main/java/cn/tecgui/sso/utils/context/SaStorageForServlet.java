@@ -19,6 +19,7 @@ public class SaStorageForServlet implements SaStorage {
 
     /**
      * 实例化
+     *
      * @param request request对象
      */
     public SaStorageForServlet(HttpServletRequest request) {

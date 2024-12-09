@@ -11,8 +11,9 @@ public class FileConfig implements WebMvcConfigurer {
     private String staticPath;
     @Value("${filePath.uploadPath}")
     private String uploadPath;
+
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler(staticPath).addResourceLocations("file:"+uploadPath);
+        registry.addResourceHandler(staticPath).addResourceLocations("file:" + uploadPath);
     }
 }

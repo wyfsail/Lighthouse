@@ -28,7 +28,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.ModelAndView;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Sa-Token-SSO Server端 Controller
@@ -45,6 +46,7 @@ public class SsoServerController {
 
     /**
      * 处理SSO请求。
+     *
      * @return 返回SaSsoServerProcessor实例的dister方法的结果。
      */
     @RequestMapping("/sso/*")
@@ -54,9 +56,10 @@ public class SsoServerController {
 
     /**
      * 获取重定向URL。
+     *
      * @param redirect 需要重定向的URL。
-     * @param mode 模式，可以是简单模式或其他模式。
-     * @param client 客户端信息。
+     * @param mode     模式，可以是简单模式或其他模式。
+     * @param client   客户端信息。
      * @return 如果用户已登录，返回处理后的重定向URL；如果用户未登录，返回401错误码。
      */
     @RequestMapping("/sso/getRedirectUrl")
@@ -75,8 +78,10 @@ public class SsoServerController {
     }
 
     // 当前是否登录
+
     /**
      * 检查用户是否登录。
+     *
      * @return 如果用户已登录，返回true；否则返回false。
      */
     @RequestMapping("/sso/isLogin")
@@ -86,6 +91,7 @@ public class SsoServerController {
 
     /**
      * 获取用户信息。
+     *
      * @param apiType API类型。
      * @param loginId 登录ID。
      * @return 返回包含用户信息的SaResult对象，包括uid、nickName、userName、sex、age、avatar、area、email、phone和description等字段。
@@ -95,8 +101,8 @@ public class SsoServerController {
         System.out.println("apiType=" + apiType);
         System.out.println("loginId=" + loginId);
         SaSignUtil.checkRequest(SaHolder.getRequest());
-        SysUser sysUser=sysUserService.selectUserByUserUid(Long.parseLong(loginId));
-        Map<String,Object> result=new HashMap<>();
+        SysUser sysUser = sysUserService.selectUserByUserUid(Long.parseLong(loginId));
+        Map<String, Object> result = new HashMap<>();
         result.put("uid", sysUser.getUid());
         result.put("nickName", sysUser.getNickname());
         result.put("userName", sysUser.getUsername());
@@ -112,6 +118,7 @@ public class SsoServerController {
 
     /**
      * 获取用户数据。
+     *
      * @param uid 用户的UID。
      * @return 返回一个包含用户信息的SaResult对象，包括用户的UID、昵称、用户名、性别、年龄、头像、地区、邮箱、电话、地址和描述等信息。
      */
@@ -133,22 +140,22 @@ public class SsoServerController {
         };
         ssoServer.doLoginHandle = (name, pwd) -> {
             CaptchaVO captchaVO = new CaptchaVO();
-            String captchaVerification=SaHolder.getRequest().getParam("verification[captchaVerification]");
+            String captchaVerification = SaHolder.getRequest().getParam("verification[captchaVerification]");
             System.out.println(captchaVerification);
             captchaVO.setCaptchaVerification(captchaVerification);
 //            ResponseModel response = captchaService.verification(captchaVO);
             UserAgent userAgent = UserAgentUtil.parse(ServletUtils.getRequest().getHeader("User-Agent"));
-            SysUser sysUser=sysUserService.selectUserByUsername(name);
-            IPInfo ipInfo=ipService.getIpAddress(ServletUtils.getClientIP());
-            if(sysUser==null){
+            SysUser sysUser = sysUserService.selectUserByUsername(name);
+            IPInfo ipInfo = ipService.getIpAddress(ServletUtils.getClientIP());
+            if (sysUser == null) {
                 return SaResult.error("账号不存在");
-            }else{
-                if(sysUser.getPassword().equals(SecureUtils.encryptStrPassword(pwd))) {
-                    StpUtil.login(sysUser.getUid(),new SaLoginModel()
+            } else {
+                if (sysUser.getPassword().equals(SecureUtils.encryptStrPassword(pwd))) {
+                    StpUtil.login(sysUser.getUid(), new SaLoginModel()
                             .setDevice(userAgent.getOs().getName())
-                            .setExtra("ip",ipInfo.getIp())
-                            .setExtra("region",ipInfo.getRegion())
-                            .setExtra("type",ipInfo.getType())
+                            .setExtra("ip", ipInfo.getIp())
+                            .setExtra("region", ipInfo.getRegion())
+                            .setExtra("type", ipInfo.getType())
                     );
                     return SaResult.ok("登录成功").setData(StpUtil.getTokenValue());
                 }

@@ -36,7 +36,8 @@
                 <t-form-item name="captcha">
                     <t-input-adornment>
                         <template #append>
-                            <t-button theme="primary" style="color:#fff;width: 100px" @click="send" :disabled="submitButtonStatus.disabled" :content="sendBtn"></t-button>
+                            <t-button theme="primary" style="color:#fff;width: 100px" @click="send"
+                                      :disabled="submitButtonStatus.disabled" :content="sendBtn"></t-button>
                         </template>
                         <t-input style="max-width: 150px;width: 150px" v-model="user.captcha" type="text" clearable
                                  placeholder="暂时无需填写">
@@ -59,7 +60,7 @@
 <script>
     const {createApp, reactive, computed, ref} = Vue
     const {MessagePlugin} = TDesign
-    const redirect=params.get("redirect")
+    const redirect = params.get("redirect")
     createApp({
         setup() {
             const user = reactive({
@@ -95,26 +96,28 @@
                     MessagePlugin.warning(firstError);
                 }
             };
+
             function isChinaMobilePhone(phone) {
                 const reg = new RegExp(/^(13[456789]|147|15[012789]|178|18[23478]|198)[0-9]{8}$/);
                 return reg.test(phone)
             }
+
             const send = () => {
                 if (isChinaMobilePhone(user.phone)) {
                     http.post("/v2/captcha/sms", {phone: user.phone}).then(res => {
                         if (res.code === 200) {
                             MessagePlugin.success(res.msg)
-                            let index=60;
-                            submitButtonStatus.disabled=true
-                            setInterval(()=>{
+                            let index = 60;
+                            submitButtonStatus.disabled = true
+                            setInterval(() => {
                                 index--;
-                                if(index===0){
-                                    submitButtonStatus.disabled=false
+                                if (index === 0) {
+                                    submitButtonStatus.disabled = false
                                     clearInterval(this)
-                                }else{
-                                    submitButtonStatus.time=index
+                                } else {
+                                    submitButtonStatus.time = index
                                 }
-                            },1000)
+                            }, 1000)
                         } else {
                             MessagePlugin.error(res.msg)
                         }
@@ -150,11 +153,11 @@
                     return submitButtonStatus.text = "发送验证码"
                 }
             })
-            const handleQrLogin=()=>{
-                if(redirect!==null){
-                    window.location.href="/qr?redirect="+redirect
-                }else{
-                    window.location.href="/qr"
+            const handleQrLogin = () => {
+                if (redirect !== null) {
+                    window.location.href = "/qr?redirect=" + redirect
+                } else {
+                    window.location.href = "/qr"
                 }
             }
             return {

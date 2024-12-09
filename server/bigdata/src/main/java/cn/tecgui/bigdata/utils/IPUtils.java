@@ -12,6 +12,7 @@ import static cn.hutool.core.net.NetUtil.LOCAL_IP;
 public class IPUtils {
     /**
      * 获取客户端IP地址。
+     *
      * @param request HttpServletRequest对象，用于获取请求头信息。
      * @return 如果request为null，返回"unknown"；否则，从请求头中依次尝试获取"x-forwarded-for"、"Proxy-Client-IP"、"X-Forwarded-For"、"WL-Proxy-Client-IP"和"X-Real-IP"字段的值，如果这些字段都不存在或值为"unknown"，则返回远程地址；如果远程地址是本地地址（即"0:0:0:0:0:0:0:1"），则返回LOCAL_IP常量值，否则返回远程地址。
      */
@@ -42,6 +43,7 @@ public class IPUtils {
 
     /**
      * 判断IP地址是否为内部IP。
+     *
      * @param ip 需要判断的IP地址。
      * @return 如果IP地址是内部IP或者本地IP，返回true；否则返回false。
      */
@@ -56,6 +58,7 @@ public class IPUtils {
 
     /**
      * 判断IP地址是否为内部IP。
+     *
      * @param addr 需要判断的IP地址，以字节数组的形式传入。
      * @return 如果IP地址是内部IP，返回true；否则返回false。
      */
@@ -94,6 +97,7 @@ public class IPUtils {
 
     /**
      * 将文本格式的IPv4地址转换为数值格式。
+     *
      * @param text 需要转换的文本格式的IPv4地址。
      * @return 如果输入的文本格式的IPv4地址有效，返回对应的字节数组；否则返回null。
      */
@@ -154,7 +158,7 @@ public class IPUtils {
                     return null;
             }
         } catch (NumberFormatException e) {
-            log.error("数字格式化异常",e);
+            log.error("数字格式化异常", e);
             return null;
         }
         return bytes;
@@ -162,6 +166,7 @@ public class IPUtils {
 
     /**
      * 获取本地IP地址。
+     *
      * @return 如果操作系统是Windows，则返回本机IPv4地址；否则，返回eth0网卡的IPv4地址。如果获取失败，返回空字符串。
      */
     public static String getLocalIP() {
@@ -172,7 +177,7 @@ public class IPUtils {
                 addr = InetAddress.getLocalHost();
                 ip = addr.getHostAddress();
             } catch (UnknownHostException e) {
-                log.error("获取失败",e);
+                log.error("获取失败", e);
             }
             return ip;
         } else {
@@ -196,7 +201,7 @@ public class IPUtils {
                     }
                 }
             } catch (SocketException e) {
-                log.error("获取失败",e);
+                log.error("获取失败", e);
             }
         }
         return "";

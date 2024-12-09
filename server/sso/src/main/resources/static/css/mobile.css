@@ -1,26 +1,31 @@
-.space{
+.space {
     padding: 20px 20px;
     margin: 0;
 }
-#app{
+
+#app {
     background: url("/static/images/background-mobile.png") no-repeat;
     background-size: 100% 100%;
     height: 100%;
 }
-.sign{
+
+.sign {
     top: 10%;
     width: 80vw;
     margin: 0 10vw;
 }
-.reset{
-    top:10%;
+
+.reset {
+    top: 10%;
     margin: 0 10vw;
     width: 80vw;
 }
-.item{
+
+.item {
     text-align: center;
 }
-.load{
+
+.load {
     display: flex;
     justify-content: center;
     justify-items: center;

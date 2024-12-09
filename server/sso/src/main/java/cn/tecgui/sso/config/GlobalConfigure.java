@@ -25,6 +25,7 @@ public class GlobalConfigure implements WebMvcConfigurer {
     public GlobalConfigure(SysRoutesService sysRoutesService) {
         this.sysRoutesService = sysRoutesService;
     }
+
     /**
      * 注册Sa-Token过滤器，自定义认证参数校验规则
      */
@@ -46,7 +47,7 @@ public class GlobalConfigure implements WebMvcConfigurer {
         }
         return excludePaths;
     }
-    
+
     @Bean
     public StpLogic getStpLogicJwt() {
         return new StpLogicJwtForSimple();

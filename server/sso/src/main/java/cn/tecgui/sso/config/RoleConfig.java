@@ -2,7 +2,6 @@ package cn.tecgui.sso.config;
 
 import cn.dev33.satoken.stp.StpInterface;
 import cn.tecgui.sso.domain.AuthUserRole;
-import cn.tecgui.sso.mapper.AuthUserRoleMapper;
 import cn.tecgui.sso.service.AuthUserRoleService;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import org.springframework.stereotype.Component;
@@ -35,7 +34,7 @@ public class RoleConfig implements StpInterface {
         List<String> list = new ArrayList<>();
         QueryWrapper<AuthUserRole> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("user_id", loginId);
-        List<AuthUserRole> authUserRoles=authUserRoleService.list(queryWrapper);
+        List<AuthUserRole> authUserRoles = authUserRoleService.list(queryWrapper);
         for (AuthUserRole authUserRole : authUserRoles) {
             list.add(authUserRole.getRole());
         }

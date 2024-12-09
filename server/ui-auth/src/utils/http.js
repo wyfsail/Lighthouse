@@ -9,7 +9,7 @@ const request = axios.create({
     timeout: 5000,
     headers: {
         "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-        "cn-tecgui":localStorage.getItem("cn-tecgui"),
+        "cn-tecgui": localStorage.getItem("cn-tecgui"),
     }
 })
 
@@ -30,19 +30,19 @@ request.interceptors.response.use(response => {
 /**
  * @description 封装http对象包含GET与POST方法
  */
-export const http={
-    get:(url,data)=>{
+export const http = {
+    get: (url, data) => {
         return request.request({
-            url:url,
-            method:'GET',
-            params:data
+            url: url,
+            method: 'GET',
+            params: data
         });
     },
-    post:(url,data)=>{
+    post: (url, data) => {
         return request.request({
-            url:url,
-            method:'POST',
-            data:data
+            url: url,
+            method: 'POST',
+            data: data
         })
     }
 }

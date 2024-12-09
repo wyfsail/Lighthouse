@@ -10,7 +10,7 @@
 </template>
 
 <style scoped lang="less">
-.content{
+.content {
   margin: 15px;
   height: calc(100% - 30px);
   width: calc(100% - 30px);

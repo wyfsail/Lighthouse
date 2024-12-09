@@ -39,63 +39,65 @@ public class ThumbsupController {
     /**
      * 添加点赞。
      * 如果已经点赞则减少，没有点赞则增加
+     *
      * @return 如果成功，返回SaResult.ok()；否则抛出异常。
      */
-    @OperationLog(type = LogTypeEnum.THUMBSUP,msg = "点赞或取消",kind = OPerationEnum.UPDATE)
+    @OperationLog(type = LogTypeEnum.THUMBSUP, msg = "点赞或取消", kind = OPerationEnum.UPDATE)
     @Operation(summary = "点赞或取消")
     @Transactional(rollbackFor = Exception.class)
     @PostMapping("/add")
     public SaResult addThumbsUp(@RequestBody ThumbsUpVO thumbsUpVO) {
-        if(thumbsUpVO.getType().equals("page")){
+        if (thumbsUpVO.getType().equals("page")) {
             QueryWrapper<AppThumbsUp> queryWrapper = new QueryWrapper<>();
-            queryWrapper.eq("for_type","page").eq("user",StpUtil.getLoginIdAsLong()).eq("for_uid",thumbsUpVO.getId());
+            queryWrapper.eq("for_type", "page").eq("user", StpUtil.getLoginIdAsLong()).eq("for_uid", thumbsUpVO.getId());
             AppThumbsUp appThumbsUp = appThumbsUpService.getOne(queryWrapper);
-            if(appThumbsUp == null){
+            if (appThumbsUp == null) {
                 UpdateWrapper<AppPages> updateWrapper = new UpdateWrapper<>();
-                updateWrapper.eq("id",thumbsUpVO.getId());
+                updateWrapper.eq("id", thumbsUpVO.getId());
                 updateWrapper.setSql("thumbs_up_num=thumbs_up_num+1");
                 appPagesService.update(updateWrapper);
-                AppThumbsUp _appThumbsUp = new AppThumbsUp(StpUtil.getLoginIdAsLong(),"page",thumbsUpVO.getId());
+                AppThumbsUp _appThumbsUp = new AppThumbsUp(StpUtil.getLoginIdAsLong(), "page", thumbsUpVO.getId());
                 appThumbsUpService.save(_appThumbsUp);
                 return SaResult.ok("add").setData(true);
-            }else {
+            } else {
                 UpdateWrapper<AppPages> updateWrapper = new UpdateWrapper<>();
-                updateWrapper.eq("id",thumbsUpVO.getId()).eq("user_uid", StpUtil.getLoginIdAsLong());
+                updateWrapper.eq("id", thumbsUpVO.getId()).eq("user_uid", StpUtil.getLoginIdAsLong());
                 updateWrapper.setSql("thumbs_up_num=thumbs_up_num-1");
                 appPagesService.update(updateWrapper);
                 appThumbsUpService.remove(queryWrapper);
                 return SaResult.ok("cancel").setData(false);
             }
-        }else if(thumbsUpVO.getType().equals("common")){
+        } else if (thumbsUpVO.getType().equals("common")) {
             QueryWrapper<AppThumbsUp> queryWrapper = new QueryWrapper<>();
-            queryWrapper.eq("for_type","common").eq("user",StpUtil.getLoginIdAsLong()).eq("for_uid",thumbsUpVO.getId());
+            queryWrapper.eq("for_type", "common").eq("user", StpUtil.getLoginIdAsLong()).eq("for_uid", thumbsUpVO.getId());
             AppThumbsUp appThumbsUp = appThumbsUpService.getOne(queryWrapper);
-            if(appThumbsUp == null){
+            if (appThumbsUp == null) {
                 UpdateWrapper<AppComments> updateWrapper = new UpdateWrapper<>();
-                updateWrapper.eq("id",thumbsUpVO.getId());
+                updateWrapper.eq("id", thumbsUpVO.getId());
                 updateWrapper.setSql("thumbs_up_num=thumbs_up_num+1");
                 appCommentsService.update(updateWrapper);
-                AppThumbsUp _appThumbsUp = new AppThumbsUp(StpUtil.getLoginIdAsLong(),"page",thumbsUpVO.getId());
+                AppThumbsUp _appThumbsUp = new AppThumbsUp(StpUtil.getLoginIdAsLong(), "page", thumbsUpVO.getId());
                 appThumbsUpService.save(_appThumbsUp);
                 return SaResult.ok("add").setData(true);
-            }else{
+            } else {
                 UpdateWrapper<AppComments> updateWrapper = new UpdateWrapper<>();
-                updateWrapper.eq("user_uid",StpUtil.getLoginIdAsLong()).eq("id",thumbsUpVO.getId());
+                updateWrapper.eq("user_uid", StpUtil.getLoginIdAsLong()).eq("id", thumbsUpVO.getId());
                 updateWrapper.setSql("thumbs_up_num=thumbs_up_num-1");
                 appCommentsService.update(updateWrapper);
                 appThumbsUpService.remove(queryWrapper);
                 return SaResult.ok("cancel").setData(false);
             }
-        }else{
+        } else {
             return SaResult.error("参数错误");
         }
     }
-    
+
     /**
      * 获取点赞列表。
+     *
      * @return 返回一个包含所有点赞信息的SaResult对象。
      */
-    @OperationLog(type = LogTypeEnum.THUMBSUP,msg = "获取点赞列表",kind = OPerationEnum.SELECT)
+    @OperationLog(type = LogTypeEnum.THUMBSUP, msg = "获取点赞列表", kind = OPerationEnum.SELECT)
     @Operation(summary = "点赞列表")
     @GetMapping("/list")
     public SaResult listThumbsUp() {

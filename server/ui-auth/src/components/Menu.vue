@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import {ref} from 'vue';
 
 const menu1Value = ref('item2');
 const menu2Value = ref('item1');
@@ -16,16 +16,24 @@ const changeHandler = (active) => {
     </template>
     <template #operations>
       <t-button variant="text" shape="square">
-        <template #icon><t-icon name="search" /></template>
+        <template #icon>
+          <t-icon name="search"/>
+        </template>
       </t-button>
       <t-button variant="text" shape="square">
-        <template #icon><t-icon name="mail" /></template>
+        <template #icon>
+          <t-icon name="mail"/>
+        </template>
       </t-button>
       <t-button variant="text" shape="square">
-        <template #icon><t-icon name="user" /></template>
+        <template #icon>
+          <t-icon name="user"/>
+        </template>
       </t-button>
       <t-button variant="text" shape="square">
-        <template #icon><t-icon name="ellipsis" /></template>
+        <template #icon>
+          <t-icon name="ellipsis"/>
+        </template>
       </t-button>
     </template>
   </t-head-menu>

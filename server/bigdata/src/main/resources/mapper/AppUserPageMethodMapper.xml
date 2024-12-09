@@ -5,63 +5,63 @@
 <mapper namespace="cn.tecgui.bigdata.mapper.app.AppUserPageMethodMapper">
 
     <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.app.AppUserPageMethod">
-            <id property="id" column="id" jdbcType="BIGINT"/>
-            <result property="page" column="page" jdbcType="BIGINT"/>
-            <result property="userUid" column="user_uid" jdbcType="BIGINT"/>
-            <result property="startTime" column="start_time" jdbcType="TIMESTAMP"/>
-            <result property="endTime" column="end_time" jdbcType="TIMESTAMP"/>
-            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
-            <result property="totalTime" column="total_time" jdbcType="BIGINT"/>
-            <result property="isCommon" column="is_common" jdbcType="TINYINT"/>
-            <result property="isThumbsUp" column="is_thumbs_up" jdbcType="TINYINT"/>
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="page" column="page" jdbcType="BIGINT"/>
+        <result property="userUid" column="user_uid" jdbcType="BIGINT"/>
+        <result property="startTime" column="start_time" jdbcType="TIMESTAMP"/>
+        <result property="endTime" column="end_time" jdbcType="TIMESTAMP"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="totalTime" column="total_time" jdbcType="BIGINT"/>
+        <result property="isCommon" column="is_common" jdbcType="TINYINT"/>
+        <result property="isThumbsUp" column="is_thumbs_up" jdbcType="TINYINT"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,page,user_uid,
+        id
+        ,page,user_uid,
         start_time,end_time,total_time,
         is_common,is_thumbs_up
     </sql>
 
     <select id="selectWeeklyCount" resultType="cn.tecgui.bigdata.entity.bo.LabelValueBO">
         SELECT
-            DATE(create_time) AS label,
-            COUNT(*) AS value
+            DATE (create_time) AS label, COUNT (*) AS value
         FROM
             app_user_page_method
         WHERE
-            create_time BETWEEN DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND CURDATE()
+            create_time BETWEEN DATE_SUB(CURDATE()
+            , INTERVAL 7 DAY)
+          AND CURDATE()
         GROUP BY
-            DATE(create_time)
+            DATE (create_time)
         ORDER BY
             label;
     </select>
 
     <select id="selectTimeData" resultType="java.util.Map">
-        select MAX(total_time) as max,MIN(total_time) as min,ROUND(AVG(total_time)) AS avg FROM
-            app_user_page_method where page=#{page}
+        select MAX(total_time) as max,MIN(total_time) as min,ROUND(AVG(total_time)) AS avg
+        FROM
+            app_user_page_method
+        where page=#{page}
     </select>
 
     <select id="selectLikeData" resultType="java.util.Map">
-        SELECT
-            COUNT(*) AS total,
-            (SELECT COUNT(*)
-             FROM app_user_page_method
-             WHERE is_thumbs_up = 0 AND page = #{page}) AS no_like
-        FROM
-            app_user_page_method
-        WHERE
-            page = #{page}
+        SELECT COUNT(*)               AS total,
+               (SELECT COUNT(*)
+                FROM app_user_page_method
+                WHERE is_thumbs_up = 0
+                  AND page = #{page}) AS no_like
+        FROM app_user_page_method
+        WHERE page = #{page}
     </select>
 
     <select id="selectCommentData" resultType="java.util.Map">
-        SELECT
-            COUNT(*) AS total,
-            (SELECT COUNT(*)
-             FROM app_user_page_method
-             WHERE is_common = 0 AND page = #{page}) AS no_comment
-        FROM
-            app_user_page_method
-        WHERE
-            page = #{page}
+        SELECT COUNT(*)               AS total,
+               (SELECT COUNT(*)
+                FROM app_user_page_method
+                WHERE is_common = 0
+                  AND page = #{page}) AS no_comment
+        FROM app_user_page_method
+        WHERE page = #{page}
     </select>
 </mapper>

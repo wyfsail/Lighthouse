@@ -36,11 +36,11 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/page")
-@Tag(name="文章接口")
+@Tag(name = "文章接口")
 public class PageController {
     @Value("${flask.url}")
     private String flaskUrl;
-    
+
     private final AppInfoUtils appInfoUtils;
     private final RedisUtils redisUtils;
     private final AppPagesService appPagesService;
@@ -62,21 +62,21 @@ public class PageController {
      *
      * @return 如果添加成功，返回一个表示成功的SaResult对象；否则抛出异常。
      */
-    @OperationLog(type = LogTypeEnum.PAGE,msg = "新增文章")
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "新增文章")
     @Operation(summary = "新增文章")
     @PostMapping("/add")
     public SaResult add(@RequestBody AppCreatePageVo pageVo) {
-        if(pageVo.getContent().isEmpty()){
+        if (pageVo.getContent().isEmpty()) {
             return SaResult.ok("内容不能为空");
         }
         //敏感词替换
-        String replaceContent=SensitiveWordHelper.replace(pageVo.getContent());
+        String replaceContent = SensitiveWordHelper.replace(pageVo.getContent());
         pageVo.setContent(replaceContent);
         AppPages appPages = new AppPages(pageVo, StpUtil.getLoginIdAsLong());
         if (appPagesService.save(appPages)) {
-            if(replaceContent.equals(appPages.getContent())){
+            if (replaceContent.equals(appPages.getContent())) {
                 return SaResult.ok("添加成功");
-            }else{
+            } else {
                 return SaResult.ok("添加成功,已替换文章内敏感词汇");
             }
         } else {
@@ -91,7 +91,7 @@ public class PageController {
      * @param size    每页的大小。
      * @return 返回一个包含请求结果的SaResult对象。
      */
-    @OperationLog(type = LogTypeEnum.PAGE,msg = "文章列表")
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "文章列表")
     @Operation(summary = "文章列表")
     @GetMapping("/list")
     public SaResult list(int current, int size) {
@@ -104,11 +104,11 @@ public class PageController {
      *
      * @return 返回一个表示成功的SaResult对象。
      */
-    @OperationLog(type = LogTypeEnum.PAGE,msg = "更新文章")
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "更新文章")
     @Operation(summary = "更新文章")
     @PostMapping("/update")
     public SaResult update(@RequestBody AppPages appPages) {
-        if(appPages.getContent().isEmpty()){
+        if (appPages.getContent().isEmpty()) {
             return SaResult.ok("内容不能为空");
         }
         //敏感词替换
@@ -125,7 +125,7 @@ public class PageController {
      *
      * @return 返回一个表示操作成功的SaResult对象。
      */
-    @OperationLog(type = LogTypeEnum.PAGE,msg = "删除文章")
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "删除文章")
     @Operation(summary = "删除文章")
     @PostMapping("/delete")
     public SaResult delete(@RequestBody String id) {
@@ -138,31 +138,32 @@ public class PageController {
 
     /**
      * 获取首页列表。
+     *
      * @return 返回一个包含首页列表的SaResult对象，如果成功，则数据部分为PagePublicVo对象的列表；否则抛出JsonProcessingException异常。
      */
-    @OperationLog(type = LogTypeEnum.PAGE,msg = "获取首页文章列表")
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "获取首页文章列表")
     @Operation(summary = "首页文章")
     @GetMapping("/home")
     public SaResult homeTenList() throws JsonProcessingException {
         Map<String, Object> map = new HashMap<>();
         List<AppPages> result;
-        try{
+        try {
             Map<String, Object> params = new HashMap<>();
-            params.put("uid",StpUtil.getLoginIdAsLong());
+            params.put("uid", StpUtil.getLoginIdAsLong());
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
-            HttpEntity<Map<String,Object>> entity = new HttpEntity<>(params, headers);
-            ModelPageBO flaskResult=restTemplate.postForObject(flaskUrl+"/page",entity,ModelPageBO.class);
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(params, headers);
+            ModelPageBO flaskResult = restTemplate.postForObject(flaskUrl + "/page", entity, ModelPageBO.class);
             assert flaskResult != null;
             result = appPagesService.flaskList(flaskResult.getIds());
-        }catch (Exception e){
-            result=appPagesService.selectHomeList();
+        } catch (Exception e) {
+            result = appPagesService.selectHomeList();
         }
         List<PagePublicVo> resultList = new ArrayList<>();
         for (AppPages pages : result) {
-           UserInfoVO userinfo=appInfoUtils.getUserInfo(String.valueOf(pages.getUserUid()));
+            UserInfoVO userinfo = appInfoUtils.getUserInfo(String.valueOf(pages.getUserUid()));
             PagePublicVo vo = new PagePublicVo(pages);
-            vo.getUser().setName(userinfo.getNickname()==null? userinfo.getUsername():userinfo.getNickname());
+            vo.getUser().setName(userinfo.getNickname() == null ? userinfo.getUsername() : userinfo.getNickname());
             vo.getUser().setAvatar(userinfo.getAvatar());
             vo.getUser().setUid(String.valueOf(userinfo.getUid()));
             resultList.add(vo);
@@ -173,9 +174,10 @@ public class PageController {
 
     /**
      * 获取我的页面列表。
+     *
      * @return 返回一个SaResult对象，表示操作成功。
      */
-    @OperationLog(type = LogTypeEnum.PAGE,msg = "获取我的文章")
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "获取我的文章")
     @Operation(summary = "获取我的文章")
     @GetMapping("/myPageList")
     public SaResult myPageList() {
@@ -185,32 +187,34 @@ public class PageController {
 
     /**
      * 获取文章详情。
+     *
      * @param id 需要查询的文章id。
      * @return 返回包含文章详细信息的SaResult对象，如果获取失败则抛出JsonProcessingException异常。
      */
-    @OperationLog(type = LogTypeEnum.PAGE,msg = "获取文章详情")
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "获取文章详情")
     @Operation(summary = "获取文章详情")
     @GetMapping("/detail")
     public SaResult detail(Integer id) throws JsonProcessingException {
         AppPages page = appPagesService.getById(id);
-        UserInfoVO userInfo= appInfoUtils.getUserInfo(String.valueOf(page.getUserUid()));
+        UserInfoVO userInfo = appInfoUtils.getUserInfo(String.valueOf(page.getUserUid()));
         PagePublicVo vo = new PagePublicVo(page);
         vo.getUser().setName(userInfo.getNickname());
         vo.getUser().setAvatar(userInfo.getAvatar());
         vo.getUser().setUid(String.valueOf(userInfo.getUid()));
         return SaResult.ok().setData(vo);
     }
-    
+
     /**
      * 获取文章详情。
+     *
      * @return 返回一个包含所有文章类型的列表，每个类型包括名称和值（即ID）。
      */
-    @OperationLog(type = LogTypeEnum.PAGE,msg = "获取文章分类列表")
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "获取文章分类列表")
     @Operation(summary = "获取文章分类列表")
     @GetMapping("/type/list")
     public SaResult typeList() {
-        List<AppPageType> typeList=appPageTypeService.list();
-        List<NameValueVO> result=new ArrayList<>();
+        List<AppPageType> typeList = appPageTypeService.list();
+        List<NameValueVO> result = new ArrayList<>();
         for (AppPageType appPageType : typeList) {
             NameValueVO vo = new NameValueVO();
             vo.setName(appPageType.getName());
@@ -222,14 +226,15 @@ public class PageController {
 
     /**
      * 获取文章详情。
+     *
      * @return 返回一个包含所有文章类型的列表，每个类型包括名称和值（即ID）。
      */
-    @OperationLog(type = LogTypeEnum.PAGE,msg = "获取文章话题列表")
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "获取文章话题列表")
     @Operation(summary = "获取文章话题列表")
     @GetMapping("/topic/list")
     public SaResult topicList() {
-        List<AppPageTopic> typeList=appPageTopicService.list();
-        List<NameValueVO> result=new ArrayList<>();
+        List<AppPageTopic> typeList = appPageTopicService.list();
+        List<NameValueVO> result = new ArrayList<>();
         for (AppPageTopic appPageTopic : typeList) {
             NameValueVO vo = new NameValueVO();
             vo.setName(appPageTopic.getName());

@@ -1,32 +1,30 @@
 package cn.tecgui.im.domain;
 
-import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import java.io.Serializable;
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.io.Serializable;
+
 /**
- * 
  * @TableName im_user
  */
-@TableName(value ="im_user")
+@TableName(value = "im_user")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class ImUser implements Serializable {
     /**
-     * 
+     *
      */
     @TableId(value = "uid")
     private Long uid;
 
     /**
-     * 
+     *
      */
     @TableField(value = "username")
     private String username;
@@ -47,7 +45,7 @@ public class ImUser implements Serializable {
         }
         ImUser other = (ImUser) that;
         return (this.getUid() == null ? other.getUid() == null : this.getUid().equals(other.getUid()))
-            && (this.getUsername() == null ? other.getUsername() == null : this.getUsername().equals(other.getUsername()));
+                && (this.getUsername() == null ? other.getUsername() == null : this.getUsername().equals(other.getUsername()));
     }
 
     @Override

@@ -23,7 +23,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/sys/config")
-@Tag(name="系统配置")
+@Tag(name = "系统配置")
 public class ConfigController {
 
     private final SysRoleService sysRoleService;
@@ -40,9 +40,10 @@ public class ConfigController {
 
     /**
      * 获取角色列表。
+     *
      * @return 返回一个包含所有角色的SaResult对象，如果成功则状态为ok，数据为角色列表；否则返回错误信息。
      */
-    @OperationLog(type = LogTypeEnum.SYS,kind = OPerationEnum.SELECT,msg = "获取角色列表")
+    @OperationLog(type = LogTypeEnum.SYS, kind = OPerationEnum.SELECT, msg = "获取角色列表")
     @Operation(summary = "获取角色列表")
     @GetMapping("/role")
     public SaResult getRoleList() {
@@ -51,6 +52,7 @@ public class ConfigController {
 
     /**
      * 获取用户类型列表。
+     *
      * @return 返回一个包含所有用户类型的SaResult对象，如果成功则状态码为200，否则为其他错误码。
      */
     @OperationLog(type = LogTypeEnum.SYS, kind = OPerationEnum.SELECT, msg = "获取用户类型列表")
@@ -68,12 +70,12 @@ public class ConfigController {
     @Operation(summary = "获取用户概要信息列表")
     @GetMapping("/userList")
     public SaResult getUserList() throws JsonProcessingException {
-        List<SysUserExtra> list= sysUserExtraService.list();
-        List<NameValueVO> result=new ArrayList<>();
-        for(SysUserExtra sysUserExtra :list){
-            UserInfoVO user= appInfoUtils.getUserInfo(String.valueOf(sysUserExtra.getUid()));
+        List<SysUserExtra> list = sysUserExtraService.list();
+        List<NameValueVO> result = new ArrayList<>();
+        for (SysUserExtra sysUserExtra : list) {
+            UserInfoVO user = appInfoUtils.getUserInfo(String.valueOf(sysUserExtra.getUid()));
             NameValueVO userNameUidVO = new NameValueVO(
-                    user.getNickname().isEmpty()?user.getUsername():user.getNickname(),
+                    user.getNickname().isEmpty() ? user.getUsername() : user.getNickname(),
                     String.valueOf(sysUserExtra.getUid()));
             result.add(userNameUidVO);
         }

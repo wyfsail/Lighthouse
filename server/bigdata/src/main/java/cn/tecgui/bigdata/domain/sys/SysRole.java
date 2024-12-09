@@ -10,13 +10,14 @@ import java.io.Serializable;
 
 /**
  * 系统角色表
+ *
  * @TableName sys_role
  */
-@TableName(value ="sys_role")
+@TableName(value = "sys_role")
 @Data
 public class SysRole implements Serializable {
     /**
-     * 
+     *
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
@@ -43,7 +44,7 @@ public class SysRole implements Serializable {
         }
         SysRole other = (SysRole) that;
         return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
-            && (this.getRole() == null ? other.getRole() == null : this.getRole().equals(other.getRole()));
+                && (this.getRole() == null ? other.getRole() == null : this.getRole().equals(other.getRole()));
     }
 
     @Override

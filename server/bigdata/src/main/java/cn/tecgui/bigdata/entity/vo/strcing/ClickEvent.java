@@ -8,7 +8,7 @@ import java.util.Map;
 
 @NoArgsConstructor
 @AllArgsConstructor
-public class ClickEvent  extends EventInfo {
+public class ClickEvent extends EventInfo {
     @JsonProperty("title")
     private String title;
 

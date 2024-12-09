@@ -10,25 +10,26 @@ import java.io.Serializable;
 
 /**
  * 角色权限表
+ *
  * @TableName role_permission
  */
-@TableName(value ="sys_role_permission")
+@TableName(value = "sys_role_permission")
 @Data
 public class RolePermission implements Serializable {
     /**
-     * 
+     *
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
     /**
-     * 
+     *
      */
     @TableField(value = "role_id")
     private Long role_id;
 
     /**
-     * 
+     *
      */
     @TableField(value = "permission")
     private String permission;
@@ -49,8 +50,8 @@ public class RolePermission implements Serializable {
         }
         RolePermission other = (RolePermission) that;
         return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
-            && (this.getRole_id() == null ? other.getRole_id() == null : this.getRole_id().equals(other.getRole_id()))
-            && (this.getPermission() == null ? other.getPermission() == null : this.getPermission().equals(other.getPermission()));
+                && (this.getRole_id() == null ? other.getRole_id() == null : this.getRole_id().equals(other.getRole_id()))
+                && (this.getPermission() == null ? other.getPermission() == null : this.getPermission().equals(other.getPermission()));
     }
 
     @Override

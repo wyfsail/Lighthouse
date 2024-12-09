@@ -43,26 +43,28 @@ public class UserController {
 
     /**
      * 获取用户菜单。
+     *
      * @return 返回一个包含用户菜单的SaResult对象。
      */
-    @OperationLog(type = LogTypeEnum.USER,msg = "获取菜单")
+    @OperationLog(type = LogTypeEnum.USER, msg = "获取菜单")
     @Operation(summary = "获取目录")
     @GetMapping("/menu")
-    public SaResult getMenu(){
-        List<SysMenuVO> list=sysMenuService.selectMenuListByUserId(StpUtil.getLoginIdAsLong());
+    public SaResult getMenu() {
+        List<SysMenuVO> list = sysMenuService.selectMenuListByUserId(StpUtil.getLoginIdAsLong());
         return SaResult.ok().setData(list);
     }
 
     /**
      * 获取用户菜单。
+     *
      * @return 返回一个包含用户菜单的SaResult对象。
      */
-    @OperationLog(type = LogTypeEnum.USER,msg = "获取公共用户信息")
+    @OperationLog(type = LogTypeEnum.USER, msg = "获取公共用户信息")
     @Operation(summary = "获取用户公共信息")
     @GetMapping("/publicInfo")
     public SaResult getPublicInfo(String uid) throws JsonProcessingException {
-        UserInfoVO userInfo= appInfoUtils.getUserInfo(uid);
-        UserPublicInfoVO user=new UserPublicInfoVO();
+        UserInfoVO userInfo = appInfoUtils.getUserInfo(uid);
+        UserPublicInfoVO user = new UserPublicInfoVO();
         user.setAddress(userInfo.getAddress());
         user.setAvatar(userInfo.getAvatar());
         user.setEmail(userInfo.getEmail());
@@ -79,10 +81,11 @@ public class UserController {
 
     /**
      * 获取当前登录用户的信息。
+     *
      * @return 返回一个包含用户信息的Map对象，其中包含apiType和loginId两个键值对。如果获取成功，会打印出"sso-server 返回的信息："以及返回的数据；否则抛出异常。
      */
     @SaCheckLogin
-    @OperationLog(type = LogTypeEnum.SSO,msg = "获取用户信息")
+    @OperationLog(type = LogTypeEnum.SSO, msg = "获取用户信息")
     @Operation(summary = "用户信息")
     @GetMapping("/userinfo")
     public SaResult myInfo() throws JsonProcessingException {
@@ -91,17 +94,17 @@ public class UserController {
         map.put("loginId", StpUtil.getLoginId());
         Object resData = SaSsoUtil.getData(map);
         System.out.println("sso-server 返回的信息：" + resData);
-        ObjectMapper o=new ObjectMapper();
-        SaResult temp=o.readValue((String)resData,SaResult.class);
-        String json=o.writeValueAsString(temp.getData());
-        UserInfo userInfo=o.readValue(json,UserInfo.class);
+        ObjectMapper o = new ObjectMapper();
+        SaResult temp = o.readValue((String) resData, SaResult.class);
+        String json = o.writeValueAsString(temp.getData());
+        UserInfo userInfo = o.readValue(json, UserInfo.class);
         sysUserExtraService.notExitSave(Long.valueOf(userInfo.getUid()));
         Map<String, Object> result = ObjectUtils.objectToMap(userInfo);
-        String role= sysUserExtraService.selectRoleById(StpUtil.getLoginIdAsLong());
-        String type= sysUserExtraService.selectTypeById(StpUtil.getLoginIdAsLong());
-        result.put("type",type);
-        result.put("role",role);
-        result.put("id",String.valueOf(result.get("id")));
+        String role = sysUserExtraService.selectRoleById(StpUtil.getLoginIdAsLong());
+        String type = sysUserExtraService.selectTypeById(StpUtil.getLoginIdAsLong());
+        result.put("type", type);
+        result.put("role", role);
+        result.put("id", String.valueOf(result.get("id")));
         return SaResult.ok().setData(result);
     }
 }

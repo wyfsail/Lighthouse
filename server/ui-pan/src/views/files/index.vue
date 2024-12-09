@@ -35,11 +35,11 @@ const tableData = ref()
 /**
  * TableRef
  */
-const tableRef=useTemplateRef("tableRef")
+const tableRef = useTemplateRef("tableRef")
 /**
  * 多选选中数据
  */
-const tableSelect=ref([])
+const tableSelect = ref([])
 /**
  * 上传文件列表
  */
@@ -55,16 +55,16 @@ const fileInput = ref(null);
 /**
  * 多选选中数据
  */
-const uploadFileShow=ref(false)
+const uploadFileShow = ref(false)
 /**
  * 删除弹窗
  */
-const deleteShow=ref(false)
+const deleteShow = ref(false)
 /**
  * 选择数据改变钩子
  */
 const handleSelectionChange = (data) => {
-  tableSelect.value=data
+  tableSelect.value = data
 }
 /**
  * 选择数据
@@ -79,7 +79,7 @@ const editorShow = ref(false)
 /**
  * 移动文件弹窗显示
  */
-const moveFileShow=ref(false)
+const moveFileShow = ref(false)
 /**
  * 新建文件夹弹窗显示
  */
@@ -228,7 +228,7 @@ const handleToHome = () => {
  */
 const handleDownLoad = (data) => {
   store.setProcessShow(true)
-  downloadFileApi(data.filePath,store).then(()=>{
+  downloadFileApi(data.filePath, store).then(() => {
     store.setProcessShow(false)
     store.updateDownLoadProcess(0);
     store.setNetSpeedMock("0 b/s");
@@ -304,21 +304,21 @@ const getFileExtension = (filename) => {
 /**
  * 确认删除
  */
-const handleDelete=(more)=>{
-  let arr=[]
-  if(more){
+const handleDelete = (more) => {
+  let arr = []
+  if (more) {
     for (let i = 0; i < tableSelect.value.length; i++) {
       arr.push(tableSelect.value[i].filePath);
     }
-  }else{
+  } else {
 
   }
-  deleteFilesOrDirectoriesApi(arr,true).then(res=>{
-    if(res.code === 200){
+  deleteFilesOrDirectoriesApi(arr, true).then(res => {
+    if (res.code === 200) {
       ElMessage.success(res.msg)
-      deleteShow.value=false
+      deleteShow.value = false
       getData()
-    }else{
+    } else {
       ElMessage.error(res.msg)
     }
   })
@@ -326,40 +326,40 @@ const handleDelete=(more)=>{
 /**
  * 关闭删除窗口
  */
-const deleteFileClose=()=>{
+const deleteFileClose = () => {
   deleteShow.value = false
 }
 /**
  * 粘贴操作
  */
-const handleParse=()=>{
-  let src=store.copyOrMoveData.list
-  let dist=[]
-  for(let i=0;i<src.length;i++){
-    dist[i]=store.getCurrentAddress
+const handleParse = () => {
+  let src = store.copyOrMoveData.list
+  let dist = []
+  for (let i = 0; i < src.length; i++) {
+    dist[i] = store.getCurrentAddress
     // if(endsWithDotExtension(src[i])){
-      dist[i]+=extractFileName(src[i])
+    dist[i] += extractFileName(src[i])
     // }
   }
-  if(store.copyOrMoveData.type==="move"){
-    checkMoveFilesOrDirectoriesApi(src,dist).then(res=>{
-      if(res.code === 200){
+  if (store.copyOrMoveData.type === "move") {
+    checkMoveFilesOrDirectoriesApi(src, dist).then(res => {
+      if (res.code === 200) {
         ElMessage.success(res.msg)
         getData()
-      }else if(res.code === 403){
-        exitData.value=res.data
-        moveFileShow.value=true
-      }else{
+      } else if (res.code === 403) {
+        exitData.value = res.data
+        moveFileShow.value = true
+      } else {
         ElMessage.error(res.msg)
       }
     })
-  }else if (store.copyOrMoveData.type==="copy"){
-    copyFilesOrDirectoriesApi(src,dist).then(res=>{
-      if (res.code===200){
+  } else if (store.copyOrMoveData.type === "copy") {
+    copyFilesOrDirectoriesApi(src, dist).then(res => {
+      if (res.code === 200) {
         ElMessage.success(res.msg)
-        store.setCopyOrMoveData("",[])
+        store.setCopyOrMoveData("", [])
         getData()
-      }else{
+      } else {
         ElMessage.error(res.msg)
       }
     })
@@ -368,57 +368,57 @@ const handleParse=()=>{
 /**
  * 移动或复制
  */
-const handleMoveOrCopy=(type,more)=>{
-  if(more){
-    let data=[]
+const handleMoveOrCopy = (type, more) => {
+  if (more) {
+    let data = []
     for (let i = 0; i < tableSelect.value.length; i++) {
       data.push(tableSelect.value[i].filePath)
     }
-    store.setCopyOrMoveData(type,data)
-  }else{
-    store.setCopyOrMoveData("type",tableSelect.value)
+    store.setCopyOrMoveData(type, data)
+  } else {
+    store.setCopyOrMoveData("type", tableSelect.value)
   }
 }
 /**
  * 取消复制或粘贴
  */
-const handleCopyOrMoveCancel=()=>{
-  store.setCopyOrMoveData("",[])
+const handleCopyOrMoveCancel = () => {
+  store.setCopyOrMoveData("", [])
 }
 /**
  * 移动文件弹窗操作
  */
-const handleMoveFileOption=(type)=>{
-  let src=store.copyOrMoveData.list
-  let dist=[]
-  let opt=[]
-  for(let i=0;i<src.length;i++){
-    dist[i]=store.getCurrentAddress
+const handleMoveFileOption = (type) => {
+  let src = store.copyOrMoveData.list
+  let dist = []
+  let opt = []
+  for (let i = 0; i < src.length; i++) {
+    dist[i] = store.getCurrentAddress
     // if(endsWithDotExtension(src[i])){
-    dist[i]+=extractFileName(src[i])
+    dist[i] += extractFileName(src[i])
     // }
     opt.push(type)
   }
-  moveFilesOrDirectoriesApi(src,dist,opt).then(res=>{
-    if (res.code===200){
+  moveFilesOrDirectoriesApi(src, dist, opt).then(res => {
+    if (res.code === 200) {
       ElMessage.success(res.msg)
-      store.setCopyOrMoveData("",[])
+      store.setCopyOrMoveData("", [])
       getData()
-    }else{
+    } else {
       ElMessage.error(res.msg)
     }
   })
       .catch()
-      .then(()=>{
-    moveFileShow.value=false
-  })
+      .then(() => {
+        moveFileShow.value = false
+      })
 }
 /**
  * 移动文件弹窗关闭
  */
-const handleMoveFileClose=()=>{
-  moveFileShow.value=false
-  store.setCopyOrMoveData("",[])
+const handleMoveFileClose = () => {
+  moveFileShow.value = false
+  store.setCopyOrMoveData("", [])
 }
 /**
  * 选择单个文件
@@ -461,16 +461,16 @@ const handleChange = (file, list) => {
 /**
  * 关闭上传弹窗
  */
-const handleUploadFileClose=()=>{
-  uploadFileShow.value=false
-  fileList.value=[]
+const handleUploadFileClose = () => {
+  uploadFileShow.value = false
+  fileList.value = []
   getData()
 }
 /**
  * 清空文件
  */
-const handleClearFile=()=>{
-  fileList.value=[]
+const handleClearFile = () => {
+  fileList.value = []
 }
 /**
  * 上传单个文件变化
@@ -493,21 +493,21 @@ const submitUpload = () => {
     ElMessage.warning('请选择文件或文件夹');
     return;
   }
-  let data=[]
-    fileList.value.forEach(file => {
-      uploadFileApi(file.file,store.getCurrentAddress)
-          .then(res => {
-            data.push(res)
-            ElMessage.success("上传成功")
-          })
-          .catch(error => {
-            ElMessage.error('文件上传失败: ' + error.message);
-          });
-    });
+  let data = []
+  fileList.value.forEach(file => {
+    uploadFileApi(file.file, store.getCurrentAddress)
+        .then(res => {
+          data.push(res)
+          ElMessage.success("上传成功")
+        })
+        .catch(error => {
+          ElMessage.error('文件上传失败: ' + error.message);
+        });
+  });
 };
 onMounted(() => {
-  loginCheckApi().then((res)=>{
-    if(res){
+  loginCheckApi().then((res) => {
+    if (res) {
       getData()
     }
   })
@@ -523,42 +523,42 @@ onMounted(() => {
             content="后退"
             placement="bottom"
         >
-        <el-button class="item">
-          <el-icon name="top">
-            <Back></Back>
-          </el-icon>
-        </el-button>
+          <el-button class="item">
+            <el-icon name="top">
+              <Back></Back>
+            </el-icon>
+          </el-button>
         </el-tooltip>
         <el-tooltip
             content="前进"
             placement="bottom"
         >
-        <el-button class="item">
-          <el-icon name="top">
-            <Right></Right>
-          </el-icon>
-        </el-button>
+          <el-button class="item">
+            <el-icon name="top">
+              <Right></Right>
+            </el-icon>
+          </el-button>
         </el-tooltip>
         <el-tooltip
             content="上一级"
             placement="bottom"
         >
-        <el-button :disabled="store.getCurrentAddress==='/'" @click="handleBack" class="item">
-          <el-icon name="top">
-            <Top></Top>
-          </el-icon>
-        </el-button>
+          <el-button :disabled="store.getCurrentAddress==='/'" @click="handleBack" class="item">
+            <el-icon name="top">
+              <Top></Top>
+            </el-icon>
+          </el-button>
         </el-tooltip>
         <el-tooltip
             effect="dark"
             content="刷新"
             placement="bottom"
         >
-        <el-button class="item">
-          <el-icon @click="handleRefresh" name="top">
-            <Refresh></Refresh>
-          </el-icon>
-        </el-button>
+          <el-button class="item">
+            <el-icon @click="handleRefresh" name="top">
+              <Refresh></Refresh>
+            </el-icon>
+          </el-button>
         </el-tooltip>
       </div>
       <!--文件导航-->
@@ -572,8 +572,9 @@ onMounted(() => {
       </el-breadcrumb>
       <!--网络信息-->
       <div class="process" v-if="store.processShow">
-        <el-progress :text-inside="true" :stroke-width="15" :width="200" :percentage="store.downLoadProcess"></el-progress>
-        <span>当前网速: {{store.netSpeedMock}}</span>
+        <el-progress :text-inside="true" :stroke-width="15" :width="200"
+                     :percentage="store.downLoadProcess"></el-progress>
+        <span>当前网速: {{ store.netSpeedMock }}</span>
       </div>
     </div>
     <div class="option">
@@ -607,7 +608,9 @@ onMounted(() => {
           <el-button :disabled="tableSelect.length<1" @click="handleMoveOrCopy('move',true)">移动</el-button>
           <el-button>压缩</el-button>
           <el-button>权限</el-button>
-          <el-button style="border-radius: 0 5px 5px 0;" @click="deleteShow=true" :disabled="tableSelect.length<1">删除</el-button>
+          <el-button style="border-radius: 0 5px 5px 0;" @click="deleteShow=true" :disabled="tableSelect.length<1">
+            删除
+          </el-button>
         </div>
       </div>
       <div class="parse-cancel button-list">
@@ -764,7 +767,8 @@ onMounted(() => {
       <el-button @click="handleMoveFileOption('overwrite')" type="danger">覆盖</el-button>
     </template>
   </el-dialog>
-  <el-dialog id="file-upload" @close="handleUploadFileClose" v-model="uploadFileShow" destroy-on-close width="640" align-center>
+  <el-dialog id="file-upload" @close="handleUploadFileClose" v-model="uploadFileShow" destroy-on-close width="640"
+             align-center>
     <template #header>
       文件上传
     </template>
@@ -788,7 +792,7 @@ onMounted(() => {
         <el-table-column prop="path" align="left" label="路径" width="440"></el-table-column>
         <el-table-column prop="size" align="center" label="大小" width="160">
           <template #default="scope">
-            {{bytesToMB(scope.row.size)}}
+            {{ bytesToMB(scope.row.size) }}
           </template>
         </el-table-column>
       </el-table>
@@ -799,7 +803,7 @@ onMounted(() => {
     </template>
   </el-dialog>
   <!-- 隐藏的文件输入元素 -->
-  <input type="file" ref="fileInput" style="display: none;" @change="handleFileChange" />
+  <input type="file" ref="fileInput" style="display: none;" @change="handleFileChange"/>
 </template>
 
 <style scoped lang="scss">
@@ -824,7 +828,7 @@ onMounted(() => {
       }
     }
 
-    .process{
+    .process {
       width: 400px;
       height: 30px;
       padding: 5px 20px;
@@ -834,11 +838,13 @@ onMounted(() => {
       --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
       --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
       box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
-      span{
+
+      span {
         font-size: 12px;
         line-height: 14px;
       }
     }
+
     .menu {
       display: flex;
       align-items: center;
@@ -876,24 +882,29 @@ onMounted(() => {
         margin: 0 5px;
       }
     }
-    .center{
+
+    .center {
       margin: 0 30px;
-      .option-container{
-        :deep(.el-button){
+
+      .option-container {
+        :deep(.el-button) {
           margin: 0;
           border-radius: 0;
-          &:hover{
-            border:1px solid var(--el-color-primary);
+
+          &:hover {
+            border: 1px solid var(--el-color-primary);
           }
         }
       }
     }
-    .parse-cancel{
-      :deep(.el-button){
+
+    .parse-cancel {
+      :deep(.el-button) {
         margin: 0;
         border-radius: 0;
-        &:hover{
-          border:1px solid var(--el-color-primary);
+
+        &:hover {
+          border: 1px solid var(--el-color-primary);
         }
       }
     }
@@ -909,12 +920,14 @@ onMounted(() => {
     margin: 0 5px;
   }
 }
+
 /* 按钮列表*/
-.button-list{
-  :first-child{
+.button-list {
+  :first-child {
     border-radius: 5px 0 0 5px;
   }
-  :last-child{
+
+  :last-child {
     border-radius: 0 5px 5px 0;
   }
 }
@@ -924,11 +937,13 @@ onMounted(() => {
     margin: 20px 20px;
   }
 }
-#delete-file,.move-file-item-list{
-  .file-item{
+
+#delete-file, .move-file-item-list {
+  .file-item {
     margin: 10px 0;
   }
 }
+
 /*文件名称列表*/
 .file-item {
   display: flex;
@@ -945,20 +960,22 @@ onMounted(() => {
   margin-right: 5px;
 }
 
-  .move-file-item-list{
-    margin: 20px;
+.move-file-item-list {
+  margin: 20px;
+}
+
+#file-upload {
+  .upload-btn {
+    margin: 20px 0;
   }
 
-  #file-upload{
-    .upload-btn{
-      margin: 20px 0;
-    }
-    .submit-container{
-      display: flex;
-      justify-content: right;
-      .submit-btn{
-        margin: 20px 10px 0 10px;
-      }
+  .submit-container {
+    display: flex;
+    justify-content: right;
+
+    .submit-btn {
+      margin: 20px 10px 0 10px;
     }
   }
+}
 </style>

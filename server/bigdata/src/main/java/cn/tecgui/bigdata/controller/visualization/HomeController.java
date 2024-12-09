@@ -17,7 +17,7 @@ import java.util.List;
 @RestController
 @Tag(name = "可视化首页接口")
 public class HomeController {
-    
+
     private final BaseSelectService baseSelectService;
 
     public HomeController(BaseSelectService baseSelectService) {
@@ -26,6 +26,7 @@ public class HomeController {
 
     /**
      * 获取词云数据。
+     *
      * @return 返回一个包含词云数据的SaResult对象，其中数据部分为LabelValueBO类型的列表，表示各个词及其对应的值。
      */
     @GetMapping("/word")
@@ -37,6 +38,7 @@ public class HomeController {
 
     /**
      * 获取性别比例。
+     *
      * @return 返回一个包含性别比例的SaResult对象，其中数据部分是一个LabelValueBO列表，每个元素代表一种性别及其对应的数量。
      */
     @GetMapping("/gender")
@@ -48,6 +50,7 @@ public class HomeController {
 
     /**
      * 获取性别比例。
+     *
      * @return 返回一个包含性别比例的SaResult对象，其中数据部分是一个LabelValueBO列表，每个元素代表一种性别及其对应的数量。
      */
     @GetMapping("/body")

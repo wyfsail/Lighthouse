@@ -11,7 +11,10 @@ import static java.lang.annotation.ElementType.METHOD;
 @Documented
 public @interface OperationLog {
     LogTypeEnum type();
+
     OPerationEnum kind() default OPerationEnum.OTHER;
+
     String msg() default "";
+
     String ForObject() default "";
 }

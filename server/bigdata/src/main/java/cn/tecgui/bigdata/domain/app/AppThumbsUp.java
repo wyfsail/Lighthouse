@@ -13,9 +13,10 @@ import java.time.LocalDateTime;
 
 /**
  * 点赞表
+ *
  * @TableName app_thumbs_up
  */
-@TableName(value ="app_thumbs_up")
+@TableName(value = "app_thumbs_up")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -80,11 +81,11 @@ public class AppThumbsUp implements Serializable {
         }
         AppThumbsUp other = (AppThumbsUp) that;
         return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
-            && (this.getUser() == null ? other.getUser() == null : this.getUser().equals(other.getUser()))
-            && (this.getForType() == null ? other.getForType() == null : this.getForType().equals(other.getForType()))
-            && (this.getForUid() == null ? other.getForUid() == null : this.getForUid().equals(other.getForUid()))
-            && (this.getDateTime() == null ? other.getDateTime() == null : this.getDateTime().equals(other.getDateTime()))
-            && (this.getDeleted() == null ? other.getDeleted() == null : this.getDeleted().equals(other.getDeleted()));
+                && (this.getUser() == null ? other.getUser() == null : this.getUser().equals(other.getUser()))
+                && (this.getForType() == null ? other.getForType() == null : this.getForType().equals(other.getForType()))
+                && (this.getForUid() == null ? other.getForUid() == null : this.getForUid().equals(other.getForUid()))
+                && (this.getDateTime() == null ? other.getDateTime() == null : this.getDateTime().equals(other.getDateTime()))
+                && (this.getDeleted() == null ? other.getDeleted() == null : this.getDeleted().equals(other.getDeleted()));
     }
 
     @Override

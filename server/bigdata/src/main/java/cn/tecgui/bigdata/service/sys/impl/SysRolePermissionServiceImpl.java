@@ -9,13 +9,13 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 /**
-* @author LL318
-* @description 针对表【sys_role_permission(角色权限表)】的数据库操作Service实现
-* @createDate 2024-11-13 14:11:43
-*/
+ * @author LL318
+ * @description 针对表【sys_role_permission(角色权限表)】的数据库操作Service实现
+ * @createDate 2024-11-13 14:11:43
+ */
 @Service
 public class SysRolePermissionServiceImpl extends ServiceImpl<SysRolePermissionMapper, SysRolePermission>
-    implements SysRolePermissionService{
+        implements SysRolePermissionService {
 
     private final SysRolePermissionMapper sysRolePermissionMapper;
 
@@ -26,7 +26,7 @@ public class SysRolePermissionServiceImpl extends ServiceImpl<SysRolePermissionM
     @Override
     public void updateListByRoleId(String role, List<String> permissions) {
         sysRolePermissionMapper.deleteByRole(role);
-        sysRolePermissionMapper.updateListByRoleId(role,permissions);
+        sysRolePermissionMapper.updateListByRoleId(role, permissions);
     }
 }
 

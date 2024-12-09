@@ -7,26 +7,25 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * 
  * @TableName log_user
  */
-@TableName(value ="log_user")
+@TableName(value = "log_user")
 @Data
 public class LogUser implements Serializable {
     /**
-     * 
+     *
      */
-    @TableId(value = "id",type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
 
     /**
-     * 
+     *
      */
     @TableField(value = "user_uid")
     private Long userUid;
 
     /**
-     * 
+     *
      */
     @TableField(value = "ip")
     private String ip;
@@ -38,15 +37,15 @@ public class LogUser implements Serializable {
     private String ipRegion;
 
     /**
-     * 
+     *
      */
     @TableField(value = "type")
     private String type;
 
     /**
-     * 
+     *
      */
-    @TableField(value = "log_time",fill = FieldFill.INSERT)
+    @TableField(value = "log_time", fill = FieldFill.INSERT)
     private LocalDateTime logTime;
 
     /**
@@ -62,7 +61,7 @@ public class LogUser implements Serializable {
     private String msg;
 
     /**
-     * 
+     *
      */
     @TableLogic
     @TableField(value = "deleted")
@@ -71,12 +70,12 @@ public class LogUser implements Serializable {
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 
-    public LogUser(String ip,String ipType,String ipRegion, String type, Long userUid,String device,String msg){
+    public LogUser(String ip, String ipType, String ipRegion, String type, Long userUid, String device, String msg) {
         this.ip = ip;
         this.type = type;
         this.ipType = ipType;
         this.ipRegion = ipRegion;
-        this.userUid=userUid;
+        this.userUid = userUid;
         this.device = device;
     }
 }

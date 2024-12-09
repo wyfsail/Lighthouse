@@ -13,13 +13,13 @@ import java.util.List;
 import java.util.Objects;
 
 /**
-* @author LL318
-* @description 针对表【sys_menu(目录表)】的数据库操作Service实现
-*/
+ * @author LL318
+ * @description 针对表【sys_menu(目录表)】的数据库操作Service实现
+ */
 @Service
 @Slf4j
 public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu>
-    implements SysMenuService{
+        implements SysMenuService {
 
     private final SysMenuMapper sysMenuMapper;
 
@@ -29,14 +29,15 @@ public class SysMenuServiceImpl extends ServiceImpl<SysMenuMapper, SysMenu>
 
     /**
      * 根据用户ID查询菜单列表。
+     *
      * @param uid 用户的唯一标识符。
      */
     @Override
     public List<SysMenuVO> selectMenuListByUserId(Long uid) {
         List<SysMenu> sysMenus = sysMenuMapper.selectMenuListByUserId(uid);
-        List<SysMenuVO> sysMenuVOList=new ArrayList<>();
+        List<SysMenuVO> sysMenuVOList = new ArrayList<>();
         for (SysMenu sysMenu : sysMenus) {
-            if(sysMenu.getParent()==0){
+            if (sysMenu.getParent() == 0) {
                 sysMenuVOList.add(new SysMenuVO(sysMenu));
             }
         }

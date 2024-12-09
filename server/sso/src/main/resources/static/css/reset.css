@@ -11,17 +11,20 @@ body {
     height: 100vh;
 }
 
-.header{
+.header {
     width: 100vw;
     height: 30px;
 }
-img{
+
+img {
     height: 60px;
     width: 60px;
 }
-.space{
+
+.space {
     margin: 20px 20px;
 }
+
 .reset {
     position: absolute;
     top: 25%;
@@ -56,7 +59,8 @@ span {
     margin: 0 5px;
     font-size: 12px;
 }
-.footer{
+
+.footer {
     position: absolute;
     bottom: 2%;
     text-align: center;

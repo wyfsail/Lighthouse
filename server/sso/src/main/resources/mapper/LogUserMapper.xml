@@ -5,19 +5,20 @@
 <mapper namespace="cn.tecgui.sso.mapper.LogUserMapper">
 
     <resultMap id="BaseResultMap" type="cn.tecgui.sso.domain.LogUser">
-            <id property="id" column="id" jdbcType="INTEGER"/>
-            <result property="userUid" column="user_uid" jdbcType="VARCHAR"/>
-            <result property="ip" column="ip" jdbcType="VARCHAR"/>
-            <result property="ipType" column="ip_type" jdbcType="VARCHAR"/>
-            <result property="ipRegion" column="ip_region" jdbcType="VARCHAR"/>
-            <result property="type" column="type" jdbcType="VARCHAR"/>
-            <result property="device" column="device" jdbcType="VARCHAR"/>
-            <result property="logTime" column="log_time" jdbcType="TIMESTAMP"/>
-            <result property="deleted" column="deleted" jdbcType="TINYINT"/>
+        <id property="id" column="id" jdbcType="INTEGER"/>
+        <result property="userUid" column="user_uid" jdbcType="VARCHAR"/>
+        <result property="ip" column="ip" jdbcType="VARCHAR"/>
+        <result property="ipType" column="ip_type" jdbcType="VARCHAR"/>
+        <result property="ipRegion" column="ip_region" jdbcType="VARCHAR"/>
+        <result property="type" column="type" jdbcType="VARCHAR"/>
+        <result property="device" column="device" jdbcType="VARCHAR"/>
+        <result property="logTime" column="log_time" jdbcType="TIMESTAMP"/>
+        <result property="deleted" column="deleted" jdbcType="TINYINT"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,user_uid,ip,
+        id
+        ,user_uid,ip,
         type,log_time,deleted
     </sql>
 </mapper>

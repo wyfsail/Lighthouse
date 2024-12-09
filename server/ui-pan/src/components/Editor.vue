@@ -1,7 +1,7 @@
 <script setup>
 // 导入monaco编辑器
 import * as monaco from 'monaco-editor';
-import {ref, onMounted, onUnmounted} from 'vue'
+import {onMounted, onUnmounted, ref} from 'vue'
 
 // 编辑器容器div
 const editorContainer = ref(null);
@@ -43,7 +43,7 @@ onMounted(() => {
       language: 'text', // 编辑器语言
       theme: 'vs-dark', // 编辑器主题 默认vs-dark VSCode 黑色主题,可选：vs、vs-dark、hc-black、hc-light
       readOnly: false, // 是否只读内容不可编辑
-      readOnlyMessage:{value:"不可以修改哦",supportThemeIcons:true,supportHtml:true}, // 为只读时编辑内日提示词
+      readOnlyMessage: {value: "不可以修改哦", supportThemeIcons: true, supportHtml: true}, // 为只读时编辑内日提示词
       codeLens: true, // 代码透镜
       folding: true, // 代码折叠
       snippetSuggestions: 'inline', // 代码提示
@@ -213,12 +213,12 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="editor-monaco" ref="editorContainer" >
+  <div class="editor-monaco" ref="editorContainer">
   </div>
 </template>
 
 <style scoped>
-.editor-monaco{
+.editor-monaco {
   height: 1000px;
   width: 100px;
 }

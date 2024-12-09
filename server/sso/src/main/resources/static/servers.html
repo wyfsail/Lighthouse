@@ -30,24 +30,24 @@
 </footer>
 </body>
 <script>
-    const {createApp,shallowRef, reactive, computed, ref,onMounted} = Vue
+    const {createApp, shallowRef, reactive, computed, ref, onMounted} = Vue
     const {MessagePlugin} = TDesign
     createApp({
         setup() {
-            const clientList=ref([])
-            const handleClick=(path)=>{
-                window.location.href=path
+            const clientList = ref([])
+            const handleClick = (path) => {
+                window.location.href = path
             }
-            const handleLogout=()=>{
+            const handleLogout = () => {
                 http.get("/sso/signout")
                 MessagePlugin.success("退出登录成功")
-                setTimeout(()=>{
-                    window.location.href="/sso/auth"
-                },1000)
+                setTimeout(() => {
+                    window.location.href = "/sso/auth"
+                }, 1000)
             }
-            onMounted(()=>{
-                http.get("/auth/servers").then(res=>{
-                    clientList.value=res.data
+            onMounted(() => {
+                http.get("/auth/servers").then(res => {
+                    clientList.value = res.data
                 })
             })
             return {

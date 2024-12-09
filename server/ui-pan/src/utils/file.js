@@ -1,7 +1,7 @@
 /**
  * 提取文件名称
  */
-export const extractFileName=(path)=> {
+export const extractFileName = (path) => {
     const lastSlashIndex = path.lastIndexOf('/');
     if (lastSlashIndex !== -1) {
         return path.substring(lastSlashIndex + 1);
@@ -12,7 +12,7 @@ export const extractFileName=(path)=> {
 /**
  * 区分文件和文件夹
  */
-export const endsWithDotExtension=(str)=>{
+export const endsWithDotExtension = (str) => {
     const regex = /\.[^.]+$/;
     return regex.test(str);
 }
@@ -23,8 +23,8 @@ export const endsWithDotExtension=(str)=>{
  * @param bytes - 字节数
  * @returns {string} - 转换后的 MB 值，保留两位小数
  */
-export const bytesToMBS=(bytes)=> {
-    bytes=Math.round(bytes);
+export const bytesToMBS = (bytes) => {
+    bytes = Math.round(bytes);
     if (bytes < 2048 * 1024) {
         return `${bytes} kb/s`;
     }
@@ -37,8 +37,8 @@ export const bytesToMBS=(bytes)=> {
  * @param bytes - 字节数
  * @returns {string} - 转换后的 MB 值，保留两位小数
  */
-export const bytesToMB=(bytes)=> {
-    bytes=Math.round(bytes);
+export const bytesToMB = (bytes) => {
+    bytes = Math.round(bytes);
     if (bytes < 2048 * 1024) {
         return `${bytes} kb`;
     }

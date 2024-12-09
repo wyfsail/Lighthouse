@@ -12,15 +12,16 @@ import java.time.LocalDateTime;
 
 /**
  * 贴子
+ *
  * @TableName app_pages
  */
-@TableName(value ="app_pages")
+@TableName(value = "app_pages")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class AppPages implements Serializable {
     /**
-     * 
+     *
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
@@ -30,7 +31,7 @@ public class AppPages implements Serializable {
      */
     @TableField(value = "user_uid")
     private Long userUid;
-    
+
     /**
      * 标题
      */
@@ -58,13 +59,13 @@ public class AppPages implements Serializable {
     /**
      * 更新时间
      */
-    @TableField(value = "update_time",fill = FieldFill.INSERT_UPDATE)
+    @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 
     /**
      * 创建时间
      */
-    @TableField(value = "create_time",fill = FieldFill.INSERT)
+    @TableField(value = "create_time", fill = FieldFill.INSERT)
     private LocalDateTime createTime;
 
     /**
@@ -89,15 +90,15 @@ public class AppPages implements Serializable {
 
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
-    
-    public AppPages(AppCreatePageVo vo,Long uid){
+
+    public AppPages(AppCreatePageVo vo, Long uid) {
         this.userUid = uid;
         this.title = vo.getTitle();
         this.content = vo.getContent();
-        this.type=vo.getType();
-        this.topic=vo.getTopic();
-        this.thumbsUpNum=0;
-        this.createTime=LocalDateTime.now();
-        this.commonNum=0;
+        this.type = vo.getType();
+        this.topic = vo.getTopic();
+        this.thumbsUpNum = 0;
+        this.createTime = LocalDateTime.now();
+        this.commonNum = 0;
     }
 }

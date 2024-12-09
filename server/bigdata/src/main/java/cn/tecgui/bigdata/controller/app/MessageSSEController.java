@@ -19,7 +19,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 @RestController
 @RequestMapping("/message/sse")
-@Tag(name="消息SSE接口")
+@Tag(name = "消息SSE接口")
 public class MessageSSEController {
 
     private final SseClient sseClient;
@@ -34,28 +34,30 @@ public class MessageSSEController {
 
     /**
      * 创建消息。
+     *
      * @return 返回"success"字符串，表示消息创建成功。
      */
     @GetMapping("/create")
-    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "创建消息连接",kind = OPerationEnum.OTHER)
+    @OperationLog(type = LogTypeEnum.MESSAGE, msg = "创建消息连接", kind = OPerationEnum.OTHER)
     @Operation(summary = "建立消息连接")
     public SseEmitter createClient(@Param("uid") String uid) throws JsonProcessingException {
-        SseEmitter sseEmitter =sseClient.createSse(uid);
+        SseEmitter sseEmitter = sseClient.createSse(uid);
         MessageSSEVO messageSSEVO = new MessageSSEVO();
-        String message=objectMapper.writeValueAsString(messageSSEVO);
-        sseClient.sendMessage(uid, UUIDUtils.getUUID(),message);
+        String message = objectMapper.writeValueAsString(messageSSEVO);
+        sseClient.sendMessage(uid, UUIDUtils.getUUID(), message);
         return sseEmitter;
     }
 
     /**
      * 创建消息。
+     *
      * @return 返回"success"字符串，表示消息创建成功。
      */
-    @OperationLog(type = LogTypeEnum.MESSAGE,msg = "关闭消息连接",kind = OPerationEnum.OTHER)
+    @OperationLog(type = LogTypeEnum.MESSAGE, msg = "关闭消息连接", kind = OPerationEnum.OTHER)
     @Operation(summary = "关闭消息连接")
     @GetMapping("/close")
     public String closeClient(@Param("uid") String uid) {
         sseClient.closeSse(uid);
         return "close";
-    }  
+    }
 }

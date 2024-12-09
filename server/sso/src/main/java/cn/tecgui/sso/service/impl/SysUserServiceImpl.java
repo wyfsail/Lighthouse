@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>
-    implements SysUserService{
+        implements SysUserService {
 
     private final AuthUserRoleMapper authUserRoleMapper;
     private final SysUserMapper sysUserMapper;
@@ -38,21 +38,21 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>
     public SaResult insertUser(SysUser sysUser) {
         QueryWrapper<SysUser> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("username", sysUser.getUsername());
-        SysUser temp=sysUserMapper.selectOne(queryWrapper);
-        if(temp!=null){
+        SysUser temp = sysUserMapper.selectOne(queryWrapper);
+        if (temp != null) {
             return SaResult.error("用户名已存在");
-        }else{
-            Snowflake snowflake=new Snowflake();
-            Long uid=snowflake.nextId();
+        } else {
+            Snowflake snowflake = new Snowflake();
+            Long uid = snowflake.nextId();
             sysUser.setUid(uid);
             sysUser.setInsertTime(TimeMap.formatTime());
             sysUser.setPassword(SecureUtils.encryptStrPassword(sysUser.getPassword()));
-            AuthUserRole authUserRole = new AuthUserRole(uid,"user");
+            AuthUserRole authUserRole = new AuthUserRole(uid, "user");
             authUserRoleMapper.insert(authUserRole);
-            int r=sysUserMapper.insert(sysUser);
-            if(r>0){
+            int r = sysUserMapper.insert(sysUser);
+            if (r > 0) {
                 return SaResult.ok("注册成功");
-            }else{
+            } else {
                 return SaResult.error("注册失败");
             }
         }
@@ -67,23 +67,23 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>
     public SaResult updateUserInfo(SysUser user) {
         QueryWrapper<SysUser> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("uid", StpUtil.getLoginIdAsLong());
-        SysUser temp=sysUserMapper.selectOne(queryWrapper);
+        SysUser temp = sysUserMapper.selectOne(queryWrapper);
         user.setUid(temp.getUid());
         user.setUpdateTime(TimeMap.formatTime());
         user.setInsertTime(temp.getInsertTime());
         user.setPassword(temp.getPassword());
         user.setAvatar(temp.getAvatar());
-        int r=sysUserMapper.updateById(user);
-        if(r>0){
+        int r = sysUserMapper.updateById(user);
+        if (r > 0) {
             return SaResult.ok("修改成功");
-        }else {
+        } else {
             return SaResult.error("修改失败");
         }
     }
 
     @Override
     public int updateUserAvatar(long uid, String url) {
-        return sysUserMapper.updateAvatar(uid,url);
+        return sysUserMapper.updateAvatar(uid, url);
     }
 }
 

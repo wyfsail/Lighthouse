@@ -29,22 +29,22 @@ request.interceptors.response.use(response => {
 /**
  * @description 封装http对象包含GET与POST方法
  */
-export const http={
-    get:(url,data,header,responseType)=>{
+export const http = {
+    get: (url, data, header, responseType) => {
         return request.request({
-            url:url,
-            method:'GET',
-            params:data,
-            headers:header,
-            responseType:responseType
+            url: url,
+            method: 'GET',
+            params: data,
+            headers: header,
+            responseType: responseType
         });
     },
-    post:(url,data,header)=>{
+    post: (url, data, header) => {
         return request.request({
-            url:url,
-            method:'POST',
-            data:data,
-            headers:header
+            url: url,
+            method: 'POST',
+            data: data,
+            headers: header
         })
     },
 }

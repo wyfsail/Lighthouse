@@ -8,37 +8,38 @@ import java.time.LocalDateTime;
 
 /**
  * 帖子类型
+ *
  * @TableName app_page_type
  */
-@TableName(value ="app_page_type")
+@TableName(value = "app_page_type")
 @Data
 public class AppPageType implements Serializable {
     /**
-     * 
+     *
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
     /**
-     * 
+     *
      */
     @TableField(value = "name")
     private String name;
 
     /**
-     * 
+     *
      */
     @TableField(value = "create_time")
     private LocalDateTime createTime;
 
     /**
-     * 
+     *
      */
     @TableField(value = "update_time")
     private LocalDateTime updateTime;
 
     /**
-     * 
+     *
      */
     @TableLogic
     @TableField(value = "deleted")
@@ -60,10 +61,10 @@ public class AppPageType implements Serializable {
         }
         AppPageType other = (AppPageType) that;
         return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
-            && (this.getName() == null ? other.getName() == null : this.getName().equals(other.getName()))
-            && (this.getCreateTime() == null ? other.getCreateTime() == null : this.getCreateTime().equals(other.getCreateTime()))
-            && (this.getUpdateTime() == null ? other.getUpdateTime() == null : this.getUpdateTime().equals(other.getUpdateTime()))
-            && (this.getDeleted() == null ? other.getDeleted() == null : this.getDeleted().equals(other.getDeleted()));
+                && (this.getName() == null ? other.getName() == null : this.getName().equals(other.getName()))
+                && (this.getCreateTime() == null ? other.getCreateTime() == null : this.getCreateTime().equals(other.getCreateTime()))
+                && (this.getUpdateTime() == null ? other.getUpdateTime() == null : this.getUpdateTime().equals(other.getUpdateTime()))
+                && (this.getDeleted() == null ? other.getDeleted() == null : this.getDeleted().equals(other.getDeleted()));
     }
 
     @Override

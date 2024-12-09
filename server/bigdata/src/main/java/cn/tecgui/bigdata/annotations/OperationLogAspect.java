@@ -33,6 +33,7 @@ public class OperationLogAspect {
 
     /**
      * 记录操作日志。
+     *
      * @param joinPoint 切入点，用于获取被注解的方法的相关信息。
      * @return 返回被注解方法的执行结果。
      * @throws Throwable 如果被注解方法执行过程中出现异常，则抛出该异常。
@@ -41,14 +42,14 @@ public class OperationLogAspect {
     public Object logExecution(ProceedingJoinPoint joinPoint) throws Throwable {
         MethodSignature signature = (MethodSignature) joinPoint.getSignature();
         OperationLog operationLog = signature.getMethod().getAnnotation(OperationLog.class);
-        LogTypeEnum type=operationLog.type();
-        OPerationEnum operation=operationLog.kind();
-        String msg=operationLog.msg();
+        LogTypeEnum type = operationLog.type();
+        OPerationEnum operation = operationLog.kind();
+        String msg = operationLog.msg();
         SysLog sysLog = new SysLog();
-        String clientIp="";
-        String city="";
-        String address="";
-        Boolean status=false;
+        String clientIp = "";
+        String city = "";
+        String address = "";
+        Boolean status = false;
         HttpServletRequest request = null;
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
         if (attributes != null) {
@@ -68,7 +69,7 @@ public class OperationLogAspect {
         // 访问 @RequestBody 对象的属性
         if (requestBody != null) {
             String requestBodyJson = getRequestBodyJson(requestBody);
-            logger.info("Request Body: {}",requestBodyJson);
+            logger.info("Request Body: {}", requestBodyJson);
         }
         if (request != null) {
             clientIp = IPUtils.getIpAddr(request);
@@ -83,16 +84,15 @@ public class OperationLogAspect {
             sysLog.setIpRegion(address);
         }
         try {
-            status=true;
+            status = true;
             sysLog.setStatus(true);
             sysLogService.save(sysLog);
         } catch (Exception e) {
             sysLog.setStatus(false);
             sysLogService.save(sysLog);
             throw new RuntimeException(e);
-        }
-        finally {
-            logger.info("ip:{},region:{},type:{},msg:{},status:{}",clientIp,city,type,msg,status);
+        } finally {
+            logger.info("ip:{},region:{},type:{},msg:{},status:{}", clientIp, city, type, msg, status);
         }
         return joinPoint.proceed();
     }
@@ -100,6 +100,7 @@ public class OperationLogAspect {
 
     /**
      * 在执行带有OperationLog注解的方法后，记录日志。
+     *
      * @param joinPoint 切入点对象，包含了被拦截方法的相关信息。
      */
     @After("@annotation(OperationLog)")
@@ -109,6 +110,7 @@ public class OperationLogAspect {
 
     /**
      * 获取请求体的JSON字符串。
+     *
      * @param requestBody 需要转换为JSON字符串的请求体对象。
      * @return 如果请求体对象为空，返回空字符串；否则返回该对象的字段名和字段值组成的JSON字符串。
      */

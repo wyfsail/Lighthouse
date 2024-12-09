@@ -12,7 +12,7 @@ import java.util.List;
 
 @Service
 public class BaseSelectServiceImpl extends ServiceImpl<BaseSelectMapper, Object> implements BaseSelectService {
-    
+
     private final BaseSelectMapper baseSelectMapper;
 
     public BaseSelectServiceImpl(BaseSelectMapper baseSelectMapper) {
@@ -21,6 +21,7 @@ public class BaseSelectServiceImpl extends ServiceImpl<BaseSelectMapper, Object>
 
     /**
      * 获取词列表。
+     *
      * @return 返回一个包含LabelValueBO对象的列表，这些对象代表了从数据库中获取的词列表。
      */
     @Override
@@ -30,11 +31,12 @@ public class BaseSelectServiceImpl extends ServiceImpl<BaseSelectMapper, Object>
 
     /**
      * 获取性别数量。
+     *
      * @return 返回一个LabelValueBO列表。
      */
     @Override
     public List<GenderBullyingVO> getGenderNumber() {
-        List<GenderBullyingVO> result= baseSelectMapper.getGenderNumber();
+        List<GenderBullyingVO> result = baseSelectMapper.getGenderNumber();
         result.get(0).setGender("男");
         result.get(1).setGender("女");
         return result;
@@ -42,11 +44,12 @@ public class BaseSelectServiceImpl extends ServiceImpl<BaseSelectMapper, Object>
 
     /**
      * 获取身体数据列表。
+     *
      * @return 返回一个空的身体数据列表。
      */
     @Override
     public List<BodyDataVO> getBodyNumber() {
-        List<BodyDataVO> result= baseSelectMapper.getBodyNumber();
+        List<BodyDataVO> result = baseSelectMapper.getBodyNumber();
         result.get(0).setStatus("正常");
         result.get(1).setStatus("过轻");
         result.get(2).setStatus("过重");

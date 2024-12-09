@@ -1,7 +1,7 @@
 /**
  * Less - Leaner CSS v4.2.0
  * http://lesscss.org
- * 
+ *
  * Copyright (c) 2009-2023, Alexis Sellier <self@cloudhead.net>
  * Licensed under the Apache-2.0 License.
  *
@@ -10,12 +10,13 @@
 
 (function (global, factory) {
     typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
-    typeof define === 'function' && define.amd ? define(factory) :
-    (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.less = factory());
-}(this, (function () { 'use strict';
+        typeof define === 'function' && define.amd ? define(factory) :
+            (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.less = factory());
+}(this, (function () {
+    'use strict';
 
     // Export a new default each time
-    function defaultOptions () {
+    function defaultOptions() {
         return {
             /* Inline Javascript - @plugin still allowed */
             javascriptEnabled: false,
@@ -79,6 +80,7 @@
             .replace(/[^.\w-]+/g, '-') // Replace illegal characters
             .replace(/\./g, ':'); // Replace dots with colons(for valid id)
     }
+
     function addDataAttr(options, tag) {
         if (!tag) {
             return;
@@ -87,12 +89,11 @@
             if (Object.prototype.hasOwnProperty.call(tag.dataset, opt)) {
                 if (opt === 'env' || opt === 'dumpLineNumbers' || opt === 'rootpath' || opt === 'errorReporting') {
                     options[opt] = tag.dataset[opt];
-                }
-                else {
+                } else {
                     try {
                         options[opt] = JSON.parse(tag.dataset[opt]);
+                    } catch (_) {
                     }
-                    catch (_) { }
                 }
             }
         }
@@ -127,8 +128,7 @@
                 var nextEl = sheet && sheet.nextSibling || null;
                 if (nextEl) {
                     nextEl.parentNode.insertBefore(styleNode, nextEl);
-                }
-                else {
+                } else {
                     head.appendChild(styleNode);
                 }
             }
@@ -141,8 +141,7 @@
             if (styleNode.styleSheet) {
                 try {
                     styleNode.styleSheet.cssText = styles;
-                }
-                catch (e) {
+                } catch (e) {
                     throw new Error('Couldn\'t reassign styleSheet.cssText.');
                 }
             }
@@ -173,11 +172,11 @@
         // Interval between watch polls
         options.poll = options.poll || (options.isFileProtocol ? 1000 : 1500);
         options.env = options.env || (window.location.hostname == '127.0.0.1' ||
-            window.location.hostname == '0.0.0.0' ||
-            window.location.hostname == 'localhost' ||
-            (window.location.port &&
-                window.location.port.length > 0) ||
-            options.isFileProtocol ? 'development'
+        window.location.hostname == '0.0.0.0' ||
+        window.location.hostname == 'localhost' ||
+        (window.location.port &&
+            window.location.port.length > 0) ||
+        options.isFileProtocol ? 'development'
             : 'production');
         var dumpLineNumbers = /!dumpLineNumbers:(comments|mediaquery|all)/.exec(window.location.hash);
         if (dumpLineNumbers) {
@@ -245,12 +244,12 @@
                 var environmentFunc = externalEnvironment[propName];
                 if (environmentFunc) {
                     this[propName] = environmentFunc.bind(externalEnvironment);
-                }
-                else if (i_1 < requiredFunctions.length) {
+                } else if (i_1 < requiredFunctions.length) {
                     this.warn("missing required function in environment - " + propName);
                 }
             }
         }
+
         Environment.prototype.getFileManager = function (filename, currentDirectory, options, environment, isSync) {
             if (!filename) {
                 logger$1.warn('getFileManager called with no filename.. Please report this issue. continuing.');
@@ -452,7 +451,7 @@
         }
     };
 
-    var data = { colors: colors, unitConversions: unitConversions };
+    var data = {colors: colors, unitConversions: unitConversions};
 
     /**
      * The reason why Node is a class and other nodes simply do not extend
@@ -468,6 +467,7 @@
             this.rootNode = null;
             this.parsed = null;
         }
+
         Object.defineProperty(Node.prototype, "currentFileInfo", {
             get: function () {
                 return this.fileInfo();
@@ -488,10 +488,10 @@
                     node.parent = parent;
                 }
             }
+
             if (Array.isArray(nodes)) {
                 nodes.forEach(set);
-            }
-            else {
+            } else {
                 set(nodes);
             }
         };
@@ -501,7 +501,9 @@
         Node.prototype.fileInfo = function () {
             return this._fileInfo || (this.parent && this.parent.fileInfo()) || {};
         };
-        Node.prototype.isRulesetLike = function () { return false; };
+        Node.prototype.isRulesetLike = function () {
+            return false;
+        };
         Node.prototype.toCSS = function (context) {
             var strs = [];
             this.genCSS(context, {
@@ -522,13 +524,19 @@
         Node.prototype.accept = function (visitor) {
             this.value = visitor.visit(this.value);
         };
-        Node.prototype.eval = function () { return this; };
+        Node.prototype.eval = function () {
+            return this;
+        };
         Node.prototype._operate = function (context, op, a, b) {
             switch (op) {
-                case '+': return a + b;
-                case '-': return a - b;
-                case '*': return a * b;
-                case '/': return a / b;
+                case '+':
+                    return a + b;
+                case '-':
+                    return a - b;
+                case '*':
+                    return a * b;
+                case '/':
+                    return a / b;
             }
         };
         Node.prototype.fround = function (context, value) {
@@ -547,11 +555,9 @@
                 // of Quoted or Anonymous if either value is one of those
                 !(b.type === 'Quoted' || b.type === 'Anonymous')) {
                 return a.compare(b);
-            }
-            else if (b.compare) {
+            } else if (b.compare) {
                 return -b.compare(a);
-            }
-            else if (a.type !== b.type) {
+            } else if (a.type !== b.type) {
                 return undefined;
             }
             a = a.value;
@@ -639,25 +645,21 @@
         //
         if (Array.isArray(rgb)) {
             this.rgb = rgb;
-        }
-        else if (rgb.length >= 6) {
+        } else if (rgb.length >= 6) {
             this.rgb = [];
             rgb.match(/.{2}/g).map(function (c, i) {
                 if (i < 3) {
                     self.rgb.push(parseInt(c, 16));
-                }
-                else {
+                } else {
                     self.alpha = (parseInt(c, 16)) / 255;
                 }
             });
-        }
-        else {
+        } else {
             this.rgb = [];
             rgb.split('').map(function (c, i) {
                 if (i < 3) {
                     self.rgb.push(parseInt(c + c, 16));
-                }
-                else {
+                } else {
                     self.alpha = (parseInt(c + c, 16)) / 255;
                 }
             });
@@ -694,20 +696,16 @@
                     if (alpha < 1) {
                         colorFunction = 'rgba';
                     }
-                }
-                else if (this.value.indexOf('hsl') === 0) {
+                } else if (this.value.indexOf('hsl') === 0) {
                     if (alpha < 1) {
                         colorFunction = 'hsla';
-                    }
-                    else {
+                    } else {
                         colorFunction = 'hsl';
                     }
-                }
-                else {
+                } else {
                     return this.value;
                 }
-            }
-            else {
+            } else {
                 if (alpha < 1) {
                     colorFunction = 'rgba';
                 }
@@ -769,8 +767,7 @@
             var d = max - min;
             if (max === min) {
                 h = s = 0;
-            }
-            else {
+            } else {
                 s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
                 switch (max) {
                     case r:
@@ -785,7 +782,7 @@
                 }
                 h /= 6;
             }
-            return { h: h * 360, s: s, l: l, a: a };
+            return {h: h * 360, s: s, l: l, a: a};
         },
         // Adapted from http://mjijackson.com/2008/02/rgb-to-hsl-and-rgb-to-hsv-color-model-conversion-algorithms-in-javascript
         toHSV: function () {
@@ -797,14 +794,12 @@
             var d = max - min;
             if (max === 0) {
                 s = 0;
-            }
-            else {
+            } else {
                 s = d / max;
             }
             if (max === min) {
                 h = 0;
-            }
-            else {
+            } else {
                 switch (max) {
                     case r:
                         h = (g - b) / d + (g < b ? 6 : 0);
@@ -818,7 +813,7 @@
                 }
                 h /= 6;
             }
-            return { h: h * 360, s: s, v: v, a: a };
+            return {h: h * 360, s: s, v: v, a: a};
         },
         toARGB: function () {
             return toHex([this.alpha * 255].concat(this.rgb));
@@ -837,8 +832,7 @@
         // eslint-disable-next-line no-prototype-builtins
         if (colors.hasOwnProperty(key)) {
             c = new Color(colors[key].slice(1));
-        }
-        else if (key === 'transparent') {
+        } else if (key === 'transparent') {
             c = new Color([0, 0, 0], 0);
         }
         if (c) {
@@ -846,9 +840,11 @@
             return c;
         }
     };
+
     function clamp$1(v, max) {
         return Math.min(Math.max(v, 0), max);
     }
+
     function toHex(v) {
         return "#" + v.map(function (c) {
             c = clamp$1(Math.round(c), 255);
@@ -880,8 +876,7 @@
         if (value === ' ') {
             this.value = ' ';
             this.emptyOrWhitespace = true;
-        }
-        else {
+        } else {
             this.value = value ? value.trim() : '';
             this.emptyOrWhitespace = this.value === '';
         }
@@ -899,11 +894,9 @@
             combinator : new Combinator(combinator);
         if (typeof value === 'string') {
             this.value = value.trim();
-        }
-        else if (value) {
+        } else if (value) {
             this.value = value;
-        }
-        else {
+        } else {
             this.value = '';
         }
         this.isVariable = isVariable;
@@ -943,8 +936,7 @@
             context.firstSelector = firstSelector;
             if (value === '' && this.combinator.value.charAt(0) === '&') {
                 return '';
-            }
-            else {
+            } else {
                 return this.combinator.toCSS(context) + value;
             }
         }
@@ -971,6 +963,7 @@
     function getType(payload) {
         return Object.prototype.toString.call(payload).slice(8, -1);
     }
+
     /**
      * Returns whether the payload is a plain JavaScript object (excluding special classes or objects with other prototypes)
      *
@@ -982,6 +975,7 @@
             return false;
         return payload.constructor === Object && Object.getPrototypeOf(payload) === Object.prototype;
     }
+
     /**
      * Returns whether the payload is an array
      *
@@ -1014,6 +1008,7 @@
                 r[k] = a[j];
         return r;
     }
+
     function assignProp(carry, key, newVal, originalObject, includeNonenumerable) {
         var propType = {}.propertyIsEnumerable.call(originalObject, key)
             ? 'enumerable'
@@ -1029,6 +1024,7 @@
             });
         }
     }
+
     /**
      * Copy (clone) an object and all its props recursively to get rid of any prop referenced of the original object. Arrays are also cloned, however objects inside arrays are still linked.
      *
@@ -1044,7 +1040,9 @@
             options = {};
         }
         if (isArray(target))
-            return target.map(function (i) { return copy(i, options); });
+            return target.map(function (i) {
+                return copy(i, options);
+            });
         if (!isPlainObject(target))
             return target;
         var props = Object.getOwnPropertyNames(target);
@@ -1076,6 +1074,7 @@
             column: column
         };
     }
+
     function copyArray(arr) {
         var i;
         var length = arr.length;
@@ -1085,6 +1084,7 @@
         }
         return copy;
     }
+
     function clone(obj) {
         var cloned = {};
         for (var prop in obj) {
@@ -1094,6 +1094,7 @@
         }
         return cloned;
     }
+
     function defaults(obj1, obj2) {
         var newObj = obj2 || {};
         if (!obj2._defaults) {
@@ -1105,6 +1106,7 @@
         }
         return newObj;
     }
+
     function copyOptions(obj1, obj2) {
         if (obj2 && obj2._defaults) {
             return obj2;
@@ -1148,6 +1150,7 @@
         }
         return opts;
     }
+
     function merge(obj1, obj2) {
         for (var prop in obj2) {
             if (Object.prototype.hasOwnProperty.call(obj2, prop)) {
@@ -1156,14 +1159,16 @@
         }
         return obj1;
     }
+
     function flattenArray(arr, result) {
-        if (result === void 0) { result = []; }
+        if (result === void 0) {
+            result = [];
+        }
         for (var i_1 = 0, length_1 = arr.length; i_1 < length_1; i_1++) {
             var value = arr[i_1];
             if (Array.isArray(value)) {
                 flattenArray(value, result);
-            }
-            else {
+            } else {
                 if (value !== undefined) {
                     result.push(value);
                 }
@@ -1171,6 +1176,7 @@
         }
         return result;
     }
+
     function isNullOrUndefined(val) {
         return val === null || val === undefined;
     }
@@ -1240,8 +1246,7 @@
                 var lineAdjust = 0;
                 try {
                     func();
-                }
-                catch (e) {
+                } catch (e) {
                     var match = e.stack.match(anonymousFunc);
                     lineAdjust = 1 - parseInt(match[2]);
                 }
@@ -1264,11 +1269,11 @@
         }
     };
     if (typeof Object.create === 'undefined') {
-        var F = function () { };
+        var F = function () {
+        };
         F.prototype = Error.prototype;
         LessError.prototype = new F();
-    }
-    else {
+    } else {
         LessError.prototype = Object.create(Error.prototype);
     }
     LessError.prototype.constructor = LessError;
@@ -1284,7 +1289,9 @@
         var message = '';
         var extract = this.extract || [];
         var error = [];
-        var stylize = function (str) { return str; };
+        var stylize = function (str) {
+            return str;
+        };
         if (options.stylize) {
             var type = typeof options.stylize;
             if (type !== 'function') {
@@ -1325,11 +1332,13 @@
         return message;
     };
 
-    var _visitArgs = { visitDeeper: true };
+    var _visitArgs = {visitDeeper: true};
     var _hasIndexed = false;
+
     function _noop(node) {
         return node;
     }
+
     function indexNodeTypes(parent, ticker) {
         // add .typeIndex to tree node types for lookup table
         var key, child;
@@ -1351,6 +1360,7 @@
         }
         return ticker;
     }
+
     var Visitor = /** @class */ (function () {
         function Visitor(implementation) {
             this._implementation = implementation;
@@ -1361,6 +1371,7 @@
                 _hasIndexed = true;
             }
         }
+
         Visitor.prototype.visit = function (node) {
             if (!node) {
                 return node;
@@ -1399,8 +1410,7 @@
                             node[i_1].accept(this);
                         }
                     }
-                }
-                else if (node.accept) {
+                } else if (node.accept) {
                     node.accept(this);
                 }
             }
@@ -1431,8 +1441,7 @@
                 }
                 if (!evald.splice) {
                     out.push(evald);
-                }
-                else if (evald.length) {
+                } else if (evald.length) {
                     this.flatten(evald, out);
                 }
             }
@@ -1459,8 +1468,7 @@
                     }
                     if (!nestedItem.splice) {
                         out.push(nestedItem);
-                    }
-                    else if (nestedItem.length) {
+                    } else if (nestedItem.length) {
                         this.flatten(nestedItem, out);
                     }
                 }
@@ -1594,8 +1602,7 @@
                 case '..':
                     if ((path.length === 0) || (path[path.length - 1] === '..')) {
                         path.push(segment);
-                    }
-                    else {
+                    } else {
                         path.pop();
                     }
                     break;
@@ -1606,12 +1613,15 @@
         }
         return path.join('/');
     };
+
     function isPathRelative(path) {
         return !/^(?:[a-z-]+:|\/|#)/i.test(path);
     }
+
     function isPathLocalRelative(path) {
         return path.charAt(0) === '.';
     }
+
     // todo - do the same for the toCSS ?
 
     var ImportSequencer = /** @class */ (function () {
@@ -1621,6 +1631,7 @@
             this._onSequencerEmpty = onSequencerEmpty;
             this._currentDepth = 0;
         }
+
         ImportSequencer.prototype.addImport = function (callback) {
             var importSequencer = this, importItem = {
                 callback: callback,
@@ -1656,8 +1667,7 @@
                     this.variableImports = this.variableImports.slice(1);
                     variableImport();
                 }
-            }
-            finally {
+            } finally {
                 this._currentDepth--;
             }
             if (this._currentDepth === 0 && this._onSequencerEmpty) {
@@ -1684,8 +1694,7 @@
             try {
                 // process the contents
                 this._visitor.visit(root);
-            }
-            catch (e) {
+            } catch (e) {
                 this.error = e;
             }
             this.isFinished = true;
@@ -1705,8 +1714,7 @@
                 this.importCount++;
                 if (importNode.isVariableImport()) {
                     this._sequencer.addVariableImport(this.processImportNode.bind(this, importNode, context, importParent));
-                }
-                else {
+                } else {
                     this.processImportNode(importNode, context, importParent);
                 }
             }
@@ -1717,8 +1725,7 @@
             var inlineCSS = importNode.options.inline;
             try {
                 evaldImportNode = importNode.evalForImport(context);
-            }
-            catch (e) {
+            } catch (e) {
                 if (!e.filename) {
                     e.index = importNode.getIndex();
                     e.filename = importNode.fileInfo().filename;
@@ -1740,10 +1747,10 @@
                         break;
                     }
                 }
-                var onImported = this.onImported.bind(this, evaldImportNode, context), sequencedOnImported = this._sequencer.addImport(onImported);
+                var onImported = this.onImported.bind(this, evaldImportNode, context),
+                    sequencedOnImported = this._sequencer.addImport(onImported);
                 this._importer.push(evaldImportNode.getPath(), tryAppendLessExtension, evaldImportNode.fileInfo(), evaldImportNode.options, sequencedOnImported);
-            }
-            else {
+            } else {
                 this.importCount--;
                 if (this.isFinished) {
                     this._sequencer.tryRun();
@@ -1758,12 +1765,13 @@
                 }
                 this.error = e;
             }
-            var importVisitor = this, inlineCSS = importNode.options.inline, isPlugin = importNode.options.isPlugin, isOptional = importNode.options.optional, duplicateImport = importedAtRoot || fullPath in importVisitor.recursionDetector;
+            var importVisitor = this, inlineCSS = importNode.options.inline, isPlugin = importNode.options.isPlugin,
+                isOptional = importNode.options.optional,
+                duplicateImport = importedAtRoot || fullPath in importVisitor.recursionDetector;
             if (!context.importMultiple) {
                 if (duplicateImport) {
                     importNode.skip = true;
-                }
-                else {
+                } else {
                     importNode.skip = function () {
                         if (fullPath in importVisitor.onceFileDetectionMap) {
                             return true;
@@ -1785,8 +1793,7 @@
                     this.context = context;
                     try {
                         this._visitor.visit(root);
-                    }
-                    catch (e) {
+                    } catch (e) {
                         this.error = e;
                     }
                     this.context = oldContext;
@@ -1800,8 +1807,7 @@
         visitDeclaration: function (declNode, visitArgs) {
             if (declNode.value.type === 'DetachedRuleset') {
                 this.context.frames.unshift(declNode);
-            }
-            else {
+            } else {
                 visitArgs.visitDeeper = false;
             }
         },
@@ -1840,6 +1846,7 @@
         function SetTreeVisibilityVisitor(visible) {
             this.visible = visible;
         }
+
         SetTreeVisibilityVisitor.prototype.run = function (root) {
             this.visit(root);
         };
@@ -1866,8 +1873,7 @@
             }
             if (this.visible) {
                 node.ensureVisibility();
-            }
-            else {
+            } else {
                 node.ensureInvisibility();
             }
             node.accept(this);
@@ -1884,6 +1890,7 @@
             this.contexts = [];
             this.allExtendsStack = [[]];
         }
+
         ExtendFinderVisitor.prototype.run = function (root) {
             root = this._visitor.visit(root);
             root.allExtends = this.allExtendsStack[0];
@@ -1916,7 +1923,8 @@
             // and the ones which apply to an individual extend
             var paths = rulesetNode.paths;
             for (i = 0; i < paths.length; i++) {
-                var selectorPath = paths[i], selector = selectorPath[selectorPath.length - 1], selExtendList = selector.extendList;
+                var selectorPath = paths[i], selector = selectorPath[selectorPath.length - 1],
+                    selExtendList = selector.extendList;
                 extendList = selExtendList ? copyArray(selExtendList).concat(allSelectorsExtendList)
                     : allSelectorsExtendList;
                 if (extendList) {
@@ -1962,6 +1970,7 @@
         function ProcessExtendsVisitor() {
             this._visitor = new Visitor(this);
         }
+
         ProcessExtendsVisitor.prototype.run = function (root) {
             var extendFinder = new ExtendFinderVisitor();
             this.extendIndices = {};
@@ -1983,8 +1992,8 @@
                 var selector = '_unknown_';
                 try {
                     selector = extend.selector.toCSS({});
+                } catch (_) {
                 }
-                catch (_) { }
                 if (!indices[extend.index + " " + selector]) {
                     indices[extend.index + " " + selector] = true;
                     logger$1.warn("extend '" + selector + "' has no matches");
@@ -2066,15 +2075,14 @@
                     try {
                         selectorOne = extendsToAdd[0].selfSelectors[0].toCSS();
                         selectorTwo = extendsToAdd[0].selector.toCSS();
+                    } catch (e) {
                     }
-                    catch (e) { }
-                    throw { message: "extend circular reference detected. One of the circular extends is currently:" + selectorOne + ":extend(" + selectorTwo + ")" };
+                    throw {message: "extend circular reference detected. One of the circular extends is currently:" + selectorOne + ":extend(" + selectorTwo + ")"};
                 }
                 // now process the new extends on the existing rules so that we can handle a extending b extending c extending
                 // d extending e...
                 return extendsToAdd.concat(extendVisitor.doExtendChaining(extendsToAdd, extendsListTarget, iterationCount + 1));
-            }
-            else {
+            } else {
                 return extendsToAdd;
             }
         };
@@ -2146,8 +2154,10 @@
                     haystackElement = hackstackSelector.elements[hackstackElementIndex];
                     // if we allow elements before our match we can add a potential match every time. otherwise only at the first element.
                     if (extend.allowBefore || (haystackSelectorIndex === 0 && hackstackElementIndex === 0)) {
-                        potentialMatches.push({ pathIndex: haystackSelectorIndex, index: hackstackElementIndex, matched: 0,
-                            initialCombinator: haystackElement.combinator });
+                        potentialMatches.push({
+                            pathIndex: haystackSelectorIndex, index: hackstackElementIndex, matched: 0,
+                            initialCombinator: haystackElement.combinator
+                        });
                     }
                     for (i = 0; i < potentialMatches.length; i++) {
                         potentialMatch = potentialMatches[i];
@@ -2162,8 +2172,7 @@
                         if (!extendVisitor.isElementValuesEqual(needleElements[potentialMatch.matched].value, haystackElement.value) ||
                             (potentialMatch.matched > 0 && needleElements[potentialMatch.matched].combinator.value !== targetCombinator)) {
                             potentialMatch = null;
-                        }
-                        else {
+                        } else {
                             potentialMatch.matched++;
                         }
                         // if we are still valid and have finished, test whether we have elements after and whether these are allowed
@@ -2184,8 +2193,7 @@
                                 potentialMatches.length = 0; // we don't allow matches to overlap, so start matching again
                                 matches.push(potentialMatch);
                             }
-                        }
-                        else {
+                        } else {
                             potentialMatches.splice(i, 1);
                             i--;
                         }
@@ -2234,7 +2242,8 @@
         };
         ProcessExtendsVisitor.prototype.extendSelector = function (matches, selectorPath, replacementSelector, isVisible) {
             // for a set of matches, replace each match with the replacement selector
-            var currentSelectorPathIndex = 0, currentSelectorPathElementIndex = 0, path = [], matchIndex, selector, firstElement, match, newElements;
+            var currentSelectorPathIndex = 0, currentSelectorPathElementIndex = 0, path = [], matchIndex, selector,
+                firstElement, match, newElements;
             for (matchIndex = 0; matchIndex < matches.length; matchIndex++) {
                 match = matches[matchIndex];
                 selector = selectorPath[match.pathIndex];
@@ -2252,8 +2261,7 @@
                 if (currentSelectorPathIndex === match.pathIndex && matchIndex > 0) {
                     path[path.length - 1].elements =
                         path[path.length - 1].elements.concat(newElements);
-                }
-                else {
+                } else {
                     path = path.concat(selectorPath.slice(currentSelectorPathIndex, match.pathIndex));
                     path.push(new tree.Selector(newElements));
                 }
@@ -2275,8 +2283,7 @@
                 var derived = currentValue.createDerived(currentValue.elements);
                 if (isVisible) {
                     derived.ensureVisibility();
-                }
-                else {
+                } else {
                     derived.ensureInvisibility();
                 }
                 return derived;
@@ -2310,6 +2317,7 @@
             this.contexts = [[]];
             this._visitor = new Visitor(this);
         }
+
         JoinSelectorVisitor.prototype.run = function (root) {
             return this._visitor.visit(root);
         };
@@ -2327,7 +2335,9 @@
             if (!rulesetNode.root) {
                 selectors = rulesetNode.selectors;
                 if (selectors) {
-                    selectors = selectors.filter(function (selector) { return selector.getIsOutput(); });
+                    selectors = selectors.filter(function (selector) {
+                        return selector.getIsOutput();
+                    });
                     rulesetNode.selectors = selectors.length ? selectors : (selectors = null);
                     if (selectors) {
                         rulesetNode.joinSelectors(paths, context, selectors);
@@ -2361,6 +2371,7 @@
             this._visitor = new Visitor(this);
             this._context = context;
         }
+
         CSSVisitorUtils.prototype.containsSilentNonBlockedChild = function (bodyRules) {
             var rule;
             if (!bodyRules) {
@@ -2378,7 +2389,9 @@
         };
         CSSVisitorUtils.prototype.keepOnlyVisibleChilds = function (owner) {
             if (owner && owner.rules) {
-                owner.rules = owner.rules.filter(function (thing) { return thing.isVisible(); });
+                owner.rules = owner.rules.filter(function (thing) {
+                    return thing.isVisible();
+                });
             }
         };
         CSSVisitorUtils.prototype.isEmpty = function (owner) {
@@ -2463,8 +2476,7 @@
         visitAtRule: function (atRuleNode, visitArgs) {
             if (atRuleNode.rules && atRuleNode.rules.length) {
                 return this.visitAtRuleWithBody(atRuleNode, visitArgs);
-            }
-            else {
+            } else {
                 return this.visitAtRuleWithoutBody(atRuleNode, visitArgs);
             }
         },
@@ -2481,6 +2493,7 @@
                 var bodyRules = atRuleNode.rules;
                 return bodyRules.length === 1 && (!bodyRules[0].paths || bodyRules[0].paths.length === 0);
             }
+
             function getBodyRules(atRuleNode) {
                 var nodeRules = atRuleNode.rules;
                 if (hasFakeRuleset(atRuleNode)) {
@@ -2488,6 +2501,7 @@
                 }
                 return nodeRules;
             }
+
             // it is still true that it is only one ruleset in array
             // this is last such moment
             // process childs
@@ -2526,16 +2540,22 @@
             for (var i_1 = 0; i_1 < rules.length; i_1++) {
                 var ruleNode = rules[i_1];
                 if (isRoot && ruleNode instanceof tree.Declaration && !ruleNode.variable) {
-                    throw { message: 'Properties must be inside selector blocks. They cannot be in the root',
-                        index: ruleNode.getIndex(), filename: ruleNode.fileInfo() && ruleNode.fileInfo().filename };
+                    throw {
+                        message: 'Properties must be inside selector blocks. They cannot be in the root',
+                        index: ruleNode.getIndex(), filename: ruleNode.fileInfo() && ruleNode.fileInfo().filename
+                    };
                 }
                 if (ruleNode instanceof tree.Call) {
-                    throw { message: "Function '" + ruleNode.name + "' did not return a root node",
-                        index: ruleNode.getIndex(), filename: ruleNode.fileInfo() && ruleNode.fileInfo().filename };
+                    throw {
+                        message: "Function '" + ruleNode.name + "' did not return a root node",
+                        index: ruleNode.getIndex(), filename: ruleNode.fileInfo() && ruleNode.fileInfo().filename
+                    };
                 }
                 if (ruleNode.type && !ruleNode.allowRoot) {
-                    throw { message: ruleNode.type + " node returned by a function is not valid here",
-                        index: ruleNode.getIndex(), filename: ruleNode.fileInfo() && ruleNode.fileInfo().filename };
+                    throw {
+                        message: ruleNode.type + " node returned by a function is not valid here",
+                        index: ruleNode.getIndex(), filename: ruleNode.fileInfo() && ruleNode.fileInfo().filename
+                    };
                 }
             }
         },
@@ -2566,13 +2586,11 @@
                 // compile body
                 if (nodeRuleCnt > 0) {
                     rulesetNode.accept(this._visitor);
-                }
-                else {
+                } else {
                     rulesetNode.rules = null;
                 }
                 visitArgs.visitDeeper = false;
-            }
-            else { // if (! rulesetNode.root) {
+            } else { // if (! rulesetNode.root) {
                 rulesetNode.accept(this._visitor);
                 visitArgs.visitDeeper = false;
             }
@@ -2594,17 +2612,17 @@
             if (rulesetNode.paths) {
                 rulesetNode.paths = rulesetNode.paths
                     .filter(function (p) {
-                    var i;
-                    if (p[0].elements[0].combinator.value === ' ') {
-                        p[0].elements[0].combinator = new (tree.Combinator)('');
-                    }
-                    for (i = 0; i < p.length; i++) {
-                        if (p[i].isVisible() && p[i].getIsOutput()) {
-                            return true;
+                        var i;
+                        if (p[0].elements[0].combinator.value === ' ') {
+                            p[0].elements[0].combinator = new (tree.Combinator)('');
                         }
-                    }
-                    return false;
-                });
+                        for (i = 0; i < p.length; i++) {
+                            if (p[i].isVisible() && p[i].getIsOutput()) {
+                                return true;
+                            }
+                        }
+                        return false;
+                    });
             }
         },
         _removeDuplicateRules: function (rules) {
@@ -2621,8 +2639,7 @@
                 if (rule instanceof tree.Declaration) {
                     if (!ruleCache[rule.name]) {
                         ruleCache[rule.name] = rule;
-                    }
-                    else {
+                    } else {
                         ruleList = ruleCache[rule.name];
                         if (ruleList instanceof tree.Declaration) {
                             ruleList = ruleCache[rule.name] = [ruleCache[rule.name].toCSS(this._context)];
@@ -2630,8 +2647,7 @@
                         var ruleCSS = rule.toCSS(this._context);
                         if (ruleList.indexOf(ruleCSS) !== -1) {
                             rules.splice(i, 1);
-                        }
-                        else {
+                        } else {
                             ruleList.push(ruleCSS);
                         }
                     }
@@ -2681,7 +2697,7 @@
     };
 
     // Split the input into chunks.
-    function chunker (input, fail) {
+    function chunker(input, fail) {
         var len = input.length;
         var level = 0;
         var parenLevel = 0;
@@ -2696,6 +2712,7 @@
         var cc;
         var cc2;
         var matched;
+
         function emitChunk(force) {
             var len = chunkerCurrentIndex - emitFrom;
             if (((len < 512) && !force) || !len) {
@@ -2704,6 +2721,7 @@
             chunks.push(input.slice(emitFrom, chunkerCurrentIndex + 1));
             emitFrom = chunkerCurrentIndex + 1;
         }
+
         for (chunkerCurrentIndex = 0; chunkerCurrentIndex < len; chunkerCurrentIndex++) {
             cc = input.charCodeAt(chunkerCurrentIndex);
             if (((cc >= 97) && (cc <= 122)) || (cc < 34)) {
@@ -2781,8 +2799,7 @@
                                 break;
                             }
                         }
-                    }
-                    else if (cc2 == 42) {
+                    } else if (cc2 == 42) {
                         // /*, find */
                         lastMultiComment = currentChunkStartIndex = chunkerCurrentIndex;
                         for (chunkerCurrentIndex = chunkerCurrentIndex + 2; chunkerCurrentIndex < len - 1; chunkerCurrentIndex++) {
@@ -2813,12 +2830,10 @@
         if (level !== 0) {
             if ((lastMultiComment > lastOpening) && (lastMultiCommentEndBrace > lastMultiComment)) {
                 return fail('missing closing `}` or `*/`', lastOpening);
-            }
-            else {
+            } else {
                 return fail('missing closing `}`', lastOpening);
             }
-        }
-        else if (parenLevel !== 0) {
+        } else if (parenLevel !== 0) {
             return fail('missing closing `)`', lastOpeningParen);
         }
         emitChunk(true);
@@ -2827,21 +2842,21 @@
 
     var getParserInput = (function () {
         var // Less input string
-        input;
+            input;
         var // current chunk
-        j;
+            j;
         var // holds state for backtracking
-        saveStack = [];
+            saveStack = [];
         var // furthest index the parser has gone to
-        furthest;
+            furthest;
         var // if this is furthest we got to, this is the probably cause
-        furthestPossibleErrorMessage;
+            furthestPossibleErrorMessage;
         var // chunkified input
-        chunks;
+            chunks;
         var // current chunk
-        current;
+            current;
         var // index of current chunk, in `input`
-        currentPos;
+            currentPos;
         var parserInput = {};
         var CHARCODE_SPACE = 32;
         var CHARCODE_TAB = 9;
@@ -2851,6 +2866,7 @@
         var CHARCODE_COMMA = 44;
         var CHARCODE_FORWARD_SLASH = 47;
         var CHARCODE_9 = 57;
+
         function skipWhitespace(length) {
             var oldi = parserInput.i;
             var oldj = j;
@@ -2866,7 +2882,7 @@
                 if (parserInput.autoCommentAbsorb && c === CHARCODE_FORWARD_SLASH) {
                     nextChar = inp.charAt(parserInput.i + 1);
                     if (nextChar === '/') {
-                        comment = { index: parserInput.i, isLineComment: true };
+                        comment = {index: parserInput.i, isLineComment: true};
                         var nextNewLine = inp.indexOf('\n', parserInput.i + 2);
                         if (nextNewLine < 0) {
                             nextNewLine = endIndex;
@@ -2875,8 +2891,7 @@
                         comment.text = inp.substr(comment.index, parserInput.i - comment.index);
                         parserInput.commentStore.push(comment);
                         continue;
-                    }
-                    else if (nextChar === '*') {
+                    } else if (nextChar === '*') {
                         var nextStarSlash = inp.indexOf('*/', parserInput.i + 2);
                         if (nextStarSlash >= 0) {
                             comment = {
@@ -2907,9 +2922,10 @@
             }
             return oldi !== parserInput.i || oldj !== j;
         }
+
         parserInput.save = function () {
             currentPos = parserInput.i;
-            saveStack.push({ current: current, i: parserInput.i, j: j });
+            saveStack.push({current: current, i: parserInput.i, j: j});
         };
         parserInput.restore = function (possibleErrorMessage) {
             if (parserInput.i > furthest || (parserInput.i === furthest && possibleErrorMessage && !furthestPossibleErrorMessage)) {
@@ -3016,10 +3032,13 @@
             var loop = true;
             var testChar;
             if (typeof tok === 'string') {
-                testChar = function (char) { return char === tok; };
-            }
-            else {
-                testChar = function (char) { return tok.test(char); };
+                testChar = function (char) {
+                    return char === tok;
+                };
+            } else {
+                testChar = function (char) {
+                    return tok.test(char);
+                };
             }
             do {
                 var nextChar = input.charAt(i);
@@ -3027,15 +3046,13 @@
                     returnVal = input.substr(lastPos, i - lastPos);
                     if (returnVal) {
                         parseGroups.push(returnVal);
-                    }
-                    else {
+                    } else {
                         parseGroups.push(' ');
                     }
                     returnVal = parseGroups;
                     skipWhitespace(i - startPos);
                     loop = false;
-                }
-                else {
+                } else {
                     if (inComment) {
                         if (nextChar === '*' &&
                             input.charAt(i + 1) === '/') {
@@ -3067,8 +3084,7 @@
                                 parseGroups.push(input.substr(lastPos, i - lastPos), quote);
                                 i += quote[1].length - 1;
                                 lastPos = i + 1;
-                            }
-                            else {
+                            } else {
                                 skipWhitespace(i - startPos);
                                 returnVal = nextChar;
                                 loop = false;
@@ -3092,8 +3108,7 @@
                             var expected = blockStack.pop();
                             if (nextChar === expected) {
                                 blockDepth--;
-                            }
-                            else {
+                            } else {
                                 // move the parser to the error and return expected
                                 skipWhitespace(i - startPos);
                                 returnVal = expected;
@@ -3123,17 +3138,24 @@
                     }
                 }
                 return true;
-            }
-            else {
+            } else {
                 return tok.test(current);
             }
         };
         // Specialization of peek()
         // TODO remove or change some currentChar calls to peekChar
-        parserInput.peekChar = function (tok) { return input.charAt(parserInput.i) === tok; };
-        parserInput.currentChar = function () { return input.charAt(parserInput.i); };
-        parserInput.prevChar = function () { return input.charAt(parserInput.i - 1); };
-        parserInput.getInput = function () { return input; };
+        parserInput.peekChar = function (tok) {
+            return input.charAt(parserInput.i) === tok;
+        };
+        parserInput.currentChar = function () {
+            return input.charAt(parserInput.i);
+        };
+        parserInput.prevChar = function () {
+            return input.charAt(parserInput.i - 1);
+        };
+        parserInput.getInput = function () {
+            return input;
+        };
         parserInput.peekNotNumeric = function () {
             var c = input.charCodeAt(parserInput.i);
             // Is the first char of the dimension 0-9, '.', '+' or '-'
@@ -3154,8 +3176,7 @@
             // in the case it causes too much performance issues.
             if (chunkInput) {
                 chunks = chunker(str, failFunction);
-            }
-            else {
+            } else {
                 chunks = [str];
             }
             current = chunks[0];
@@ -3210,6 +3231,7 @@
             }
         };
     }
+
     var functionRegistry = makeRegistry(null);
 
     var MediaSyntaxOptions = {
@@ -3255,6 +3277,7 @@
         currentIndex = currentIndex || 0;
         var parsers;
         var parserInput = getParserInput();
+
         function error(msg, type) {
             throw new LessError({
                 index: parserInput.i,
@@ -3263,6 +3286,7 @@
                 message: msg
             }, imports);
         }
+
         function expect(arg, msg) {
             // some older browsers return typeof 'function' for RegExp
             var result = (arg instanceof Function) ? arg.call(parsers) : parserInput.$re(arg);
@@ -3273,6 +3297,7 @@
                 ? "expected '" + arg + "' got '" + parserInput.currentChar() + "'"
                 : 'unexpected token'));
         }
+
         // Specialization of expect()
         function expectChar(arg, msg) {
             if (parserInput.$char(arg)) {
@@ -3280,6 +3305,7 @@
             }
             error(msg || "expected '" + arg + "' got '" + parserInput.currentChar() + "'");
         }
+
         function getDebugInfo(index) {
             var filename = fileInfo.filename;
             return {
@@ -3287,6 +3313,7 @@
                 fileName: filename
             };
         }
+
         /**
          *  Used after initial parsing to create nodes on the fly
          *
@@ -3313,18 +3340,17 @@
                 var endInfo = parser.end();
                 if (endInfo.isFinished) {
                     callback(null, returnNodes);
-                }
-                else {
+                } else {
                     callback(true, null);
                 }
-            }
-            catch (e) {
+            } catch (e) {
                 throw new LessError({
                     index: e.index + currentIndex,
                     message: e.message
                 }, imports, fileInfo.filename);
             }
         }
+
         //
         // The Parser
         //
@@ -3360,7 +3386,7 @@
                 if (context.pluginManager) {
                     var preProcessors = context.pluginManager.getPreProcessors();
                     for (var i_1 = 0; i_1 < preProcessors.length; i_1++) {
-                        str = preProcessors[i_1].process(str, { context: context, imports: imports, fileInfo: fileInfo });
+                        str = preProcessors[i_1].process(str, {context: context, imports: imports, fileInfo: fileInfo});
                     }
                 }
                 if (globalVars || (additionalData && additionalData.banner)) {
@@ -3392,8 +3418,7 @@
                     root.root = true;
                     root.firstRoot = true;
                     root.functionRegistry = functionRegistry.inherit();
-                }
-                catch (e) {
+                } catch (e) {
                     return callback(new LessError(e, imports, fileInfo.filename));
                 }
                 // If `i` is smaller than the `input.length - 1`,
@@ -3411,11 +3436,9 @@
                         message = 'Unrecognised input';
                         if (endInfo.furthestChar === '}') {
                             message += '. Possibly missing opening \'{\'';
-                        }
-                        else if (endInfo.furthestChar === ')') {
+                        } else if (endInfo.furthestChar === ')') {
                             message += '. Possibly missing opening \'(\'';
-                        }
-                        else if (endInfo.furthestReachedEnd) {
+                        } else if (endInfo.furthestReachedEnd) {
                             message += '. Possibly missing something';
                         }
                     }
@@ -3433,16 +3456,14 @@
                             e = new LessError(e, imports, fileInfo.filename);
                         }
                         return callback(e);
-                    }
-                    else {
+                    } else {
                         return callback(null, root);
                     }
                 };
                 if (context.processImports !== false) {
                     new visitors.ImportVisitor(imports, finish)
                         .run(root);
-                }
-                else {
+                } else {
                     return finish();
                 }
             },
@@ -3519,8 +3540,7 @@
                             this.ruleset() || this.variableCall() || this.entities.call() || this.atrule();
                         if (node) {
                             root.push(node);
-                        }
-                        else {
+                        } else {
                             var foundSemiColon = false;
                             while (parserInput.$char(';')) {
                                 foundSemiColon = true;
@@ -3559,8 +3579,7 @@
                         parserInput.save();
                         if (parserInput.$char('~')) {
                             isEscaped = true;
-                        }
-                        else if (forceEscaped) {
+                        } else if (forceEscaped) {
                             parserInput.restore();
                             return;
                         }
@@ -3639,6 +3658,7 @@
                             boolean: f(condition),
                             'if': f(condition)
                         }[name.toLowerCase()];
+
                         function f(parse, stop) {
                             return {
                                 parse: parse,
@@ -3646,6 +3666,7 @@
                                 // otherwise continue for plain args
                             };
                         }
+
                         function condition() {
                             return [expect(parsers.condition, 'expected condition')];
                         }
@@ -3659,8 +3680,7 @@
                         while (true) {
                             if (prevArgs) {
                                 prevArgs = false;
-                            }
-                            else {
+                            } else {
                                 value = parsers.detachedRuleset() || this.assignment() || parsers.expression();
                                 if (!value) {
                                     break;
@@ -3712,8 +3732,7 @@
                         if (value) {
                             parserInput.forget();
                             return new (tree.Assignment)(key, value);
-                        }
-                        else {
+                        } else {
                             parserInput.restore();
                         }
                     },
@@ -3920,8 +3939,7 @@
                         if (!inValue && parsers.end()) {
                             parserInput.forget();
                             return call;
-                        }
-                        else {
+                        } else {
                             parserInput.forget();
                             return new tree.NamespaceValue(call, lookups, i, fileInfo);
                         }
@@ -3951,8 +3969,7 @@
                             }
                             if (elements) {
                                 elements.push(e);
-                            }
-                            else {
+                            } else {
                                 elements = [e];
                             }
                         }
@@ -3963,8 +3980,7 @@
                         extend = new (tree.Extend)(new (tree.Selector)(elements), option, index + currentIndex, fileInfo);
                         if (extendList) {
                             extendList.push(extend);
-                        }
-                        else {
+                        } else {
                             extendList = [extend];
                         }
                     } while (parserInput.$char(','));
@@ -4039,8 +4055,7 @@
                                 var mixin = new (tree.mixin.Call)(elements, args, index + currentIndex, fileInfo, !lookups && important);
                                 if (lookups) {
                                     return new tree.NamespaceValue(mixin, lookups);
-                                }
-                                else {
+                                } else {
                                     return mixin;
                                 }
                             }
@@ -4067,8 +4082,7 @@
                             elem = new (tree.Element)(c, e, false, elemIndex + currentIndex, fileInfo);
                             if (elements) {
                                 elements.push(elem);
-                            }
-                            else {
+                            } else {
                                 elements = [elem];
                             }
                             c = parserInput.$char('>');
@@ -4077,7 +4091,7 @@
                     },
                     args: function (isCall) {
                         var entities = parsers.entities;
-                        var returner = { args: null, variadic: false };
+                        var returner = {args: null, variadic: false};
                         var expressions = [];
                         var argsSemiColon = [];
                         var argsComma = [];
@@ -4093,8 +4107,7 @@
                         while (true) {
                             if (isCall) {
                                 arg = parsers.detachedRuleset() || parsers.expression();
-                            }
-                            else {
+                            } else {
                                 parserInput.commentStore.length = 0;
                                 if (parserInput.$str('...')) {
                                     returner.variadic = true;
@@ -4102,7 +4115,7 @@
                                         isSemiColonSeparated = true;
                                     }
                                     (isSemiColonSeparated ? argsSemiColon : argsComma)
-                                        .push({ variadic: true });
+                                        .push({variadic: true});
                                     break;
                                 }
                                 arg = entities.variable() || entities.property() || entities.literal() || entities.keyword() || this.call(true);
@@ -4121,8 +4134,7 @@
                                 if (arg.value && arg.value.length == 1) {
                                     val = arg.value[0];
                                 }
-                            }
-                            else {
+                            } else {
                                 val = arg;
                             }
                             if (val && (val instanceof tree.Variable || val instanceof tree.Property)) {
@@ -4137,30 +4149,26 @@
                                     if (!value) {
                                         if (isCall) {
                                             error('could not understand value for named argument');
-                                        }
-                                        else {
+                                        } else {
                                             parserInput.restore();
                                             returner.args = [];
                                             return returner;
                                         }
                                     }
                                     nameLoop = (name = val.name);
-                                }
-                                else if (parserInput.$str('...')) {
+                                } else if (parserInput.$str('...')) {
                                     if (!isCall) {
                                         returner.variadic = true;
                                         if (parserInput.$char(';') && !isSemiColonSeparated) {
                                             isSemiColonSeparated = true;
                                         }
                                         (isSemiColonSeparated ? argsSemiColon : argsComma)
-                                            .push({ name: arg.name, variadic: true });
+                                            .push({name: arg.name, variadic: true});
                                         break;
-                                    }
-                                    else {
+                                    } else {
                                         expand = true;
                                     }
-                                }
-                                else if (!isCall) {
+                                } else if (!isCall) {
                                     name = nameLoop = val.name;
                                     value = null;
                                 }
@@ -4168,7 +4176,7 @@
                             if (value) {
                                 expressions.push(value);
                             }
-                            argsComma.push({ name: nameLoop, value: value, expand: expand });
+                            argsComma.push({name: nameLoop, value: value, expand: expand});
                             if (parserInput.$char(',')) {
                                 hasSep = true;
                                 continue;
@@ -4182,7 +4190,7 @@
                                 if (expressions.length > 1) {
                                     value = new (tree.Value)(expressions);
                                 }
-                                argsSemiColon.push({ name: name, value: value, expand: expand });
+                                argsSemiColon.push({name: name, value: value, expand: expand});
                                 name = null;
                                 expressions = [];
                                 expressionContainsNamed = false;
@@ -4246,12 +4254,10 @@
                             if (ruleset) {
                                 parserInput.forget();
                                 return new (tree.mixin.Definition)(name, params, ruleset, cond, variadic);
-                            }
-                            else {
+                            } else {
                                 parserInput.restore();
                             }
-                        }
-                        else {
+                        } else {
                             parserInput.restore();
                         }
                     },
@@ -4360,12 +4366,10 @@
                             if ((v = this.selector(false)) && parserInput.$char(')')) {
                                 e = new (tree.Paren)(v);
                                 parserInput.forget();
-                            }
-                            else {
+                            } else {
                                 parserInput.restore('Missing closing \')\'');
                             }
-                        }
-                        else {
+                        } else {
                             parserInput.forget();
                         }
                     }
@@ -4403,11 +4407,9 @@
                             parserInput.i++;
                         }
                         return new (tree.Combinator)(c);
-                    }
-                    else if (parserInput.isWhitespace(-1)) {
+                    } else if (parserInput.isWhitespace(-1)) {
                         return new (tree.Combinator)(' ');
-                    }
-                    else {
+                    } else {
                         return new (tree.Combinator)(null);
                     }
                 },
@@ -4433,27 +4435,22 @@
                     while ((isLess && (extendList = this.extend())) || (isLess && (when = parserInput.$str('when'))) || (e = this.element())) {
                         if (when) {
                             condition = expect(this.conditions, 'expected condition');
-                        }
-                        else if (condition) {
+                        } else if (condition) {
                             error('CSS guard can only be used at the end of selector');
-                        }
-                        else if (extendList) {
+                        } else if (extendList) {
                             if (allExtends) {
                                 allExtends = allExtends.concat(extendList);
-                            }
-                            else {
+                            } else {
                                 allExtends = extendList;
                             }
-                        }
-                        else {
+                        } else {
                             if (allExtends) {
                                 error('Extend can only be used at the end of selector');
                             }
                             c = parserInput.currentChar();
                             if (elements) {
                                 elements.push(e);
-                            }
-                            else {
+                            } else {
                                 elements = [e];
                             }
                             e = null;
@@ -4479,8 +4476,7 @@
                         }
                         if (selectors) {
                             selectors.push(s);
-                        }
-                        else {
+                        } else {
                             selectors = [s];
                         }
                         parserInput.commentStore.length = 0;
@@ -4589,8 +4585,7 @@
                             ruleset.debugInfo = debugInfo;
                         }
                         return ruleset;
-                    }
-                    else {
+                    } else {
                         parserInput.restore();
                     }
                 },
@@ -4626,7 +4621,7 @@
                             if (name[0].value && name[0].value.slice(0, 2) === '--') {
                                 value = this.permissiveValue(/[;}]/);
                             }
-                            // Try to store values as anonymous
+                                // Try to store values as anonymous
                             // If we need the value later we'll re-parse it in ruleset.parseValue
                             else {
                                 value = this.anonymousValue();
@@ -4641,8 +4636,7 @@
                             }
                             if (value) {
                                 important = this.important();
-                            }
-                            else if (isVariable) {
+                            } else if (isVariable) {
                                 // As a last resort, try permissiveValue
                                 value = this.permissiveValue();
                             }
@@ -4650,12 +4644,10 @@
                         if (value && (this.end() || hasDR)) {
                             parserInput.forget();
                             return new (tree.Declaration)(name, value, important, merge, index + currentIndex, fileInfo);
-                        }
-                        else {
+                        } else {
                             parserInput.restore();
                         }
-                    }
-                    else {
+                    } else {
                         parserInput.restore();
                     }
                 },
@@ -4683,15 +4675,16 @@
                     var tok = untilTokens || ';';
                     var index = parserInput.i;
                     var result = [];
+
                     function testCurrentChar() {
                         var char = parserInput.currentChar();
                         if (typeof tok === 'string') {
                             return char === tok;
-                        }
-                        else {
+                        } else {
                             return tok.test(char);
                         }
                     }
+
                     if (testCurrentChar()) {
                         return;
                     }
@@ -4712,8 +4705,7 @@
                         value = new (tree.Expression)(value);
                         if (done) {
                             return value;
-                        }
-                        else {
+                        } else {
                             result.push(value);
                         }
                         // Preserve space before $parseUntil as it will not
@@ -4737,8 +4729,7 @@
                             if (Array.isArray(item)) {
                                 // Treat actual quotes as normal quoted values
                                 result.push(new tree.Quoted(item[0], item[1], true, index, fileInfo));
-                            }
-                            else {
+                            } else {
                                 if (i === value.length - 1) {
                                     item = item.trim();
                                 }
@@ -4779,8 +4770,7 @@
                             }
                             features = features && new (tree.Value)(features);
                             return new (tree.Import)(path, features, options, index + currentIndex, fileInfo);
-                        }
-                        else {
+                        } else {
                             parserInput.i = index;
                             error('malformed import statement');
                         }
@@ -4836,8 +4826,7 @@
                         e = entities.keyword() || entities.variable() || entities.mixinLookup();
                         if (e) {
                             nodes.push(e);
-                        }
-                        else if (parserInput.$char('(')) {
+                        } else if (parserInput.$char('(')) {
                             p = this.property();
                             parserInput.save();
                             if (!p && syntaxOptions.queryInParens && parserInput.$re(/^[0-9a-z-]*\s*([<>]=|<=|>=|[<>]|=)/)) {
@@ -4848,8 +4837,7 @@
                                 if (!rangeP) {
                                     parserInput.restore();
                                 }
-                            }
-                            else {
+                            } else {
                                 parserInput.restore();
                                 e = this.value();
                             }
@@ -4857,18 +4845,14 @@
                                 if (p && !e) {
                                     nodes.push(new (tree.Paren)(new (tree.QueryInParens)(p.op, p.lvalue, p.rvalue, rangeP ? rangeP.op : null, rangeP ? rangeP.rvalue : null, p._index)));
                                     e = p;
-                                }
-                                else if (p && e) {
+                                } else if (p && e) {
                                     nodes.push(new (tree.Paren)(new (tree.Declaration)(p, e, null, null, parserInput.i + currentIndex, fileInfo, true)));
-                                }
-                                else if (e) {
+                                } else if (e) {
                                     nodes.push(new (tree.Paren)(e));
-                                }
-                                else {
+                                } else {
                                     error('badly formed media feature definition');
                                 }
-                            }
-                            else {
+                            } else {
                                 error('Missing closing \')\'', 'Parse');
                             }
                         }
@@ -4889,8 +4873,7 @@
                             if (!parserInput.$char(',')) {
                                 break;
                             }
-                        }
-                        else {
+                        } else {
                             e = entities.variable() || entities.mixinLookup();
                             if (e) {
                                 features.push(e);
@@ -4950,9 +4933,8 @@
                                 pluginArgs: args,
                                 isPlugin: true
                             };
-                        }
-                        else {
-                            options = { isPlugin: true };
+                        } else {
+                            options = {isPlugin: true};
                         }
                         if ((path = this.entities.quoted() || this.entities.url())) {
                             if (!parserInput.$char(';')) {
@@ -4960,8 +4942,7 @@
                                 error('missing semi-colon on @plugin');
                             }
                             return new (tree.Import)(path, null, options, index + currentIndex, fileInfo);
-                        }
-                        else {
+                        } else {
                             parserInput.i = index;
                             error('malformed @plugin statement');
                         }
@@ -4978,8 +4959,7 @@
                     if (args[1]) {
                         parserInput.forget();
                         return args[1].trim();
-                    }
-                    else {
+                    } else {
                         parserInput.restore();
                         return null;
                     }
@@ -5044,22 +5024,19 @@
                         if (!value) {
                             error("expected " + name + " identifier");
                         }
-                    }
-                    else if (hasExpression) {
+                    } else if (hasExpression) {
                         value = this.expression();
                         if (!value) {
                             error("expected " + name + " expression");
                         }
-                    }
-                    else if (hasUnknown) {
+                    } else if (hasUnknown) {
                         value = this.permissiveValue(/^[{;]/);
                         hasBlock = (parserInput.currentChar() === '{');
                         if (!value) {
                             if (!hasBlock && parserInput.currentChar() !== ';') {
                                 error(name + " rule is missing block or ending semi-colon");
                             }
-                        }
-                        else if (!value.value) {
+                        } else if (!value.value) {
                             value = null;
                         }
                     }
@@ -5202,9 +5179,11 @@
                     var result;
                     var logical;
                     var next;
+
                     function or() {
                         return parserInput.$str('or');
                     }
+
                     result = this.conditionAnd(needsParens);
                     if (!result) {
                         return;
@@ -5214,8 +5193,7 @@
                         next = this.condition(needsParens);
                         if (next) {
                             result = new (tree.Condition)(logical, result, next);
-                        }
-                        else {
+                        } else {
                             return;
                         }
                     }
@@ -5226,6 +5204,7 @@
                     var logical;
                     var next;
                     var self = this;
+
                     function insideCondition() {
                         var cond = self.negatedCondition(needsParens) || self.parenthesisCondition(needsParens);
                         if (!cond && !needsParens) {
@@ -5233,9 +5212,11 @@
                         }
                         return cond;
                     }
+
                     function and() {
                         return parserInput.$str('and');
                     }
+
                     result = insideCondition();
                     if (!result) {
                         return;
@@ -5245,8 +5226,7 @@
                         next = this.conditionAnd(needsParens);
                         if (next) {
                             result = new (tree.Condition)(logical, result, next);
-                        }
-                        else {
+                        } else {
                             return;
                         }
                     }
@@ -5277,6 +5257,7 @@
                         parserInput.forget();
                         return body;
                     }
+
                     var body;
                     parserInput.save();
                     if (!parserInput.$str('(')) {
@@ -5312,35 +5293,28 @@
                     }).bind(this);
                     if (preparsedCond) {
                         a = preparsedCond;
-                    }
-                    else {
+                    } else {
                         a = cond();
                     }
                     if (a) {
                         if (parserInput.$char('>')) {
                             if (parserInput.$char('=')) {
                                 op = '>=';
-                            }
-                            else {
+                            } else {
                                 op = '>';
                             }
-                        }
-                        else if (parserInput.$char('<')) {
+                        } else if (parserInput.$char('<')) {
                             if (parserInput.$char('=')) {
                                 op = '<=';
-                            }
-                            else {
+                            } else {
                                 op = '<';
                             }
-                        }
-                        else if (parserInput.$char('=')) {
+                        } else if (parserInput.$char('=')) {
                             if (parserInput.$char('>')) {
                                 op = '=>';
-                            }
-                            else if (parserInput.$char('<')) {
+                            } else if (parserInput.$char('<')) {
                                 op = '=<';
-                            }
-                            else {
+                            } else {
                                 op = '=';
                             }
                         }
@@ -5348,12 +5322,10 @@
                             b = cond();
                             if (b) {
                                 c = new (tree.Condition)(op, a, b, index + currentIndex, false);
-                            }
-                            else {
+                            } else {
                                 error('expected expression');
                             }
-                        }
-                        else if (!preparsedCond) {
+                        } else if (!preparsedCond) {
                             c = new (tree.Condition)('=', a, new (tree.Keyword)('true'), index + currentIndex, false);
                         }
                         return c;
@@ -5435,6 +5407,7 @@
                         parserInput.forget();
                         return name;
                     }
+
                     function match(re) {
                         var i = parserInput.i;
                         var chunk = parserInput.$re(re);
@@ -5443,6 +5416,7 @@
                             return name.push(chunk[1]);
                         }
                     }
+
                     match(/^(\*?)/);
                     while (true) {
                         if (!match(/^((?:[\w-]+)|(?:[@$]\{[\w-]+\}))/)) {
@@ -5532,7 +5506,8 @@
             return els;
         },
         createEmptySelectors: function () {
-            var el = new Element('', '&', false, this._index, this._fileInfo), sels = [new Selector([el], null, null, this._index, this._fileInfo)];
+            var el = new Element('', '&', false, this._index, this._fileInfo),
+                sels = [new Selector([el], null, null, this._index, this._fileInfo)];
             sels[0].mediaEmpty = true;
             return sels;
         },
@@ -5545,8 +5520,7 @@
             olen = other.length;
             if (olen === 0 || len < olen) {
                 return 0;
-            }
-            else {
+            } else {
                 for (i = 0; i < olen; i++) {
                     if (elements[i].value !== other[i]) {
                         return 0;
@@ -5566,8 +5540,7 @@
                 if (elements[0] === '&') {
                     elements.shift();
                 }
-            }
-            else {
+            } else {
                 elements = [];
             }
             return (this.mixinElements_ = elements);
@@ -5582,8 +5555,12 @@
             var evaldCondition = this.condition && this.condition.eval(context);
             var elements = this.elements;
             var extendList = this.extendList;
-            elements = elements && elements.map(function (e) { return e.eval(context); });
-            extendList = extendList && extendList.map(function (extend) { return extend.eval(context); });
+            elements = elements && elements.map(function (e) {
+                return e.eval(context);
+            });
+            extendList = extendList && extendList.map(function (extend) {
+                return extend.eval(context);
+            });
             return this.createDerived(elements, extendList, evaldCondition);
         },
         genCSS: function (context, output) {
@@ -5607,8 +5584,7 @@
         }
         if (!Array.isArray(value)) {
             this.value = [value];
-        }
-        else {
+        } else {
             this.value = value;
         }
     };
@@ -5622,8 +5598,7 @@
         eval: function (context) {
             if (this.value.length === 1) {
                 return this.value[0].eval(context);
-            }
-            else {
+            } else {
                 return new Value(this.value.map(function (v) {
                     return v.eval(context);
                 }));
@@ -5647,7 +5622,7 @@
         type: 'Keyword',
         genCSS: function (context, output) {
             if (this.value === '%') {
-                throw { type: 'Syntax', message: 'Invalid % without number' };
+                throw {type: 'Syntax', message: 'Invalid % without number'};
             }
             output.add(this.value);
         }
@@ -5684,16 +5659,22 @@
     });
 
     var MATH$1 = Math$1;
+
     function evalName(context, name) {
         var value = '';
         var i;
         var n = name.length;
-        var output = { add: function (s) { value += s; } };
+        var output = {
+            add: function (s) {
+                value += s;
+            }
+        };
         for (i = 0; i < n; i++) {
             name[i].eval(context).genCSS(context, output);
         }
         return value;
     }
+
     var Declaration = function (name, value, important, merge, index, currentFileInfo, inline, variable) {
         this.name = name;
         this.value = (value instanceof Node) ? value : new Value([value ? new Anonymous(value) : null]);
@@ -5713,8 +5694,7 @@
             output.add(this.name + (context.compress ? ':' : ': '), this.fileInfo(), this.getIndex());
             try {
                 this.value.genCSS(context, output);
-            }
-            catch (e) {
+            } catch (e) {
                 e.index = this._index;
                 e.filename = this._fileInfo.filename;
                 throw e;
@@ -5740,8 +5720,10 @@
                 context.importantScope.push({});
                 evaldValue = this.value.eval(context);
                 if (!this.variable && evaldValue.type === 'DetachedRuleset') {
-                    throw { message: 'Rulesets cannot be evaluated on a property.',
-                        index: this.getIndex(), filename: this.fileInfo().filename };
+                    throw {
+                        message: 'Rulesets cannot be evaluated on a property.',
+                        index: this.getIndex(), filename: this.fileInfo().filename
+                    };
                 }
                 var important = this.important;
                 var importantResult = context.importantScope.pop();
@@ -5749,15 +5731,13 @@
                     important = importantResult.important;
                 }
                 return new Declaration(name, evaldValue, important, this.merge, this.getIndex(), this.fileInfo(), this.inline, variable);
-            }
-            catch (e) {
+            } catch (e) {
                 if (typeof e.index !== 'number') {
                     e.index = this.getIndex();
                     e.filename = this.fileInfo().filename;
                 }
                 throw e;
-            }
-            finally {
+            } finally {
                 if (mathBypass) {
                     context.math = prevMath;
                 }
@@ -5771,6 +5751,7 @@
     function asComment(ctx) {
         return "/* line " + ctx.debugInfo.lineNumber + ", " + ctx.debugInfo.fileName + " */\n";
     }
+
     function asMediaQuery(ctx) {
         var filenameWithProtocol = ctx.debugInfo.fileName;
         if (!/^[a-z]+:\/\//i.test(filenameWithProtocol)) {
@@ -5783,6 +5764,7 @@
             return "\\" + a;
         }) + "}line{font-family:\\00003" + ctx.debugInfo.lineNumber + "}}\n";
     }
+
     function debugInfo(context, ctx, lineSeparator) {
         var result = '';
         if (context.dumpLineNumbers && !context.compress) {
@@ -5859,12 +5841,13 @@
     Ruleset.prototype = Object.assign(new Node(), {
         type: 'Ruleset',
         isRuleset: true,
-        isRulesetLike: function () { return true; },
+        isRulesetLike: function () {
+            return true;
+        },
         accept: function (visitor) {
             if (this.paths) {
                 this.paths = visitor.visitArray(this.paths, true);
-            }
-            else if (this.selectors) {
+            } else if (this.selectors) {
                 this.selectors = visitor.visitArray(this.selectors);
             }
             if (this.rules && this.rules.length) {
@@ -5912,8 +5895,7 @@
                     });
                 }
                 defaultFunc.reset();
-            }
-            else {
+            } else {
                 hasOnePassingSelector = true;
             }
             var rules = this.rules ? copyArray(this.rules) : null;
@@ -5982,8 +5964,7 @@
                     rsRules.splice.apply(rsRules, [i, 1].concat(rules));
                     i += rules.length - 1;
                     ruleset.resetCache();
-                }
-                else if (rule.type === 'VariableCall') {
+                } else if (rule.type === 'VariableCall') {
                     /* jshint loopfunc:true */
                     rules = rule.eval(context).rules.filter(function (r) {
                         if ((r instanceof Declaration) && r.variable) {
@@ -6044,8 +6025,7 @@
                     if (importRules && (importRules.length || importRules.length === 0)) {
                         rules.splice.apply(rules, [i, 1].concat(importRules));
                         i += importRules.length - 1;
-                    }
-                    else {
+                    } else {
                         rules.splice(i, 1, importRules);
                     }
                     this.resetCache();
@@ -6056,8 +6036,7 @@
             var result = new Ruleset(this.selectors, this.rules.map(function (r) {
                 if (r.makeImportant) {
                     return r.makeImportant();
-                }
-                else {
+                } else {
                     return r;
                 }
             }), this.strictImports, this.visibilityInfo());
@@ -6116,8 +6095,7 @@
                         // Properties don't overwrite as they can merge
                         if (!hash["$" + name_2]) {
                             hash["$" + name_2] = [r];
-                        }
-                        else {
+                        } else {
                             hash["$" + name_2].push(r);
                         }
                     }
@@ -6148,6 +6126,7 @@
         },
         parseValue: function (toParse) {
             var self = this;
+
             function transformDeclaration(decl) {
                 if (decl.value instanceof Anonymous && !decl.parsed) {
                     if (typeof decl.value.value === 'string') {
@@ -6161,20 +6140,18 @@
                                 decl.parsed = true;
                             }
                         });
-                    }
-                    else {
+                    } else {
                         decl.parsed = true;
                     }
                     return decl;
-                }
-                else {
+                } else {
                     return decl;
                 }
             }
+
             if (!Array.isArray(toParse)) {
                 return transformDeclaration.call(self, toParse);
-            }
-            else {
+            } else {
                 var nodes_1 = [];
                 toParse.forEach(function (n) {
                     nodes_1.push(transformDeclaration.call(self, n));
@@ -6201,8 +6178,7 @@
             var rules = this.rules;
             if (rules) {
                 rules.unshift(rule);
-            }
-            else {
+            } else {
                 this.rules = [rule];
             }
             this.setParent(rule, this);
@@ -6229,9 +6205,8 @@
                                     }
                                     Array.prototype.push.apply(rules, foundMixins);
                                 }
-                            }
-                            else {
-                                rules.push({ rule: rule, path: [] });
+                            } else {
+                                rules.push({rule: rule, path: []});
                             }
                             break;
                         }
@@ -6247,7 +6222,7 @@
             var charsetRuleNodes = [];
             var ruleNodes = [];
             var // Line number debugging
-            debugInfo$1;
+                debugInfo$1;
             var rule;
             var path;
             context.tabLevel = (context.tabLevel || 0);
@@ -6265,17 +6240,14 @@
                         importNodeIndex++;
                     }
                     ruleNodes.push(rule);
-                }
-                else if (rule.isCharset && rule.isCharset()) {
+                } else if (rule.isCharset && rule.isCharset()) {
                     ruleNodes.splice(charsetNodeIndex, 0, rule);
                     charsetNodeIndex++;
                     importNodeIndex++;
-                }
-                else if (rule.type === 'Import') {
+                } else if (rule.type === 'Import') {
                     ruleNodes.splice(importNodeIndex, 0, rule);
                     importNodeIndex++;
-                }
-                else {
+                } else {
                     ruleNodes.push(rule);
                 }
             }
@@ -6320,15 +6292,13 @@
                 }
                 if (rule.genCSS) {
                     rule.genCSS(context, output);
-                }
-                else if (rule.value) {
+                } else if (rule.value) {
                     output.add(rule.value.toString());
                 }
                 context.lastRule = currentLastRule;
                 if (!context.lastRule && rule.isVisible()) {
                     output.add(context.compress ? '' : ("\n" + tabRuleStr));
-                }
-                else {
+                } else {
                     context.lastRule = false;
                 }
             }
@@ -6350,8 +6320,7 @@
                 var replacementParen, j;
                 if (elementsToPak.length === 0) {
                     replacementParen = new Paren(elementsToPak[0]);
-                }
-                else {
+                } else {
                     var insideParent = new Array(elementsToPak.length);
                     for (j = 0; j < elementsToPak.length; j++) {
                         insideParent[j] = new Element(null, elementsToPak[j], originalElement.isVariable, originalElement._index, originalElement._fileInfo);
@@ -6360,12 +6329,14 @@
                 }
                 return replacementParen;
             }
+
             function createSelector(containedElement, originalElement) {
                 var element, selector;
                 element = new Element(null, containedElement, originalElement.isVariable, originalElement._index, originalElement._fileInfo);
                 selector = new Selector([element]);
                 return selector;
             }
+
             // joins selector path from `beginningPath` with selector path in `addPath`
             // `replacedElement` contains element that is being replaced by `addPath`
             // returns concatenated path
@@ -6379,8 +6350,7 @@
                     newSelectorPath = copyArray(beginningPath);
                     lastSelector = newSelectorPath.pop();
                     newJoinedSelector = originalSelector.createDerived(copyArray(lastSelector.elements));
-                }
-                else {
+                } else {
                     newJoinedSelector = originalSelector.createDerived([]);
                 }
                 if (addPath.length > 0) {
@@ -6412,6 +6382,7 @@
                 }
                 return newSelectorPath;
             }
+
             // joins selector path from `beginningPath` with every selector path in `addPaths` array
             // `replacedElement` contains element that is being replaced by `addPath`
             // returns array with all concatenated paths
@@ -6423,6 +6394,7 @@
                 }
                 return result;
             }
+
             function mergeElementsOnToSelectors(elements, selectors) {
                 var i, sel;
                 if (elements.length === 0) {
@@ -6436,12 +6408,12 @@
                     // if the previous thing in sel is a parent this needs to join on to it
                     if (sel.length > 0) {
                         sel[sel.length - 1] = sel[sel.length - 1].createDerived(sel[sel.length - 1].elements.concat(elements));
-                    }
-                    else {
+                    } else {
                         sel.push(new Selector(elements));
                     }
                 }
             }
+
             // replace all parent selectors inside `inSelector` by content of `context` array
             // resulting selectors are returned inside `paths` array
             // returns true if `inSelector` contained at least one parent selector
@@ -6456,7 +6428,9 @@
                 // }
                 // == [[.a] [.c]] [[.b] [.c]]
                 //
-                var i, j, k, currentElements, newSelectors, selectorsMultiplied, sel, el, hadParentSelector = false, length, lastSelector;
+                var i, j, k, currentElements, newSelectors, selectorsMultiplied, sel, el, hadParentSelector = false,
+                    length, lastSelector;
+
                 function findNestedSelector(element) {
                     var maybeSelector;
                     if (!(element.value instanceof Paren)) {
@@ -6468,6 +6442,7 @@
                     }
                     return maybeSelector;
                 }
+
                 // the elements from the current selector so far
                 currentElements = [];
                 // the current list of new selectors to add to the path.
@@ -6496,12 +6471,10 @@
                             }
                             newSelectors = replacedNewSelectors;
                             currentElements = [];
-                        }
-                        else {
+                        } else {
                             currentElements.push(el);
                         }
-                    }
-                    else {
+                    } else {
                         hadParentSelector = true;
                         // the new list of selectors to add
                         selectorsMultiplied = [];
@@ -6520,8 +6493,7 @@
                                     sel[0].elements.push(new Element(el.combinator, '', el.isVariable, el._index, el._fileInfo));
                                 }
                                 selectorsMultiplied.push(sel);
-                            }
-                            else {
+                            } else {
                                 // and the parent selectors
                                 for (k = 0; k < context.length; k++) {
                                     // We need to put the current selectors
@@ -6550,11 +6522,13 @@
                 }
                 return hadParentSelector;
             }
+
             function deriveSelector(visibilityInfo, deriveFrom) {
                 var newSelector = deriveFrom.createDerived(deriveFrom.elements, deriveFrom.extendList, deriveFrom.evaldCondition);
                 newSelector.copyVisibilityInfo(visibilityInfo);
                 return newSelector;
             }
+
             // joinSelector code follows
             var i, newPaths, hadParentSelector;
             newPaths = [];
@@ -6567,8 +6541,7 @@
                         concatenated.push(selector);
                         newPaths.push(concatenated);
                     }
-                }
-                else {
+                } else {
                     newPaths = [[selector]];
                 }
             }
@@ -6585,8 +6558,7 @@
         if (rules) {
             if (Array.isArray(rules)) {
                 this.rules = rules;
-            }
-            else {
+            } else {
                 this.rules = [rules];
                 this.rules[0].selectors = (new Selector([], null, null, index, currentFileInfo)).createEmptySelectors();
             }
@@ -6628,8 +6600,7 @@
             }
             if (rules) {
                 this.outputRuleset(context, output, rules);
-            }
-            else {
+            } else {
                 output.add(';');
             }
         },
@@ -6691,8 +6662,7 @@
             var tabSetStr = "\n" + Array(context.tabLevel).join('  '), tabRuleStr = tabSetStr + "  ";
             if (!ruleCnt) {
                 output.add(" {" + tabSetStr + "}");
-            }
-            else {
+            } else {
                 output.add(" {" + tabRuleStr);
                 rules[0].genCSS(context, output);
                 for (i = 1; i < ruleCnt; i++) {
@@ -6730,8 +6700,7 @@
         this.denominator = denominator ? copyArray(denominator).sort() : [];
         if (backupUnit) {
             this.backupUnit = backupUnit;
-        }
-        else if (numerator && numerator.length) {
+        } else if (numerator && numerator.length) {
             this.backupUnit = numerator[0];
         }
     };
@@ -6745,11 +6714,9 @@
             var strictUnits = context && context.strictUnits;
             if (this.numerator.length === 1) {
                 output.add(this.numerator[0]); // the ideal situation
-            }
-            else if (!strictUnits && this.backupUnit) {
+            } else if (!strictUnits && this.backupUnit) {
                 output.add(this.backupUnit);
-            }
-            else if (!strictUnits && this.denominator.length) {
+            } else if (!strictUnits && this.denominator.length) {
                 output.add(this.denominator[0]);
             }
         },
@@ -6827,8 +6794,7 @@
                         for (i = 0; i < count; i++) {
                             this.numerator.push(atomicUnit);
                         }
-                    }
-                    else if (count < 0) {
+                    } else if (count < 0) {
                         for (i = 0; i < -count; i++) {
                             this.denominator.push(atomicUnit);
                         }
@@ -6903,8 +6869,7 @@
                     if (this.unit.backupUnit) {
                         unit.backupUnit = this.unit.backupUnit;
                     }
-                }
-                else if (other.unit.numerator.length === 0 && unit.denominator.length === 0) ;
+                } else if (other.unit.numerator.length === 0 && unit.denominator.length === 0) ;
                 else {
                     other = other.convertTo(this.unit.usedUnits());
                     if (context.strictUnits && other.unit.toString() !== unit.toString()) {
@@ -6913,13 +6878,11 @@
                     }
                     value = this._operate(context, op, this.value, other.value);
                 }
-            }
-            else if (op === '*') {
+            } else if (op === '*') {
                 unit.numerator = unit.numerator.concat(other.unit.numerator).sort();
                 unit.denominator = unit.denominator.concat(other.unit.denominator).sort();
                 unit.cancel();
-            }
-            else if (op === '/') {
+            } else if (op === '/') {
                 unit.numerator = unit.numerator.concat(other.unit.denominator).sort();
                 unit.denominator = unit.denominator.concat(other.unit.numerator).sort();
                 unit.cancel();
@@ -6934,8 +6897,7 @@
             if (this.unit.isEmpty() || other.unit.isEmpty()) {
                 a = this;
                 b = other;
-            }
-            else {
+            } else {
                 a = this.unify();
                 b = other.unify();
                 if (a.unit.compare(b.unit) !== 0) {
@@ -6945,7 +6907,7 @@
             return Node.numericCompare(a.value, b.value);
         },
         unify: function () {
-            return this.convertTo({ length: 'px', duration: 's', angle: 'rad' });
+            return this.convertTo({length: 'px', duration: 's', angle: 'rad'});
         },
         convertTo: function (conversions) {
             var value = this.value;
@@ -6969,8 +6931,7 @@
                 if (group.hasOwnProperty(atomicUnit)) {
                     if (denominator) {
                         value = value / (group[atomicUnit] / group[targetUnit]);
-                    }
-                    else {
+                    } else {
                         value = value * (group[atomicUnit] / group[targetUnit]);
                     }
                     return targetUnit;
@@ -7015,12 +6976,13 @@
                         && a.op === '/' && context.math === MATH.PARENS_DIVISION) {
                         return new Operation(this.op, [a, b], this.isSpaced);
                     }
-                    throw { type: 'Operation',
-                        message: 'Operation on an invalid type' };
+                    throw {
+                        type: 'Operation',
+                        message: 'Operation on an invalid type'
+                    };
                 }
                 return a.operate(context, op, b);
-            }
-            else {
+            } else {
                 return new Operation(this.op, [a, b], this.isSpaced);
             }
         },
@@ -7063,6 +7025,7 @@
         };
         return __assign.apply(this, arguments);
     };
+
     function __spreadArray(to, from, pack) {
         if (pack || arguments.length === 2)
             for (var i = 0, l = from.length, ar; i < l; i++) {
@@ -7102,14 +7065,12 @@
                     }
                     return e.eval(context);
                 }), this.noSpacing);
-            }
-            else if (this.value.length === 1) {
+            } else if (this.value.length === 1) {
                 if (this.value[0].parens && !this.value[0].parensInOp && !context.inCalc) {
                     doubleParen = true;
                 }
                 returnValue = this.value[0].eval(context);
-            }
-            else {
+            } else {
                 returnValue = this;
             }
             if (inParenthesis) {
@@ -7144,6 +7105,7 @@
             this.currentFileInfo = currentFileInfo;
             this.func = context.frames[0].functionRegistry.get(this.name);
         }
+
         functionCaller.prototype.isValid = function () {
             return Boolean(this.func);
         };
@@ -7154,29 +7116,32 @@
             }
             var evalArgs = this.func.evalArgs;
             if (evalArgs !== false) {
-                args = args.map(function (a) { return a.eval(_this.context); });
+                args = args.map(function (a) {
+                    return a.eval(_this.context);
+                });
             }
-            var commentFilter = function (item) { return !(item.type === 'Comment'); };
+            var commentFilter = function (item) {
+                return !(item.type === 'Comment');
+            };
             // This code is terrible and should be replaced as per this issue...
             // https://github.com/less/less.js/issues/2477
             args = args
                 .filter(commentFilter)
                 .map(function (item) {
-                if (item.type === 'Expression') {
-                    var subNodes = item.value.filter(commentFilter);
-                    if (subNodes.length === 1) {
-                        // https://github.com/less/less.js/issues/3616
-                        if (item.parens && subNodes[0].op === '/') {
-                            return item;
+                    if (item.type === 'Expression') {
+                        var subNodes = item.value.filter(commentFilter);
+                        if (subNodes.length === 1) {
+                            // https://github.com/less/less.js/issues/3616
+                            if (item.parens && subNodes[0].op === '/') {
+                                return item;
+                            }
+                            return subNodes[0];
+                        } else {
+                            return new Expression(subNodes);
                         }
-                        return subNodes[0];
                     }
-                    else {
-                        return new Expression(subNodes);
-                    }
-                }
-                return item;
-            });
+                    return item;
+                });
             if (evalArgs === false) {
                 return this.func.apply(this, __spreadArray([this.context], args));
             }
@@ -7235,8 +7200,7 @@
                 try {
                     result = funcCaller.call(this.args);
                     exitCalc();
-                }
-                catch (e) {
+                } catch (e) {
                     // eslint-disable-next-line no-prototype-builtins
                     if (e.hasOwnProperty('line') && e.hasOwnProperty('column')) {
                         throw e;
@@ -7257,8 +7221,7 @@
                 if (!(result instanceof Node)) {
                     if (!result || result === true) {
                         result = new Anonymous(null);
-                    }
-                    else {
+                    } else {
                         result = new Anonymous(result.toString());
                     }
                 }
@@ -7266,7 +7229,9 @@
                 result._fileInfo = this._fileInfo;
                 return result;
             }
-            var args = this.args.map(function (a) { return a.eval(context); });
+            var args = this.args.map(function (a) {
+                return a.eval(context);
+            });
             exitCalc();
             return new Call(this.name, args, this.getIndex(), this.fileInfo());
         },
@@ -7295,10 +7260,12 @@
                 name = "@" + new Variable(name.slice(1), this.getIndex(), this.fileInfo()).eval(context).value;
             }
             if (this.evaluating) {
-                throw { type: 'Name',
+                throw {
+                    type: 'Name',
                     message: "Recursive variable definition for " + name,
                     filename: this.fileInfo().filename,
-                    index: this.getIndex() };
+                    index: this.getIndex()
+                };
             }
             this.evaluating = true;
             variable = this.find(context.frames, function (frame) {
@@ -7311,8 +7278,7 @@
                     // If in calc, wrap vars in a function call to cascade evaluate args first
                     if (context.inCalc) {
                         return (new Call('_SELF', [v.value])).eval(context);
-                    }
-                    else {
+                    } else {
                         return v.value.eval(context);
                     }
                 }
@@ -7320,12 +7286,13 @@
             if (variable) {
                 this.evaluating = false;
                 return variable;
-            }
-            else {
-                throw { type: 'Name',
+            } else {
+                throw {
+                    type: 'Name',
                     message: "variable " + name + " is undefined",
                     filename: this.fileInfo().filename,
-                    index: this.getIndex() };
+                    index: this.getIndex()
+                };
             }
         },
         find: function (obj, fun) {
@@ -7352,10 +7319,12 @@
             // TODO: shorten this reference
             var mergeRules = context.pluginManager.less.visitors.ToCSSVisitor.prototype._mergeRules;
             if (this.evaluating) {
-                throw { type: 'Name',
+                throw {
+                    type: 'Name',
                     message: "Recursive property reference for " + name,
                     filename: this.fileInfo().filename,
-                    index: this.getIndex() };
+                    index: this.getIndex()
+                };
             }
             this.evaluating = true;
             property = this.find(context.frames, function (frame) {
@@ -7379,12 +7348,13 @@
             if (property) {
                 this.evaluating = false;
                 return property;
-            }
-            else {
-                throw { type: 'Name',
+            } else {
+                throw {
+                    type: 'Name',
                     message: "Property '" + name + "' is undefined",
                     filename: this.currentFileInfo.filename,
-                    index: this.index };
+                    index: this.index
+                };
             }
         },
         find: function (obj, fun) {
@@ -7460,6 +7430,7 @@
                 var v = new Property("$" + name, that.getIndex(), that.fileInfo()).eval(context, true);
                 return (v instanceof Quoted) ? v.value : v.toCSS();
             };
+
             function iterativeReplace(value, regexp, replacementFnc) {
                 var evaluatedValue = value;
                 do {
@@ -7468,6 +7439,7 @@
                 } while (value !== evaluatedValue);
                 return evaluatedValue;
             }
+
             value = iterativeReplace(value, this.variableRegex, variableReplacement);
             value = iterativeReplace(value, this.propRegex, propertyReplacement);
             return new Quoted(this.quote + value + this.quote, value, this.escaped, this.getIndex(), this.fileInfo());
@@ -7476,16 +7448,18 @@
             // when comparing quoted strings allow the quote to differ
             if (other.type === 'Quoted' && !this.escaped && !other.escaped) {
                 return Node.numericCompare(this.value, other.value);
-            }
-            else {
+            } else {
                 return other.toCSS && this.toCSS() === other.toCSS() ? 0 : undefined;
             }
         }
     });
 
     function escapePath(path) {
-        return path.replace(/[()'"\s]/g, function (match) { return "\\" + match; });
+        return path.replace(/[()'"\s]/g, function (match) {
+            return "\\" + match;
+        });
     }
+
     var URL = function (val, index, currentFileInfo, isEvald) {
         this.value = val;
         this._index = index;
@@ -7515,8 +7489,7 @@
                         rootpath = escapePath(rootpath);
                     }
                     val.value = context.rewritePath(val.value, rootpath);
-                }
-                else {
+                } else {
                     val.value = context.normalizePath(val.value);
                 }
                 // Add url args if enabled
@@ -7526,8 +7499,7 @@
                         var urlArgs = delimiter + context.urlArgs;
                         if (val.value.indexOf('#') !== -1) {
                             val.value = val.value.replace('#', urlArgs + "#");
-                        }
-                        else {
+                        } else {
                             val.value += urlArgs;
                         }
                     }
@@ -7581,7 +7553,9 @@
             //    b and c and d
             //    b and c and e
             this.features = new Value(this.permute(path).map(function (path) {
-                path = path.map(function (fragment) { return fragment.toCSS ? fragment : new Anonymous(fragment); });
+                path = path.map(function (fragment) {
+                    return fragment.toCSS ? fragment : new Anonymous(fragment);
+                });
                 for (i = path.length - 1; i > 0; i--) {
                     path.splice(i, 0, new Anonymous('and'));
                 }
@@ -7594,11 +7568,9 @@
         permute: function (arr) {
             if (arr.length === 0) {
                 return [];
-            }
-            else if (arr.length === 1) {
+            } else if (arr.length === 1) {
                 return arr[0];
-            }
-            else {
+            } else {
                 var result = [];
                 var rest = this.permute(arr.slice(1));
                 for (var i_1 = 0; i_1 < rest.length; i_1++) {
@@ -7631,7 +7603,8 @@
         this.setParent(this.features, this);
         this.setParent(this.rules, this);
     };
-    Media.prototype = Object.assign(new AtRule(), __assign(__assign({ type: 'Media' }, NestableAtRulePrototype), { genCSS: function (context, output) {
+    Media.prototype = Object.assign(new AtRule(), __assign(__assign({type: 'Media'}, NestableAtRulePrototype), {
+        genCSS: function (context, output) {
             output.add('@media ', this._fileInfo, this._index);
             this.features.genCSS(context, output);
             this.outputRuleset(context, output, this.rules);
@@ -7655,7 +7628,8 @@
             context.mediaPath.pop();
             return context.mediaPath.length === 0 ? media.evalTop(context) :
                 media.evalNested(context);
-        } }));
+        }
+    }));
 
     //
     // CSS @import node
@@ -7678,8 +7652,7 @@
         this.allowRoot = true;
         if (this.options.less !== undefined || this.options.inline) {
             this.css = !this.options.less || this.options.inline;
-        }
-        else {
+        } else {
             var pathValue = this.getPath();
             if (pathValue && /[#.&?]css([?;].*)?$/.test(pathValue)) {
                 this.css = true;
@@ -7742,8 +7715,7 @@
                     pathValue &&
                     context.pathRequiresRewrite(pathValue)) {
                     path.value = context.rewritePath(pathValue, fileInfo.rootpath);
-                }
-                else {
+                } else {
                     path.value = context.normalizePath(path.value);
                 }
             }
@@ -7756,8 +7728,7 @@
                     result.forEach(function (node) {
                         node.addVisibilityBlock();
                     });
-                }
-                else {
+                } else {
                     result.addVisibilityBlock();
                 }
             }
@@ -7771,8 +7742,7 @@
                 if (this.root && this.root.eval) {
                     try {
                         this.root.eval(context);
-                    }
-                    catch (e) {
+                    } catch (e) {
                         e.message = 'Plugin error during evaluation';
                         throw new LessError(e, this.root.imports, this.root.filename);
                     }
@@ -7797,46 +7767,47 @@
                     reference: this.path._fileInfo && this.path._fileInfo.reference
                 }, true, true);
                 return this.features ? new Media([contents], this.features.value) : [contents];
-            }
-            else if (this.css) {
+            } else if (this.css) {
                 var newImport = new Import(this.evalPath(context), features, this.options, this._index);
                 if (!newImport.css && this.error) {
                     throw this.error;
                 }
                 return newImport;
-            }
-            else if (this.root) {
+            } else if (this.root) {
                 ruleset = new Ruleset(null, copyArray(this.root.rules));
                 ruleset.evalImports(context);
                 return this.features ? new Media(ruleset.rules, this.features.value) : ruleset.rules;
-            }
-            else {
+            } else {
                 return [];
             }
         }
     });
 
-    var JsEvalNode = function () { };
+    var JsEvalNode = function () {
+    };
     JsEvalNode.prototype = Object.assign(new Node(), {
         evaluateJavaScript: function (expression, context) {
             var result;
             var that = this;
             var evalContext = {};
             if (!context.javascriptEnabled) {
-                throw { message: 'Inline JavaScript is not enabled. Is it set in your options?',
+                throw {
+                    message: 'Inline JavaScript is not enabled. Is it set in your options?',
                     filename: this.fileInfo().filename,
-                    index: this.getIndex() };
+                    index: this.getIndex()
+                };
             }
             expression = expression.replace(/@\{([\w-]+)\}/g, function (_, name) {
                 return that.jsify(new Variable("@" + name, that.getIndex(), that.fileInfo()).eval(context));
             });
             try {
                 expression = new Function("return (" + expression + ")");
-            }
-            catch (e) {
-                throw { message: "JavaScript evaluation error: " + e.message + " from `" + expression + "`",
+            } catch (e) {
+                throw {
+                    message: "JavaScript evaluation error: " + e.message + " from `" + expression + "`",
                     filename: this.fileInfo().filename,
-                    index: this.getIndex() };
+                    index: this.getIndex()
+                };
             }
             var variables = context.frames[0].variables();
             for (var k in variables) {
@@ -7852,19 +7823,21 @@
             }
             try {
                 result = expression.call(evalContext);
-            }
-            catch (e) {
-                throw { message: "JavaScript evaluation error: '" + e.name + ": " + e.message.replace(/["]/g, '\'') + "'",
+            } catch (e) {
+                throw {
+                    message: "JavaScript evaluation error: '" + e.name + ": " + e.message.replace(/["]/g, '\'') + "'",
                     filename: this.fileInfo().filename,
-                    index: this.getIndex() };
+                    index: this.getIndex()
+                };
             }
             return result;
         },
         jsify: function (obj) {
             if (Array.isArray(obj.value) && (obj.value.length > 1)) {
-                return "[" + obj.value.map(function (v) { return v.toCSS(); }).join(', ') + "]";
-            }
-            else {
+                return "[" + obj.value.map(function (v) {
+                    return v.toCSS();
+                }).join(', ') + "]";
+            } else {
                 return obj.toCSS();
             }
         }
@@ -7883,14 +7856,11 @@
             var type = typeof result;
             if (type === 'number' && !isNaN(result)) {
                 return new Dimension(result);
-            }
-            else if (type === 'string') {
+            } else if (type === 'string') {
                 return new Quoted("\"" + result + "\"", result, this.escaped, this._index);
-            }
-            else if (Array.isArray(result)) {
+            } else if (Array.isArray(result)) {
                 return new Anonymous(result.join(', '));
-            }
-            else {
+            } else {
                 return new Anonymous(result);
             }
         }
@@ -7915,8 +7885,7 @@
             output.add(this.key + "=");
             if (this.value.genCSS) {
                 this.value.genCSS(context, output);
-            }
-            else {
+            } else {
                 output.add(this.value);
             }
         }
@@ -7938,8 +7907,10 @@
         eval: function (context) {
             var result = (function (op, a, b) {
                 switch (op) {
-                    case 'and': return a && b;
-                    case 'or': return a || b;
+                    case 'and':
+                        return a && b;
+                    case 'or':
+                        return a || b;
                     default:
                         switch (Node.compare(a, b)) {
                             case -1:
@@ -8006,7 +7977,8 @@
         this.setParent(this.features, this);
         this.setParent(this.rules, this);
     };
-    Container.prototype = Object.assign(new AtRule(), __assign(__assign({ type: 'Container' }, NestableAtRulePrototype), { genCSS: function (context, output) {
+    Container.prototype = Object.assign(new AtRule(), __assign(__assign({type: 'Container'}, NestableAtRulePrototype), {
+        genCSS: function (context, output) {
             output.add('@container ', this._fileInfo, this._index);
             this.features.genCSS(context, output);
             this.outputRuleset(context, output, this.rules);
@@ -8030,7 +8002,8 @@
             context.mediaPath.pop();
             return context.mediaPath.length === 0 ? media.evalTop(context) :
                 media.evalNested(context);
-        } }));
+        }
+    }));
 
     var UnicodeDescriptor = function (value) {
         this.value = value;
@@ -8119,18 +8092,15 @@
         eval: function (context) {
             var rules;
             var detachedRuleset = new Variable(this.variable, this.getIndex(), this.fileInfo()).eval(context);
-            var error = new LessError({ message: "Could not evaluate variable call " + this.variable });
+            var error = new LessError({message: "Could not evaluate variable call " + this.variable});
             if (!detachedRuleset.ruleset) {
                 if (detachedRuleset.rules) {
                     rules = detachedRuleset;
-                }
-                else if (Array.isArray(detachedRuleset)) {
+                } else if (Array.isArray(detachedRuleset)) {
                     rules = new Ruleset('', detachedRuleset);
-                }
-                else if (Array.isArray(detachedRuleset.value)) {
+                } else if (Array.isArray(detachedRuleset.value)) {
                     rules = new Ruleset('', detachedRuleset.value);
-                }
-                else {
+                } else {
                     throw error;
                 }
                 detachedRuleset = new DetachedRuleset(rules);
@@ -8164,8 +8134,7 @@
                 }
                 if (name === '') {
                     rules = rules.lastDeclaration();
-                }
-                else if (name.charAt(0) === '@') {
+                } else if (name.charAt(0) === '@') {
                     if (name.charAt(1) === '@') {
                         name = "@" + new Variable(name.substr(1)).eval(context).value;
                     }
@@ -8173,27 +8142,29 @@
                         rules = rules.variable(name);
                     }
                     if (!rules) {
-                        throw { type: 'Name',
+                        throw {
+                            type: 'Name',
                             message: "variable " + name + " not found",
                             filename: this.fileInfo().filename,
-                            index: this.getIndex() };
+                            index: this.getIndex()
+                        };
                     }
-                }
-                else {
+                } else {
                     if (name.substring(0, 2) === '$@') {
                         name = "$" + new Variable(name.substr(1)).eval(context).value;
-                    }
-                    else {
+                    } else {
                         name = name.charAt(0) === '$' ? name : "$" + name;
                     }
                     if (rules.properties) {
                         rules = rules.property(name);
                     }
                     if (!rules) {
-                        throw { type: 'Name',
+                        throw {
+                            type: 'Name',
                             message: "property \"" + name.substr(1) + "\" not found",
                             filename: this.fileInfo().filename,
-                            index: this.getIndex() };
+                            index: this.getIndex()
+                        };
                     }
                     // Properties are an array of values, since a ruleset can have multiple props.
                     // We pick the last one (the "cascaded" value)
@@ -8223,8 +8194,7 @@
         this.required = params.reduce(function (count, p) {
             if (!p.name || (p.name && !p.value)) {
                 return count + 1;
-            }
-            else {
+            } else {
                 optionalParameters.push(p.name);
                 return count;
             }
@@ -8282,9 +8252,11 @@
                             args.splice(i, 1);
                             i--;
                             continue;
-                        }
-                        else {
-                            throw { type: 'Runtime', message: "Named argument for " + this.name + " " + args[i].name + " not found" };
+                        } else {
+                            throw {
+                                type: 'Runtime',
+                                message: "Named argument for " + this.name + " " + args[i].name + " not found"
+                            };
                         }
                     }
                 }
@@ -8302,24 +8274,23 @@
                             varargs.push(args[j].value.eval(context));
                         }
                         frame.prependRule(new Declaration(name, new Expression(varargs).eval(context)));
-                    }
-                    else {
+                    } else {
                         val = arg && arg.value;
                         if (val) {
                             // This was a mixin call, pass in a detached ruleset of it's eval'd rules
                             if (Array.isArray(val)) {
                                 val = new DetachedRuleset(new Ruleset('', val));
-                            }
-                            else {
+                            } else {
                                 val = val.eval(context);
                             }
-                        }
-                        else if (params[i].value) {
+                        } else if (params[i].value) {
                             val = params[i].value.eval(mixinEnv);
                             frame.resetCache();
-                        }
-                        else {
-                            throw { type: 'Runtime', message: "wrong number of arguments for " + this.name + " (" + argsLength + " for " + this.arity + ")" };
+                        } else {
+                            throw {
+                                type: 'Runtime',
+                                message: "wrong number of arguments for " + this.name + " (" + argsLength + " for " + this.arity + ")"
+                            };
                         }
                         frame.prependRule(new Declaration(name, val));
                         evaldArguments[i] = val;
@@ -8338,8 +8309,7 @@
             var rules = !this.rules ? this.rules : this.rules.map(function (r) {
                 if (r.makeImportant) {
                     return r.makeImportant(true);
-                }
-                else {
+                } else {
                     return r;
                 }
             });
@@ -8380,8 +8350,7 @@
             var requiredArgsCnt = !args ? 0 : args.reduce(function (count, p) {
                 if (optionalParameters.indexOf(p.name) < 0) {
                     return count + 1;
-                }
-                else {
+                } else {
                     return count;
                 }
             }, 0);
@@ -8392,8 +8361,7 @@
                 if (allArgsCnt > this.params.length) {
                     return false;
                 }
-            }
-            else {
+            } else {
                 if (requiredArgsCnt < (this.required - 1)) {
                     return false;
                 }
@@ -8456,6 +8424,7 @@
             var originalRuleset;
             var noArgumentsFilter;
             this.selector = this.selector.eval(context);
+
             function calcDefGroup(mixin, mixinPath) {
                 var f, p, namespace;
                 for (f = 0; f < 2; f++) {
@@ -8480,20 +8449,22 @@
                 }
                 return defFalseEitherCase;
             }
+
             for (i = 0; i < this.arguments.length; i++) {
                 arg = this.arguments[i];
                 argValue = arg.value.eval(context);
                 if (arg.expand && Array.isArray(argValue.value)) {
                     argValue = argValue.value;
                     for (m = 0; m < argValue.length; m++) {
-                        args.push({ value: argValue[m] });
+                        args.push({value: argValue[m]});
                     }
-                }
-                else {
-                    args.push({ name: arg.name, value: argValue });
+                } else {
+                    args.push({name: arg.name, value: argValue});
                 }
             }
-            noArgumentsFilter = function (rule) { return rule.matchArgs(null, context); };
+            noArgumentsFilter = function (rule) {
+                return rule.matchArgs(null, context);
+            };
             for (i = 0; i < context.frames.length; i++) {
                 if ((mixins = context.frames[i].find(this.selector, null, noArgumentsFilter)).length > 0) {
                     isOneFound = true;
@@ -8515,7 +8486,7 @@
                             continue;
                         }
                         if (mixin.matchArgs(args, context)) {
-                            candidate = { mixin: mixin, group: calcDefGroup(mixin, mixinPath) };
+                            candidate = {mixin: mixin, group: calcDefGroup(mixin, mixinPath)};
                             if (candidate.group !== defFalseEitherCase) {
                                 candidates.push(candidate);
                             }
@@ -8529,13 +8500,14 @@
                     }
                     if (count[defNone] > 0) {
                         defaultResult = defFalse;
-                    }
-                    else {
+                    } else {
                         defaultResult = defTrue;
                         if ((count[defTrue] + count[defFalse]) > 1) {
-                            throw { type: 'Runtime',
+                            throw {
+                                type: 'Runtime',
                                 message: "Ambiguous use of `default()` found when matching for `" + this.format(args) + "`",
-                                index: this.getIndex(), filename: this.fileInfo().filename };
+                                index: this.getIndex(), filename: this.fileInfo().filename
+                            };
                         }
                     }
                     for (m = 0; m < candidates.length; m++) {
@@ -8551,9 +8523,13 @@
                                 var newRules = mixin.evalCall(context, args, this.important).rules;
                                 this._setVisibilityToReplacement(newRules);
                                 Array.prototype.push.apply(rules, newRules);
-                            }
-                            catch (e) {
-                                throw { message: e.message, index: this.getIndex(), filename: this.fileInfo().filename, stack: e.stack };
+                            } catch (e) {
+                                throw {
+                                    message: e.message,
+                                    index: this.getIndex(),
+                                    filename: this.fileInfo().filename,
+                                    stack: e.stack
+                                };
                             }
                         }
                     }
@@ -8563,14 +8539,17 @@
                 }
             }
             if (isOneFound) {
-                throw { type: 'Runtime',
+                throw {
+                    type: 'Runtime',
                     message: "No matching definition was found for `" + this.format(args) + "`",
-                    index: this.getIndex(), filename: this.fileInfo().filename };
-            }
-            else {
-                throw { type: 'Name',
+                    index: this.getIndex(), filename: this.fileInfo().filename
+                };
+            } else {
+                throw {
+                    type: 'Name',
                     message: this.selector.toCSS().trim() + " is undefined",
-                    index: this.getIndex(), filename: this.fileInfo().filename };
+                    index: this.getIndex(), filename: this.fileInfo().filename
+                };
             }
         },
         _setVisibilityToReplacement: function (replacement) {
@@ -8590,8 +8569,7 @@
                 }
                 if (a.value.toCSS) {
                     argValue += a.value.toCSS();
-                }
-                else {
+                } else {
                     argValue += '???';
                 }
                 return argValue;
@@ -8645,6 +8623,7 @@
     var AbstractFileManager = /** @class */ (function () {
         function AbstractFileManager() {
         }
+
         AbstractFileManager.prototype.getPath = function (filename) {
             var j = filename.lastIndexOf('?');
             if (j > 0) {
@@ -8749,8 +8728,7 @@
                 for (i = 0; i < rawDirectories.length; i++) {
                     if (rawDirectories[i] === '..') {
                         directories.pop();
-                    }
-                    else if (rawDirectories[i] !== '.') {
+                    } else if (rawDirectories[i] !== '.') {
                         directories.push(rawDirectories[i]);
                     }
                 }
@@ -8774,14 +8752,14 @@
                 return null;
             };
         }
+
         AbstractPluginLoader.prototype.evalPlugin = function (contents, context, imports, pluginOptions, fileInfo) {
             var loader, registry, pluginObj, localModule, pluginManager, filename, result;
             pluginManager = context.pluginManager;
             if (fileInfo) {
                 if (typeof fileInfo === 'string') {
                     filename = fileInfo;
-                }
-                else {
+                } else {
                     filename = fileInfo.filename;
                 }
             }
@@ -8797,8 +8775,7 @@
                         if (pluginObj.use) {
                             pluginObj.use.call(this.context, pluginObj);
                         }
-                    }
-                    catch (e) {
+                    } catch (e) {
                         e.message = e.message || 'Error during @plugin call';
                         return new LessError(e, imports, filename);
                     }
@@ -8817,8 +8794,7 @@
             try {
                 loader = new Function('module', 'require', 'registerPlugin', 'functions', 'tree', 'less', 'fileInfo', contents);
                 loader(localModule, this.require(filename), registerPlugin, registry, this.less.tree, this.less, fileInfo);
-            }
-            catch (e) {
+            } catch (e) {
                 return new LessError(e, imports, filename);
             }
             if (!pluginObj) {
@@ -8851,14 +8827,12 @@
                     if (pluginObj.use) {
                         pluginObj.use.call(this.context, pluginObj);
                     }
-                }
-                catch (e) {
+                } catch (e) {
                     e.message = e.message || 'Error during @plugin call';
                     return new LessError(e, imports, filename);
                 }
-            }
-            else {
-                return new LessError({ message: 'Not a valid plugin' }, imports, filename);
+            } else {
+                return new LessError({message: 'Not a valid plugin'}, imports, filename);
             }
             return pluginObj;
         };
@@ -8870,8 +8844,7 @@
             }
             try {
                 plugin.setOptions && plugin.setOptions(options);
-            }
-            catch (e) {
+            } catch (e) {
                 return new LessError(e);
             }
         };
@@ -8926,6 +8899,7 @@
     function boolean(condition) {
         return condition ? Keyword.True : Keyword.False;
     }
+
     /**
      * Functions with evalArgs set to false are sent context
      * as the first argument.
@@ -8934,74 +8908,77 @@
         return condition.eval(context) ? trueValue.eval(context)
             : (falseValue ? falseValue.eval(context) : new Anonymous);
     }
+
     If.evalArgs = false;
+
     function isdefined(context, variable) {
         try {
             variable.eval(context);
             return Keyword.True;
-        }
-        catch (e) {
+        } catch (e) {
             return Keyword.False;
         }
     }
+
     isdefined.evalArgs = false;
-    var boolean$1 = { isdefined: isdefined, boolean: boolean, 'if': If };
+    var boolean$1 = {isdefined: isdefined, boolean: boolean, 'if': If};
 
     var colorFunctions;
+
     function clamp(val) {
         return Math.min(1, Math.max(0, val));
     }
+
     function hsla(origColor, hsl) {
         var color = colorFunctions.hsla(hsl.h, hsl.s, hsl.l, hsl.a);
         if (color) {
             if (origColor.value &&
                 /^(rgb|hsl)/.test(origColor.value)) {
                 color.value = origColor.value;
-            }
-            else {
+            } else {
                 color.value = 'rgb';
             }
             return color;
         }
     }
+
     function toHSL(color) {
         if (color.toHSL) {
             return color.toHSL();
-        }
-        else {
+        } else {
             throw new Error('Argument cannot be evaluated to a color');
         }
     }
+
     function toHSV(color) {
         if (color.toHSV) {
             return color.toHSV();
-        }
-        else {
+        } else {
             throw new Error('Argument cannot be evaluated to a color');
         }
     }
+
     function number$1(n) {
         if (n instanceof Dimension) {
             return parseFloat(n.unit.is('%') ? n.value / 100 : n.value);
-        }
-        else if (typeof n === 'number') {
+        } else if (typeof n === 'number') {
             return n;
-        }
-        else {
+        } else {
             throw {
                 type: 'Argument',
                 message: 'color functions take numbers as parameters'
             };
         }
     }
+
     function scaled(n, size) {
         if (n instanceof Dimension && n.unit.is('%')) {
             return parseFloat(n.value * size / 100);
-        }
-        else {
+        } else {
             return number$1(n);
         }
     }
+
     colorFunctions = {
         rgb: function (r, g, b) {
             var a = 1;
@@ -9035,17 +9012,18 @@
                 if (r instanceof Color) {
                     if (g) {
                         a = number$1(g);
-                    }
-                    else {
+                    } else {
                         a = r.alpha;
                     }
                     return new Color(r.rgb, a, 'rgba');
                 }
-                var rgb = [r, g, b].map(function (c) { return scaled(c, 255); });
+                var rgb = [r, g, b].map(function (c) {
+                    return scaled(c, 255);
+                });
                 a = number$1(a);
                 return new Color(rgb, a, 'rgba');
+            } catch (e) {
             }
-            catch (e) { }
         },
         hsl: function (h, s, l) {
             var a = 1;
@@ -9069,27 +9047,25 @@
         hsla: function (h, s, l, a) {
             var m1;
             var m2;
+
             function hue(h) {
                 h = h < 0 ? h + 1 : (h > 1 ? h - 1 : h);
                 if (h * 6 < 1) {
                     return m1 + (m2 - m1) * h * 6;
-                }
-                else if (h * 2 < 1) {
+                } else if (h * 2 < 1) {
                     return m2;
-                }
-                else if (h * 3 < 2) {
+                } else if (h * 3 < 2) {
                     return m1 + (m2 - m1) * (2 / 3 - h) * 6;
-                }
-                else {
+                } else {
                     return m1;
                 }
             }
+
             try {
                 if (h instanceof Color) {
                     if (s) {
                         a = number$1(s);
-                    }
-                    else {
+                    } else {
                         a = h.alpha;
                     }
                     return new Color(h.rgb, a, 'hsla');
@@ -9107,8 +9083,8 @@
                 ];
                 a = number$1(a);
                 return new Color(rgb, a, 'hsla');
+            } catch (e) {
             }
-            catch (e) { }
         },
         hsv: function (h, s, v) {
             return colorFunctions.hsva(h, s, v, 1.0);
@@ -9182,8 +9158,7 @@
             var hsl = toHSL(color);
             if (typeof method !== 'undefined' && method.value === 'relative') {
                 hsl.s += hsl.s * amount.value / 100;
-            }
-            else {
+            } else {
                 hsl.s += amount.value / 100;
             }
             hsl.s = clamp(hsl.s);
@@ -9193,8 +9168,7 @@
             var hsl = toHSL(color);
             if (typeof method !== 'undefined' && method.value === 'relative') {
                 hsl.s -= hsl.s * amount.value / 100;
-            }
-            else {
+            } else {
                 hsl.s -= amount.value / 100;
             }
             hsl.s = clamp(hsl.s);
@@ -9204,8 +9178,7 @@
             var hsl = toHSL(color);
             if (typeof method !== 'undefined' && method.value === 'relative') {
                 hsl.l += hsl.l * amount.value / 100;
-            }
-            else {
+            } else {
                 hsl.l += amount.value / 100;
             }
             hsl.l = clamp(hsl.l);
@@ -9215,8 +9188,7 @@
             var hsl = toHSL(color);
             if (typeof method !== 'undefined' && method.value === 'relative') {
                 hsl.l -= hsl.l * amount.value / 100;
-            }
-            else {
+            } else {
                 hsl.l -= amount.value / 100;
             }
             hsl.l = clamp(hsl.l);
@@ -9226,8 +9198,7 @@
             var hsl = toHSL(color);
             if (typeof method !== 'undefined' && method.value === 'relative') {
                 hsl.a += hsl.a * amount.value / 100;
-            }
-            else {
+            } else {
                 hsl.a += amount.value / 100;
             }
             hsl.a = clamp(hsl.a);
@@ -9237,8 +9208,7 @@
             var hsl = toHSL(color);
             if (typeof method !== 'undefined' && method.value === 'relative') {
                 hsl.a -= hsl.a * amount.value / 100;
-            }
-            else {
+            } else {
                 hsl.a -= amount.value / 100;
             }
             hsl.a = clamp(hsl.a);
@@ -9298,14 +9268,12 @@
             }
             if (typeof threshold === 'undefined') {
                 threshold = 0.43;
-            }
-            else {
+            } else {
                 threshold = number$1(threshold);
             }
             if (color.luma() < threshold) {
                 return light;
-            }
-            else {
+            } else {
                 return dark;
             }
         },
@@ -9379,10 +9347,10 @@
     function colorBlend(mode, color1, color2) {
         var ab = color1.alpha; // result
         var // backdrop
-        cb;
+            cb;
         var as = color2.alpha;
         var // source
-        cs;
+            cs;
         var ar;
         var cr;
         var r = [];
@@ -9399,6 +9367,7 @@
         }
         return new Color(r, ar);
     }
+
     var colorBlendModeFunctions = {
         multiply: function (cb, cs) {
             return cb * cs;
@@ -9447,8 +9416,11 @@
     }
 
     var dataUri = (function (environment) {
-        var fallback = function (functionThis, node) { return new URL(node, functionThis.index, functionThis.currentFileInfo).eval(functionThis.context); };
-        return { 'data-uri': function (mimetypeNode, filePathNode) {
+        var fallback = function (functionThis, node) {
+            return new URL(node, functionThis.index, functionThis.currentFileInfo).eval(functionThis.context);
+        };
+        return {
+            'data-uri': function (mimetypeNode, filePathNode) {
                 if (!filePathNode) {
                     filePathNode = mimetypeNode;
                     mimetypeNode = null;
@@ -9476,8 +9448,7 @@
                     mimetype = environment.mimeLookup(filePath);
                     if (mimetype === 'image/svg+xml') {
                         useBase64 = false;
-                    }
-                    else {
+                    } else {
                         // use base 64 unless it's an ASCII or UTF-8 format
                         var charset = environment.charsetLookup(mimetype);
                         useBase64 = ['US-ASCII', 'UTF-8'].indexOf(charset) < 0;
@@ -9485,8 +9456,7 @@
                     if (useBase64) {
                         mimetype += ';base64';
                     }
-                }
-                else {
+                } else {
                     useBase64 = /;base64$/.test(mimetype);
                 }
                 var fileSync = fileManager.loadFileSync(filePath, currentDirectory, context, environment);
@@ -9501,7 +9471,8 @@
                 buf = useBase64 ? environment.encodeBase64(buf) : encodeURIComponent(buf);
                 var uri = "data:" + mimetype + "," + buf + fragment;
                 return new URL(new Quoted("\"" + uri + "\"", uri, false, this.index, this.currentFileInfo), this.index, this.currentFileInfo);
-            } };
+            }
+        };
     });
 
     var getItemsFromNode = function (node) {
@@ -9552,8 +9523,7 @@
                 if (step) {
                     stepValue = step.value;
                 }
-            }
-            else {
+            } else {
                 from = 1;
                 to = start;
             }
@@ -9576,21 +9546,16 @@
             if (list.value && !(list instanceof Quoted)) {
                 if (Array.isArray(list.value)) {
                     iterator = list.value.map(tryEval);
-                }
-                else {
+                } else {
                     iterator = [tryEval(list.value)];
                 }
-            }
-            else if (list.ruleset) {
+            } else if (list.ruleset) {
                 iterator = tryEval(list.ruleset).rules;
-            }
-            else if (list.rules) {
+            } else if (list.rules) {
                 iterator = list.rules.map(tryEval);
-            }
-            else if (Array.isArray(list)) {
+            } else if (Array.isArray(list)) {
                 iterator = list.map(tryEval);
-            }
-            else {
+            } else {
                 iterator = [tryEval(list)];
             }
             var valueName = '@value';
@@ -9601,8 +9566,7 @@
                 keyName = rs.params[1] && rs.params[1].name;
                 indexName = rs.params[2] && rs.params[2].name;
                 rs = rs.rules;
-            }
-            else {
+            } else {
                 rs = rs.ruleset;
             }
             for (var i_2 = 0; i_2 < iterator.length; i_2++) {
@@ -9612,8 +9576,7 @@
                 if (item instanceof Declaration) {
                     key = typeof item.name === 'string' ? item.name : item.name[0].value;
                     value = item.value;
-                }
-                else {
+                } else {
                     key = new Dimension(i_2 + 1);
                     value = item;
                 }
@@ -9638,12 +9601,11 @@
 
     var MathHelper = function (fn, unit, n) {
         if (!(n instanceof Dimension)) {
-            throw { type: 'Argument', message: 'argument must be a number' };
+            throw {type: 'Argument', message: 'argument must be a number'};
         }
         if (unit === null) {
             unit = n.unit;
-        }
-        else {
+        } else {
             n = n.unify();
         }
         return new Dimension(fn(parseFloat(n.value)), unit);
@@ -9670,14 +9632,17 @@
     }
     mathFunctions.round = function (n, f) {
         var fraction = typeof f === 'undefined' ? 0 : f.value;
-        return MathHelper(function (num) { return num.toFixed(fraction); }, null, n);
+        return MathHelper(function (num) {
+            return num.toFixed(fraction);
+        }, null, n);
     };
 
     var minMax = function (isMin, args) {
         var _this = this;
         args = Array.prototype.slice.call(args);
         switch (args.length) {
-            case 0: throw { type: 'Argument', message: 'one or more arguments required' };
+            case 0:
+                throw {type: 'Argument', message: 'one or more arguments required'};
         }
         var i; // key is the unit.toString() for unified Dimension values,
         var j;
@@ -9688,7 +9653,7 @@
         var unitStatic;
         var unitClone;
         var // elems only contains original argument values.
-        order = [];
+            order = [];
         var values = {};
         // value is the index into the order array.
         for (i = 0; i < args.length; i++) {
@@ -9706,7 +9671,7 @@
             j = values[''] !== undefined && unit !== '' && unit === unitStatic ? values[''] : values[unit];
             if (j === undefined) {
                 if (unitStatic !== undefined && unit !== unitStatic) {
-                    throw { type: 'Argument', message: 'incompatible types' };
+                    throw {type: 'Argument', message: 'incompatible types'};
                 }
                 values[unit] = order.length;
                 order.push(current);
@@ -9721,7 +9686,9 @@
         if (order.length == 1) {
             return order[0];
         }
-        args = order.map(function (a) { return a.toCSS(_this.context); }).join(this.context.compress ? ',' : ', ');
+        args = order.map(function (a) {
+            return a.toCSS(_this.context);
+        }).join(this.context.compress ? ',' : ', ');
         return new Anonymous((isMin ? 'min' : 'max') + "(" + args + ")");
     };
     var number = {
@@ -9732,8 +9699,8 @@
             }
             try {
                 return minMax.call(this, true, args);
+            } catch (e) {
             }
-            catch (e) { }
         },
         max: function () {
             var args = [];
@@ -9742,8 +9709,8 @@
             }
             try {
                 return minMax.call(this, false, args);
+            } catch (e) {
             }
-            catch (e) { }
         },
         convert: function (val, unit) {
             return val.convertTo(unit.value);
@@ -9758,14 +9725,15 @@
             if (typeof x === 'number' && typeof y === 'number') {
                 x = new Dimension(x);
                 y = new Dimension(y);
-            }
-            else if (!(x instanceof Dimension) || !(y instanceof Dimension)) {
-                throw { type: 'Argument', message: 'arguments must be numbers' };
+            } else if (!(x instanceof Dimension) || !(y instanceof Dimension)) {
+                throw {type: 'Argument', message: 'arguments must be numbers'};
             }
             return new Dimension(Math.pow(x.value, y.value), x.unit);
         },
         percentage: function (n) {
-            var result = MathHelper(function (num) { return num * 100; }, '%', n);
+            var result = MathHelper(function (num) {
+                return num * 100;
+            }, '%', n);
             return result;
         }
     };
@@ -9805,12 +9773,13 @@
     };
 
     var svg = (function () {
-        return { 'svg-gradient': function (direction) {
+        return {
+            'svg-gradient': function (direction) {
                 var stops;
                 var gradientDirectionSvg;
                 var gradientType = 'linear';
                 var rectangleDimension = 'x="0" y="0" width="1" height="1"';
-                var renderEnv = { compress: false };
+                var renderEnv = {compress: false};
                 var returner;
                 var directionValue = direction.toCSS(renderEnv);
                 var i;
@@ -9818,21 +9787,23 @@
                 var position;
                 var positionValue;
                 var alpha;
+
                 function throwArgumentDescriptor() {
-                    throw { type: 'Argument',
+                    throw {
+                        type: 'Argument',
                         message: 'svg-gradient expects direction, start_color [start_position], [color position,]...,' +
-                            ' end_color [end_position] or direction, color list' };
+                            ' end_color [end_position] or direction, color list'
+                    };
                 }
+
                 if (arguments.length == 2) {
                     if (arguments[1].value.length < 2) {
                         throwArgumentDescriptor();
                     }
                     stops = arguments[1].value;
-                }
-                else if (arguments.length < 3) {
+                } else if (arguments.length < 3) {
                     throwArgumentDescriptor();
-                }
-                else {
+                } else {
                     stops = Array.prototype.slice.call(arguments, 1);
                 }
                 switch (directionValue) {
@@ -9855,16 +9826,17 @@
                         rectangleDimension = 'x="-50" y="-50" width="101" height="101"';
                         break;
                     default:
-                        throw { type: 'Argument', message: 'svg-gradient direction must be \'to bottom\', \'to right\',' +
-                                ' \'to bottom right\', \'to top right\' or \'ellipse at center\'' };
+                        throw {
+                            type: 'Argument', message: 'svg-gradient direction must be \'to bottom\', \'to right\',' +
+                                ' \'to bottom right\', \'to top right\' or \'ellipse at center\''
+                        };
                 }
                 returner = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1 1\"><" + gradientType + "Gradient id=\"g\" " + gradientDirectionSvg + ">";
                 for (i = 0; i < stops.length; i += 1) {
                     if (stops[i] instanceof Expression) {
                         color = stops[i].value[0];
                         position = stops[i].value[1];
-                    }
-                    else {
+                    } else {
                         color = stops[i];
                         position = undefined;
                     }
@@ -9879,17 +9851,20 @@
                 returner = encodeURIComponent(returner);
                 returner = "data:image/svg+xml," + returner;
                 return new URL(new Quoted("'" + returner + "'", returner, false, this.index, this.currentFileInfo), this.index, this.currentFileInfo);
-            } };
+            }
+        };
     });
 
-    var isa = function (n, Type) { return (n instanceof Type) ? Keyword.True : Keyword.False; };
+    var isa = function (n, Type) {
+        return (n instanceof Type) ? Keyword.True : Keyword.False;
+    };
     var isunit = function (n, unit) {
         if (unit === undefined) {
-            throw { type: 'Argument', message: 'missing the required second argument to isunit.' };
+            throw {type: 'Argument', message: 'missing the required second argument to isunit.'};
         }
         unit = typeof unit.value === 'string' ? unit.value : unit;
         if (typeof unit !== 'string') {
-            throw { type: 'Argument', message: 'Second argument to isunit should be a unit or a string.' };
+            throw {type: 'Argument', message: 'Second argument to isunit should be a unit or a string.'};
         }
         return (n instanceof Dimension) && n.unit.is(unit) ? Keyword.True : Keyword.False;
     };
@@ -9924,18 +9899,18 @@
         isunit: isunit,
         unit: function (val, unit) {
             if (!(val instanceof Dimension)) {
-                throw { type: 'Argument',
-                    message: "the first argument to unit must be a number" + (val instanceof Operation ? '. Have you forgotten parenthesis?' : '') };
+                throw {
+                    type: 'Argument',
+                    message: "the first argument to unit must be a number" + (val instanceof Operation ? '. Have you forgotten parenthesis?' : '')
+                };
             }
             if (unit) {
                 if (unit instanceof Keyword) {
                     unit = unit.value;
-                }
-                else {
+                } else {
                     unit = unit.toCSS();
                 }
-            }
-            else {
+            } else {
                 unit = '';
             }
             return new Dimension(val.value, unit);
@@ -9946,7 +9921,7 @@
     };
 
     var functions = (function (environment) {
-        var functions = { functionRegistry: functionRegistry, functionCaller: functionCaller };
+        var functions = {functionRegistry: functionRegistry, functionCaller: functionCaller};
         // register functions
         functionRegistry.addMultiple(boolean$1);
         functionRegistry.add('default', defaultFunc.eval.bind(defaultFunc));
@@ -9962,7 +9937,7 @@
         return functions;
     });
 
-    function transformTree (root, options) {
+    function transformTree(root, options) {
         options = options || {};
         var evaldRoot;
         var variables = options.variables;
@@ -9997,7 +9972,7 @@
             new visitors.JoinSelectorVisitor(),
             new visitors.MarkVisibleSelectorsVisitor(true),
             new visitors.ExtendVisitor(),
-            new visitors.ToCSSVisitor({ compress: Boolean(options.compress) })
+            new visitors.ToCSSVisitor({compress: Boolean(options.compress)})
         ];
         var preEvalVisitors = [];
         var v;
@@ -10017,13 +9992,11 @@
                             preEvalVisitors.push(v);
                             v.run(root);
                         }
-                    }
-                    else {
+                    } else {
                         if (i_1 === 0 || visitors$1.indexOf(v) === -1) {
                             if (v.isPreVisitor) {
                                 visitors$1.unshift(v);
-                            }
-                            else {
+                            } else {
                                 visitors$1.push(v);
                             }
                         }
@@ -10062,6 +10035,7 @@
             this.pluginCache = {};
             this.Loader = new less.PluginLoader(less);
         }
+
         /**
          * Adds all the plugins in the array
          * @param {Array} plugins
@@ -10114,7 +10088,7 @@
                     break;
                 }
             }
-            this.preProcessors.splice(indexToInsertAt, 0, { preProcessor: preProcessor, priority: priority });
+            this.preProcessors.splice(indexToInsertAt, 0, {preProcessor: preProcessor, priority: priority});
         };
         /**
          * Adds a post processor object
@@ -10128,7 +10102,7 @@
                     break;
                 }
             }
-            this.postProcessors.splice(indexToInsertAt, 0, { postProcessor: postProcessor, priority: priority });
+            this.postProcessors.splice(indexToInsertAt, 0, {postProcessor: postProcessor, priority: priority});
         };
         /**
          *
@@ -10200,7 +10174,7 @@
         return pm;
     };
 
-    function SourceMapOutput (environment) {
+    function SourceMapOutput(environment) {
         var SourceMapOutput = /** @class */ (function () {
             function SourceMapOutput(options) {
                 this._css = [];
@@ -10220,8 +10194,7 @@
                     if (this._sourceMapRootpath.charAt(this._sourceMapRootpath.length - 1) !== '/') {
                         this._sourceMapRootpath += '/';
                     }
-                }
-                else {
+                } else {
                     this._sourceMapRootpath = '';
                 }
                 this._outputSourceFiles = options.outputSourceFiles;
@@ -10229,6 +10202,7 @@
                 this._lineNumber = 0;
                 this._column = 0;
             }
+
             SourceMapOutput.prototype.removeBasepath = function (path) {
                 if (this._sourceMapBasepath && path.indexOf(this._sourceMapBasepath) === 0) {
                     path = path.substring(this._sourceMapBasepath.length);
@@ -10277,22 +10251,24 @@
                 columns = lines[lines.length - 1];
                 if (fileInfo && fileInfo.filename) {
                     if (!mapLines) {
-                        this._sourceMapGenerator.addMapping({ generated: { line: this._lineNumber + 1, column: this._column },
-                            original: { line: sourceLines.length, column: sourceColumns.length },
-                            source: this.normalizeFilename(fileInfo.filename) });
-                    }
-                    else {
+                        this._sourceMapGenerator.addMapping({
+                            generated: {line: this._lineNumber + 1, column: this._column},
+                            original: {line: sourceLines.length, column: sourceColumns.length},
+                            source: this.normalizeFilename(fileInfo.filename)
+                        });
+                    } else {
                         for (i = 0; i < lines.length; i++) {
-                            this._sourceMapGenerator.addMapping({ generated: { line: this._lineNumber + i + 1, column: i === 0 ? this._column : 0 },
-                                original: { line: sourceLines.length + i, column: i === 0 ? sourceColumns.length : 0 },
-                                source: this.normalizeFilename(fileInfo.filename) });
+                            this._sourceMapGenerator.addMapping({
+                                generated: {line: this._lineNumber + i + 1, column: i === 0 ? this._column : 0},
+                                original: {line: sourceLines.length + i, column: i === 0 ? sourceColumns.length : 0},
+                                source: this.normalizeFilename(fileInfo.filename)
+                            });
                         }
                     }
                 }
                 if (lines.length === 1) {
                     this._column += columns.length;
-                }
-                else {
+                } else {
                     this._lineNumber += lines.length - 1;
                     this._column = columns.length;
                 }
@@ -10302,7 +10278,10 @@
                 return this._css.length === 0;
             };
             SourceMapOutput.prototype.toCSS = function (context) {
-                this._sourceMapGenerator = new this._sourceMapGeneratorConstructor({ file: this._outputFilename, sourceRoot: null });
+                this._sourceMapGenerator = new this._sourceMapGeneratorConstructor({
+                    file: this._outputFilename,
+                    sourceRoot: null
+                });
                 if (this._outputSourceFiles) {
                     for (var filename in this._contentsMap) {
                         // eslint-disable-next-line no-prototype-builtins
@@ -10321,8 +10300,7 @@
                     var sourceMapContent = JSON.stringify(this._sourceMapGenerator.toJSON());
                     if (this.sourceMapURL) {
                         sourceMapURL = this.sourceMapURL;
-                    }
-                    else if (this._sourceMapFilename) {
+                    } else if (this._sourceMapFilename) {
                         sourceMapURL = this._sourceMapFilename;
                     }
                     this.sourceMapURL = sourceMapURL;
@@ -10335,11 +10313,12 @@
         return SourceMapOutput;
     }
 
-    function SourceMapBuilder (SourceMapOutput, environment) {
+    function SourceMapBuilder(SourceMapOutput, environment) {
         var SourceMapBuilder = /** @class */ (function () {
             function SourceMapBuilder(options) {
                 this.options = options;
             }
+
             SourceMapBuilder.prototype.toCSS = function (rootNode, options, imports) {
                 var sourceMapOutput = new SourceMapOutput({
                     contentsIgnoredCharsMap: imports.contentsIgnoredChars,
@@ -10405,20 +10384,20 @@
         return SourceMapBuilder;
     }
 
-    function ParseTree (SourceMapBuilder) {
+    function ParseTree(SourceMapBuilder) {
         var ParseTree = /** @class */ (function () {
             function ParseTree(root, imports) {
                 this.root = root;
                 this.imports = imports;
             }
+
             ParseTree.prototype.toCSS = function (options) {
                 var evaldRoot;
                 var result = {};
                 var sourceMapBuilder;
                 try {
                     evaldRoot = transformTree(this.root, options);
-                }
-                catch (e) {
+                } catch (e) {
                     throw new LessError(e, this.imports);
                 }
                 try {
@@ -10436,18 +10415,20 @@
                     if (options.sourceMap) {
                         sourceMapBuilder = new SourceMapBuilder(options.sourceMap);
                         result.css = sourceMapBuilder.toCSS(evaldRoot, toCSSOptions, this.imports);
-                    }
-                    else {
+                    } else {
                         result.css = evaldRoot.toCSS(toCSSOptions);
                     }
-                }
-                catch (e) {
+                } catch (e) {
                     throw new LessError(e, this.imports);
                 }
                 if (options.pluginManager) {
                     var postProcessors = options.pluginManager.getPostProcessors();
                     for (var i_1 = 0; i_1 < postProcessors.length; i_1++) {
-                        result.css = postProcessors[i_1].process(result.css, { sourceMap: sourceMapBuilder, options: options, imports: this.imports });
+                        result.css = postProcessors[i_1].process(result.css, {
+                            sourceMap: sourceMapBuilder,
+                            options: options,
+                            imports: this.imports
+                        });
                     }
                 }
                 if (options.sourceMap) {
@@ -10466,7 +10447,7 @@
         return ParseTree;
     }
 
-    function ImportManager (environment) {
+    function ImportManager(environment) {
         // FileInfo = {
         //  'rewriteUrls' - option - whether to adjust URL's to be relative
         //  'filename' - full resolved filename of current file
@@ -10489,6 +10470,7 @@
                 this.queue = []; // Files which haven't been imported yet
                 this.files = {}; // Holds the imported parse trees.
             }
+
             /**
              * Add an import to be imported
              * @param path - the raw path
@@ -10504,15 +10486,14 @@
                     importManager.queue.splice(importManager.queue.indexOf(path), 1); // Remove the path from the queue
                     var importedEqualsRoot = fullPath === importManager.rootFilename;
                     if (importOptions.optional && e) {
-                        callback(null, { rules: [] }, false, null);
+                        callback(null, {rules: []}, false, null);
                         logger$1.info("The file " + fullPath + " was skipped because it was not found and the import was marked optional.");
-                    }
-                    else {
+                    } else {
                         // Inline imports aren't cached here.
                         // If we start to cache them, please make sure they won't conflict with non-inline imports of the
                         // same name as they used to do before this comment and the condition below have been added.
                         if (!importManager.files[fullPath] && !importOptions.inline) {
-                            importManager.files[fullPath] = { root: root, options: importOptions };
+                            importManager.files[fullPath] = {root: root, options: importOptions};
                         }
                         if (e && !importManager.error) {
                             importManager.error = e;
@@ -10528,7 +10509,7 @@
                 };
                 var fileManager = environment.getFileManager(path, currentFileInfo.currentDirectory, this.context, environment);
                 if (!fileManager) {
-                    fileParsedFunc({ message: "Could not find a file-manager for " + path });
+                    fileParsedFunc({message: "Could not find a file-manager for " + path});
                     return;
                 }
                 var loadFileCallback = function (loadedFile) {
@@ -10561,23 +10542,19 @@
                         plugin = pluginLoader.evalPlugin(contents, newEnv, importManager, importOptions.pluginArgs, newFileInfo);
                         if (plugin instanceof LessError) {
                             fileParsedFunc(plugin, null, resolvedFilename);
-                        }
-                        else {
+                        } else {
                             fileParsedFunc(null, plugin, resolvedFilename);
                         }
-                    }
-                    else if (importOptions.inline) {
+                    } else if (importOptions.inline) {
                         fileParsedFunc(null, contents, resolvedFilename);
-                    }
-                    else {
+                    } else {
                         // import (multiple) parse trees apparently get altered and can't be cached.
                         // TODO: investigate why this is
                         if (importManager.files[resolvedFilename]
                             && !importManager.files[resolvedFilename].options.multiple
                             && !importOptions.multiple) {
                             fileParsedFunc(null, importManager.files[resolvedFilename].root, resolvedFilename);
-                        }
-                        else {
+                        } else {
                             new Parser(newEnv, importManager, newFileInfo).parse(contents, function (e, root) {
                                 fileParsedFunc(e, root, resolvedFilename);
                             });
@@ -10594,21 +10571,17 @@
                     context.mime = 'application/javascript';
                     if (context.syncImport) {
                         loadedFile = pluginLoader.loadPluginSync(path, currentFileInfo.currentDirectory, context, environment, fileManager);
-                    }
-                    else {
+                    } else {
                         promise = pluginLoader.loadPlugin(path, currentFileInfo.currentDirectory, context, environment, fileManager);
                     }
-                }
-                else {
+                } else {
                     if (context.syncImport) {
                         loadedFile = fileManager.loadFileSync(path, currentFileInfo.currentDirectory, context, environment);
-                    }
-                    else {
+                    } else {
                         promise = fileManager.loadFile(path, currentFileInfo.currentDirectory, context, environment, function (err, loadedFile) {
                             if (err) {
                                 fileParsedFunc(err);
-                            }
-                            else {
+                            } else {
                                 loadFileCallback(loadedFile);
                             }
                         });
@@ -10617,12 +10590,10 @@
                 if (loadedFile) {
                     if (!loadedFile.filename) {
                         fileParsedFunc(loadedFile);
-                    }
-                    else {
+                    } else {
                         loadFileCallback(loadedFile);
                     }
-                }
-                else if (promise) {
+                } else if (promise) {
                     promise.then(loadFileCallback, fileParsedFunc);
                 }
             };
@@ -10631,13 +10602,12 @@
         return ImportManager;
     }
 
-    function Parse (environment, ParseTree, ImportManager) {
+    function Parse(environment, ParseTree, ImportManager) {
         var parse = function (input, options, callback) {
             if (typeof options === 'function') {
                 callback = options;
                 options = copyOptions(this.options, {});
-            }
-            else {
+            } else {
                 options = copyOptions(this.options, options || {});
             }
             if (!callback) {
@@ -10646,14 +10616,12 @@
                     parse.call(self_1, input, options, function (err, output) {
                         if (err) {
                             reject(err);
-                        }
-                        else {
+                        } else {
                             resolve(output);
                         }
                     });
                 });
-            }
-            else {
+            } else {
                 var context_1;
                 var rootFileInfo = void 0;
                 var pluginManager_1 = new PluginManagerFactory(this, !options.reUsePluginManager);
@@ -10661,8 +10629,7 @@
                 context_1 = new contexts.Parse(options);
                 if (options.rootFileInfo) {
                     rootFileInfo = options.rootFileInfo;
-                }
-                else {
+                } else {
                     var filename = options.filename || 'input';
                     var entryPath = filename.replace(/[^/\\]*$/, '');
                     rootFileInfo = {
@@ -10691,31 +10658,29 @@
                             if (evalResult instanceof LessError) {
                                 return callback(evalResult);
                             }
-                        }
-                        else {
+                        } else {
                             pluginManager_1.addPlugin(plugin);
                         }
                     });
                 }
                 new Parser(context_1, imports_1, rootFileInfo)
                     .parse(input, function (e, root) {
-                    if (e) {
-                        return callback(e);
-                    }
-                    callback(null, root, imports_1, options);
-                }, options);
+                        if (e) {
+                            return callback(e);
+                        }
+                        callback(null, root, imports_1, options);
+                    }, options);
             }
         };
         return parse;
     }
 
-    function Render (environment, ParseTree) {
+    function Render(environment, ParseTree) {
         var render = function (input, options, callback) {
             if (typeof options === 'function') {
                 callback = options;
                 options = copyOptions(this.options, {});
-            }
-            else {
+            } else {
                 options = copyOptions(this.options, options || {});
             }
             if (!callback) {
@@ -10724,14 +10689,12 @@
                     render.call(self_1, input, options, function (err, output) {
                         if (err) {
                             reject(err);
-                        }
-                        else {
+                        } else {
                             resolve(output);
                         }
                     });
                 });
-            }
-            else {
+            } else {
                 this.parse(input, options, function (err, root, imports, options) {
                     if (err) {
                         return callback(err);
@@ -10740,8 +10703,7 @@
                     try {
                         var parseTree = new ParseTree(root, imports);
                         result = parseTree.toCSS(options);
-                    }
-                    catch (err) {
+                    } catch (err) {
                         return callback(err);
                     }
                     callback(null, result);
@@ -10767,9 +10729,10 @@
         };
         return res;
     }
+
     var parseNodeVersion_1 = parseNodeVersion;
 
-    function lessRoot (environment, fileManagers) {
+    function lessRoot(environment, fileManagers) {
         var sourceMapOutput, sourceMapBuilder, parseTree, importManager;
         environment = new Environment(environment, fileManagers);
         sourceMapOutput = SourceMapOutput(environment);
@@ -10818,8 +10781,7 @@
             t = initial.tree[n];
             if (typeof t === 'function') {
                 api[n.toLowerCase()] = ctor(t);
-            }
-            else {
+            } else {
                 api[n] = Object.create(null);
                 for (var o in t) {
                     /* eslint guard-for-in: 0 */
@@ -10842,7 +10804,8 @@
     var logger;
     var fileCache = {};
     // TODOS - move log somewhere. pathDiff and doing something similar in node. use pathDiff in the other browser file for the initial load
-    var FileManager = function () { };
+    var FileManager = function () {
+    };
     FileManager.prototype = Object.assign(new AbstractFileManager(), {
         alwaysMakePathsAbsolute: function () {
             return true;
@@ -10863,30 +10826,28 @@
             xhr.open('GET', url, async);
             xhr.setRequestHeader('Accept', type || 'text/x-less, text/css; q=0.9, */*; q=0.5');
             xhr.send(null);
+
             function handleResponse(xhr, callback, errback) {
                 if (xhr.status >= 200 && xhr.status < 300) {
                     callback(xhr.responseText, xhr.getResponseHeader('Last-Modified'));
-                }
-                else if (typeof errback === 'function') {
+                } else if (typeof errback === 'function') {
                     errback(xhr.status, url);
                 }
             }
+
             if (options$1.isFileProtocol && !options$1.fileAsync) {
                 if (xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300)) {
                     callback(xhr.responseText);
-                }
-                else {
+                } else {
                     errback(xhr.status, url);
                 }
-            }
-            else if (async) {
+            } else if (async) {
                 xhr.onreadystatechange = function () {
                     if (xhr.readyState == 4) {
                         handleResponse(xhr, callback, errback);
                     }
                 };
-            }
-            else {
+            } else {
                 handleResponse(xhr, callback, errback);
             }
         },
@@ -10913,19 +10874,21 @@
                 if (options.useFileCache && fileCache[href]) {
                     try {
                         var lessText_1 = fileCache[href];
-                        return resolve({ contents: lessText_1, filename: href, webInfo: { lastModified: new Date() } });
-                    }
-                    catch (e) {
-                        return reject({ filename: href, message: "Error loading file " + href + " error was " + e.message });
+                        return resolve({contents: lessText_1, filename: href, webInfo: {lastModified: new Date()}});
+                    } catch (e) {
+                        return reject({
+                            filename: href,
+                            message: "Error loading file " + href + " error was " + e.message
+                        });
                     }
                 }
                 self.doXHR(href, options.mime, function doXHRCallback(data, lastModified) {
                     // per file cache
                     fileCache[href] = data;
                     // Use remote copy (re-parse)
-                    resolve({ contents: data, filename: href, webInfo: { lastModified: lastModified } });
+                    resolve({contents: data, filename: href, webInfo: {lastModified: lastModified}});
                 }, function doXHRError(status, url) {
-                    reject({ type: 'File', message: "'" + url + "' wasn't found (" + status + ")", href: href });
+                    reject({type: 'File', message: "'" + url + "' wasn't found (" + status + ")", href: href});
                 });
             });
         }
@@ -10969,27 +10932,27 @@
         options.logLevel = typeof options.logLevel !== 'undefined' ? options.logLevel : (options.env === 'development' ? logLevel_info : logLevel_error);
         if (!options.loggers) {
             options.loggers = [{
-                    debug: function (msg) {
-                        if (options.logLevel >= logLevel_debug) {
-                            console.log(msg);
-                        }
-                    },
-                    info: function (msg) {
-                        if (options.logLevel >= logLevel_info) {
-                            console.log(msg);
-                        }
-                    },
-                    warn: function (msg) {
-                        if (options.logLevel >= logLevel_warn) {
-                            console.warn(msg);
-                        }
-                    },
-                    error: function (msg) {
-                        if (options.logLevel >= logLevel_error) {
-                            console.error(msg);
-                        }
+                debug: function (msg) {
+                    if (options.logLevel >= logLevel_debug) {
+                        console.log(msg);
                     }
-                }];
+                },
+                info: function (msg) {
+                    if (options.logLevel >= logLevel_info) {
+                        console.log(msg);
+                    }
+                },
+                warn: function (msg) {
+                    if (options.logLevel >= logLevel_warn) {
+                        console.warn(msg);
+                    }
+                },
+                error: function (msg) {
+                    if (options.logLevel >= logLevel_error) {
+                        console.error(msg);
+                    }
+                }
+            }];
         }
         for (var i_1 = 0; i_1 < options.loggers.length; i_1++) {
             less.logger.addListener(options.loggers[i_1]);
@@ -11065,7 +11028,7 @@
                 'padding-bottom: 2px;',
                 'border-bottom: 1px dashed red;',
                 '}'
-            ].join('\n'), { title: 'error-message' });
+            ].join('\n'), {title: 'error-message'});
             elem.style.cssText = [
                 'font-family: Arial, sans-serif',
                 'border: 1px solid #e00',
@@ -11084,8 +11047,7 @@
                     if (body) {
                         if (document.getElementById(id)) {
                             body.replaceChild(elem, document.getElementById(id));
-                        }
-                        else {
+                        } else {
                             body.insertBefore(elem, body.firstChild);
                         }
                         clearInterval(timer);
@@ -11093,21 +11055,23 @@
                 }, 10);
             }
         }
+
         function removeErrorHTML(path) {
             var node = window.document.getElementById("less-error-message:" + extractId(path));
             if (node) {
                 node.parentNode.removeChild(node);
             }
         }
+
         function removeError(path) {
             if (!options.errorReporting || options.errorReporting === 'html') {
                 removeErrorHTML(path);
-            }
-            else if (options.errorReporting === 'console') ;
+            } else if (options.errorReporting === 'console') ;
             else if (typeof options.errorReporting === 'function') {
                 options.errorReporting('remove', path);
             }
         }
+
         function errorConsole(e, rootHref) {
             var template = '{line} {content}';
             var filename = e.filename || rootHref;
@@ -11131,17 +11095,17 @@
             }
             less.logger.error(content);
         }
+
         function error(e, rootHref) {
             if (!options.errorReporting || options.errorReporting === 'html') {
                 errorHTML(e, rootHref);
-            }
-            else if (options.errorReporting === 'console') {
+            } else if (options.errorReporting === 'console') {
                 errorConsole(e, rootHref);
-            }
-            else if (typeof options.errorReporting === 'function') {
+            } else if (typeof options.errorReporting === 'function') {
                 options.errorReporting('add', e, rootHref);
             }
         }
+
         return {
             add: error,
             remove: removeError
@@ -11154,8 +11118,8 @@
         if (options.env !== 'development') {
             try {
                 cache = (typeof window.localStorage === 'undefined') ? null : window.localStorage;
+            } catch (_) {
             }
-            catch (_) { }
         }
         return {
             setCSS: function (path, lastModified, modifyVars, styles) {
@@ -11167,8 +11131,7 @@
                         if (modifyVars) {
                             cache.setItem(path + ":vars", JSON.stringify(modifyVars));
                         }
-                    }
-                    catch (e) {
+                    } catch (e) {
                         // TODO - could do with adding more robust error handling
                         logger.error("failed to save \"" + path + "\" to local storage for caching.");
                     }
@@ -11198,6 +11161,7 @@
                 message: 'Image size functions are not supported in browser version of less'
             };
         }
+
         var imageFunctions = {
             'image-size': function (filePathNode) {
                 imageSize();
@@ -11235,6 +11199,7 @@
             less.functions.functionRegistry.addMultiple(options.functions);
         }
         var typePattern = /^text\/(x-)?less$/;
+
         function clone(obj) {
             var cloned = {};
             for (var prop in obj) {
@@ -11244,6 +11209,7 @@
             }
             return cloned;
         }
+
         // only really needed for phantom
         function bind(func, thisArg) {
             var curryArgs = Array.prototype.slice.call(arguments, 2);
@@ -11252,6 +11218,7 @@
                 return func.apply(thisArg, args);
             };
         }
+
         function loadStyles(modifyVars) {
             var styles = document.getElementsByTagName('style');
             var style;
@@ -11267,13 +11234,11 @@
                     less.render(lessText_1, instanceOptions, bind(function (style, e, result) {
                         if (e) {
                             errors.add(e, 'inline');
-                        }
-                        else {
+                        } else {
                             style.type = 'text/css';
                             if (style.styleSheet) {
                                 style.styleSheet.cssText = result.css;
-                            }
-                            else {
+                            } else {
                                 style.innerHTML = result.css;
                             }
                         }
@@ -11281,6 +11246,7 @@
                 }
             }
         }
+
         function loadStyleSheet(sheet, callback, reload, remaining, modifyVars) {
             var instanceOptions = clone(options);
             addDataAttr(instanceOptions, sheet);
@@ -11288,6 +11254,7 @@
             if (modifyVars) {
                 instanceOptions.modifyVars = modifyVars;
             }
+
             function loadInitialFileCallback(loadedFile) {
                 var data = loadedFile.contents;
                 var path = loadedFile.filename;
@@ -11316,26 +11283,28 @@
                     if (e) {
                         e.href = path;
                         callback(e);
-                    }
-                    else {
+                    } else {
                         cache.setCSS(sheet.href, webInfo.lastModified, instanceOptions.modifyVars, result.css);
                         callback(null, result.css, data, sheet, webInfo, path);
                     }
                 });
             }
+
             fileManager.loadFile(sheet.href, null, instanceOptions, environment)
                 .then(function (loadedFile) {
-                loadInitialFileCallback(loadedFile);
-            }).catch(function (err) {
+                    loadInitialFileCallback(loadedFile);
+                }).catch(function (err) {
                 console.log(err);
                 callback(err);
             });
         }
+
         function loadStyleSheets(callback, reload, modifyVars) {
             for (var i_2 = 0; i_2 < less.sheets.length; i_2++) {
                 loadStyleSheet(less.sheets[i_2], callback, reload, less.sheets.length - (i_2 + 1), modifyVars);
             }
         }
+
         function initRunningMode() {
             if (less.env === 'development') {
                 less.watchTimer = setInterval(function () {
@@ -11348,8 +11317,7 @@
                         loadStyleSheets(function (e, css, _, sheet, webInfo) {
                             if (e) {
                                 errors.add(e, e.href || sheet.href);
-                            }
-                            else if (css) {
+                            } else if (css) {
                                 browser.createCSS(window.document, css, sheet);
                             }
                         });
@@ -11357,6 +11325,7 @@
                 }, options.poll);
             }
         }
+
         //
         // Watch mode
         //
@@ -11368,7 +11337,11 @@
             this.watchMode = true;
             return true;
         };
-        less.unwatch = function () { clearInterval(less.watchTimer); this.watchMode = false; return false; };
+        less.unwatch = function () {
+            clearInterval(less.watchTimer);
+            this.watchMode = false;
+            return false;
+        };
         //
         // Synchronously get all <link> tags with the 'rel' attribute set to
         // "stylesheet/less".
@@ -11387,15 +11360,19 @@
         // Asynchronously get all <link> tags with the 'rel' attribute set to
         // "stylesheet/less", returning a Promise.
         //
-        less.registerStylesheets = function () { return new Promise(function (resolve) {
-            less.registerStylesheetsImmediately();
-            resolve();
-        }); };
+        less.registerStylesheets = function () {
+            return new Promise(function (resolve) {
+                less.registerStylesheetsImmediately();
+                resolve();
+            });
+        };
         //
         // With this function, it's possible to alter variables and re-render
         // CSS without reloading less-files
         //
-        less.modifyVars = function (record) { return less.refresh(true, record, false); };
+        less.modifyVars = function (record) {
+            return less.refresh(true, record, false);
+        };
         less.refresh = function (reload, modifyVars, clearFileCache) {
             if ((reload || clearFileCache) && clearFileCache !== false) {
                 fileManager.clearFileCache();
@@ -11418,8 +11395,7 @@
                         totalMilliseconds: totalMilliseconds,
                         sheets: less.sheets.length
                     });
-                }
-                else {
+                } else {
                     // Relies on less.sheets array, callback seems to be guaranteed to be called for every element of the array
                     loadStyleSheets(function (e, css, _, sheet, webInfo) {
                         if (e) {
@@ -11429,8 +11405,7 @@
                         }
                         if (webInfo.local) {
                             less.logger.info("Loading " + sheet.href + " from cache.");
-                        }
-                        else {
+                        } else {
                             less.logger.info("Rendered " + sheet.href + " successfully.");
                         }
                         browser.createCSS(window.document, css, sheet);
@@ -11481,6 +11456,7 @@
     var css;
     var head;
     var style;
+
     // Always restore page visibility
     function resolveOrReject(data) {
         if (data.filename) {
@@ -11490,6 +11466,7 @@
             head.removeChild(style);
         }
     }
+
     if (options.onReady) {
         if (/!watch/.test(window.location.hash)) {
             less.watch();
@@ -11502,8 +11479,7 @@
             style.type = 'text/css';
             if (style.styleSheet) {
                 style.styleSheet.cssText = css;
-            }
-            else {
+            } else {
                 style.appendChild(document.createTextNode(css));
             }
             head.appendChild(style);

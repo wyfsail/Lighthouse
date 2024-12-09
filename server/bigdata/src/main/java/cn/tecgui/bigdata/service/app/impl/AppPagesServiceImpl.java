@@ -16,13 +16,13 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
-* @author LL318
-* @description 针对表【app_pages(贴子)】的数据库操作Service实现
-* @createDate 2024-10-30 14:25:34
-*/
+ * @author LL318
+ * @description 针对表【app_pages(贴子)】的数据库操作Service实现
+ * @createDate 2024-10-30 14:25:34
+ */
 @Service
 public class AppPagesServiceImpl extends ServiceImpl<AppPagesMapper, AppPages>
-    implements AppPagesService{
+        implements AppPagesService {
     private final AppPagesMapper mapper;
 
     public AppPagesServiceImpl(AppPagesMapper mapper) {
@@ -31,6 +31,7 @@ public class AppPagesServiceImpl extends ServiceImpl<AppPagesMapper, AppPages>
 
     /**
      * 获取首页列表。
+     *
      * @return 返回一个包含随机选择的AppPages对象的列表。
      */
     @Override
@@ -40,6 +41,7 @@ public class AppPagesServiceImpl extends ServiceImpl<AppPagesMapper, AppPages>
 
     /**
      * 获取用户页面列表。
+     *
      * @param loginIdAsLong 用户的登录ID。
      * @return 如果用户存在，返回该用户的页面列表；否则返回空列表。
      */
@@ -47,10 +49,10 @@ public class AppPagesServiceImpl extends ServiceImpl<AppPagesMapper, AppPages>
     public List<PagePublicVo> selectMyPageList(long loginIdAsLong) {
         QueryWrapper<AppPages> wrapper = new QueryWrapper<>();
         wrapper.eq("user_uid", loginIdAsLong);
-        List<AppPages> res=mapper.selectList(wrapper);
-        List<PagePublicVo> pagePublicVoList=new ArrayList<>();
-        for(AppPages appPages:res){
-            PagePublicVo pagePublicVo=new PagePublicVo(appPages);
+        List<AppPages> res = mapper.selectList(wrapper);
+        List<PagePublicVo> pagePublicVoList = new ArrayList<>();
+        for (AppPages appPages : res) {
+            PagePublicVo pagePublicVo = new PagePublicVo(appPages);
             pagePublicVoList.add(pagePublicVo);
         }
         return pagePublicVoList;

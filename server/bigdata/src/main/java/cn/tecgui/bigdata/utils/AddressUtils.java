@@ -8,7 +8,6 @@ import lombok.extern.slf4j.Slf4j;
 
 /**
  * 获取地址类
- *
  */
 @Slf4j
 @NoArgsConstructor(access = AccessLevel.PRIVATE)

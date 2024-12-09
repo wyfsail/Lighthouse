@@ -9,6 +9,7 @@ public class MvcConfig implements WebMvcConfigurer {
 
     /**
      * 添加资源处理器。
+     *
      * @param registry 资源处理器注册表。
      */
     @Override

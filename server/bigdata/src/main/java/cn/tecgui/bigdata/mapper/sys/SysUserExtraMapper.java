@@ -11,11 +11,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
-* @author LL318
-* @description 针对表【user_extra(用户拓展信息表)】的数据库操作Mapper
-* @createDate 2024-10-28 20:00:42
-* @Entity cn.tecgui.bigdata.domain.app.UserExtra
-*/
+ * @author LL318
+ * @description 针对表【user_extra(用户拓展信息表)】的数据库操作Mapper
+ * @createDate 2024-10-28 20:00:42
+ * @Entity cn.tecgui.bigdata.domain.app.UserExtra
+ */
 @Mapper
 public interface SysUserExtraMapper extends BaseMapper<SysUserExtra> {
 

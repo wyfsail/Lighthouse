@@ -1,7 +1,7 @@
 <script setup>
 import {useSysStore} from "@/store/index.js";
 import {PenBallIcon} from "tdesign-icons-vue-next";
-import {computed, reactive, ref} from "vue";
+import {computed, ref} from "vue";
 
 import jsonData from "@/assets/json/json.json"
 import {updateUserInfoApi} from "@/api/auth.js";
@@ -9,7 +9,7 @@ import {MessagePlugin} from "tdesign-vue-next";
 
 const mapData = jsonData.data;
 const store = useSysStore();
-const file = ref([{ name: 'demo-image-1.png', url: store.user.avatar }]);
+const file = ref([{name: 'demo-image-1.png', url: store.user.avatar}]);
 const userinfo = ref({
   username: "",
   nickname: "",
@@ -61,7 +61,7 @@ const handleFail = ({file}) => {
   MessagePlugin.error(`文件 ${file.name} 上传失败`);
 };
 
-const handleSuccess=(context,su)=>{
+const handleSuccess = (context, su) => {
   store.setUserAvatar(context.response.data.data.url)
 }
 </script>
@@ -103,9 +103,13 @@ const handleSuccess=(context,su)=>{
              :src="store.user.avatar" v-if="store.user.avatar!=null&&store.user.avatar!==''" class="header-user-avatar"
              name="user-circle"/>
         <div>
-          <p >{{ store.user.nickname == null ? store.user.username : store.user.nickname }}</p>
-          <t-tag class="role" :theme="store.role[0]==='admin' ? 'success' : 'info'">{{ store.role[0]==="admin" ? "管理员" : "用户" }}</t-tag>
-          <p class="description">{{ store.user.description===""||store.user.description==null ? "暂无简介" : store.user.description }}</p>
+          <p>{{ store.user.nickname == null ? store.user.username : store.user.nickname }}</p>
+          <t-tag class="role" :theme="store.role[0]==='admin' ? 'success' : 'info'">
+            {{ store.role[0] === "admin" ? "管理员" : "用户" }}
+          </t-tag>
+          <p class="description">{{
+              store.user.description === "" || store.user.description == null ? "暂无简介" : store.user.description
+            }}</p>
         </div>
       </div>
       <div class="panel-avatar-upload">
@@ -231,6 +235,7 @@ const handleSuccess=(context,su)=>{
     flex-direction: column;
     align-items: start;
     text-align: center;
+
     p {
       margin-block-start: 0;
       margin-block-end: 0;
@@ -268,11 +273,13 @@ const handleSuccess=(context,su)=>{
       height: 220px;
       border-radius: 10px;
       background: var(--td-bg-color-container);
-      :deep(.t-upload__card-container){
+
+      :deep(.t-upload__card-container) {
         width: 180px;
         height: 180px;
       }
-      :deep(.t-upload__card-content){
+
+      :deep(.t-upload__card-content) {
         width: 180px;
         height: 180px;
       }

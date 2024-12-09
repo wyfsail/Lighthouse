@@ -47,7 +47,7 @@ public class AppCommentsServiceImpl extends ServiceImpl<AppCommentsMapper, AppCo
         Map<String, CommonVO> parentMap = new HashMap<>();
         for (AppComments appComments : appCommentsList) {
             CommonVO commonVO = new CommonVO(appComments);
-            if(appComments.getForUser() != null) {
+            if (appComments.getForUser() != null) {
                 commonVO.setForUser(appInfoUtils.getUserInfo(String.valueOf(appComments.getForUser())));
             }
             commonVO.setUser(appInfoUtils.getUserInfo(String.valueOf(appComments.getUserUid())));
@@ -69,6 +69,7 @@ public class AppCommentsServiceImpl extends ServiceImpl<AppCommentsMapper, AppCo
 
     /**
      * 获取过去一周的评论数量。
+     *
      * @return 返回一个包含过去七天日期和对应评论数量的列表，如果某一天没有评论，则该天的评论数量为0。
      */
     @Override

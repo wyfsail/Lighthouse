@@ -1,6 +1,5 @@
 package cn.tecgui.sso.utils.redis;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Component;
@@ -15,12 +14,12 @@ public class RedisCache {
         this.redisTemplate = redisTemplate;
     }
 
-    public <T> T getCacheObject(final String key){
-        ValueOperations<String,T> valueOperations = redisTemplate.opsForValue();
+    public <T> T getCacheObject(final String key) {
+        ValueOperations<String, T> valueOperations = redisTemplate.opsForValue();
         return valueOperations.get(key);
     }
 
-    public <T> void setCacheObject(final String key, final T value, Integer timeout, TimeUnit timeUnit){
-        redisTemplate.opsForValue().set(key,value,timeout,timeUnit);
+    public <T> void setCacheObject(final String key, final T value, Integer timeout, TimeUnit timeUnit) {
+        redisTemplate.opsForValue().set(key, value, timeout, timeUnit);
     }
 }

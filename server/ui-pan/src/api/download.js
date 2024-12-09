@@ -1,15 +1,16 @@
 import axios from "axios";
-import {ElMessage, ElNotification} from "element-plus";
+import {ElMessage} from "element-plus";
 import {bytesToMBS} from "@/utils/file.js";
+
 /**
  * 下载文件
  * @param path - 需要下载的文件路径
  * @returns {Promise<void>}
  */
-export const downloadFileApi = (path,store) => {
-    let startTime=new Date().getTime();
-    return axios.get(import.meta.env.VITE_API_URL+'/v1/openapi/download', {
-        params: { path: path },
+export const downloadFileApi = (path, store) => {
+    let startTime = new Date().getTime();
+    return axios.get(import.meta.env.VITE_API_URL + '/v1/openapi/download', {
+        params: {path: path},
         headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/octet-stream'
@@ -23,7 +24,7 @@ export const downloadFileApi = (path,store) => {
             const currentTime = Date.now();
             const elapsed = (currentTime - startTime) / 1000;
             const speed = (loaded / elapsed);
-            store.setNetSpeedMock( bytesToMBS(speed));
+            store.setNetSpeedMock(bytesToMBS(speed));
         }
     })
         .then(response => {

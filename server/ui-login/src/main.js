@@ -1,4 +1,4 @@
-import { createApp } from 'vue';
+import {createApp} from 'vue';
 import TDesign from 'tdesign-vue-next';
 import App from './app.vue';
 import "./static/index.less"

@@ -8,6 +8,6 @@ import com.dtflys.forest.annotation.Post;
 public interface CozeClients {
     @Post(value = "https://api.coze.cn/v1/workflow/run",
             headers = {"Authorization:Bearer pat_YJftpLZqU3BulQkfb85jdPnRTZb81epsnxfRMkkRw6MbB2wCjgJBJA6HtIaO8QFr",
-            "Content-Type:application/json"})
+                    "Content-Type:application/json"})
     WorkflowExecutionResponse workFlowRequest(@JSONBody WorkflowExecutionRequest workflowExecutionRequest);
 }

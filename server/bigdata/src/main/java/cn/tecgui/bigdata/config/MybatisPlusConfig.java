@@ -13,6 +13,7 @@ public class MybatisPlusConfig {
 
     /**
      * 创建MybatisPlusInterceptor实例并配置相关拦截器。
+     *
      * @return 返回配置好的MybatisPlusInterceptor实例。
      */
     @Bean

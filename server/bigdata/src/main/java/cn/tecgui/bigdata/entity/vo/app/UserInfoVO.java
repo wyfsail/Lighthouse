@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserInfoVO{
+public class UserInfoVO {
     @JsonProperty("uid")
     private String uid;
     @JsonProperty("username")

@@ -63,22 +63,25 @@
                          OR update_time BETWEEN DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND CURDATE())
     </select>
 
-<!--    查询用户分类-->
+    <!--    查询用户分类-->
     <select id="selectUserType" resultType="cn.tecgui.bigdata.entity.vo.common.NameValueVO">
-        select count(*) as value,(select name from sys_user_type where sys_user_extra.user_type = sys_user_type.id ) as name from sys_user_extra group by user_type;
+        select count(*) as value,(select name from sys_user_type where sys_user_extra.user_type = sys_user_type.id ) as name
+        from sys_user_extra
+        group by user_type;
     </select>
 
-<!--    查询近一周的数量-->
+    <!--    查询近一周的数量-->
     <select id="selectWeeklyCount" resultType="cn.tecgui.bigdata.entity.bo.LabelValueBO">
         SELECT
-            DATE(create_time) AS label,
-            COUNT(*) AS value
+            DATE (create_time) AS label, COUNT (*) AS value
         FROM
             app_comments
         WHERE
-            create_time BETWEEN DATE_SUB(CURDATE(), INTERVAL 7 DAY) AND CURDATE()
+            create_time BETWEEN DATE_SUB(CURDATE()
+            , INTERVAL 7 DAY)
+          AND CURDATE()
         GROUP BY
-            DATE(create_time)
+            DATE (create_time)
         ORDER BY
             label;
     </select>

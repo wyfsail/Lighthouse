@@ -11,7 +11,7 @@
       <t-form-item name="name">
         <t-input v-model="user.name" size="large" placeholder="请输入用户名">
           <template #prefix-icon>
-            <t-icon name="user" />
+            <t-icon name="user"/>
           </template>
         </t-input>
       </t-form-item>
@@ -25,17 +25,21 @@
             placeholder="请输入密码"
         >
           <template #prefix-icon>
-            <t-icon name="lock-on" />
+            <t-icon name="lock-on"/>
           </template>
           <template #suffix-icon>
-            <t-icon :name="showPsw ? 'browse' : 'browse-off'" @click="showPsw = !showPsw" />
+            <t-icon :name="showPsw ? 'browse' : 'browse-off'" @click="showPsw = !showPsw"/>
           </template>
         </t-input>
       </t-form-item>
 
       <t-form-item name="captcha">
-        <t-button :theme="captchaStatus.type" variant="outline" @click="onShow('blockPuzzle')" :disabled="captchaStatus.type==='success'">{{captchaStatus.text}}
-          <template #icon><icon :name="captchaStatus.type==='primary'?'':'check'"/></template></t-button>
+        <t-button :theme="captchaStatus.type" variant="outline" @click="onShow('blockPuzzle')"
+                  :disabled="captchaStatus.type==='success'">{{ captchaStatus.text }}
+          <template #icon>
+            <icon :name="captchaStatus.type==='primary'?'':'check'"/>
+          </template>
+        </t-button>
       </t-form-item>
 
       <div class="check-container remember-pwd">
@@ -48,7 +52,7 @@
     <template v-else-if="type === 'qrcode'">
       <div class="tip-container">
         <span class="tip">请使用APP扫码登录 </span>
-        <span class="refresh" @click="handleRefresh">刷新 <t-icon name="refresh" /> </span>
+        <span class="refresh" @click="handleRefresh">刷新 <t-icon name="refresh"/> </span>
       </div>
       <img :src="url" width="160" height="160" alt=""/>
     </template>
@@ -58,13 +62,13 @@
       <t-form-item name="phone">
         <t-input v-model="formData.phone" size="large" placeholder="请输入手机号码">
           <template #prefix-icon>
-            <t-icon name="mobile" />
+            <t-icon name="mobile"/>
           </template>
         </t-input>
       </t-form-item>
 
       <t-form-item class="verification-code" name="verifyCode">
-        <t-input v-model="formData.verifyCode" size="large" placeholder="请输入验证码" />
+        <t-input v-model="formData.verifyCode" size="large" placeholder="请输入验证码"/>
         <t-button size="large" theme="primary" @click="send">
           发送验证码
         </t-button>
@@ -72,7 +76,7 @@
     </template>
 
     <t-form-item v-if="type !== 'qrcode'" class="btn-container">
-      <t-button block size="large" type="submit"> 登录 </t-button>
+      <t-button block size="large" type="submit"> 登录</t-button>
     </t-form-item>
 
     <div class="switch-container">
@@ -92,30 +96,30 @@
   ></Verify>
 </template>
 
-<script setup  type="text/babel">
+<script setup type="text/babel">
 import Verify from './verifition/Verify.vue'
-import { MessagePlugin } from 'tdesign-vue-next';
-import {computed, onMounted, onUnmounted, reactive, ref, useTemplateRef} from 'vue';
+import {MessagePlugin} from 'tdesign-vue-next';
+import {onMounted, onUnmounted, reactive, ref, useTemplateRef} from 'vue';
 import {uuid} from "./utils/uuid.js"
-import {http,params} from "./utils/http"
+import {http, params} from "./utils/http"
 import {Icon} from "tdesign-icons-vue-next";
 
 const verify = useTemplateRef("captcha")
 const captchaType = ref('')
-const onShow = (type)=>{
-  if(captchaStatus.type==="primary"){
+const onShow = (type) => {
+  if (captchaStatus.type === "primary") {
     captchaType.value = type
     verify.value.show()
-  }else{
+  } else {
     MessagePlugin.success("已验证")
   }
 }
-const handleSuccess = (res)=>{
-  user.verification=res
-  captchaStatus.type="success"
-  captchaStatus.text="验证成功"
+const handleSuccess = (res) => {
+  user.verification = res
+  captchaStatus.type = "success"
+  captchaStatus.text = "验证成功"
 }
-const redirect=params.get("redirect")
+const redirect = params.get("redirect")
 
 const INITIAL_DATA = {
   phone: '',
@@ -126,12 +130,12 @@ const INITIAL_DATA = {
 };
 
 const type = ref('password');
-const captchaStatus=reactive({
-  type:"primary",
-  text:"点击验证"
+const captchaStatus = reactive({
+  type: "primary",
+  text: "点击验证"
 })
 const form = ref();
-const formData = ref({ ...INITIAL_DATA });
+const formData = ref({...INITIAL_DATA});
 const showPsw = ref(false);
 
 const switchType = (val) => {
@@ -141,8 +145,8 @@ const switchType = (val) => {
 const user = reactive({
   pwd: "",
   name: "",
-  verification:null,
-  captcha:{},
+  verification: null,
+  captcha: {},
   redirect: redirect,
 })
 const onSubmit = ({validateResult, firstError}) => {
@@ -162,7 +166,7 @@ const onSubmit = ({validateResult, firstError}) => {
     } else {
       MessagePlugin.error("请进行人机验证");
     }
-  }else{
+  } else {
     console.log('Validate Errors: ', firstError, validateResult);
     MessagePlugin.warning(firstError);
   }
@@ -222,29 +226,29 @@ const rules = {
 //     return submitButtonStatus.text = "发送验证码"
 //   }
 // })
-const handleQrLogin=()=>{
-  if(redirect!==null){
-    window.location.href="/qr?redirect="+redirect
-  }else{
-    window.location.href="/qr"
+const handleQrLogin = () => {
+  if (redirect !== null) {
+    window.location.href = "/qr?redirect=" + redirect
+  } else {
+    window.location.href = "/qr"
   }
 }
 
 //扫码部分
-const timeOutSet=new Set()
-const uid=ref("")
-const url=ref("")
-const evtSource=ref(null)
-const state=reactive({
-  scan:false,
-  timeout:false,
-  load:false
+const timeOutSet = new Set()
+const uid = ref("")
+const url = ref("")
+const evtSource = ref(null)
+const state = reactive({
+  scan: false,
+  timeout: false,
+  load: false
 })
 
-const handleRefresh=()=>{
-  if(evtSource.value.readyState===evtSource.value.CLOSED) {
-    uid.value=uuid(20,6)
-    evtSource.value = new EventSource("/qr/sse/create?uid="+uid.value);
+const handleRefresh = () => {
+  if (evtSource.value.readyState === evtSource.value.CLOSED) {
+    uid.value = uuid(20, 6)
+    evtSource.value = new EventSource("/qr/sse/create?uid=" + uid.value);
     evtSource.value.onmessage = function (event) {
       const data = JSON.parse(event.data);
       switch (data.code) {
@@ -275,33 +279,33 @@ const handleRefresh=()=>{
           break;
       }
     };
-  }else{
+  } else {
     http.get("/qr/sse/refresh?uid=" + uid.value)
   }
 }
-const timeOutComputed=(event)=>{
+const timeOutComputed = (event) => {
   for (const timer of timeOutSet) {
     clearTimeout(timer);
   }
-  state.timeout=false
-  state.scan=false
-  const timer=setTimeout(()=>{
-    state.timeout=true
-    state.scan=false
+  state.timeout = false
+  state.scan = false
+  const timer = setTimeout(() => {
+    state.timeout = true
+    state.scan = false
     clearTimeout(this)
-    http.get("qr/sse/close?uid="+uid.value)
+    http.get("qr/sse/close?uid=" + uid.value)
     event.close()
-  },60000)
+  }, 60000)
   timeOutSet.add(timer)
 }
-const cookieDay=(m)=>{
-  let n=m/60/60/24
+const cookieDay = (m) => {
+  let n = m / 60 / 60 / 24
   console.log(n)
-  return n<-1?-1:n
+  return n < -1 ? -1 : n
 }
-onMounted(()=>{
-  uid.value=uuid(20,6)
-  evtSource.value = new EventSource("/qr/sse/create?uid="+uid.value);
+onMounted(() => {
+  uid.value = uuid(20, 6)
+  evtSource.value = new EventSource("/qr/sse/create?uid=" + uid.value);
   evtSource.value.onmessage = function (event) {
     const data = JSON.parse(event.data);
     switch (data.code) {
@@ -333,8 +337,8 @@ onMounted(()=>{
     }
   };
 })
-onUnmounted(()=>{
-  http.get("/qr/sse/close?uid="+uid.value)
+onUnmounted(() => {
+  http.get("/qr/sse/close?uid=" + uid.value)
 })
 </script>
 

@@ -38,23 +38,23 @@
 </div>
 </body>
 <script>
-    const {createApp, reactive, ref,onMounted,onUnmounted} = Vue
+    const {createApp, reactive, ref, onMounted, onUnmounted} = Vue
     createApp({
-        setup(){
-            const timeOutSet=new Set()
-            const uid=ref("")
-            const url=ref("")
-            const evtSource=ref(null)
-            const state=reactive({
-                scan:false,
-                timeout:false,
-                load:false
+        setup() {
+            const timeOutSet = new Set()
+            const uid = ref("")
+            const url = ref("")
+            const evtSource = ref(null)
+            const state = reactive({
+                scan: false,
+                timeout: false,
+                load: false
             })
-            const redirect=params.get("redirect")
-            const handleRefresh=()=>{
-                if(evtSource.value.readyState===evtSource.value.CLOSED) {
-                    uid.value=uuid(20,6)
-                    evtSource.value = new EventSource("/qr/sse/create?uid="+uid.value);
+            const redirect = params.get("redirect")
+            const handleRefresh = () => {
+                if (evtSource.value.readyState === evtSource.value.CLOSED) {
+                    uid.value = uuid(20, 6)
+                    evtSource.value = new EventSource("/qr/sse/create?uid=" + uid.value);
                     evtSource.value.onmessage = function (event) {
                         const data = JSON.parse(event.data);
                         switch (data.code) {
@@ -85,33 +85,33 @@
                                 break;
                         }
                     };
-                }else{
+                } else {
                     http.get("/qr/sse/refresh?uid=" + uid.value)
                 }
             }
-            const timeOutComputed=(event)=>{
+            const timeOutComputed = (event) => {
                 for (const timer of timeOutSet) {
                     clearTimeout(timer);
                 }
-                state.timeout=false
-                state.scan=false
-                const timer=setTimeout(()=>{
-                    state.timeout=true
-                    state.scan=false
+                state.timeout = false
+                state.scan = false
+                const timer = setTimeout(() => {
+                    state.timeout = true
+                    state.scan = false
                     clearTimeout(this)
-                    http.get("qr/sse/close?uid="+uid.value)
+                    http.get("qr/sse/close?uid=" + uid.value)
                     event.close()
-                },60000)
+                }, 60000)
                 timeOutSet.add(timer)
             }
-            const cookieDay=(m)=>{
-                let n=m/60/60/24
+            const cookieDay = (m) => {
+                let n = m / 60 / 60 / 24
                 console.log(n)
-                return n<-1?-1:n
+                return n < -1 ? -1 : n
             }
-            onMounted(()=>{
-                uid.value=uuid(20,6)
-                evtSource.value = new EventSource("/qr/sse/create?uid="+uid.value);
+            onMounted(() => {
+                uid.value = uuid(20, 6)
+                evtSource.value = new EventSource("/qr/sse/create?uid=" + uid.value);
                 evtSource.value.onmessage = function (event) {
                     const data = JSON.parse(event.data);
                     switch (data.code) {
@@ -143,8 +143,8 @@
                     }
                 };
             })
-            onUnmounted(()=>{
-                http.get("/qr/sse/close?uid="+uid.value)
+            onUnmounted(() => {
+                http.get("/qr/sse/close?uid=" + uid.value)
             })
             return {
                 state,

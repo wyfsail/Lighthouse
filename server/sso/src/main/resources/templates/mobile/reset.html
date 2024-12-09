@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="/static/css/tdesign.mobile.css">
     <link rel="stylesheet" href="/static/css/reset.css">
     <link rel="stylesheet" href="/static/css/mobile.css">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
     <script src="/static/js/tdesign.mobile.js"></script>
     <script src="/static/js/axios.js"></script>
     <script src="/static/js/device.js"></script>
@@ -16,7 +17,8 @@
 <div id="app">
     <div class="header">
         <div style="display: flex;flex-direction: row" class="space">
-            <span><img alt="logo" src="/static/images/logo.jpg" style="width: 30px;height: 30px" width="30px" height="30px"/></span>
+            <span><img alt="logo" src="/static/images/logo.jpg" style="width: 30px;height: 30px" width="30px"
+                       height="30px"/></span>
             <span><t-link class="item" href="/auth/mobile">注册</t-link></span>
             <span><t-link class="item" href="/auth/mobile/reset">重置密码</t-link></span>
         </div>
@@ -31,12 +33,14 @@
                     <t-input v-model="user.phone" type="text" clearable placeholder="手机号码"></t-input>
                 </t-form-item>
                 <t-form-item name="captcha" label="验证码">
-                        <t-input v-model="user.captcha" type="text" clearable
-                                 placeholder="验证码">
-                            <template #suffix>
-                                <t-button theme="primary" style="color:#ffff;margin-left: 20px" @click="send" size="extra-small" :disabled="submitButtonStatus.disabled" :content="sendBtn"></t-button>
-                            </template>
-                        </t-input>
+                    <t-input v-model="user.captcha" type="text" clearable
+                             placeholder="验证码">
+                        <template #suffix>
+                            <t-button theme="primary" style="color:#ffff;margin-left: 20px" @click="send"
+                                      size="extra-small" :disabled="submitButtonStatus.disabled"
+                                      :content="sendBtn"></t-button>
+                        </template>
+                    </t-input>
                 </t-form-item>
                 <t-form-item name="password" label="密码">
                     <t-input v-model="user.password" type="password" clearable placeholder="密码"></t-input>
@@ -64,8 +68,8 @@
     </t-message>
 </div>
 <script>
-    window.onload=()=>{
-        device("mobile",'/reset')
+    window.onload = () => {
+        device("mobile", '/reset')
     }
     const {createApp, reactive, computed, ref} = Vue
     const {MessagePlugin} = TDesign
@@ -102,11 +106,11 @@
     }
     createApp({
         setup() {
-            const message=reactive({
-                show:false,
+            const message = reactive({
+                show: false,
                 theme: "",
                 content: "",
-                duration:3000
+                duration: 3000
             })
             const user = reactive({
                 confirmPassword: "",
@@ -122,51 +126,53 @@
             })
 
             const onReset = () => {
-                showMessage('success','重置成功');
+                showMessage('success', '重置成功');
             };
 
             const onSubmit = ({validateResult, firstError}) => {
                 if (validateResult === true) {
                     http.post("/user/resetPassword", user).then(res => {
                         if (res.code === 200) {
-                            showMessage('success',res.msg)
+                            showMessage('success', res.msg)
                         } else {
-                            showMessage('error',res.msg)
+                            showMessage('error', res.msg)
                         }
                     }).catch((e) => {
 
                     })
                 } else {
                     console.log('Validate Errors: ', firstError, validateResult);
-                    showMessage('warning',irstError)
+                    showMessage('warning', irstError)
                 }
             };
+
             function isChinaMobilePhone(phone) {
                 const reg = new RegExp(/^(13[456789]|147|15[012789]|178|18[23478]|198)[0-9]{8}$/);
                 return reg.test(phone)
             }
+
             const send = () => {
                 if (isChinaMobilePhone(user.phone)) {
                     http.post("/captcha/sms", {phone: user.phone}).then(res => {
                         if (res.code === 200) {
-                            showMessage('success',res.msg)
-                            let index=60;
-                            submitButtonStatus.disabled=true
-                            setInterval(()=>{
+                            showMessage('success', res.msg)
+                            let index = 60;
+                            submitButtonStatus.disabled = true
+                            setInterval(() => {
                                 index--;
-                                if(index===0){
-                                    submitButtonStatus.disabled=false
+                                if (index === 0) {
+                                    submitButtonStatus.disabled = false
                                     clearInterval(this)
-                                }else{
-                                    submitButtonStatus.time=index
+                                } else {
+                                    submitButtonStatus.time = index
                                 }
-                            },1000)
+                            }, 1000)
                         } else {
-                            showMessage('error',res.msg)
+                            showMessage('error', res.msg)
                         }
                     })
                 } else {
-                    showMessage('warning',"请正确填写手机号码")
+                    showMessage('warning', "请正确填写手机号码")
                 }
 
             }
@@ -199,11 +205,11 @@
                         type: 'error',
                     }]
             };
-            const showMessage = (theme='info', content = '这是一条普通通知信息', duration = 5000) => {
-                message.content=content
-                message.theme=theme
-                message.duration=duration
-                message.show=true
+            const showMessage = (theme = 'info', content = '这是一条普通通知信息', duration = 5000) => {
+                message.content = content
+                message.theme = theme
+                message.duration = duration
+                message.show = true
             }
             const sendBtn = computed(() => {
                 if (submitButtonStatus.disabled) {

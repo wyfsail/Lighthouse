@@ -38,7 +38,7 @@ public class CaptchaCacheImpl implements CaptchaCacheService {
 
     @Override
     public Long increment(String key, long val) {
-        return stringRedisTemplate.opsForValue().increment(key,val);
+        return stringRedisTemplate.opsForValue().increment(key, val);
     }
 }
 

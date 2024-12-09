@@ -9,10 +9,11 @@ import java.util.Map;
 public class FileResult {
     private Integer errno;
     private String message;
-    private Map<String,Object> data=new HashMap<>();
-    public FileResult(Integer errno,String message,Map<String,Object> data){
-        this.errno=errno;
-        this.message=message;
-        this.data=data;
+    private Map<String, Object> data = new HashMap<>();
+
+    public FileResult(Integer errno, String message, Map<String, Object> data) {
+        this.errno = errno;
+        this.message = message;
+        this.data = data;
     }
 }

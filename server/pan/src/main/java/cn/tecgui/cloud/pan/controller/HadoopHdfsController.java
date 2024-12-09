@@ -166,9 +166,9 @@ public class HadoopHdfsController {
     @PostMapping("/delete")
     public ResponseEntity<ResponseResult<List<String>>> deleteFilesOrDirectories(@RequestBody DeleteFileVO deleteFileVO) {
         try {
-            List<String> failedPaths = hadoopService.deleteFilesOrDirectories(deleteFileVO.getPaths(),deleteFileVO.getRecursive());
+            List<String> failedPaths = hadoopService.deleteFilesOrDirectories(deleteFileVO.getPaths(), deleteFileVO.getRecursive());
             if (failedPaths.isEmpty()) {
-                return ResponseEntity.ok(ResponseResult.success("删除成功",failedPaths));
+                return ResponseEntity.ok(ResponseResult.success("删除成功", failedPaths));
             } else {
                 return ResponseEntity.status(200).body(ResponseResult.failure(500, "删除文件失败: " + String.join(", ", failedPaths)));
             }
@@ -179,6 +179,7 @@ public class HadoopHdfsController {
 
     /**
      * 检查文件是否重复。
+     *
      * @param checkFileVo 包含源路径和目标路径的CheckFileVo对象。
      * @return 如果文件未重复，返回状态码200和消息"文件未重复"以及失败的源路径；如果文件重复，返回状态码403和消息"文件重复"；如果出现IO异常，返回状态码500和错误信息。
      */
@@ -201,19 +202,20 @@ public class HadoopHdfsController {
 
     /**
      * 移动文件或目录。
+     *
      * @return 如果所有文件或目录都成功移动，返回成功的响应结果；如果有失败的移动操作，返回失败的响应结果，并列出失败的源路径；如果发生IO异常，返回内部服务器错误的响应结果。
      */
     @PostMapping("/move")
-    public ResponseEntity<ResponseResult<Map<String,Object>>> moveFilesOrDirectories(@RequestBody MoveRequestVO moveRequestVO) {
+    public ResponseEntity<ResponseResult<Map<String, Object>>> moveFilesOrDirectories(@RequestBody MoveRequestVO moveRequestVO) {
         try {
-            Map<String,Object> failedSrcPaths = hadoopService.moveFilesOrDirectories(moveRequestVO.getSrcPaths(),moveRequestVO.getDestPaths(),moveRequestVO.getTypes());
-            if(moveRequestVO.getTypes().get(0).equals("cancel")){
-                return ResponseEntity.ok(ResponseResult.success("取消操作",failedSrcPaths));
+            Map<String, Object> failedSrcPaths = hadoopService.moveFilesOrDirectories(moveRequestVO.getSrcPaths(), moveRequestVO.getDestPaths(), moveRequestVO.getTypes());
+            if (moveRequestVO.getTypes().get(0).equals("cancel")) {
+                return ResponseEntity.ok(ResponseResult.success("取消操作", failedSrcPaths));
             }
-            if(moveRequestVO.getTypes().get(0).equals("skip")){
-                return ResponseEntity.ok(ResponseResult.success("移动成功，已跳过重复文件",failedSrcPaths));
+            if (moveRequestVO.getTypes().get(0).equals("skip")) {
+                return ResponseEntity.ok(ResponseResult.success("移动成功，已跳过重复文件", failedSrcPaths));
             }
-            return ResponseEntity.ok(ResponseResult.success("移动成功，已覆盖文件",failedSrcPaths));
+            return ResponseEntity.ok(ResponseResult.success("移动成功，已覆盖文件", failedSrcPaths));
         } catch (IOException e) {
             return ResponseEntity.status(200).body(ResponseResult.failure(500, "Internal Server Error: " + e.getMessage()));
         }
@@ -230,7 +232,7 @@ public class HadoopHdfsController {
         try {
             List<String> failedSrcPaths = hadoopService.copyFilesOrDirectories(copyRequestVO.getSrcPaths(), copyRequestVO.getDestPaths());
             if (failedSrcPaths.isEmpty()) {
-                return ResponseEntity.ok(ResponseResult.success("复制成功",failedSrcPaths));
+                return ResponseEntity.ok(ResponseResult.success("复制成功", failedSrcPaths));
             } else {
                 return ResponseEntity.status(200).body(ResponseResult.failure(500, "复制失败: " + String.join(", ", failedSrcPaths)));
             }

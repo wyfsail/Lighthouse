@@ -26,6 +26,7 @@ public class AppInfoUtils {
 
     /**
      * 获取用户信息。
+     *
      * @param uid 用户的唯一标识符。
      * @return 返回一个UserInfo对象，包含了用户的详细信息。
      * @throws JsonProcessingException 当处理JSON数据时发生错误，会抛出此异常。
@@ -65,6 +66,7 @@ public class AppInfoUtils {
 
     /**
      * 获取指定用户的应用页面。
+     *
      * @param uid 需要查询的用户的唯一标识符。
      * @return 如果找到该用户，返回其应用页面；否则抛出异常。
      */

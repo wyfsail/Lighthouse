@@ -5,12 +5,13 @@
 <mapper namespace="cn.tecgui.bigdata.mapper.sys.RolePermissionMapper">
 
     <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.sys.RolePermission">
-            <id property="id" column="id" jdbcType="BIGINT"/>
-            <result property="role_id" column="role_id" jdbcType="BIGINT"/>
-            <result property="permission" column="permission" jdbcType="VARCHAR"/>
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="role_id" column="role_id" jdbcType="BIGINT"/>
+        <result property="permission" column="permission" jdbcType="VARCHAR"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,role_id,permission
+        id
+        ,role_id,permission
     </sql>
 </mapper>

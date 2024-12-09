@@ -16,7 +16,7 @@ public class IBaseInfo extends BaseInfo {
     @MongoIndex
     private long id;
 
-    public IBaseInfo(long id,BaseInfo baseInfo) {
+    public IBaseInfo(long id, BaseInfo baseInfo) {
         super(baseInfo);
         this.id = id;
     }

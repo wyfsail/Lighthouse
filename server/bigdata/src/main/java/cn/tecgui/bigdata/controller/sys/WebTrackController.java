@@ -35,11 +35,11 @@ public class WebTrackController {
     @Operation(summary = "埋点数据上报")
     @SaIgnore
     public SaResult track(@RequestBody WebEventInfo data) throws JsonProcessingException {
-        Snowflake snowflake=new Snowflake(1, 1);
+        Snowflake snowflake = new Snowflake(1, 1);
         long snow = snowflake.nextId();
-        mongoPlusService.save(new IBaseInfo(snow,data.getBaseInfo()));
-        for(Map<String,Object> res:data.getEventInfo()){
-            res.put("id",snow);
+        mongoPlusService.save(new IBaseInfo(snow, data.getBaseInfo()));
+        for (Map<String, Object> res : data.getEventInfo()) {
+            res.put("id", snow);
             mongoPlusService.save(res);
         }
         return SaResult.ok();

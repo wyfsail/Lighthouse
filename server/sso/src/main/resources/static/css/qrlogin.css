@@ -1,34 +1,38 @@
 @import "/static/css/theme.css";
-body{
+
+body {
     padding: 0;
     margin: 0;
 }
 
-#app{
+#app {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
 }
 
-.title-container{
+.title-container {
     margin: 30px 0;
 }
-.title-container h5{
+
+.title-container h5 {
     margin-block-start: 0;
     margin-block-end: 0;
 }
 
-.title{
+.title {
     text-align: center;
     font-size: 16px;
 }
-.qr-container{
+
+.qr-container {
     position: relative;
     width: 200px;
     height: 200px;
 }
-.container{
+
+.container {
     text-align: center;
     position: absolute;
     top: 25px;
@@ -36,57 +40,69 @@ body{
     width: 150px;
     height: 150px;
 }
-.container p{
+
+.container p {
     margin-block-start: 0;
     margin-block-end: 0;
     padding: 5px 0;
 }
-.container .icon{
+
+.container .icon {
     width: 30px;
     height: 30px;
 }
-.container .tag{
+
+.container .tag {
     font-size: 14px;
 }
-.container .tips{
+
+.container .tips {
     font-size: 12px;
 }
-.qr-over{
+
+.qr-over {
     z-index: 150;
     text-align: center;
-    background: rgba(255,255,255,.9);
+    background: rgba(255, 255, 255, .9);
 }
-.qr-refresh{
+
+.qr-refresh {
     z-index: 200;
     text-align: center;
-    background: rgba(255,255,255,.95);
+    background: rgba(255, 255, 255, .95);
 }
-.qr-refresh{
+
+.qr-refresh {
     z-index: 200;
     text-align: center;
-    background: rgba(255,255,255,.95);
+    background: rgba(255, 255, 255, .95);
 }
-.qr-load{
+
+.qr-load {
     z-index: 200;
     text-align: center;
-    background: rgba(255,255,255,.95);
+    background: rgba(255, 255, 255, .95);
 }
-.qr-over, .qr-refresh, .qr-load{
+
+.qr-over, .qr-refresh, .qr-load {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-content: center;
     align-items: center;
 }
-.refresh{
+
+.refresh {
     color: var(--color-primary-primary);
     padding: 0 3px;
     cursor: pointer;
 }
-.qr-img{
+
+.qr-img {
     z-index: 100;
 }
-.qr-img img{
+
+.qr-img img {
     position: relative;
     width: 150px;
     height: 150px;

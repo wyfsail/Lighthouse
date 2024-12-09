@@ -9,16 +9,15 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
- * 
  * @TableName sys_client
  */
-@TableName(value ="sys_client")
+@TableName(value = "sys_client")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class SysClient implements Serializable {
     /**
-     * 
+     *
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Integer id;
@@ -50,13 +49,13 @@ public class SysClient implements Serializable {
     /**
      * 系统创建时间
      */
-    @TableField(value = "update_time",fill = FieldFill.INSERT_UPDATE)
+    @TableField(value = "update_time", fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 
     /**
      * 系统更新时间
      */
-    @TableField(value = "insert_time",fill = FieldFill.INSERT_UPDATE)
+    @TableField(value = "insert_time", fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime insertTime;
 
     /**

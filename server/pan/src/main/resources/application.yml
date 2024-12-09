@@ -14,8 +14,8 @@ hadoop:
   home:
     dir: /lin/hadoop
   fs:
-   default:
-     name: hdfs://lin001:9000
+    default:
+      name: hdfs://lin001:9000
 
 # springdoc-openapi项目配置
 springdoc:

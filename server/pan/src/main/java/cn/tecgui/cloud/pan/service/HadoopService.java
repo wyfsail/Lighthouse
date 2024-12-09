@@ -30,6 +30,7 @@ public class HadoopService {
 
     /**
      * 初始化文件系统。
+     *
      * @throws IOException 如果无法获取文件系统，则抛出此异常。
      */
     @PostConstruct
@@ -40,7 +41,8 @@ public class HadoopService {
 
     /**
      * 将本地文件或文件夹上传到HDFS。
-     * @param file 需要上传的文件。
+     *
+     * @param file         需要上传的文件。
      * @param relativePath 文件的相对路径。
      * @throws Exception 如果上传过程中出现错误，则抛出异常。
      */
@@ -73,6 +75,7 @@ public class HadoopService {
 
     /**
      * 下载指定路径的文件。
+     *
      * @param filePath 需要下载的文件的路径。
      * @return 返回一个输入流，用于读取文件内容。
      * @throws Exception 如果文件路径无效或者文件无法被打开，将抛出异常。
@@ -84,6 +87,7 @@ public class HadoopService {
 
     /**
      * 删除指定路径的文件。
+     *
      * @param filePath 需要删除的文件的路径。
      * @throws Exception 如果文件不存在或者无法删除，将抛出异常。
      */
@@ -94,6 +98,7 @@ public class HadoopService {
 
     /**
      * 创建文件。
+     *
      * @param path 需要创建的文件的路径。
      * @return 如果文件创建成功，返回true；否则抛出IOException异常。
      */
@@ -107,6 +112,7 @@ public class HadoopService {
 
     /**
      * 递归创建目录。
+     *
      * @param path 需要创建的目录的路径。
      * @return 如果目录创建成功，返回true；否则抛出IOException异常。
      * @throws IOException 如果发生输入/输出错误，则抛出此异常。
@@ -134,6 +140,7 @@ public class HadoopService {
 
     /**
      * 修改指定路径的权限。
+     *
      * @param permissions 权限数组，包含路径和权限信息。
      * @throws IOException 如果发生I/O错误。
      */
@@ -147,6 +154,7 @@ public class HadoopService {
 
     /**
      * 设置目录的权限。
+     *
      * @param path 需要设置权限的目录路径。
      * @throws IOException 如果发生输入/输出错误，则抛出此异常。
      */
@@ -157,7 +165,8 @@ public class HadoopService {
 
     /**
      * 删除文件或目录。
-     * @param paths 需要删除的文件或目录的路径列表。
+     *
+     * @param paths     需要删除的文件或目录的路径列表。
      * @param recursive 是否递归删除，如果为true，则递归删除所有子目录和文件；如果为false，则只删除当前目录下的文件和空目录。
      * @return 返回删除失败的文件或目录的路径列表。
      * @throws IOException 当删除过程中发生IO错误时抛出此异常。
@@ -175,7 +184,8 @@ public class HadoopService {
 
     /**
      * 检测文件是否存在，并返回文件详细信息。
-     * @param srcPaths 源路径列表，每个元素代表一个待移动的文件或目录的路径。
+     *
+     * @param srcPaths  源路径列表，每个元素代表一个待移动的文件或目录的路径。
      * @param destPaths 目标路径列表，每个元素代表对应源路径的目标位置。
      * @return 返回一个包含文件详细信息的 Map。
      * @throws IOException 如果发生I/O错误。
@@ -225,9 +235,10 @@ public class HadoopService {
 
     /**
      * 移动文件或目录。
-     * @param srcPaths 源路径列表。
+     *
+     * @param srcPaths  源路径列表。
      * @param destPaths 目标路径列表。
-     * @param actions 对每个源路径对应的操作，包括"overwrite"（覆盖）、"skip"（跳过）和"cancel"（取消）。
+     * @param actions   对每个源路径对应的操作，包括"overwrite"（覆盖）、"skip"（跳过）和"cancel"（取消）。
      * @return 返回一个包含两个键值对的Map，其中"failedSrcPaths"键对应一个列表，该列表包含了所有移动失败的源路径；"duplicateFiles"键对应一个列表，该列表包含了所有重复文件的信息，每个信息是一个Map，包含"src"和"dest"两个键，分别对应源路径和目标路径。
      * @throws IOException 如果发生I/O错误。
      */
@@ -278,7 +289,8 @@ public class HadoopService {
 
     /**
      * 复制文件或目录。
-     * @param srcPaths 源路径列表，包含需要被复制的文件或目录的路径。
+     *
+     * @param srcPaths  源路径列表，包含需要被复制的文件或目录的路径。
      * @param destPaths 目标路径列表，包含复制后的文件或目录应存放的位置。
      * @return 返回一个列表，包含所有复制失败的源路径。如果所有文件或目录都成功复制，则返回空列表。
      * @throws IOException 当读取源文件或写入目标位置时发生错误，会抛出此异常。
@@ -362,6 +374,7 @@ public class HadoopService {
 
     /**
      * 获取指定路径下的文件详细信息。
+     *
      * @param path 指定的路径。
      * @return 文件详细信息列表。
      * @throws IOException 如果发生I/O错误。
@@ -388,18 +401,20 @@ public class HadoopService {
 
     /**
      * 将字节大小格式化为可读的字符串。
+     *
      * @param size 需要格式化的字节大小。
      * @return 如果size小于等于0，返回"0 B"；否则返回格式化后的字符串，例如"1.23 MB"。
      */
     private String formatSize(long size) {
         if (size <= 0) return "0 B";
-        final String[] units = new String[] { "B", "KB", "MB", "GB", "TB" };
+        final String[] units = new String[]{"B", "KB", "MB", "GB", "TB"};
         int digitGroups = (int) (Math.log10(size) / Math.log10(1024));
         return new DecimalFormat("#,##0.#").format(size / Math.pow(1024, digitGroups)) + " " + units[digitGroups];
     }
 
     /**
      * 读取指定路径文件的内容。
+     *
      * @param path 需要读取的文件的路径。
      * @return 返回文件内容的字符串形式。
      * @throws IOException 如果读取过程中发生IO错误，则抛出此异常。
@@ -415,7 +430,8 @@ public class HadoopService {
 
     /**
      * 将指定内容写入到指定路径的文件中。
-     * @param path 需要写入的文件的路径。
+     *
+     * @param path    需要写入的文件的路径。
      * @param content 需要写入的内容。
      * @throws IOException 如果发生输入/输出错误，则抛出此异常。
      */
@@ -428,6 +444,7 @@ public class HadoopService {
 
     /**
      * 获取文件类型。
+     *
      * @param fileStatus 需要判断类型的文件状态。
      * @return 如果文件状态是目录，返回"Directory"；否则返回"File"。
      */
@@ -437,6 +454,7 @@ public class HadoopService {
 
     /**
      * 将时间戳格式化为"yyyy-MM-dd HH:mm:ss"格式的字符串。
+     *
      * @param timestamp 需要格式化的时间戳。
      * @return 返回格式化后的时间字符串。
      */
@@ -446,6 +464,7 @@ public class HadoopService {
 
     /**
      * 检查指定路径的文件是否存在。
+     *
      * @param filePath 需要检查的文件路径。
      * @return 如果文件存在，返回true；否则返回false。
      * @throws IOException 当发生输入输出异常时抛出。
@@ -457,6 +476,7 @@ public class HadoopService {
 
     /**
      * 检查指定路径的文件是否为空。
+     *
      * @param filePath 需要检查的文件的路径。
      * @return 如果文件为空，返回true；否则返回false。
      * @throws IOException 当读取文件状态时发生错误，抛出此异常。
@@ -469,6 +489,7 @@ public class HadoopService {
 
     /**
      * 获取指定路径文件的大小。
+     *
      * @param path 需要获取大小的文件的路径。
      * @return 返回文件的大小，单位为字节。
      * @throws IOException 如果读取文件状态时发生错误，将抛出此异常。

@@ -7,13 +7,13 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**
-* @author LL318
-* @description 针对表【log_user】的数据库操作Service实现
-* @createDate 2024-10-17 12:23:08
-*/
+ * @author LL318
+ * @description 针对表【log_user】的数据库操作Service实现
+ * @createDate 2024-10-17 12:23:08
+ */
 @Service
 public class LogUserServiceImpl extends ServiceImpl<LogUserMapper, LogUser>
-    implements LogUserService{
+        implements LogUserService {
 
     private final LogUserMapper logUserMapper;
 

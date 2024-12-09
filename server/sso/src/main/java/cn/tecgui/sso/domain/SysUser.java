@@ -1,6 +1,5 @@
 package cn.tecgui.sso.domain;
 
-import cn.tecgui.sso.utils.UIDUtils;
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -9,13 +8,11 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 
 import java.io.Serializable;
-import java.time.LocalDateTime;
 
 /**
- * 
  * @TableName sys_user
  */
-@TableName(value ="sys_user")
+@TableName(value = "sys_user")
 @Data
 @Getter
 @Setter
@@ -23,7 +20,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class SysUser implements Serializable {
     /**
-     * 
+     *
      */
     @TableId(value = "uid")
     private Long uid;
@@ -104,13 +101,13 @@ public class SysUser implements Serializable {
     /**
      * 创建时间
      */
-    @TableField(value = "insert_time",fill = FieldFill.INSERT)
+    @TableField(value = "insert_time", fill = FieldFill.INSERT)
     private String insertTime;
 
     /**
      * 更新时间
      */
-    @TableField(value = "update_time",fill = FieldFill.UPDATE)
+    @TableField(value = "update_time", fill = FieldFill.UPDATE)
     private String updateTime;
 
     @TableField(exist = false)

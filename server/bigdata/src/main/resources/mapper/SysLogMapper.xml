@@ -5,20 +5,21 @@
 <mapper namespace="cn.tecgui.bigdata.mapper.sys.SysLogMapper">
 
     <resultMap id="BaseResultMap" type="cn.tecgui.bigdata.domain.sys.SysLog">
-            <id property="id" column="id" jdbcType="BIGINT"/>
-            <result property="userUid" column="user_uid" jdbcType="BIGINT"/>
-            <result property="msg" column="msg" jdbcType="VARCHAR"/>
-            <result property="type" column="type" jdbcType="VARCHAR"/>
-            <result property="ip" column="ip" jdbcType="VARCHAR"/>
-            <result property="ipType" column="ip_type" jdbcType="VARCHAR"/>
-            <result property="ipRegion" column="ip_region" jdbcType="VARCHAR"/>
-            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
-            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
-            <result property="deleted" column="deleted" jdbcType="TINYINT"/>
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="userUid" column="user_uid" jdbcType="BIGINT"/>
+        <result property="msg" column="msg" jdbcType="VARCHAR"/>
+        <result property="type" column="type" jdbcType="VARCHAR"/>
+        <result property="ip" column="ip" jdbcType="VARCHAR"/>
+        <result property="ipType" column="ip_type" jdbcType="VARCHAR"/>
+        <result property="ipRegion" column="ip_region" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="deleted" column="deleted" jdbcType="TINYINT"/>
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,user_uid,msg,
+        id
+        ,user_uid,msg,
         type,ip,ip_type,
         ip_rengion,create_time,update_time,
         deleted

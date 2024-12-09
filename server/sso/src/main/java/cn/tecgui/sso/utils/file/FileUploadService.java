@@ -19,27 +19,28 @@ public class FileUploadService {
     private String basePath;
     @Value("${filePath.uploadPath}")
     private String uploadPath;
-    public FileResult fileUpload(MultipartFile multipartFile, HttpServletRequest request){
-        try{
-            String realFileName=multipartFile.getOriginalFilename();
+
+    public FileResult fileUpload(MultipartFile multipartFile, HttpServletRequest request) {
+        try {
+            String realFileName = multipartFile.getOriginalFilename();
             assert realFileName != null;
-            String fileSuffix=realFileName.substring(realFileName.lastIndexOf("."));
-            String newFileName= UUID.randomUUID().toString().replace("-","")+fileSuffix;
-            SimpleDateFormat simpleDateFormat=new SimpleDateFormat("yyyy/MM/dd");
-            String datePath=simpleDateFormat.format(new Date());
-            String serverPath=uploadPath;
-            File file=new File(serverPath,datePath);
-            if(!file.exists()){
+            String fileSuffix = realFileName.substring(realFileName.lastIndexOf("."));
+            String newFileName = UUID.randomUUID().toString().replace("-", "") + fileSuffix;
+            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy/MM/dd");
+            String datePath = simpleDateFormat.format(new Date());
+            String serverPath = uploadPath;
+            File file = new File(serverPath, datePath);
+            if (!file.exists()) {
                 file.mkdirs();
             }
-            File fileName=new File(file,newFileName);
+            File fileName = new File(file, newFileName);
             multipartFile.transferTo(fileName);
-            String url=basePath+"file/images/"+datePath+"/"+newFileName;
-            Map<String,Object> result=new HashMap<>();
-            result.put("url",url);
-            return new FileResult(0,"上传成功",result);
+            String url = basePath + "file/images/" + datePath + "/" + newFileName;
+            Map<String, Object> result = new HashMap<>();
+            result.put("url", url);
+            return new FileResult(0, "上传成功", result);
         } catch (IOException e) {
-            return new FileResult(1,"上传失败",null);
+            return new FileResult(1, "上传失败", null);
         }
     }
 }

@@ -12,5 +12,5 @@ import java.util.Map;
 @AllArgsConstructor
 public class WebEventInfo {
     private BaseInfo baseInfo;
-    private List<Map<String,Object>> eventInfo;
+    private List<Map<String, Object>> eventInfo;
 }
