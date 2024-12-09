@@ -1,6 +1,6 @@
 <script setup>
-import { onMounted, ref } from 'vue';
-import { Chart } from '@antv/g2';
+import {onMounted, ref} from 'vue';
+import {Chart} from '@antv/g2';
 
 let chart;
 const container = ref(null);
@@ -45,9 +45,9 @@ function renderBarChart(container) {
         .title({
           title: '热度最高文章',
         })
-        .theme({type:"dark"})
-        .coordinate({ transform: [{ type: 'transpose', reverse: true }] })
-        .data(frame.map((datum, index) => ({ index, ...datum })))
+        .theme({type: "dark"})
+        .coordinate({transform: [{type: 'transpose', reverse: true}]})
+        .data(frame.map((datum, index) => ({index, ...datum})))
         .encode('x', 'index')
         .encode('y', 'value')
         .encode('key', 'value')
@@ -57,8 +57,8 @@ function renderBarChart(container) {
         .style('radiusBottomRight', 0)
         .style('radiusBottomLeft', 0)
         .tooltip({
-          title: (d)=>`文章:${d.index}`,
-          items: [{name:"访问量", channel: 'y' }],
+          title: (d) => `文章:${d.index}`,
+          items: [{name: "访问量", channel: 'y'}],
         });
   }
   chart.render();
@@ -69,5 +69,5 @@ function renderBarChart(container) {
 </script>
 
 <template>
-    <div class="item" ref="container"></div>
+  <div class="item" ref="container"></div>
 </template>

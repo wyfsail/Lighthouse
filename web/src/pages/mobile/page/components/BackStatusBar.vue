@@ -1,11 +1,12 @@
 <script setup>
 import Icon from "@/components/global/Icon/index.vue"
-const handleBack=()=>{
+
+const handleBack = () => {
   window.history.back()
 }
 const props = defineProps({
-  title:{
-    type:String
+  title: {
+    type: String
   }
 })
 </script>
@@ -16,14 +17,14 @@ const props = defineProps({
       <Icon name="mobile-back" :size="25" @click="handleBack"></Icon>
     </div>
     <div class="logo">
-      {{props.title}}
+      {{ props.title }}
     </div>
     <div class="option"></div>
   </div>
 </template>
 
 <style scoped>
-.status-bar{
+.status-bar {
   position: fixed;
   top: 0;
   left: 0;
@@ -34,16 +35,19 @@ const props = defineProps({
   height: 50px;
   background: var(--color-bg-1);
   z-index: 1000;
-  .back-btn{
+
+  .back-btn {
     width: 33%;
   }
-  .logo{
+
+  .logo {
     width: 33%;
     text-align: center;
     font-size: 16px;
     font-weight: 500;
   }
-  .option{
+
+  .option {
     width: 33%;
   }
 }

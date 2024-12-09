@@ -7,81 +7,81 @@ import {Button} from "vant";
 import {titleContentAPI} from "@/api/ai.js";
 
 const show = ref(false)
-const columns =ref([])
-const aiText=ref()
-const showState=ref({
-  text:false,
-  load:false
+const columns = ref([])
+const aiText = ref()
+const showState = ref({
+  text: false,
+  load: false
 })
-const page=ref({
-  title:"",
-  content:"",
-  type:"",
-  topic:""
+const page = ref({
+  title: "",
+  content: "",
+  type: "",
+  topic: ""
 })
 /**
  * 插入内容
  */
-const handleInsert=()=>{
-  page.value.content=aiText.value
-  showState.value.load=false
-  showState.value.text=false
+const handleInsert = () => {
+  page.value.content = aiText.value
+  showState.value.load = false
+  showState.value.text = false
 }
 const onConfirm = ({selectedOptions}) => {
   show.value = false;
-  page.value.type= selectedOptions[0].text;
+  page.value.type = selectedOptions[0].text;
 };
 
 const handleAddPage = () => {
-  if(page.value.title===""){
+  if (page.value.title === "") {
     Message.warning("标题为空")
     return
   }
-  if(page.value.content===""){
+  if (page.value.content === "") {
     Message.warning("内容为空")
     return
   }
-  if(page.value.type===""){
+  if (page.value.type === "") {
     Message.warning("分类为空")
     return
   }
   addPageApi(page.value).then(res => {
-    if(res.code === 200) {
+    if (res.code === 200) {
       Message.success(res.msg)
-      page.value={
-        title:"",
-        content:"",
-        type:"",
-        topic:""
+      page.value = {
+        title: "",
+        content: "",
+        type: "",
+        topic: ""
       }
-    }else{
+    } else {
       Message.error(res.msg)
     }
   })
 }
-const getContent=()=>{
-  if(page.title===""){
+const getContent = () => {
+  if (page.title === "") {
     return
   }
-  showState.value.load=true;
-  titleContentAPI({title:page.value.title}).then(res=>{
-    showState.value.load=false;
-    aiText.value=res.data.content;
-  }).then(()=>{
-    showState.value.text=true;
+  showState.value.load = true;
+  titleContentAPI({title: page.value.title}).then(res => {
+    showState.value.load = false;
+    aiText.value = res.data.content;
+  }).then(() => {
+    showState.value.text = true;
   })
 }
-onMounted(()=>{
-  pageTypeListAPI().then(res=>{
-    columns.value=res.data
-    let data=[]
-    for(let i=0;i<res.data.length;i++){
-      data[i]={
-        text:res.data[i].name,
-        value:res.data[i].value
+onMounted(() => {
+  pageTypeListAPI().then(res => {
+    columns.value = res.data
+    let data = []
+    for (let i = 0; i < res.data.length; i++) {
+      data[i] = {
+        text: res.data[i].name,
+        value: res.data[i].value
       }
     }
-    columns.value=data
+    columns.value = data
   })
 })
 </script>
@@ -92,7 +92,8 @@ onMounted(()=>{
     <div class="editor-container">
       <div class="input-container">
         <input class="title-input" v-model="page.title" @blur="getContent" placeholder="请输入标题">
-        <Textarea class="content-input arco-textarea-focus" v-model="page.content" :auto-size="{minRows:5,maxRows:15}" placeholder="请输入内容"
+        <Textarea class="content-input arco-textarea-focus" v-model="page.content" :auto-size="{minRows:5,maxRows:15}"
+                  placeholder="请输入内容"
                   :max-length="500" show-word-limit></Textarea>
         <van-field
             v-model="page.type"
@@ -136,6 +137,7 @@ onMounted(()=>{
   top: 0;
   z-index: 1000;
 }
+
 #editor {
   height: calc(100vh - 60px);
   width: 100vw;
@@ -207,47 +209,56 @@ onMounted(()=>{
     padding: 0;
     height: 30px;
   }
+
   ::v-deep(.van-field__control) {
     text-align: right;
   }
 }
-.save-button{
+
+.save-button {
   position: fixed;
   bottom: 20px;
   left: 0;
   width: 100%;
   display: flex;
   justify-content: center;
-  .button{
+
+  .button {
     width: 80%;
     border-radius: 10px;
   }
 }
-.ai-text{
+
+.ai-text {
   margin-top: 10px;
-  p{
+
+  p {
     margin-block-start: 0;
     margin-block-end: 0;
   }
-  #loading-text{
-    p{
+
+  #loading-text {
+    p {
       font-size: 10px;
     }
   }
-  .ai-content{
-    padding:10px;
+
+  .ai-content {
+    padding: 10px;
     border-radius: 10px;
     background: #ffffff;
     text-indent: 2em;
-    .insert{
+
+    .insert {
       position: relative;
-      right:0;
-      bottom:0;
+      right: 0;
+      bottom: 0;
       text-align: right;
       color: rgb(var(--primary-6));
     }
   }
 }
+
 @keyframes text-load {
   0% {
     background-position: 0 0;
@@ -260,7 +271,7 @@ onMounted(()=>{
 #loading-text {
   padding: 20px;
   font-size: 16px;
-  background-image: linear-gradient(to right ,#A9AEB8,#A9AEB8, black);
+  background-image: linear-gradient(to right, #A9AEB8, #A9AEB8, black);
   background-clip: text;
   -webkit-background-clip: text;
   background-size: 200% 100%;

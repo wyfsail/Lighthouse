@@ -3,50 +3,50 @@ import {router} from "@/router/index.js";
 import {logoutApi} from "@/api/auth.js";
 import {Message} from "@arco-design/web-vue";
 
-import { options } from '@web-tracing/vue3'
+import {options} from '@web-tracing/vue3'
 
-const extRoute=["/login","/register"];
-const loginUrl =  '/login?back=' + location.href.replace('/login', '/prime');
+const extRoute = ["/login", "/register"];
+const loginUrl = '/login?back=' + location.href.replace('/login', '/prime');
 // 单点注销地址
-const logoutUrl ='/sso/signout?cn-tecgui=' + localStorage.getItem("cn-tecgui") + '&back=' + location.href;
+const logoutUrl = '/sso/signout?cn-tecgui=' + localStorage.getItem("cn-tecgui") + '&back=' + location.href;
 
 /**
  * 登录
  */
-export const handleLogin=()=>{
+export const handleLogin = () => {
     window.location.href = loginUrl;
 }
 
 /**
  * 登录(移动)
  */
-export const handleLoginM=()=>{
-    window.location.href = "/m"+loginUrl;
+export const handleLoginM = () => {
+    window.location.href = "/m" + loginUrl;
 }
 
 /**
  * 注销登录
  */
 export const handleLogout = () => {
-    logoutApi(logoutUrl).then(res =>{
-        Message.success(res.msg)
-        setTimeout(()=>{
-            window.location.href='/'
-        },1500)
-    }
-)
+    logoutApi(logoutUrl).then(res => {
+            Message.success(res.msg)
+            setTimeout(() => {
+                window.location.href = '/'
+            }, 1500)
+        }
+    )
 }
 
 /**
  * 排除路由
  */
-export const getExtPath=()=>{
+export const getExtPath = () => {
     return !extRoute.includes(router.currentRoute.value.path)
 }
 
 /**
  * 设置用户id
  */
-export const setUserUUID=(data)=>{
-    options.value.userUuid=data
+export const setUserUUID = (data) => {
+    options.value.userUuid = data
 }

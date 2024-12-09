@@ -12,12 +12,12 @@ import UserType from "@/pages/visualization/page/components/UserType.vue";
     <div class="item">
       <UserType></UserType>
     </div>
-<!--    中部-->
+    <!--    中部-->
     <div class="item"></div>
     <div class="item"></div>
     <div class="item"></div>
     <div class="item"></div>
-<!--    底部-->
+    <!--    底部-->
     <div class="item"></div>
     <div class="item"></div>
     <div class="item">

@@ -1,11 +1,11 @@
 <script setup>
-import {ref, onMounted, useTemplateRef,watch} from "vue";
+import {ref, onMounted, useTemplateRef, watch} from "vue";
 
 // 接收父组件传递的 props 数据
 const props = defineProps({
   TimeData: {
     type: Object,
-    default:()=>({
+    default: () => ({
       min: 0,
       avg: 0,
       max: 0
@@ -32,13 +32,13 @@ function formatTime(seconds) {
 <template>
   <div class="chart">
     <div>
-      最小时长：{{formatTime(TimeData.min)}}
+      最小时长：{{ formatTime(TimeData.min) }}
     </div>
     <div>
-      最大时长：{{formatTime(TimeData.max)}}
+      最大时长：{{ formatTime(TimeData.max) }}
     </div>
     <div>
-      平均时长：{{formatTime(TimeData.avg)}}
+      平均时长：{{ formatTime(TimeData.avg) }}
     </div>
   </div>
 </template>
@@ -50,7 +50,8 @@ function formatTime(seconds) {
   display: flex;
   flex-direction: column; /* 垂直排列 */
   align-items: flex-start; /* 向左对齐 */
-  div{
+
+  div {
     margin-top: 10px;
 
   }

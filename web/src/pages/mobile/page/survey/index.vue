@@ -7,10 +7,10 @@
           <van-field name="radio" label="">
             <template #input>
               <van-radio-group v-model="answers[question.id]">
-                <van-radio 
-                  v-for="option in question.options" 
-                  :key="option.value"
-                  :name="option.value"
+                <van-radio
+                    v-for="option in question.options"
+                    :key="option.value"
+                    :name="option.value"
                 >
                   {{ option.label }}
                 </van-radio>
@@ -22,10 +22,10 @@
           <van-field name="checkbox" label="">
             <template #input>
               <van-checkbox-group v-model="answers[question.id]">
-                <van-checkbox 
-                  v-for="option in question.options" 
-                  :key="option.value"
-                  :name="option.value"
+                <van-checkbox
+                    v-for="option in question.options"
+                    :key="option.value"
+                    :name="option.value"
                 >
                   {{ option.label }}
                 </van-checkbox>
@@ -42,11 +42,11 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
-import { questions } from './question'
-import { submitSurveyAPI } from '@/api/survey'
-import { showToast, showLoadingToast } from 'vant'
-import { useRouter } from 'vue-router'
+import {ref, onMounted} from 'vue'
+import {questions} from './question'
+import {submitSurveyAPI} from '@/api/survey'
+import {showToast, showLoadingToast} from 'vant'
+import {useRouter} from 'vue-router'
 
 const router = useRouter()
 const answers = ref({})
@@ -93,11 +93,11 @@ const handleSubmit = async () => {
     }))
 
     // 调用API提交数据
-    submitSurveyAPI(formattedAnswers).then(res=>{
+    submitSurveyAPI(formattedAnswers).then(res => {
       // 关闭加载提示
       toast.close()
 
-      if(res.code===200){
+      if (res.code === 200) {
         // 显示成功提示
         showToast({
           message: '提交成功',

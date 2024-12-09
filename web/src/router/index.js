@@ -22,9 +22,9 @@ export const router = createRouter({
             name: "computer",
             component: ComputerAppView,
             children: computerRoutes,
-            meta:{
-                name:"",
-                auth:false
+            meta: {
+                name: "",
+                auth: false
             }
         },
         /**

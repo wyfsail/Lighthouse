@@ -7,21 +7,21 @@
 <script setup lang="ts">
 import {computed} from "vue";
 
-const props=defineProps({
+const props = defineProps({
   name: {
-    type:String,
-    require:true,
+    type: String,
+    require: true,
   },
-  color:{
-    type:String,
-    default:"currentColor"
+  color: {
+    type: String,
+    default: "currentColor"
   },
-  size:{
-    type:Number,
-    default:30
+  size: {
+    type: Number,
+    default: 30
   }
 })
-const color=computed(()=>{
+const color = computed(() => {
   return props.color;
 })
 </script>

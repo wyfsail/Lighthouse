@@ -17,8 +17,8 @@ const id = ref()
 const commonList = ref(null)
 const commonValue = ref("")
 const placeholder = ref("评论")
-const commentContainer=useTemplateRef("comment-container")
-const container=useTemplateRef("page")
+const commentContainer = useTemplateRef("comment-container")
+const container = useTemplateRef("page")
 
 /**
  * 页面行为状态
@@ -63,7 +63,7 @@ const page = ref({
 /**
  * 点击事件
  */
-const handleClick=(event)=>{
+const handleClick = (event) => {
   if (commentContainer.value && !commentContainer.value.contains(event.target)) {
     commentStatus.value = {
       pageId: 0,
@@ -73,7 +73,7 @@ const handleClick=(event)=>{
       forUser: null
     }
     console.log(commentStatus.value)
-    placeholder.value="评论"
+    placeholder.value = "评论"
   }
 }
 /**
@@ -95,14 +95,14 @@ const handleSubmit = () => {
         commonPageListApi({id: id.value}).then(res => {
           commonList.value = res.data
         })
-        commentStatus.value= {
+        commentStatus.value = {
           pageId: 0,
           userUid: null,
           parent: null,
           content: "",
           forUser: null
         }
-        placeholder.value="评论"
+        placeholder.value = "评论"
       } else {
         Message.warning(res.msg)
       }
@@ -178,77 +178,77 @@ onUnmounted(() => {
 
 <template>
   <div id="detail" @click="handleClick">
-  <BackStatusBar class="status-bar" title="详情"></BackStatusBar>
-  <div class="detail-container">
-    <div class="user-detail">
-      <img :src="page.user.avatar" alt="avatar" class="avatar"/>
-      <span class="nickname">{{ page.user.name }}</span>
-    </div>
-    <div class="body">
-      <div class="content">
-        {{ page.content }}
+    <BackStatusBar class="status-bar" title="详情"></BackStatusBar>
+    <div class="detail-container">
+      <div class="user-detail">
+        <img :src="page.user.avatar" alt="avatar" class="avatar"/>
+        <span class="nickname">{{ page.user.name }}</span>
       </div>
-    </div>
-    <div class="footer">
-      <div class="item date">
-        <span>发布于: {{ page.updateTime == null ? formatDate(page.createTime) : formatDate(page.updateTime) }}</span>
-      </div>
-      <div class="item">
-        <Icon :size="20" name="mobile-message"></Icon>
-        <span>{{ page.commonNum }}</span>
-      </div>
-      <div class="item">
-        <Icon @click="handleThumbsUp('page')" :class="page.isThumbsUp?'active':''" :size="20"
-              name="mobile-thumbsup"></Icon>
-        <span>{{ page.thumbsUpNum }}</span>
-      </div>
-    </div>
-    <div class="common-container" ref="comment-container">
-      <div class="comments" v-for="(item,index) in commonList" :key="index">
-        <div class="common-item" @click="handleToComments(item,false)">
-          <div class="user-info">
-            <img :src="page.user.avatar" alt="avatar" class="avatar"/>
-          </div>
-          <div class="content">
-            <div class="top">
-              <div class="nickname">{{ item.user.username }}
-                <div class="tips" v-if="item.forUser!=null">回复</div>
-                <div class="name" v-if="item.forUser!=null">{{ item.forUser.username }}</div>
-              </div>
-              <div class="time">{{
-                  item.updateTime == null ? formatDate(item.createTime) : formatDate(item.updateTime)
-                }}
-              </div>
-            </div>
-            <div>{{ item.content }}</div>
-          </div>
-        </div>
-        <div class="common-item item-coll" v-for="(it,index) in item.children" :key="index"
-             @click="handleToComments(it,true)">
-          <div class="user-info">
-            <img :src="page.user.avatar" alt="avatar" class="avatar"/>
-          </div>
-          <div class="content">
-            <div class="top">
-              <div class="nickname">{{ it.user.username }}
-                <div class="tips" v-if="it.forUser!=null">回复</div>
-                <div class="name" v-if="it.forUser!=null">{{ it.forUser.username }}</div>
-              </div>
-              <div class="time">{{
-                  it.updateTime == null ? formatDate(it.createTime) : formatDate(it.updateTime)
-                }}
-              </div>
-            </div>
-            <div>{{ item.content }}</div>
-          </div>
+      <div class="body">
+        <div class="content">
+          {{ page.content }}
         </div>
       </div>
+      <div class="footer">
+        <div class="item date">
+          <span>发布于: {{ page.updateTime == null ? formatDate(page.createTime) : formatDate(page.updateTime) }}</span>
+        </div>
+        <div class="item">
+          <Icon :size="20" name="mobile-message"></Icon>
+          <span>{{ page.commonNum }}</span>
+        </div>
+        <div class="item">
+          <Icon @click="handleThumbsUp('page')" :class="page.isThumbsUp?'active':''" :size="20"
+                name="mobile-thumbsup"></Icon>
+          <span>{{ page.thumbsUpNum }}</span>
+        </div>
+      </div>
+      <div class="common-container" ref="comment-container">
+        <div class="comments" v-for="(item,index) in commonList" :key="index">
+          <div class="common-item" @click="handleToComments(item,false)">
+            <div class="user-info">
+              <img :src="page.user.avatar" alt="avatar" class="avatar"/>
+            </div>
+            <div class="content">
+              <div class="top">
+                <div class="nickname">{{ item.user.username }}
+                  <div class="tips" v-if="item.forUser!=null">回复</div>
+                  <div class="name" v-if="item.forUser!=null">{{ item.forUser.username }}</div>
+                </div>
+                <div class="time">{{
+                    item.updateTime == null ? formatDate(item.createTime) : formatDate(item.updateTime)
+                  }}
+                </div>
+              </div>
+              <div>{{ item.content }}</div>
+            </div>
+          </div>
+          <div class="common-item item-coll" v-for="(it,index) in item.children" :key="index"
+               @click="handleToComments(it,true)">
+            <div class="user-info">
+              <img :src="page.user.avatar" alt="avatar" class="avatar"/>
+            </div>
+            <div class="content">
+              <div class="top">
+                <div class="nickname">{{ it.user.username }}
+                  <div class="tips" v-if="it.forUser!=null">回复</div>
+                  <div class="name" v-if="it.forUser!=null">{{ it.forUser.username }}</div>
+                </div>
+                <div class="time">{{
+                    it.updateTime == null ? formatDate(it.createTime) : formatDate(it.updateTime)
+                  }}
+                </div>
+              </div>
+              <div>{{ item.content }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="common-input">
-    <Input ref="commentRef" v-model:value="commonValue" :placeholder="placeholder"/>
-    <van-button class="submit-btn" type="primary" @click="handleSubmit">发布</van-button>
-  </div>
+    <div class="common-input">
+      <Input ref="commentRef" v-model:value="commonValue" :placeholder="placeholder"/>
+      <van-button class="submit-btn" type="primary" @click="handleSubmit">发布</van-button>
+    </div>
   </div>
 </template>
 

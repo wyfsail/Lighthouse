@@ -9,18 +9,19 @@
 <script setup>
 import {useDataStore} from "@/stores/index.js";
 import {IconCaretLeft, IconCaretRight} from "@arco-design/web-vue/es/icon";
+
 const props = defineProps({
-  coll:{
-    type:Function
+  coll: {
+    type: Function
   },
-  collapsed:{
-    type:Boolean,
-    required:true
+  collapsed: {
+    type: Boolean,
+    required: true
   },
-  onClickButton:Function
+  onClickButton: Function
 })
 
-import { ref } from 'vue'
+import {ref} from 'vue'
 import {isLoginApi} from '@/api/auth.js'
 import {handleLogout} from "@/utils/auth.js";
 import {router} from "@/router/index.js";
@@ -29,23 +30,23 @@ const store = useDataStore();
 // 是否登录
 const isLogin = ref(false);
 
-isLoginApi().then((res)=>{
+isLoginApi().then((res) => {
   isLogin.value = res.data;
 })
 
 </script>
 
 <template>
-  <a-button shape="round" @click="props.coll"  class="collapse-btn">
-    <IconCaretRight v-if="props.collapsed" />
-    <IconCaretLeft v-else />
+  <a-button shape="round" @click="props.coll" class="collapse-btn">
+    <IconCaretRight v-if="props.collapsed"/>
+    <IconCaretLeft v-else/>
   </a-button>
 
   <a-space size="large" class="tx">
     <IconHome @click="router.push('/')" :size="25"/>
     <a-avatar :size="40" shape="square" :image-url="store.user.avatar"></a-avatar>
     <a-dropdown>
-      <span>{{store.user.nickName==null?store.user.userName:store.user.nickName}}</span>
+      <span>{{ store.user.nickName == null ? store.user.userName : store.user.nickName }}</span>
       <template #content>
         <a-doption @click="handleLogout()">退出登录</a-doption>
       </template>
@@ -54,11 +55,12 @@ isLoginApi().then((res)=>{
 </template>
 
 <style scoped lang="scss">
-.collapse-btn{
+.collapse-btn {
   margin-left: 10px;
 }
-span{
-  &:hover{
+
+span {
+  &:hover {
     cursor: pointer;
   }
 }

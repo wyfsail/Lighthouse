@@ -2,8 +2,8 @@
 import {onMounted} from "vue";
 import {handleLogout} from "@/utils/auth.js";
 
-onMounted(()=>{
-    handleLogout()
+onMounted(() => {
+  handleLogout()
 })
 </script>
 

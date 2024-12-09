@@ -24,7 +24,7 @@ const pageId = ref(null)
 const pageStatus = reactive({
   current: 1,
   size: 10,
-  page:pageId.value
+  page: pageId.value
 })
 
 //设置加载
@@ -53,14 +53,14 @@ const pagesChangePage = (current) => {
 //表格分页
 const MethodChangePage = (current) => {
   methodLoading.value = true;
-  if(pageId.value === null){
+  if (pageId.value === null) {
     userStatus.current = current;
     userMethodListAPI(userStatus).then((res) => {
       methodData.value = res.data.records;
       MethodtotalRecords.value = res.data.total;
       methodLoading.value = false;
     })
-  }else {
+  } else {
     pageStatus.current = current;
     pageMethodListAPI(pageStatus).then((res) => {
       methodData.value = res.data.records;
@@ -76,7 +76,7 @@ onMounted(() => {
     PagestotalRecords.value = res.data.total;
     pageLoading.value = false;
   })
-  if (pageId.value === null){
+  if (pageId.value === null) {
     userMethodListAPI(userStatus).then((res) => {
       methodData.value = res.data.records;
       MethodtotalRecords.value = res.data.total;
@@ -96,24 +96,24 @@ const handleMenuClick = (item) => {
     MethodtotalRecords.value = res.data.total;
     methodLoading.value = false;
   })
-  distributionAPI({page:pageId.value}).then((res) => {
-      TimeData.value = res.data.time;
-      ThumbsUpData.value = res.data.like;
-      CommentData.value = res.data.comment;
+  distributionAPI({page: pageId.value}).then((res) => {
+    TimeData.value = res.data.time;
+    ThumbsUpData.value = res.data.like;
+    CommentData.value = res.data.comment;
   })
-    TimeData.value = [{
-      min: 0,
-      avg: 0,
-      max: 0
-    }];
-    ThumbsUpData.value = [{
-      total: 0,
-      noLike: 0,
-    }];
-    CommentData.value = [{
-      total: 0,
-      noComment: 0,
-    }];
+  TimeData.value = [{
+    min: 0,
+    avg: 0,
+    max: 0
+  }];
+  ThumbsUpData.value = [{
+    total: 0,
+    noLike: 0,
+  }];
+  CommentData.value = [{
+    total: 0,
+    noComment: 0,
+  }];
 
 };
 </script>
@@ -123,24 +123,24 @@ const handleMenuClick = (item) => {
     <div class="left">
       <a-input-search :style="{width:'180px'}" placeholder="请输入文章名称"/>
       <a-spin :loading="pageLoading" class="loading">
-      <a-menu class="menu">
-        <!-- 动态渲染菜单项 -->
-        <a-menu-item
-            v-for="item in pagesList"
-            :key="item.id"
-            @click="handleMenuClick(item)"
-        >
-          {{ item.title }}
-        </a-menu-item>
-        <!-- 分页控件 -->
-        <a-pagination
-            class="pagination"
-            :current="status.current"
-            :total="PagestotalRecords"
-            :page-size="status.size"
-            @change="pagesChangePage"
-        />
-      </a-menu>
+        <a-menu class="menu">
+          <!-- 动态渲染菜单项 -->
+          <a-menu-item
+              v-for="item in pagesList"
+              :key="item.id"
+              @click="handleMenuClick(item)"
+          >
+            {{ item.title }}
+          </a-menu-item>
+          <!-- 分页控件 -->
+          <a-pagination
+              class="pagination"
+              :current="status.current"
+              :total="PagestotalRecords"
+              :page-size="status.size"
+              @change="pagesChangePage"
+          />
+        </a-menu>
       </a-spin>
     </div>
     <div class="right">
@@ -221,7 +221,7 @@ const handleMenuClick = (item) => {
   height: 80vh;
 }
 
-.pagination{
+.pagination {
   //position: fixed;
   //bottom: 150px;
 }
@@ -253,16 +253,18 @@ const handleMenuClick = (item) => {
   grid-column: span 4 / span 4;
   background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
 }
+
 .content2 {
   grid-column: span 4 / span 4;
   background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
 }
+
 .content3 {
   grid-column: span 4 / span 4;
   background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
 }
 
-.content{
+.content {
   height: 150px;
   padding-top: 10px;
 }

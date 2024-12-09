@@ -139,7 +139,7 @@ const computerRoutes = [
             {
                 path: "method",
                 name: "method-pc",
-                component:()=>import("@/pages/computer/page/method/Method.vue"),
+                component: () => import("@/pages/computer/page/method/Method.vue"),
                 meta: {
                     auth: true,
                     role: "sys:method:manager"

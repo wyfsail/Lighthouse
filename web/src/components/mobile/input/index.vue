@@ -1,18 +1,18 @@
 <template>
   <div class="input-wrapper" :shape="props.shape">
     <div class="input-main">
-        <slot name="prefix"></slot>
-        <input ref="inputRef" class="input" v-model="value" :placeholder="props.placeholder"/>
-        <slot name="endfix"></slot>
+      <slot name="prefix"></slot>
+      <input ref="inputRef" class="input" v-model="value" :placeholder="props.placeholder"/>
+      <slot name="endfix"></slot>
     </div>
     <div class="helper" :type="props.tipsType">{{ props.tips }}</div>
   </div>
 </template>
 <script setup lang="ts">
-import {PropType, ref,reject} from "vue";
-import { defineExpose } from 'vue';
+import {PropType, ref, reject} from "vue";
+import {defineExpose} from 'vue';
 
-const inputRef=ref(null)
+const inputRef = ref(null)
 const value = defineModel("value", {type: String, default: "", required: true})
 const props = defineProps({
   shape: {
@@ -33,7 +33,7 @@ const props = defineProps({
   }
 })
 
-const focus=()=>{
+const focus = () => {
   inputRef.value.focus()
 }
 

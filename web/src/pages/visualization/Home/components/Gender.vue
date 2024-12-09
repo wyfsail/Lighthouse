@@ -1,17 +1,16 @@
 <script setup>
-import { onMounted, ref } from 'vue';
-import { Chart } from '@antv/g2';
+import {onMounted, ref} from 'vue';
+import {Chart} from '@antv/g2';
 import {genderNumberAPI} from "@/api/visualization/home.js";
 
 let chart;
 const container = ref(null);
 
-const data=ref([
-])
+const data = ref([])
 onMounted(() => {
-  genderNumberAPI().then(res=>{
-    data.value=res.data;
-  }).then(()=>{
+  genderNumberAPI().then(res => {
+    data.value = res.data;
+  }).then(() => {
     chart = renderBarChart(container.value);
   })
 });
@@ -20,13 +19,13 @@ onMounted(() => {
 function renderBarChart(container) {
   const chart = new Chart({
     container,
-    autoFit:true,
+    autoFit: true,
     theme: 'custom',
   });
 
   chart.title({
     size: 1,
-    title:"性别在霸凌上的表现"
+    title: "性别在霸凌上的表现"
   })
 
   // const data = [
@@ -37,12 +36,12 @@ function renderBarChart(container) {
   chart
       .interval()
       .data(data.value)
-      .coordinate({ transform: [{ type: 'transpose' }] })
+      .coordinate({transform: [{type: 'transpose'}]})
       .encode('x', 'gender')
       .encode('y', 'bullied')
       .encode('color', 'gender')
-      .legend('color', { position: 'right', layout: { justifyContent: 'center' } })
-      .animate('enter', { type: 'scaleInY', duration: 1000 }) //添加过渡动画
+      .legend('color', {position: 'right', layout: {justifyContent: 'center'}})
+      .animate('enter', {type: 'scaleInY', duration: 1000}) //添加过渡动画
       .label({
         position: 'outside',
         text: (data) => `${data.gender}: ${data.bullied}`,
@@ -61,11 +60,11 @@ function renderBarChart(container) {
 </script>
 
 <template>
-    <div class="item-center-2" ref="container"></div>
+  <div class="item-center-2" ref="container"></div>
 </template>
 
 <style scoped>
-div{
+div {
   background: url("@/assets/images/visualization/border/border8.png") no-repeat;
   background-size: 100% 100%;
 }

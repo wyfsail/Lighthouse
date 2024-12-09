@@ -65,7 +65,7 @@ const iconMap = {
   CalendarClock: IconCalendarClock,
   settings: IconSettings,
   compass: IconCompass,
-  cloud:IconCloud,
+  cloud: IconCloud,
 };
 
 </script>
@@ -75,7 +75,6 @@ const iconMap = {
   <div class="system_logo">
     <!--      <img src="@/assets/images/logo.png" alt="logo">-->
     <img src="@/assets/images/computer/logo/logo2.png">
-    <span>管理分析平台</span>
   </div>
 
 

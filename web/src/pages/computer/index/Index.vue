@@ -6,7 +6,7 @@ import Description from "./components/Description.vue";
 </script>
 
 <template>
-<Menu></Menu>
+  <Menu></Menu>
   <div class="content">
     <Home></Home>
   </div>
@@ -14,7 +14,7 @@ import Description from "./components/Description.vue";
 </template>
 
 <style scoped>
-.content{
+.content {
   position: relative;
   top: 60px;
   background-image: linear-gradient(to top, #f3e7e9 0%, #e3eeff 99%, #e3eeff 100%);

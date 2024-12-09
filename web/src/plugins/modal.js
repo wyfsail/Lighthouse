@@ -1,4 +1,4 @@
-import { Message, Notification, Modal } from '@arco-design/web-vue';
+import {Message, Notification, Modal} from '@arco-design/web-vue';
 
 let loadingInstance;
 

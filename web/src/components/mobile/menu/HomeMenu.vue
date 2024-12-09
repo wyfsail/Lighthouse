@@ -1,16 +1,16 @@
 <script setup>
-const props=defineProps({
-  direction:{
+const props = defineProps({
+  direction: {
     type: String,
-    required:true,
-    default:"right"
+    required: true,
+    default: "right"
   },
-  menu:{
-    type:Boolean,
-    default:true
+  menu: {
+    type: Boolean,
+    default: true
   }
 })
-const show=defineModel("active",{required:true,type:Boolean,default:false})
+const show = defineModel("active", {required: true, type: Boolean, default: false})
 </script>
 
 <template>
@@ -62,18 +62,21 @@ const show=defineModel("active",{required:true,type:Boolean,default:false})
   }
 }
 
-.left{
+.left {
   left: 0;
 }
-.right{
+
+.right {
   right: 0;
 }
-.top-50{
-  top:50px;
+
+.top-50 {
+  top: 50px;
   height: calc(100vh - 50px);
 }
-.top-0{
-  top:0;
+
+.top-0 {
+  top: 0;
   height: calc(100vh - 5px);
 }
 </style>

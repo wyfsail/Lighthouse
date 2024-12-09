@@ -1,12 +1,12 @@
 <template>
   <div class="input-wrapper" :shape="props.shape">
     <div class="input-main">
-        <slot name="prefix"></slot>
+      <slot name="prefix"></slot>
       <input class="input" v-model="value" :placeholder="props.placeholder" :theme="inputType" :type="type"/>
-          <Icon name="mobile-hide" v-if="type==='password'" @click="type='text'" :width="25" :height="25"></Icon>
-          <Icon name="mobile-show" v-if="type==='text'" @click="type='password'" :width="25" :height="25"></Icon>
-        <slot name="suffix">
-        </slot>
+      <Icon name="mobile-hide" v-if="type==='password'" @click="type='text'" :width="25" :height="25"></Icon>
+      <Icon name="mobile-show" v-if="type==='text'" @click="type='password'" :width="25" :height="25"></Icon>
+      <slot name="suffix">
+      </slot>
     </div>
     <div class="helper" :type="props.tipsType">{{ props.tips }}</div>
   </div>
@@ -16,7 +16,7 @@ import {Icon} from "@/components/global/components"
 import {PropType, shallowRef} from "vue";
 
 const value = defineModel("value", {type: String, default: "", required: true})
-const type=shallowRef("password")
+const type = shallowRef("password")
 const props = defineProps({
   shape: {
     type: String as PropType<'round' | 'default'>,
@@ -35,7 +35,7 @@ const props = defineProps({
     default: 'info'
   }
 })
-const inputType=shallowRef("password")
+const inputType = shallowRef("password")
 </script>
 
 <style scoped>
@@ -83,14 +83,16 @@ const inputType=shallowRef("password")
   outline: none;
   cursor: inherit;
 }
-.input[type="password"]::-webkit-credentials-cramble-button{
+
+.input[type="password"]::-webkit-credentials-cramble-button {
   appearance: none;
 }
-.input[type="password"]::-ms-reveal{
+
+.input[type="password"]::-ms-reveal {
   display: none;
 }
 
-.input[type="password"]::-ms-clear{
+.input[type="password"]::-ms-clear {
   display: none;
 }
 </style>

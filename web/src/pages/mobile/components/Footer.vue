@@ -3,23 +3,26 @@
 </script>
 
 <template>
-<div class="footer-wrapper">
-  <div class="content">tecgui</div>
-  <div class="copyright">&copy; copyright by <span class="org">Tecgui</span> 2023-2024</div>
-</div>
+  <div class="footer-wrapper">
+    <div class="content">tecgui</div>
+    <div class="copyright">&copy; copyright by <span class="org">Tecgui</span> 2023-2024</div>
+  </div>
 </template>
 
 <style scoped lang="scss">
-.footer-wrapper{
+.footer-wrapper {
   width: 100%;
   font-size: 12px;
-  .copyright{
+
+  .copyright {
     text-align: center;
   }
-  .content{
+
+  .content {
     text-align: center;
   }
-  .org{
+
+  .org {
     color: var(--primary-6);
   }
 }

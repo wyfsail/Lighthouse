@@ -1,12 +1,12 @@
 <script setup>
-import {ref, onMounted, useTemplateRef,watch} from "vue";
+import {ref, onMounted, useTemplateRef, watch} from "vue";
 import {Chart} from '@antv/g2';
 
 // 接收父组件传递的 props 数据
 const props = defineProps({
   CommentData: {
     type: Array,
-    default:()=>({
+    default: () => ({
       total: 0,
       noComment: 0,
     })
@@ -21,13 +21,13 @@ watch(() => props.CommentData, (newData) => {
   if (chart) {
     chart.changeData(transformData(newData));  // 更新图表数据
   }
-}, { immediate: true });
+}, {immediate: true});
 
 // 将 props.CommentData 转换为图表需要的格式
 function transformData(data) {
   return [
-    { item: '评论', 数量: data.total-data.noComment, 占比: ((data.total-data.noComment) / data.total) },
-    { item: '未评论', 数量: data.noComment, 占比: (data.noComment / data.total) }
+    {item: '评论', 数量: data.total - data.noComment, 占比: ((data.total - data.noComment) / data.total)},
+    {item: '未评论', 数量: data.noComment, 占比: (data.noComment / data.total)}
   ];
 }
 

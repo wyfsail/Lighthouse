@@ -5,16 +5,16 @@ import Page from "@/pages/visualization/page/Page.vue"
  * @description 导出可视化路由
  * @type {[{path: string, name: string}]}
  */
-const visualizationRoutes=[
+const visualizationRoutes = [
     {
-        path:"",
-        name:"visual-home",
-        component:Home,
+        path: "",
+        name: "visual-home",
+        component: Home,
     },
     {
-        path:"page",
-        name:"visual-page",
-        component:Page,
+        path: "page",
+        name: "visual-page",
+        component: Page,
     },
 ]
 

@@ -1,6 +1,6 @@
 <script setup>
-import { onMounted, ref } from 'vue';
-import { Chart } from '@antv/g2';
+import {onMounted, ref} from 'vue';
+import {Chart} from '@antv/g2';
 
 let chart;
 const container = ref(null);
@@ -13,10 +13,10 @@ function onClick() {
   updateBarChart(chart);
 }
 
-const data=[
-  { 体重状态: '正常',  被攻击记录数: 11731 },
-  { 体重状态: '过重',  被攻击记录数: 2712 },
-  { 体重状态: '过轻',  被攻击记录数: 159 },
+const data = [
+  {体重状态: '正常', 被攻击记录数: 11731},
+  {体重状态: '过重', 被攻击记录数: 2712},
+  {体重状态: '过轻', 被攻击记录数: 159},
 ]
 
 // 渲染条形图
@@ -29,7 +29,7 @@ function renderBarChart(container) {
 
   chart.title({
     size: 1,
-    title:"不同身体类型受霸凌情况"
+    title: "不同身体类型受霸凌情况"
   })
 
   chart
@@ -38,8 +38,8 @@ function renderBarChart(container) {
       .encode('x', '体重状态')
       .encode('y', '被攻击记录数')
       .encode('color', '体重状态')
-      .legend('color', { position: 'right', layout: { justifyContent: 'center' } })
-      .animate('enter', { type: 'scaleInY', duration: 1000 }) //添加过渡动画
+      .legend('color', {position: 'right', layout: {justifyContent: 'center'}})
+      .animate('enter', {type: 'scaleInY', duration: 1000}) //添加过渡动画
       .tooltip((data) => ({
         name: '数量',
         value: `${data.被攻击记录数}`,
@@ -62,7 +62,7 @@ function updateBarChart(chart) {
 </template>
 
 <style scoped>
-div{
+div {
   background: url("@/assets/images/visualization/border/border8.png") no-repeat;
   background-size: 100% 100%;
 }

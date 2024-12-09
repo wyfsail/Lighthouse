@@ -3,11 +3,12 @@ import "@/coze/base.js"
 import {onMounted, onUnmounted, ref} from "vue";
 import {config} from "@/coze/base.js";
 import {useDataStore} from "@/stores/index.js";
-const store=useDataStore()
 
-const webChat=ref()
-onMounted(()=>{
-  webChat.value=new CozeWebSDK.WebChatClient({
+const store = useDataStore()
+
+const webChat = ref()
+onMounted(() => {
+  webChat.value = new CozeWebSDK.WebChatClient({
     config: {
       bot_id: '7444150950165790760',
     },
@@ -23,7 +24,7 @@ onMounted(()=>{
     userInfo: {
       id: store.user.uid,
       url: store.user.avatar,
-      nickname: store.user.userName||store.user.nickName,
+      nickname: store.user.userName || store.user.nickName,
     },
     ui: {
       chatBot: {
@@ -37,17 +38,17 @@ onMounted(()=>{
     },
   });
 })
-onUnmounted(()=>{
+onUnmounted(() => {
   webChat.value.destroy()
 })
 </script>
 
 <template>
-<div id="chat-container"></div>
+  <div id="chat-container"></div>
 </template>
 
 <style scoped>
-#chat-container{
+#chat-container {
   height: 100%;
   width: 100%;
 }

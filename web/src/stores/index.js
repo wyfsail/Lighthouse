@@ -4,15 +4,15 @@ import {ref} from "vue";
 /**
  * @description 定义store
  */
-export const useDataStore=defineStore("users", ()=>{
+export const useDataStore = defineStore("users", () => {
     /**
      * @description token信息
      */
-    const token=ref("")
+    const token = ref("")
     /**
      * @description 用户信息
      */
-    const user=ref({
+    const user = ref({
         age: 0,
         area: "",
         avatar: "",
@@ -34,48 +34,48 @@ export const useDataStore=defineStore("users", ()=>{
     /**
      * @description 随机值
      */
-    const key="9VFi16yIChCv0aD5"
+    const key = "9VFi16yIChCv0aD5"
     /**
      * @description 随机值
      */
-    const random=ref()
+    const random = ref()
     /**
      * @description 移动端主页激活菜单信息
      */
-    const mobilePageMenu=ref("mobile-homepage")
+    const mobilePageMenu = ref("mobile-homepage")
     /**
      * @description 移动端主页激活菜单信息
      */
-    const mobileMessage=ref(0)
+    const mobileMessage = ref(0)
     /**
      * @description 设置用户信息
      */
-    const setUser=(data)=>{
-        user.value=data
+    const setUser = (data) => {
+        user.value = data
     }
     /**
      * @description 设置随机值
      */
-    const setRandom=(data)=>{
-        random.value=data
+    const setRandom = (data) => {
+        random.value = data
     }
     /**
      * @description 设置移动端菜单
      */
-    const setMobilePageMenu=(data)=>{
-        mobilePageMenu.value=data
+    const setMobilePageMenu = (data) => {
+        mobilePageMenu.value = data
     }
     /**
      * @description 设置移动端菜单
      */
-    const setMobileMessage=(data)=>{
-        mobileMessage.value=data
+    const setMobileMessage = (data) => {
+        mobileMessage.value = data
     }
     /**
      * @description 设置全局加载
      */
-    const setLoading=(data)=>{
-        loading.value=data
+    const setLoading = (data) => {
+        loading.value = data
     }
     return {
         user,

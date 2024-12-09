@@ -1,9 +1,10 @@
 <script setup>
 import {MenuButton} from "@/components/mobile/components";
+
 /**
  * @description 状态数据
  */
-const active=defineModel("active",{type:Boolean,default:false,required:true});
+const active = defineModel("active", {type: Boolean, default: false, required: true});
 </script>
 
 <template>

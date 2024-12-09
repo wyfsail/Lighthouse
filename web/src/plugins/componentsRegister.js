@@ -45,7 +45,7 @@ import ArcoVueIcon from "@arco-design/web-vue/es/icon/index.js";
 import {createPinia} from "pinia";
 import {eventUpload} from "@/api/public.js";
 
-const pinia=createPinia()
+const pinia = createPinia()
 
 export const install = (app) => {
     app.use(router)
@@ -98,8 +98,7 @@ export const install = (app) => {
         /**
          * @Description 忽略请求路径
          */
-        ignoreRequest: [
-        ],
+        ignoreRequest: [],
         beforeSendData(data) {
             // console.log(data)
             // eventUpload(data).then(_res =>{})

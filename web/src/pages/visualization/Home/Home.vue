@@ -55,11 +55,11 @@ import Help from "@/pages/visualization/Home/components/Gender.vue";
 <style scoped lang="scss">
 .home-container {
   width: 100%;
-  height:100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
 
-  .top{
+  .top {
     display: flex;
     justify-content: space-between;
 
@@ -74,29 +74,34 @@ import Help from "@/pages/visualization/Home/components/Gender.vue";
       .left-center {
       }
     }
-    .center{
-      flex:1.5;
+
+    .center {
+      flex: 1.5;
       padding-top: 10px;
       display: flex;
       justify-content: center;
       flex-direction: column;
-      .top{
+
+      .top {
         height: 10%;
         width: 100%;
       }
-      .center{
+
+      .center {
         height: 70%;
         width: 100%;
       }
-      .bottom{
+
+      .bottom {
         height: 30%;
         width: 100%;
         background: url("@/assets/images/visualization/background/center.png") no-repeat;
         background-size: 100% 100%;
       }
     }
-    .right{
-      flex:1;
+
+    .right {
+      flex: 1;
       display: flex;
       flex-direction: column;
       //.right-top{
@@ -113,16 +118,20 @@ import Help from "@/pages/visualization/Home/components/Gender.vue";
       //}
     }
   }
-  .bottom{
-    display:flex;
+
+  .bottom {
+    display: flex;
     flex-direction: row;
     justify-content: space-between;
-    .left-bottom{
+
+    .left-bottom {
     }
-    .center-bottom{
+
+    .center-bottom {
       display: flex;
     }
-    .right-bottom{
+
+    .right-bottom {
     }
   }
 }

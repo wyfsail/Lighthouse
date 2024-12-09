@@ -2,11 +2,12 @@
 import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 import {reactive} from "vue"
 import {handleLogout} from "@/utils/auth.js";
-const settingList=reactive({
-  nick:false,
-  er:false
+
+const settingList = reactive({
+  nick: false,
+  er: false
 })
-const logout=()=>{
+const logout = () => {
   handleLogout()
 }
 
@@ -36,35 +37,41 @@ const logout=()=>{
 .setting-container {
   min-height: calc(100vh - 50px);
   background: var(--color-fill-1);
-  .setting-item{
+
+  .setting-item {
     width: calc(100% - 40px);
     border-radius: 10px;
     margin: 10px 10px;
-    padding:0 10px;
+    padding: 0 10px;
     height: 40px;
     background: var(--color-bg-1);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    span{
+
+    span {
       font-size: 14px;
     }
   }
-  .logout{
+
+  .logout {
     position: absolute;
     bottom: 30px;
     width: 100%;
     display: flex;
     justify-content: center;
-    .logout-btn{
+
+    .logout-btn {
       width: 60vw;
       margin: auto;
     }
   }
-  :deep(.van-switch--on){
+
+  :deep(.van-switch--on) {
     background: rgb(var(--arcoblue-6));
   }
-  :deep(.van-button--danger){
+
+  :deep(.van-button--danger) {
     background: rgb(var(--red-6));
     border: rgb(var(--red-6));
   }

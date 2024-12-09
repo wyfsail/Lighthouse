@@ -8,40 +8,40 @@
  */
 import {http} from "@/utils/http.js"
 
-export const userInfoListApi=async ({current:current,size:size})=>{
-    return http.get("/sys/user/infoList",{current:current,size:size})
+export const userInfoListApi = async ({current: current, size: size}) => {
+    return http.get("/sys/user/infoList", {current: current, size: size})
 }
 
 /**
-获取用户角色列表
+ 获取用户角色列表
  */
-export const getRoleListAPI=async ()=>{
+export const getRoleListAPI = async () => {
     return http.get("/sys/config/role")
 }
 /**
-获取用户类型列表
+ 获取用户类型列表
  */
-export const getTypeListAPI=async ()=>{
+export const getTypeListAPI = async () => {
     return http.get("/sys/config/type")
 }
 
 /**
-修改用户角色API
+ 修改用户角色API
  */
-export const updateUserRoleApi=async ({userId:userId,roleId:roleId})=>{
-    return http.post("/sys/user/updateRole",{userId:userId,roleId:roleId})
+export const updateUserRoleApi = async ({userId: userId, roleId: roleId}) => {
+    return http.post("/sys/user/updateRole", {userId: userId, roleId: roleId})
 }
 /**
-修改用户类型API
+ 修改用户类型API
  */
-export const updateUserTypeApi=async ({userId:userId,typeId:typeId})=>{
-    return http.post("/sys/user/updateType",{userId:userId,typeId:typeId})
+export const updateUserTypeApi = async ({userId: userId, typeId: typeId}) => {
+    return http.post("/sys/user/updateType", {userId: userId, typeId: typeId})
 }
 
 /**
-获取用户目录类型
+ 获取用户目录类型
  */
-export const userMenuList=async ()=>{
+export const userMenuList = async () => {
     return http.get("/user/menu")
 }
 
@@ -55,7 +55,7 @@ export const getPublicInfoAPI = async () => {
 /**
  获取菜单权限树
  */
-export const getRoleTree=async ()=>{
+export const getRoleTree = async () => {
     return http.get("/sys/role/tree")
 }
 

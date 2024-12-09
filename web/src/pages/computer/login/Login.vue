@@ -1,6 +1,6 @@
 <template>
   <h5>
-    {{message}}
+    {{ message }}
   </h5>
 </template>
 
@@ -14,14 +14,14 @@ import {doLoginByTicket, goSsoAuthUrl, isLoginApi} from "@/api/auth.js";
 const back = getParam('back') || router.currentRoute.value.query.back;
 const ticket = getParam('ticket') || router.currentRoute.value.query.ticket;
 
-const message=ref("")
+const message = ref("")
 // 页面加载后触发
 onMounted(() => {
-  isLoginApi().then(res=>{
-    if(res.data.isLogin){
+  isLoginApi().then(res => {
+    if (res.data.isLogin) {
       router.push("/page")
-    }else{
-      if(ticket) {
+    } else {
+      if (ticket) {
         handleLoginByTicket(ticket);
       } else {
         handleToSsoAuthUrl();
@@ -32,19 +32,19 @@ onMounted(() => {
 
 // 重定向至认证中心
 function handleToSsoAuthUrl() {
-  goSsoAuthUrl().then((res)=>{
+  goSsoAuthUrl().then((res) => {
     location.href = res.data;
   })
 }
 
 // 根据ticket值登录
 function handleLoginByTicket(ticket) {
-  doLoginByTicket(ticket).then((res)=> {
-    if(res.code === 200) {
+  doLoginByTicket(ticket).then((res) => {
+    if (res.code === 200) {
       localStorage.setItem('cn-tecgui', res.data);
       location.href = decodeURIComponent("/");
     } else {
-      message.value=res.msg
+      message.value = res.msg
     }
   })
 }

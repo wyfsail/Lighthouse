@@ -10,19 +10,21 @@
 </template>
 
 <style scoped lang="scss">
-.number{
+.number {
   width: 100%;
   height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  span{
+
+  span {
     line-height: 40px;
     color: white;
     font-size: 15px;
   }
 }
-:deep(.arco-statistic-value){
+
+:deep(.arco-statistic-value) {
   color: white;
   font-size: 15px;
 }

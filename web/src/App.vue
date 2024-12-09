@@ -11,23 +11,23 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue';
+import {onMounted} from 'vue';
 import {isMobile} from "@/utils/device"
 import {putKeyApi} from "@/api/key.js";
 import {useDataStore} from "@/stores/index.js";
 
-const store=useDataStore()
+const store = useDataStore()
 /**
  * @description 加载页面时处理不同设备的路由
  */
-onMounted(()=>{
+onMounted(() => {
   // putKeyApi(store)
-    if(isMobile()){
-      if(!window.location.pathname.startsWith("/m"))
-        window.location.pathname=window.location.pathname==='/'?'/m':'/m'+window.location.pathname
-    }else{
-      if(window.location.pathname.startsWith("/m"))
-        window.location.pathname=window.location.pathname.replace("/m","")
-    }
+  if (isMobile()) {
+    if (!window.location.pathname.startsWith("/m"))
+      window.location.pathname = window.location.pathname === '/' ? '/m' : '/m' + window.location.pathname
+  } else {
+    if (window.location.pathname.startsWith("/m"))
+      window.location.pathname = window.location.pathname.replace("/m", "")
+  }
 })
 </script>

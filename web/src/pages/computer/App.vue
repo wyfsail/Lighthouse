@@ -9,7 +9,7 @@
 </template>
 
 <style scoped lang="scss">
-.container{
+.container {
   min-width: 960px;
 }
 </style>

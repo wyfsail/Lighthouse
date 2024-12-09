@@ -1,9 +1,10 @@
 <script setup>
-import {ref,onMounted,useTemplateRef} from "vue";
+import {ref, onMounted, useTemplateRef} from "vue";
 import {Chart} from '@antv/g2';
 
 let chart;
 const container = useTemplateRef("pc-home-common-echarts");
+
 // 渲染条形图
 function renderBarChart(container) {
   const chart = new Chart({
@@ -15,13 +16,13 @@ function renderBarChart(container) {
 
   // 准备数据
   const data = [
-    { 日期: '1', type: '访问人次', 数量: 47 },
-    { 日期: '2', type: '访问人次', 数量: 76 },
-    { 日期: '3', type: '访问人次', 数量: 55 },
-    { 日期: '4', type: '访问人次', 数量: 71 },
-    { 日期: '5', type: '访问人次', 数量: 66 },
-    { 日期: '6', type: '访问人次', 数量: 83 },
-    { 日期: '7', type: '访问人次', 数量: 60 },
+    {日期: '1', type: '访问人次', 数量: 47},
+    {日期: '2', type: '访问人次', 数量: 76},
+    {日期: '3', type: '访问人次', 数量: 55},
+    {日期: '4', type: '访问人次', 数量: 71},
+    {日期: '5', type: '访问人次', 数量: 66},
+    {日期: '6', type: '访问人次', 数量: 83},
+    {日期: '7', type: '访问人次', 数量: 60},
   ];
 
   // 声明可视化
@@ -32,7 +33,7 @@ function renderBarChart(container) {
       .encode('y', '数量')
       .encode('shape', 'smooth')
       .encode('size', 4) // 设置线条宽度
-      .animate('enter', { type: 'pathIn', duration: 1500 })
+      .animate('enter', {type: 'pathIn', duration: 1500})
       .axis("x", false)   // 隐藏 x 轴
       .axis("y", false)   // 隐藏 y 轴
 
@@ -57,7 +58,8 @@ onMounted(() => {
 .chart {
   margin-top: 5px;
 }
-span{
+
+span {
   color: black;
 }
 </style>

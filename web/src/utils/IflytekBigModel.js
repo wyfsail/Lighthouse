@@ -1,6 +1,6 @@
 import CryptoJS from "crypto-js";
-import { ref } from "vue";
-import { Message } from "@arco-design/web-vue";
+import {ref} from "vue";
+import {Message} from "@arco-design/web-vue";
 
 const APPID = "bd8c7eb9";
 const API_SECRET = "Yjk1YjMyNjBkODRiMmExMWQ0NTc5NmQ1";
@@ -68,7 +68,8 @@ function connectWebSocket(text) {
             Message.error("参数错误");
             console.error(`详情查看：${encodeURI(url.replace("wss:", "https:"))}`);
         };
-        WS.value.onclose = () => {};
+        WS.value.onclose = () => {
+        };
     });
 }
 
@@ -81,7 +82,8 @@ export function webSocketSend(text) {
 }
 
 export function start(text) {
-    connectWebSocket(text.data).then(() => {});
+    connectWebSocket(text.data).then(() => {
+    });
 }
 
 const result = (resultData) => {

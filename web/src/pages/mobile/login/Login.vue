@@ -1,6 +1,6 @@
 <template>
   <h5>
-    {{message}}
+    {{ message }}
   </h5>
 </template>
 
@@ -14,14 +14,14 @@ import {doLoginByTicket, goSsoAuthUrl, isLoginApi} from "@/api/auth.js";
 const back = getParam('back') || router.currentRoute.value.query.back;
 const ticket = getParam('ticket') || router.currentRoute.value.query.ticket;
 
-const message=ref("")
+const message = ref("")
 // 页面加载后触发
 onMounted(() => {
-  isLoginApi().then(res=>{
-    if(res.data.isLogin){
+  isLoginApi().then(res => {
+    if (res.data.isLogin) {
       router.push("/m/page")
-    }else{
-      if(ticket) {
+    } else {
+      if (ticket) {
         handleLoginByTicket(ticket);
       } else {
         handleToSsoAuthUrl();
@@ -32,7 +32,7 @@ onMounted(() => {
 
 // 重定向至认证中心
 function handleToSsoAuthUrl() {
-  goSsoAuthUrl().then((res)=>{
+  goSsoAuthUrl().then((res) => {
     console.log(res.data)
     location.href = res.data;
   })
@@ -40,13 +40,13 @@ function handleToSsoAuthUrl() {
 
 // 根据ticket值登录
 function handleLoginByTicket(ticket) {
-  doLoginByTicket(ticket).then((res)=> {
+  doLoginByTicket(ticket).then((res) => {
     console.log('/sso/doLoginByTicket 返回数据', res);
-    if(res.code === 200) {
+    if (res.code === 200) {
       localStorage.setItem('cn-tecgui', res.data);
       location.href = decodeURIComponent("/");
     } else {
-      message.value=res.msg
+      message.value = res.msg
       console.log(res.msg);
     }
   })

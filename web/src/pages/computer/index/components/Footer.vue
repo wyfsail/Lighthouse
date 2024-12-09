@@ -3,18 +3,19 @@
 </script>
 
 <template>
-<div class="footer">
-  <span class="copyright">Copyright © 2024 Tecgui. All Rights Reserved.</span>
-</div>
+  <div class="footer">
+    <span class="copyright">Copyright © 2024 Tecgui. All Rights Reserved.</span>
+  </div>
 </template>
 
 <style scoped lang="scss">
-.footer{
+.footer {
   position: relative;
   width: 100%;
-  display:flex;
+  display: flex;
   justify-content: center;
-  .copyright{
+
+  .copyright {
     font-weight: 50;
     font-size: 12px;
     line-height: 12px;

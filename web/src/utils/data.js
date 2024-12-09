@@ -1,7 +1,7 @@
-import { sm4 as SM4 } from 'gm-crypt';
-import { ref } from 'vue';
+import {sm4 as SM4} from 'gm-crypt';
+import {ref} from 'vue';
 
-export const random=ref("")
+export const random = ref("")
 
 // 生成随机密钥
 export function generateRandomKey() {
@@ -10,9 +10,10 @@ export function generateRandomKey() {
     for (let i = 0; i < 16; i++) {
         key += chars.charAt(Math.floor(Math.random() * chars.length));
     }
-    random.value=key;
+    random.value = key;
     return key;
 }
+
 // 使用SM4加密数据
 export function sm4Encrypt(data, key) {
     let sm4Config = {
@@ -40,7 +41,8 @@ export function sm4Decrypt(cipherText, key) {
 function arrayToHex(array) {
     return Array.from(array, byte => byte.toString(16).padStart(2, '0')).join('');
 }
-const isValidKey=(key)=> {
+
+const isValidKey = (key) => {
     const regex = /^[A-Za-z0-9]{16}$/;
     return regex.test(key);
 }

@@ -4,7 +4,7 @@ import VR from "@/components/mobile/vr/VR.vue";
 </script>
 
 <template>
-<VR/>
+  <VR/>
 </template>
 
 <style scoped>

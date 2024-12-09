@@ -4,15 +4,15 @@ import {shallowRef} from "vue";
 /**
  * @description 状态数据
  */
-const active=defineModel("active",{type:Boolean,default:false,required:true});
+const active = defineModel("active", {type: Boolean, default: false, required: true});
 /**
  * @description 菜单列表
  */
-const menus=[
+const menus = [
   {
-    label:"登录",
-    path:"/login",
-    type:"route"
+    label: "登录",
+    path: "/login",
+    type: "route"
   },
   {
     label: "登录",
@@ -32,14 +32,16 @@ const menus=[
 </template>
 
 <style scoped lang="scss">
-.menu-wrapper{
+.menu-wrapper {
   display: flex;
   flex-direction: column-reverse;
 }
+
 .btn {
   width: 25px;
   height: 20px;
   padding: 10px;
+
   .btn-item {
     height: 3px;
     width: 25px;

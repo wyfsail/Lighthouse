@@ -7,7 +7,7 @@ import {formatDate} from "@/utils/date.js";
 import {router} from "@/router/index.js";
 import {cityInfo} from "@/api/ai.js";
 
-const pageList=ref([])
+const pageList = ref([])
 const cityInfos = ref({
   "city": "蒙自市",
   "condition": "晴",
@@ -17,27 +17,27 @@ const cityInfos = ref({
   "temp_high": "23",
   "temp_low": "10"
 })
-const load=ref(false)
+const load = ref(false)
 const loading = ref(false);
-const getPage=()=>{
-  homePageListApi().then((res)=>{
+const getPage = () => {
+  homePageListApi().then((res) => {
     pageList.value = res.data;
-  }).then(()=>{
+  }).then(() => {
     loading.value = false;
   })
 }
-const handleToDetail=(id)=>{
-  router.push({name:"m-page-detail",query:{page:id}})
+const handleToDetail = (id) => {
+  router.push({name: "m-page-detail", query: {page: id}})
 }
 const onRefresh = () => {
-    getPage()
-};
-onMounted(()=>{
   getPage()
-  load.value=false
-  cityInfo().then(res=>{
+};
+onMounted(() => {
+  getPage()
+  load.value = false
+  cityInfo().then(res => {
     cityInfos.value = res.data
-    load.value=true
+    load.value = true
   })
 })
 </script>
@@ -45,68 +45,68 @@ onMounted(()=>{
 <template>
   <div class="home-container">
     <van-pull-refresh v-model="loading" @refresh="onRefresh" lazy-render>
-    <div v-if="load" class="swipe-container">
-          <van-image width="100%" height="200px" :src="cityInfos.img">
+      <div v-if="load" class="swipe-container">
+        <van-image width="100%" height="200px" :src="cityInfos.img">
           <template v-slot:loading>
-            <van-loading type="spinner" size="20" />
+            <van-loading type="spinner" size="20"/>
           </template>
-          </van-image>
-      <div class="info">
-        <span class="city">{{cityInfos.city}}</span>
-        <span class="date">{{cityInfos.date}}</span>
-        <span class="temp">{{cityInfos.temp_low}}℃ - {{cityInfos.temp_high}}℃</span>
+        </van-image>
+        <div class="info">
+          <span class="city">{{ cityInfos.city }}</span>
+          <span class="date">{{ cityInfos.date }}</span>
+          <span class="temp">{{ cityInfos.temp_low }}℃ - {{ cityInfos.temp_high }}℃</span>
+        </div>
+        <div class="text">{{ cityInfos.poetry }}</div>
       </div>
-      <div class="text">{{cityInfos.poetry}}</div>
-    </div>
       <div class="ai-text" v-if="!load">
         <div id="loading-text">获取信息中...
           <p class="tips">正在根据你的网络位置获取信息</p>
         </div>
       </div>
       <div class="page-recommend">
-<!--        <h5>为您推荐</h5>-->
-<!--        <div class="topic">-->
-<!--          <span>话题</span>-->
-<!--          <div class="topic-item"></div>-->
-<!--        </div>-->
-<!--        <div class="content">-->
-<!--          <span>内容</span>-->
-<!--          <div class="content-item"></div>-->
-<!--        </div>-->
+        <!--        <h5>为您推荐</h5>-->
+        <!--        <div class="topic">-->
+        <!--          <span>话题</span>-->
+        <!--          <div class="topic-item"></div>-->
+        <!--        </div>-->
+        <!--        <div class="content">-->
+        <!--          <span>内容</span>-->
+        <!--          <div class="content-item"></div>-->
+        <!--        </div>-->
       </div>
 
-    <div class="page-list" v-if="pageList.length > 0">
+      <div class="page-list" v-if="pageList.length > 0">
         <div class="page-content">
           <div class="page-item" @click="handleToDetail(item.id)" v-for="(item,index) in pageList" :key="index">
             <div class="header">
               <div class="user-detail">
                 <img :src="item.user.avatar" alt="avatar" class="avatar"/>
-                <span class="nickname">{{item.user.name}}</span>
+                <span class="nickname">{{ item.user.name }}</span>
               </div>
               <div class="tag">
-                #{{item.topic}}
+                #{{ item.topic }}
               </div>
             </div>
             <div class="body">
-                <van-text-ellipsis :content="item.content" :rows="3"></van-text-ellipsis>
+              <van-text-ellipsis :content="item.content" :rows="3"></van-text-ellipsis>
             </div>
             <div class="footer">
               <div class="item date">
-                <span>{{item.updateTime==null?formatDate(item.createTime):formatDate(item.updateTime)}}</span>
+                <span>{{ item.updateTime == null ? formatDate(item.createTime) : formatDate(item.updateTime) }}</span>
               </div>
               <div class="item">
                 <Icon :size="20" name="mobile-message"></Icon>
-                <span>{{item.commonNum}}</span>
+                <span>{{ item.commonNum }}</span>
               </div>
               <div class="item">
                 <Icon :size="20" name="mobile-thumbsup"></Icon>
-                <span>{{item.thumbsUpNum }}</span>
+                <span>{{ item.thumbsUpNum }}</span>
               </div>
             </div>
           </div>
         </div>
-    </div>
-      <van-skeleton v-for="item in 5" v-else title avatar :row="3" />
+      </div>
+      <van-skeleton v-for="item in 5" v-else title avatar :row="3"/>
       <van-back-top right="5vw" bottom="10vh"></van-back-top>
     </van-pull-refresh>
   </div>
@@ -123,51 +123,60 @@ onMounted(()=>{
     font-weight: bold;
     unicode-bidi: isolate;
   }
-  line-height:18px;
-  font-size:14px;
-  height:100%;
 
-  .swipe-container{
+  line-height: 18px;
+  font-size: 14px;
+  height: 100%;
+
+  .swipe-container {
     height: 270px;
-    width: calc( 100% - 20px);
+    width: calc(100% - 20px);
     padding: 10px 10px;
-    background:#fff;
-    .info{
-      line-height:30px;
+    background: #fff;
+
+    .info {
+      line-height: 30px;
       text-align: center;
-      .city{
-        font-size:22px;
+
+      .city {
+        font-size: 22px;
       }
-      .date{
-        font-size:18px;
+
+      .date {
+        font-size: 18px;
         margin-left: 20px;
-        color:var(--color-neutral-8);
+        color: var(--color-neutral-8);
       }
-      .temp{
-        font-size:18px;
+
+      .temp {
+        font-size: 18px;
         margin-left: 20px;
-        color:var(--color-neutral-6);
+        color: var(--color-neutral-6);
       }
     }
-    .text{
+
+    .text {
       text-indent: 2em;
     }
   }
 
-  .page-recommend{
+  .page-recommend {
     //height: 100px;
-    width: calc( 100% - 20px);
+    width: calc(100% - 20px);
     margin: 10px 10px;
-    h5{
+
+    h5 {
       font-size: 14px;
       font-weight: 500;
     }
-    .topic{
+
+    .topic {
       margin-top: 10px;
       height: 30px;
       display: flex;
     }
-    .content{
+
+    .content {
       margin-top: 10px;
       height: 30px;
       display: flex;
@@ -175,11 +184,12 @@ onMounted(()=>{
   }
 
   .page-list {
-    min-height:60vh;
+    min-height: 60vh;
+
     .page-content {
       margin: 10px;
       padding-bottom: 10px;
-      min-height:60vh;
+      min-height: 60vh;
 
       .page-item {
         width: 100%;
@@ -254,12 +264,14 @@ onMounted(()=>{
             margin-right: 20px;
             display: flex;
             align-items: center;
-            span{
-              padding:0 10px;
+
+            span {
+              padding: 0 10px;
             }
           }
-          .date{
-            width:100%;
+
+          .date {
+            width: 100%;
             text-align: left;
           }
         }
@@ -268,31 +280,36 @@ onMounted(()=>{
   }
 }
 
-.ai-text{
+.ai-text {
   margin-top: 10px;
-  p{
+
+  p {
     margin-block-start: 0;
     margin-block-end: 0;
   }
-  #loading-text{
-    p{
+
+  #loading-text {
+    p {
       font-size: 10px;
     }
   }
-  .ai-content{
-    padding:10px;
+
+  .ai-content {
+    padding: 10px;
     border-radius: 10px;
     background: #ffffff;
     text-indent: 2em;
-    .insert{
+
+    .insert {
       position: relative;
-      right:0;
-      bottom:0;
+      right: 0;
+      bottom: 0;
       text-align: right;
       color: rgb(var(--primary-6));
     }
   }
 }
+
 @keyframes text-load {
   0% {
     background-position: 0 0;
@@ -305,7 +322,7 @@ onMounted(()=>{
 #loading-text {
   padding: 20px;
   font-size: 16px;
-  background-image: linear-gradient(to right ,#A9AEB8,#A9AEB8, black);
+  background-image: linear-gradient(to right, #A9AEB8, #A9AEB8, black);
   background-clip: text;
   -webkit-background-clip: text;
   background-size: 200% 100%;

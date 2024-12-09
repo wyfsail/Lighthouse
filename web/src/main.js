@@ -2,7 +2,7 @@
  * @description 注册svg icon图标
  */
 import "virtual:svg-icons-register";
-import { createApp } from "vue";
+import {createApp} from "vue";
 /**
  * @description 导入基础样式文件
  */
@@ -13,7 +13,7 @@ import "./assets/styles/vant-theme.scss"
 import App from "./App.vue";
 import {install} from "@/plugins/componentsRegister.js";
 
-const app=createApp(App)
+const app = createApp(App)
 install(app)
 
 app.mount("#app");

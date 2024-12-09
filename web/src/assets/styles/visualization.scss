@@ -1,19 +1,21 @@
 #visualization {
-  .item{
+  .item {
     margin: 10px 10px;
-    height: calc((100vh - 60px)/3 - 20px);
-    width: calc((100vw - 20px)/7*2 - 20px);
+    height: calc((100vh - 60px) / 3 - 20px);
+    width: calc((100vw - 20px) / 7 * 2 - 20px);
   }
-  .item-center{
+
+  .item-center {
     margin: 10px 10px;
     padding: 10px;
-    height: calc((100vh - 60px)/3 - 40px);
-    width: calc((100vw - 20px)/7*3 - 40px);
+    height: calc((100vh - 60px) / 3 - 40px);
+    width: calc((100vw - 20px) / 7 * 3 - 40px);
   }
-  .item-center-2{
+
+  .item-center-2 {
     margin: 10px 5px;
     padding: 10px 0;
-    height: calc((100vh - 60px)/3 - 40px);
-    width: calc(((100vw - 20px)/7*3 - 40px)/2);
+    height: calc((100vh - 60px) / 3 - 40px);
+    width: calc(((100vw - 20px) / 7 * 3 - 40px) / 2);
   }
 }

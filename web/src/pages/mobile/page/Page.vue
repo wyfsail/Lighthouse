@@ -12,12 +12,12 @@ import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 
 const eventStore = useEventStore();
 const store = useDataStore()
-const bottomShowList=ref(["/m/page/setting","/m/page/detail","/m/page/my","/m/page/editor","/m/page/vr","/m/page/survey"])
-const topShowList=ref(["/m/page/setting","/m/page/detail","/m/page/my","/m/page/editor","/m/page/vr","/m/page/survey"])
-const getCurrentBottomShow=computed(()=>{
+const bottomShowList = ref(["/m/page/setting", "/m/page/detail", "/m/page/my", "/m/page/editor", "/m/page/vr", "/m/page/survey"])
+const topShowList = ref(["/m/page/setting", "/m/page/detail", "/m/page/my", "/m/page/editor", "/m/page/vr", "/m/page/survey"])
+const getCurrentBottomShow = computed(() => {
   return !bottomShowList.value.includes(router.currentRoute.value.path);
 })
-const getCurrentTopShow=computed(()=>{
+const getCurrentTopShow = computed(() => {
   return !topShowList.value.includes(router.currentRoute.value.path);
 })
 onMounted(() => {
@@ -28,13 +28,13 @@ onMounted(() => {
     } else if (res.data.isLogin) {
       getUserInfo()
           .then(res => {
-        store.setUser(res.data)
-      })
+            store.setUser(res.data)
+          })
           .then(() => {
-        myMessageListAPI().then(res=>{
-          eventStore.setMessageList(res.data)
-        })
-      })
+            myMessageListAPI().then(res => {
+              eventStore.setMessageList(res.data)
+            })
+          })
           .then(() => {
             eventStore.createEventSource(store)
           })
@@ -69,10 +69,12 @@ onMounted(() => {
   overflow-y: scroll;
   z-index: 100;
 }
-#content{
+
+#content {
   height: calc(100vh - 100px);
 }
-#full-content{
+
+#full-content {
   height: calc(100vh - 50px);
 }
 

@@ -1,24 +1,24 @@
 <script setup>
-import { onMounted, ref } from 'vue';
-import { Chart } from '@antv/g2';
+import {onMounted, ref} from 'vue';
+import {Chart} from '@antv/g2';
 import {wordCloudAPI} from "@/api/visualization/home.js";
 
 let chart;
-const data=ref([])
+const data = ref([])
 const container = ref(null);
 
 onMounted(() => {
-  wordCloudAPI().then(res=>{
-    let _data=[]
-    for(let i=0;i<res.data.length;i++){
-      _data[i]={
-        value:res.data[i].value,
-        name:res.data[i].label,
-        text:res.data[i].label,
+  wordCloudAPI().then(res => {
+    let _data = []
+    for (let i = 0; i < res.data.length; i++) {
+      _data[i] = {
+        value: res.data[i].value,
+        name: res.data[i].label,
+        text: res.data[i].label,
       }
     }
     data.value = _data
-  }).then(()=>{
+  }).then(() => {
     chart = renderBarChart(container.value);
   })
 });
@@ -37,7 +37,7 @@ function renderBarChart(container) {
 
   chart.title({
     size: 1,
-    title:"词云"
+    title: "词云"
   })
 
   chart
@@ -63,11 +63,11 @@ function updateBarChart(chart) {
 </script>
 
 <template>
-    <div class="item" ref="container"></div>
+  <div class="item" ref="container"></div>
 </template>
 
 <style scoped>
-div{
+div {
   background: url("@/assets/images/visualization/border/border8.png") no-repeat;
   background-size: 100% 100%;
 }
