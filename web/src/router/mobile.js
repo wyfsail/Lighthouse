@@ -53,6 +53,14 @@ const mobileRoutes = [
                 }
             },
             {
+                path: "question",
+                name: "m-page-question",
+                component: () => import("@/pages/mobile/page/question/Index.vue"),
+                meta: {
+                    title: "问题答疑"
+                }
+            },
+            {
                 path: "survey",
                 name: "m-page-survey",
                 component: () => import("@/pages/mobile/page/survey/index.vue"),

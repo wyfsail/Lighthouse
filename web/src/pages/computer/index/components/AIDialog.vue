@@ -1,6 +1,6 @@
 <script setup>
 import { ref, nextTick } from 'vue'
-import { start, outPutValue } from '@/utils/IflytekBigModel.js' // 假设上述代码保存在这个路径
+import { start, outPutValue,loading } from '@/utils/IflytekBigModel.js' // 假设上述代码保存在这个路径
 import {useDataStore} from "@/stores/index.js";
 import AVATAR from "@/assets/images/computer/avatar.png"
 import PEOPLE from "@/assets/images/global/people.png"
@@ -13,7 +13,6 @@ const messageList = ref([
     content: '你好！我是你的智能客服，请问有什么可以帮助您？'
   }
 ])
-const loading = ref(false)
 const messageContainer = ref(null)
 
 const handleSend = async () => {
@@ -118,7 +117,7 @@ const handleKeypress = (e) => {
           </a-button>
         </div>
         <div class="tips">
-          按 Enter 发送，Shift + Enter 换行
+<!--          按 Enter 发送，Shift + Enter 换行-->
         </div>
       </div>
     </div>
@@ -185,7 +184,7 @@ const handleKeypress = (e) => {
 
       .bubble {
         background: var(--color-primary);
-        color: #fff;
+        //color: #fff;
       }
     }
   }

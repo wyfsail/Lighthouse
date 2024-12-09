@@ -32,7 +32,13 @@ const itemList = ref([
     name: "虚拟陪伴",
     icon: "mobile-chat",
     color: "",
-    url: "/m/page/vr"
+    url: "/m/page/chat"
+  },
+  {
+    name: "问题解答",
+    icon: "mobile-chat",
+    color: "",
+    url: "/m/page/question"
   },
 ])
 
@@ -74,7 +80,6 @@ const handleToPath = (data) => {
       flex-direction: row;
       align-items: center;
       margin-bottom: 20px;
-      padding: 0 10px;
       border-radius: 10px;
 
       span {

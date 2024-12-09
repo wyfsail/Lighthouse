@@ -2,9 +2,10 @@ import CryptoJS from "crypto-js";
 import {ref} from "vue";
 import {Message} from "@arco-design/web-vue";
 
-const APPID = "bd8c7eb9";
-const API_SECRET = "Yjk1YjMyNjBkODRiMmExMWQ0NTc5NmQ1";
-const API_KEY = "e373a72eca5dcecb07adcf23b26fc615";
+export const loading=ref(false)
+const APPID = "94444a06";
+const API_SECRET = "ZjE3YTdkNWQyNGU5ZDlhZDQ3MDE5MjI2";
+const API_KEY = "a4e7eead9b80e6f4a76a694794c489fe";
 export const outPutValue = ref("");
 const WS = ref();
 const params = ref({
@@ -31,7 +32,7 @@ const getWebsocketUrl = () => {
     return new Promise((resolve) => {
         let apiKey = API_KEY;
         let apiSecret = API_SECRET;
-        let url = "wss://spark-api.xf-yun.com/v4.0/chat";
+        let url = "wss://spark-api.xf-yun.com/v1.1/chat";
         let host = location.host;
         let date = new Date().toGMTString();
         let algorithm = "hmac-sha256";
@@ -64,7 +65,7 @@ function connectWebSocket(text) {
             result(e.data);
         };
         WS.value.onerror = () => {
-            // clearTimeout(playTimeout);
+            clearTimeout(playTimeout);
             Message.error("参数错误");
             console.error(`详情查看：${encodeURI(url.replace("wss:", "https:"))}`);
         };
@@ -88,6 +89,9 @@ export function start(text) {
 
 const result = (resultData) => {
     let jsonData = JSON.parse(resultData);
+    if(jsonData.payload.choices.text[0].role === undefined && jsonData.payload.choices.text[0].role !== "user"){
+        loading.value=false
+    }
     if (
         jsonData.payload.choices.text[0].role !== "user" &&
         jsonData.payload.choices.text[0].role !== undefined
