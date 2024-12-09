@@ -14,11 +14,14 @@ const props = defineProps({
 });
 
 // 转换秒数为 "时:分:秒" 格式
-function formatTime(seconds) {
+function formatTime(ms) {
   // 如果没有传入值（undefined 或 null），则设置默认值为 0
-  if (seconds == null) {
-    seconds = 0;
+  if (ms == null) {
+    ms = 0;
   }
+  //将毫秒转换为秒
+  const seconds = Math.floor(ms / 1000);
+
   const hours = Math.floor(seconds / 3600); // 获取小时
   const minutes = Math.floor((seconds % 3600) / 60); // 获取分钟
   const sec = seconds % 60; // 获取秒数
@@ -57,7 +60,4 @@ function formatTime(seconds) {
   }
 }
 
-span {
-  color: black;
-}
 </style>

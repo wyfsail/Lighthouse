@@ -1,6 +1,6 @@
 <script setup>
 import {reactive, ref, onMounted, getCurrentInstance} from "vue";
-import {getRoleListAPI, getTypeListAPI, updateUserRoleApi, updateUserTypeApi, userInfoListApi} from "@/api/system.js";
+import {getRoleListAPI, getTypeListAPI, updateUserRoleApi, updateUserTypeApi, userInfoListApi} from "@/api/computer/system.js";
 import {Message} from '@arco-design/web-vue';
 
 //上下文
@@ -104,7 +104,7 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:false}" :data="tableData"
+      <a-table v-model:loading="loading" :bordered="false" :data="tableData"
                :pagination="{total: totalRecords,showJumper: true}"
                :size="'small'"
                @page-change="handleChangePage">

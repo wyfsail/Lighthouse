@@ -93,7 +93,7 @@ const delOk = () => {
     </a-modal>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:true}" :row-selection="rowSelection" :size="'small'">
+      <a-table v-model:loading="loading" :bordered="false" :row-selection="rowSelection" :size="'small'">
         <template #columns>
           <a-table-column align="center" data-index="id" title="序号"></a-table-column>
           <a-table-column align="center" data-index="title" title="标题"></a-table-column>

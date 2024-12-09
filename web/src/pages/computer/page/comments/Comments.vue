@@ -1,6 +1,6 @@
 <script setup>
 import {reactive, ref, getCurrentInstance, onMounted} from "vue";
-import {commentsInfoListApi} from "@/api/common.js";
+import {commentsInfoListApi} from "@/api/computer/common.js";
 import {formatDate} from "@/utils/date.js";
 
 /**
@@ -118,7 +118,7 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" v-model:selectedKeys="selectedKeys" :bordered="{cell:false}"
+      <a-table v-model:loading="loading" v-model:selectedKeys="selectedKeys" :bordered="false"
                :data="commentsData"
                :pagination="{total: totalRecords,showJumper: true}"
                :row-selection="rowSelection" :size="'small'" row-key="id"

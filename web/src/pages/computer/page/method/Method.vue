@@ -1,8 +1,9 @@
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref,} from "vue";
-import {distributionAPI, pageMethodListAPI, userMethodListAPI} from "@/api/method.js";
+import {distributionAPI, emotionAPI, pageMethodListAPI, userMethodListAPI} from "@/api/computer/method.js";
 import {formatDate} from "@/utils/date.js";
-import {pagesInfoListApi} from "@/api/page.js";
+import {pagesInfoListApi} from "@/api/computer/page.js";
+import emotion from "@/pages/computer/page/method/data/emotionData.vue"
 import Time from "@/pages/computer/page/method/data/TimeData.vue"
 import ThumbsUp from "@/pages/computer/page/method/data/ThumbsUpData.vue";
 import Common from "@/pages/computer/page/method/data/CommentData.vue";
@@ -31,6 +32,7 @@ const pageStatus = reactive({
 const pageLoading = ref(true);
 const methodLoading = ref(true);
 //存储文章用户行为数据
+const emotionData = ref([])
 const TimeData = ref([])
 const ThumbsUpData = ref([])
 const CommentData = ref([])
@@ -96,6 +98,14 @@ const handleMenuClick = (item) => {
     MethodtotalRecords.value = res.data.total;
     methodLoading.value = false;
   })
+  emotionAPI({id: pageId.value}).then((res) => {
+    emotionData.value = res.data;
+  })
+  emotionData.value = [{
+    desc: "无",
+    result: "无",
+    type: "无",
+  }]
   distributionAPI({page: pageId.value}).then((res) => {
     TimeData.value = res.data.time;
     ThumbsUpData.value = res.data.like;
@@ -149,6 +159,7 @@ const handleMenuClick = (item) => {
           <div class="content0">
             <div class="content">
               文章情感分析
+              <emotion :emotionData="emotionData"></emotion>
             </div>
           </div>
           <div class="content1">
@@ -247,26 +258,38 @@ const handleMenuClick = (item) => {
 .content0 {
   grid-column: span 4 / span 4;
   background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
+  border-radius: 10px;
 }
 
 .content1 {
   grid-column: span 4 / span 4;
-  background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
+  background: linear-gradient(rgb(245, 254, 242) 0%, rgb(230, 254, 238) 100%);
+  border-radius: 10px;
 }
 
 .content2 {
   grid-column: span 4 / span 4;
   background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
+  border-radius: 10px;
 }
 
 .content3 {
   grid-column: span 4 / span 4;
-  background: linear-gradient(rgb(242, 249, 254) 0%, rgb(230, 244, 254) 100%);
+  background: linear-gradient(rgb(247, 247, 255) 0%, rgb(236, 236, 255) 100%);
+  border-radius: 10px;
 }
 
 .content {
   height: 150px;
   padding-top: 10px;
+  border-radius: 10px;
+
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
 }
 
 .chart {
