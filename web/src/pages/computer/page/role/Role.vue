@@ -3,9 +3,7 @@
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
 import {getRoleListAPI, getRoleTree} from "@/api/system.js";
 import {updateRole} from "@/api/permission.js";
-import {data} from "autoprefixer";
 import {Message} from "@arco-design/web-vue";
-import {getMenuList} from "@/api/menu.js";
 
 
 const sortable = reactive({
@@ -85,8 +83,7 @@ const delOk = () => {
   <div class="role">
     <div class="top">
       <div>
-        <span>角色类型：</span>
-        <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
+        <a-input :style="{width:'200px'}" button placeholder="请输入角色名称"/>
       </div>
       <div>
         <a-button type="primary">搜索</a-button>
@@ -95,20 +92,30 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="roleData"
+      <a-table v-model:loading="loading" :bordered="{cell:false}" :data="roleData"
                :size="'small'"
                @page-change="handleChangePage">
         <template #columns>
-          <a-table-column :width="100" align="center" data-index="id" title="id"></a-table-column>
-          <a-table-column align="center" data-index="role" title="角色"></a-table-column>
+          <a-table-column align="center" data-index="id" title="id"></a-table-column>
+          <a-table-column align="center" data-index="role" title="角色名称"></a-table-column>
           <a-table-column :sortable="sortable" align="center" data-index="create_time"
                           title="创建时间"></a-table-column>
-          <a-table-column :width="150" align="center" data-index="optional" title="操作">
+          <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-space>
-                <a-button type="primary" @click="handleClick(record)">修改</a-button>
+                <a-button class="edit-button" type="text" @click="handleClick(record)">
+                  <template #icon>
+                    <icon-edit/>
+                  </template>
+                  修改
+                </a-button>
                 <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                  <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+                  <a-button class="delete-button" status="danger" type="text" @click="delClick" @ok="delOk">
+                    <template #icon>
+                      <icon-delete/>
+                    </template>
+                    删除
+                  </a-button>
                 </a-popconfirm>
               </a-space>
             </template>
@@ -129,13 +136,13 @@ const delOk = () => {
         <!-- 菜单权限树 -->
         <a-form-item label="菜单权限">
           <div style="height: 200px;width: 400px;border: #e8e2e2 solid 1px; border-radius: 5px">
-          <a-tree
-              v-model:checked-keys="updatePermission.permissions"
-              :checkable="true"
-              :data="RoleTree"
-              :tree-check-strictly="true"
-              :virtualListProps="{height: 200}"
-          />
+            <a-tree
+                v-model:checked-keys="updatePermission.permissions"
+                :checkable="true"
+                :data="RoleTree"
+                :tree-check-strictly="true"
+                :virtualListProps="{height: 200}"
+            />
           </div>
         </a-form-item>
       </a-form>
@@ -146,29 +153,41 @@ const delOk = () => {
 
 
 <style scoped>
-.role {
-  margin: 30px;
-}
 
 .top {
   display: flex;
-  align-items: center;
+  margin-top: 3vh;
+  margin-left: 10px;
 
   div {
-    margin-left: 40px
+    margin-left: 10px;
   }
 
   button {
-    margin-left: 30px;
+    margin-left: 10px;
   }
 }
 
-span {
-  color: black;
+.form {
+  margin: 20px;
 }
 
-.form {
-  margin-top: 3vh;
+.edit-button {
+  color: rgb(var(--primary-6));
+
+  &:hover {
+    background-color: rgb(var(--primary-1));
+    color: rgb(var(--primary-7));
+  }
+}
+
+.delete-button {
+  color: rgb(var(--danger-6));
+
+  &:hover {
+    background-color: rgb(var(--danger-1));
+    color: rgb(var(--danger-7));
+  }
 }
 
 </style>

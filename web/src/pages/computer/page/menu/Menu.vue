@@ -1,5 +1,5 @@
 <script setup>
-import {reactive, ref, onMounted, } from "vue";
+import {reactive, ref, onMounted,} from "vue";
 import {Message} from '@arco-design/web-vue';
 import {addMenuAPI, getMenuList, updateMenuAPI, deleteMenuAPI} from "@/api/menu.js";
 
@@ -114,27 +114,42 @@ const delOk = async (record) => {
 <template>
   <div class="menu">
     <div class="top">
-      <a-button type="primary" @click="menuAddClick">新增</a-button>
+      <a-button class="add-button" type="outline" @click="menuAddClick">
+        <template #icon>
+          <icon-plus/>
+        </template>
+        新增
+      </a-button>
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="menuList"
+      <a-table v-model:loading="loading" :bordered="{cell:false}" :data="menuList"
                :size="'small'"
                @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="id" title="ID"></a-table-column>
-          <a-table-column align="center" data-index="name" title="菜单名称" :width="120"></a-table-column>
+          <a-table-column align="center" data-index="name" title="菜单名称"></a-table-column>
           <a-table-column align="center" data-index="type" title="类型"></a-table-column>
-          <a-table-column align="center" data-index="url" title="链接" :width="200"></a-table-column>
-          <a-table-column align="center" data-index="permission" title="权限标识" :width="200"></a-table-column>
-          <a-table-column align="center" data-index="icon" title="图标" :width="150"></a-table-column>
+          <a-table-column align="center" data-index="url" title="链接"></a-table-column>
+          <a-table-column align="center" data-index="permission" title="权限标识"></a-table-column>
+          <a-table-column align="center" data-index="icon" title="图标"></a-table-column>
           <a-table-column align="center" data-index="parent" title="父菜单id"></a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" :width="150">
+          <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-space>
-                <a-button type="primary" @click="updateMenuClick(record)">修改</a-button>
+                <a-button class="edit-button" type="text" @click="updateMenuClick(record)">
+                  <template #icon>
+                    <icon-edit/>
+                  </template>
+                  修改
+                </a-button>
                 <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
-                  <a-button status="danger" @click="delClick">删除</a-button>
+                  <a-button class="delete-button" status="danger" type="text" @click="delClick">
+                    <template #icon>
+                      <icon-delete/>
+                    </template>
+                    删除
+                  </a-button>
                 </a-popconfirm>
               </a-space>
             </template>
@@ -208,16 +223,47 @@ const delOk = async (record) => {
 </template>
 
 <style scoped>
-.menu {
-  margin: 30px;
-}
 
 .top {
-  margin-right: 70vw;
+  display: flex;
   margin-top: 3vh;
+}
+
+.add-button {
+  margin-left: 20px;
+  background: #ECF5FF;
+  border-color: #A0CFFF;
+  color: #409EFF;
+
+  &:hover {
+    transform: translateY(-1px);
+    background: #409EFF;
+    color: #FFFFFF;
+    box-shadow: 0 4px 8px rgba(var(--primary-6), 0.2);
+  }
+
+  transition: all 0.3s ease;
 }
 
 .form {
   margin: 20px;
+}
+
+.edit-button {
+  color: rgb(var(--primary-6));
+
+  &:hover {
+    background-color: rgb(var(--primary-1));
+    color: rgb(var(--primary-7));
+  }
+}
+
+.delete-button {
+  color: rgb(var(--danger-6));
+
+  &:hover {
+    background-color: rgb(var(--danger-1));
+    color: rgb(var(--danger-7));
+  }
 }
 </style>

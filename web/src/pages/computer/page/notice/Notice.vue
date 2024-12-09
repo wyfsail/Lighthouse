@@ -45,16 +45,10 @@ const delOk = () => {
   <div class="notice">
     <div class="top">
       <div>
-        <span>标题：</span>
         <a-input :style="{width:'200px'}" button placeholder="请输入标题"/>
       </div>
       <div>
-        <span>操作人员：</span>
-        <a-input :style="{width:'200px'}" button placeholder="请输入名字"/>
-      </div>
-      <div>
-        <span>公告类型：</span>
-        <a-select :style="{width:'200px'}" placeholder="Please select ...">
+        <a-select :style="{width:'200px'}" placeholder="请选择公告类型">
           <a-option>公告</a-option>
           <a-option>通知</a-option>
         </a-select>
@@ -62,8 +56,16 @@ const delOk = () => {
       <div>
         <a-button type="primary">搜索</a-button>
         <a-button>重置</a-button>
-        <a-button type="primary" @click="handleClick">发布</a-button>
       </div>
+    </div>
+
+    <div class="add">
+      <a-button class="add-button" type="outline" @click="handleClick">
+        <template #icon>
+          <icon-plus/>
+        </template>
+        发布
+      </a-button>
     </div>
 
     <!--发布公告表单-->
@@ -99,7 +101,7 @@ const delOk = () => {
           <a-table-column align="center" data-index="" title="内容"></a-table-column>
           <a-table-column align="center" data-index="" title="创建者"></a-table-column>
           <a-table-column align="center" data-index="create_time" title="创建时间"></a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" :width="200">
+          <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-space>
                 <a-button type="primary">查看</a-button>
@@ -118,24 +120,43 @@ const delOk = () => {
 
 
 <style scoped>
-.notice {
-  margin: 30px;
-}
 
 .form {
-  margin-top: 5vh;
+  margin: 20px;
 }
 
 .top {
   display: flex;
   align-items: center;
+  margin-top: 3vh;
+  margin-left: 10px;
 
   div {
     margin-left: 10px
   }
 
   button {
-    margin-left: 20px;
+    margin-left: 10px;
+  }
+}
+
+.add {
+  display: flex;
+  margin: 20px;
+
+  .add-button {
+    background: #ECF5FF;
+    border-color: #A0CFFF;
+    color: #409EFF;
+
+    &:hover {
+      transform: translateY(-1px);
+      background: #409EFF;
+      color: #FFFFFF;
+      box-shadow: 0 4px 8px rgba(var(--primary-6), 0.2);
+    }
+
+    transition: all 0.3s ease;
   }
 }
 

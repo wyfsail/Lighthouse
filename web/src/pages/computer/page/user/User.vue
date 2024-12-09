@@ -76,17 +76,26 @@ const delOk = () => {
   <div class="user">
     <div class="top">
       <div>
-        <span>用户名称：</span>
-        <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
+        <a-input :style="{width:'200px'}" button placeholder="请输入用户姓名">
+          <template #prefix>
+            <icon-user/>
+          </template>
+        </a-input>
       </div>
 
       <div>
-        <span>账号：</span>
-        <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
+        <a-input :style="{width:'200px'}" button placeholder="请输入账号">
+          <template #prefix>
+            <icon-search/>
+          </template>
+        </a-input>
       </div>
       <div>
-        <span>手机号码：</span>
-        <a-input :style="{width:'200px'}" button placeholder="请输入用户名称"/>
+        <a-input :style="{width:'200px'}" button placeholder="请输入电话号码">
+          <template #prefix>
+            <icon-phone/>
+          </template>
+        </a-input>
       </div>
       <div>
         <a-button type="primary">搜索</a-button>
@@ -95,31 +104,36 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:true}" :data="tableData"
+      <a-table v-model:loading="loading" :bordered="{cell:false}" :data="tableData"
+               :pagination="{total: totalRecords,showJumper: true}"
                :size="'small'"
-               @page-change="handleChangePage"
-               :pagination="{total: totalRecords,showJumper: true}">
+               @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="nickname" title="姓名" :width="80"></a-table-column>
-          <a-table-column align="center" data-index="username" title="账号" :width="100"></a-table-column>
+          <a-table-column align="center" data-index="nickname" title="姓名"></a-table-column>
+          <a-table-column align="center" data-index="username" title="账号"></a-table-column>
           <a-table-column align="center" data-index="phone" title="手机号"></a-table-column>
           <a-table-column align="center" data-index="email" title="邮箱"></a-table-column>
-          <a-table-column align="center" data-index="address" title="地址" :width="200"></a-table-column>
-          <a-table-column align="center" data-index="area" title="地区" :width="150"></a-table-column>
-          <a-table-column #cell="{record}" align="center" data-index="role" title="角色" :width="130">
+          <a-table-column align="center" data-index="address" title="地址"></a-table-column>
+          <a-table-column align="center" data-index="area" title="地区"></a-table-column>
+          <a-table-column #cell="{record}" align="center" data-index="role" title="角色">
             <a-select v-model="record.role" @change="(newRoleId)=>reviseRole(newRoleId, record)">
               <a-option v-for="(item,index) in roleList" :key="index" :label="item.role" :value="item.id"></a-option>
             </a-select>
           </a-table-column>
-          <a-table-column #cell="{record}" align="center" data-index="type" title="用户类型" :width="120">
+          <a-table-column #cell="{record}" align="center" data-index="type" title="用户类型">
             <a-select v-model="record.type" @change="(newTypeId)=>reviseType(newTypeId, record)">
               <a-option v-for="(item,index) in typeList" :key="index" :label="item.name" :value="item.id"></a-option>
             </a-select>
           </a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作" :width="100">
+          <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                <a-button status="danger" @click="delClick" @ok="delOk">删除</a-button>
+                <a-button class="delete-button" status="danger" type="text" @click="delClick" @ok="delOk">
+                  <template #icon>
+                    <icon-delete/>
+                  </template>
+                  删除
+                </a-button>
               </a-popconfirm>
             </template>
           </a-table-column>
@@ -131,28 +145,33 @@ const delOk = () => {
 </template>
 
 <style scoped>
-.user {
-  margin: 30px;
-}
 
 .form {
-  margin-top: 5vh;
-}
+  margin: 20px;
 
-span {
-  color: black;
 }
 
 .top {
   display: flex;
   align-items: center;
+  margin-left: 10px;
 
   div {
-    margin-left: 30px;
+    margin-top: 30px;
+    margin-left: 10px;
   }
 
   button {
     margin-left: 10px;
+  }
+}
+
+.delete-button {
+  color: rgb(var(--danger-6));
+
+  &:hover {
+    background-color: rgb(var(--danger-1));
+    color: rgb(var(--danger-7));
   }
 }
 
