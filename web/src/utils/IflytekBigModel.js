@@ -64,7 +64,7 @@ function connectWebSocket(text) {
             result(e.data);
         };
         WS.value.onerror = () => {
-            clearTimeout(playTimeout);
+            // clearTimeout(playTimeout);
             Message.error("参数错误");
             console.error(`详情查看：${encodeURI(url.replace("wss:", "https:"))}`);
         };

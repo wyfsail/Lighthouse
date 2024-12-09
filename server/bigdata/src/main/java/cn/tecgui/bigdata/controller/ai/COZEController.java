@@ -55,7 +55,7 @@ public class COZEController {
         WorkflowExecutionRequest request = new WorkflowExecutionRequest();
         Map<String, Object> params = new HashMap<>();
         params.put("city", "蒙自市");
-        request.setWorkflow_id("7444014930313445415");
+        request.setWorkflow_id("7444103887960981516");
         request.setParameters(params);
         WorkflowExecutionResponse response = cozeClients.workFlowRequest(request);
         CityInfo result = objectMapper.readValue(response.getData(), CityInfo.class);

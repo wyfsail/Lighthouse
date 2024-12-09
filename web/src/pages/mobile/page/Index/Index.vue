@@ -193,7 +193,7 @@ onMounted(() => {
 
       .page-item {
         width: 100%;
-        max-height: 160px;
+        max-height: 180px;
         background: var(--color-bg-5);
         border-radius: 10px;
         margin-bottom: 10px;

@@ -16,6 +16,7 @@
     "autofit.js": "^3.2.2",
     "autoprefixer": "^10.4.20",
     "axios": "^1.7.7",
+    "crypto-js": "^4.2.0",
     "current-device": "^0.10.2",
     "date-fns": "^4.1.0",
     "gm-crypt": "^0.0.2",
