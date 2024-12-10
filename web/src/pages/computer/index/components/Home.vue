@@ -39,10 +39,27 @@
 
     .org {
       font-size: 80px;
+      transform: translateY(30px); /* 初始位置在垂直方向偏移 30px */
+      opacity: 0; /* 初始时透明度为 0，完全不可见 */
+      animation: slideUp 1s ease-out 0.5s forwards; /* 应用 slideUp 动画，动画持续 1 秒，延迟 0.5 秒，动画结束时保持最终状态 */
     }
 
     .desc {
       font-size: 20px;
+      transform: translateY(30px); /* 初始位置在垂直方向偏移 30px */
+      opacity: 0; /* 初始时透明度为 0，完全不可见 */
+      animation: slideUp 1s ease-out 1s forwards; /* 应用 slideUp 动画，动画持续 1 秒，延迟 1 秒，动画结束时保持最终状态 */
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px); /* 动画开始时，元素位置偏移 30px */
+        opacity: 0; /* 动画开始时，元素完全透明 */
+      }
+      to {
+        transform: translateY(0); /* 动画结束时，元素恢复到原始位置（垂直位置为 0） */
+        opacity: 1; /* 动画结束时，元素完全不透明 */
+      }
     }
 
     .logo, .org, .desc {
