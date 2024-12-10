@@ -34,6 +34,7 @@ public class GlobalConfigure implements WebMvcConfigurer {
         registry.addInterceptor(new SaInterceptor(handle -> {
             SaRouter
                     .match("/**")
+                    .notMatch("/file/**")
                     .notMatch(getExcludePaths())
                     .check(r -> StpUtil.checkLogin());
         })).addPathPatterns("/**");

@@ -3,9 +3,13 @@ import {router} from "@/router/index.js"
 import {onMounted} from "vue";
 import {getUserInfo, isLoginApi} from "@/api/auth.js";
 import {useDataStore} from "@/stores/index.js";
+import {handleLogin} from "@/utils/auth.js";
 
 const store = useDataStore()
-const handleLogin = () => {
+const handleToLogin = () => {
+  handleLogin()
+}
+const handleToPage=()=>{
   router.push("/page")
 }
 const handleToView = () => {
@@ -41,13 +45,13 @@ onMounted(() => {
           </div>
         </template>
       </a-trigger>
-      <div class="item" @click="handleLogin" v-if="store.user.uid==null">
+      <div class="item" @click="handleToLogin" v-if="store.user.uid==null">
         <span>登录</span>
       </div>
       <div class="item" @click="handleToView" v-if="store.user.uid!==null">
         <span>数据分析</span>
       </div>
-      <div class="item" @click="handleLogin" v-if="store.user.uid!==null">
+      <div class="item" @click="handleToPage" v-if="store.user.uid!==null">
         <span>数据管理</span>
       </div>
       <div class="item" v-if="store.user.uid!==null">
