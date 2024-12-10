@@ -11,7 +11,7 @@ public class AuthConfigure implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new SaInterceptor(handle -> {
-        })).excludePathPatterns("/sso/*").addPathPatterns("/**");
+        })).excludePathPatterns("/sso/*").excludePathPatterns("/key/put").addPathPatterns("/**");
     }
 }
 
