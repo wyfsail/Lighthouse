@@ -82,7 +82,7 @@ onUnmounted(() => {
       </div>
       <div class="right">
         <div class="btn home" @click="toPath('/visualization')">首页</div>
-        <div class="btn page" @click="toPath('/visualization/page')">页面</div>
+<!--        <div class="btn page" @click="toPath('/visualization/page')">页面</div>-->
         <div class="btn back" @click="toHome">返回</div>
       </div>
     </div>

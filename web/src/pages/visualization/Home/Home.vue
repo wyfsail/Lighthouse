@@ -29,7 +29,6 @@ import CenterView from "./components/Center.vue"
         <div class="center">
           <CenterView></CenterView>
         </div>
-        <div class="bottom"></div>
       </div>
       <div class="right">
         <div class="right-top">
@@ -45,7 +44,6 @@ import CenterView from "./components/Center.vue"
         <Difference></Difference>
       </div>
       <div class="center-bottom">
-        <Help></Help>
         <Help></Help>
       </div>
       <div class="right-bottom">

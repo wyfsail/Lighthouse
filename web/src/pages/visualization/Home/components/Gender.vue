@@ -60,7 +60,7 @@ function renderBarChart(container) {
 </script>
 
 <template>
-  <div class="item-center-2" ref="container"></div>
+  <div class="item-center" ref="container"></div>
 </template>
 
 <style scoped>

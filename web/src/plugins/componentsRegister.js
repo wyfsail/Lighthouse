@@ -100,9 +100,8 @@ export const install = (app) => {
          */
         ignoreRequest: [],
         beforeSendData(data) {
-            // console.log(data)
-            // eventUpload(data).then(_res =>{})
-            // return false
+            console.log(data)
+            eventUpload(data).then(_res =>{})
             return false
         },
         afterSendData(data) {

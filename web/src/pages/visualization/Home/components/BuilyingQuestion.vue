@@ -43,6 +43,7 @@ function renderBarChart(container) {
       .legend('color', {
         color: "#ffffff",
         position: 'right',
+        right:"-10",
         layout: {justifyContent: 'center'}
       })
       .animate('enter', {type: 'waveIn', duration: 1000}) //添加过渡动画
