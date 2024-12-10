@@ -155,12 +155,14 @@ const delOk = async (record) => {
           <a-table-column align="center" data-index="id" title="id"></a-table-column>
           <a-table-column align="center" data-index="type" title="类型">
             <template #cell="{ record }">
-              {{ getTypeName(record.type) }}
+<!--              {{ getTypeName(record.type) }}-->
+              {{ record.type }}
             </template>
           </a-table-column>
           <a-table-column align="center" data-index="topic" title="话题">
             <template #cell="{ record }">
-              {{ getTopicName(record.topic) }}
+<!--              {{ getTopicName(record.topic) }}-->
+              {{ record.topic }}
             </template>
           </a-table-column>
           <a-table-column align="center" data-index="title" title="标题"></a-table-column>
