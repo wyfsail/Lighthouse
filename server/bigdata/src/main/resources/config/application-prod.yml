@@ -55,8 +55,8 @@ sa-token:
   sso-client:
     # SSO-Server 端主机地址
     # 远程环境
-    server-url: https://sso.tecgui.cn
-    auth-url: https://sso.tecgui.cn/sso/auth
+    server-url: http://sso.tecgui.cn
+    auth-url: http://sso.tecgui.cn/sso/auth
     # 本地环境
   #    server-url: http://localhost:9000
   #    auth-url: http://localhost:9000/sso/auth
