@@ -30,7 +30,6 @@ const show=ref(false)
 .content {
   position: relative;
   top: 60px;
-  background-image: linear-gradient(to top, #f3e7e9 0%, #e3eeff 99%, #e3eeff 100%);
 }
 .dialog{
   .close{

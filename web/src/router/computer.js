@@ -22,7 +22,7 @@ const computerRoutes = [
             {
                 path: "",
                 name: "home-pc-index",
-                component: () => import("@/pages/computer/home/Home.vue"),
+                component: () => import("@/pages/computer/page/home/Home.vue"),
                 meta: {
                     auth: true,
                     role: "index"

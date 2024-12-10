@@ -189,29 +189,29 @@ const handleMenuClick = (item) => {
                  @page-change="MethodChangePage"
         >
           <template #columns>
-            <a-table-column :width="80" align="center" data-index="id" title="id"></a-table-column>
-            <a-table-column :width="150" align="center" data-index="user.nickname" title="用户名称">
+            <a-table-column align="center" data-index="id" title="id"></a-table-column>
+            <a-table-column align="center" title="用户名称">
               <template #cell="{ record }">
                 <span>{{ record.user.nickname || record.user.username }}</span>
               </template>
             </a-table-column>
-            <a-table-column :width="200" align="center" data-index="startTime" title="开始时间">
+            <a-table-column align="center" data-index="startTime" title="开始时间">
               <template #cell="{record}">
                 {{ formatDate(record.startTime) }}
               </template>
             </a-table-column>
-            <a-table-column :width="200" align="center" data-index="endTime" title="结束时间">
+            <a-table-column align="center" data-index="endTime" title="结束时间">
               <template #cell="{record}">
                 {{ formatDate(record.endTime) }}
               </template>
             </a-table-column>
-            <a-table-column :width="100" align="center" data-index="isThumbsUp" title="是否点赞">
+            <a-table-column align="center" data-index="isThumbsUp" title="是否点赞">
               <template #cell="{ record }">
                 <icon-thumb-up-fill v-if="record.isThumbsUp" style="color: #1890ff;" />
                 <icon-thumb-up-fill v-else style="color: #000000;" />
               </template>
             </a-table-column>
-            <a-table-column :width="100" align="center" data-index="isCommon" title="是否评论">
+            <a-table-column align="center" data-index="isCommon" title="是否评论">
               <template #cell="{ record }">
                 <icon-message v-if="record.isCommon" style="color: #1890ff;" />
                 <icon-message v-else style="color: #000000;" />

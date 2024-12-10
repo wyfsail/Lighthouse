@@ -1,10 +1,10 @@
 <script setup>
 
-import userType from "@/pages/computer/home/data/userType.vue";
-import pageType from "@/pages/computer/home/data/pageType.vue";
-import usersData from "@/pages/computer/home/data/usersData.vue";
-import pagesData from "@/pages/computer/home/data/pagesData.vue";
-import commentsData from "@/pages/computer/home/data/commentsData.vue";
+import userType from "@/pages/computer/page/home/data/userType.vue";
+import pageType from "@/pages/computer/page/home/data/pageType.vue";
+import usersData from "@/pages/computer/page/home/data/usersData.vue";
+import pagesData from "@/pages/computer/page/home/data/pagesData.vue";
+import commentsData from "@/pages/computer/page/home/data/commentsData.vue";
 
 </script>
 

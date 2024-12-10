@@ -127,10 +127,6 @@ const iconMap = {
   overflow: hidden;
   font-size: 15px;
 
-  img {
-    margin-left: 15px;
-  }
-
   span {
     margin-top: 25px;
   }
