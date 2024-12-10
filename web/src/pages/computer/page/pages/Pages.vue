@@ -143,10 +143,13 @@ const delOk = async (record) => {
 
     <div class="form">
       <a-table v-model:loading="loading"
-               v-model:selectedKeys="selectedKeys" :bordered="false"
-               :data="pageData" :pagination="{total: totalRecords,showJumper: true}"
-               :row-selection="rowSelection" :size="'small'" row-key="id"
+               v-model:selectedKeys="selectedKeys"
+               :row-selection="rowSelection"
                @select="handleSelect"
+               :bordered="false"
+               :data="pageData"
+               :pagination="{total: totalRecords,showJumper: true}"
+               :size="'small'" row-key="id"
                @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="id" title="id"></a-table-column>

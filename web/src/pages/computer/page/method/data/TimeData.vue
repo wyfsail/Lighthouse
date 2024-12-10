@@ -27,8 +27,20 @@ function formatTime(ms) {
   const minutes = Math.floor((seconds % 3600) / 60); // 获取分钟
   const sec = seconds % 60; // 获取秒数
 
-  // 格式化为 "时:分:秒" 格式
-  return `${hours}:${minutes}:${sec}`;
+  // 动态拼接时间，只有大于零的部分才显示
+  let timeString = '';
+
+  if (hours > 0) {
+    timeString += `${hours}时`; // 显示小时
+  }
+  if (minutes > 0 || hours > 0) { // 如果有小时或分钟不为零
+    timeString += `${minutes}分`; // 显示分钟
+  }
+
+  // 始终显示秒
+  timeString += sec + '秒';
+
+  return timeString;
 }
 
 </script>

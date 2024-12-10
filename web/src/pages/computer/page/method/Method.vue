@@ -207,12 +207,14 @@ const handleMenuClick = (item) => {
             </a-table-column>
             <a-table-column :width="100" align="center" data-index="isThumbsUp" title="是否点赞">
               <template #cell="{ record }">
-                {{ record.isThumbsUp ? '已点赞' : '未点赞' }}
+                <icon-thumb-up-fill v-if="record.isThumbsUp" style="color: #1890ff;" />
+                <icon-thumb-up-fill v-else style="color: #000000;" />
               </template>
             </a-table-column>
             <a-table-column :width="100" align="center" data-index="isCommon" title="是否评论">
               <template #cell="{ record }">
-                {{ record.isCommon ? '已评论' : '未评论' }}
+                <icon-message v-if="record.isCommon" style="color: #1890ff;" />
+                <icon-message v-else style="color: #000000;" />
               </template>
             </a-table-column>
           </template>

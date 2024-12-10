@@ -7,6 +7,12 @@ const rowSelection = reactive({
   type: 'checkbox',
   showCheckedAll: true,
 });
+//选择行数据
+const selectedKeys = ref([]);
+//选择数据
+const handleSelect = (rowKeys, rowKey, record) => {
+  console.log(rowKeys, rowKey, record)
+}
 
 const sortable = reactive({
   sortDirections: ['ascend', 'descend']
@@ -74,8 +80,11 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="false" :data="typeData" :row-selection="rowSelection"
-               :size="'small'"
+      <a-table v-model:loading="loading" :bordered="false" :data="typeData"
+               v-model:selectedKeys="selectedKeys"
+               :row-selection="rowSelection"
+                @select="handleSelect"
+               :size="'small'" row-key="value"
                @page-change="handleChangePage">
         <template #columns>
           <a-table-column align="center" data-index="value" title="id"></a-table-column>
