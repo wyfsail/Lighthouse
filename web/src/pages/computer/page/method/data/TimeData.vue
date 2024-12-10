@@ -1,5 +1,6 @@
 <script setup>
 import {ref, onMounted, useTemplateRef, watch} from "vue";
+import { Icon } from '@arco-design/web-vue';
 
 // 接收父组件传递的 props 数据
 const props = defineProps({
@@ -27,21 +28,27 @@ function formatTime(ms) {
   const sec = seconds % 60; // 获取秒数
 
   // 格式化为 "时:分:秒" 格式
-  return `${hours}小时${minutes}分钟${sec}秒`;
+  return `${hours}:${minutes}:${sec}`;
 }
 
 </script>
 
 <template>
   <div class="chart">
-    <div>
-      最小时长：{{ formatTime(TimeData.min) }}
+    <div class="time min">
+      <span>最小时长</span>
+      <div><icon-history class="icon"/></div>
+      <div>{{ formatTime(TimeData.min) }}</div>
     </div>
-    <div>
-      最大时长：{{ formatTime(TimeData.max) }}
+    <div class="time max">
+      <span>最大时长</span>
+      <div><icon-history class="icon"/></div>
+      <div>{{ formatTime(TimeData.max) }}</div>
     </div>
-    <div>
-      平均时长：{{ formatTime(TimeData.avg) }}
+    <div class="time avg">
+      <span>平均时长</span>
+      <div><icon-history class="icon"/></div>
+      <div>{{ formatTime(TimeData.avg) }}</div>
     </div>
   </div>
 </template>
@@ -49,15 +56,33 @@ function formatTime(ms) {
 <style scoped>
 .chart {
   margin-top: 10px;
-  margin-left: 20px;
   display: flex;
-  flex-direction: column; /* 垂直排列 */
+  flex-direction: row; /* 设置为 row，使子元素水平排列 */
   align-items: flex-start; /* 向左对齐 */
 
   div {
     margin-top: 10px;
+  }
+  .time{
+    height: 100px;
+    width: 100px;
+    margin: 2px;
+  }
+  .icon{
+    width: 30px;
+    height: 30px;
+  }
+  .min{
+
+  }
+  .max{
+
+  }
+  .avg{
 
   }
 }
+
+
 
 </style>
