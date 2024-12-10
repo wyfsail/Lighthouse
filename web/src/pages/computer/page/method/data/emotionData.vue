@@ -4,7 +4,7 @@ import {ref} from "vue";
 
 const props = defineProps({
   emotionData: {
-    type: Array,
+    type: Object,
     default: () => ({
       desc: "无",
       result: "无",

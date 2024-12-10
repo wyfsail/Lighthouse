@@ -5,7 +5,7 @@ import {Chart} from '@antv/g2';
 // 接收父组件传递的 props 数据
 const props = defineProps({
   CommentData: {
-    type: Array,
+    type: Object,
     default: () => ({
       total: 0,
       noComment: 0,
