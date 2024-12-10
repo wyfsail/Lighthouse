@@ -1,7 +1,7 @@
 <!--角色管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {getRoleListAPI, getRoleTree} from "@/api/system.js";
+import {getRoleListAPI, getRoleTree} from "@/api/computer/system.js";
 import {updateRole} from "@/api/permission.js";
 import {Message} from "@arco-design/web-vue";
 
@@ -92,7 +92,7 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:false}" :data="roleData"
+      <a-table v-model:loading="loading" :bordered="false" :data="roleData"
                :size="'small'"
                @page-change="handleChangePage">
         <template #columns>

@@ -1,6 +1,6 @@
 <script setup>
 import {reactive, ref, onMounted, getCurrentInstance} from "vue";
-import {getRoleListAPI, getTypeListAPI, updateUserRoleApi, updateUserTypeApi, userInfoListApi} from "@/api/system.js";
+import {getRoleListAPI, getTypeListAPI, updateUserRoleApi, updateUserTypeApi, userInfoListApi} from "@/api/computer/system.js";
 import {Message} from '@arco-design/web-vue';
 
 //上下文
@@ -104,12 +104,16 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:false}" :data="tableData"
+      <a-table v-model:loading="loading" :bordered="false" :data="tableData"
                :pagination="{total: totalRecords,showJumper: true}"
                :size="'small'"
                @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="nickname" title="姓名"></a-table-column>
+          <a-table-column align="center" title="姓名">
+            <template #cell="{ record }">
+              <span>{{ record.nickname || record.username }}</span>
+            </template>
+          </a-table-column>
           <a-table-column align="center" data-index="username" title="账号"></a-table-column>
           <a-table-column align="center" data-index="phone" title="手机号"></a-table-column>
           <a-table-column align="center" data-index="email" title="邮箱"></a-table-column>

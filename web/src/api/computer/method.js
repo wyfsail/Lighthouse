@@ -20,3 +20,10 @@ export const pageMethodListAPI = async ({current: current, size: size, page: pag
 export const distributionAPI = async ({page: pageId}) => {
     return await http.get("/sys/analysis/method/page/distribution", {page: pageId});
 }
+
+/**
+ * 文章情感分析
+ */
+export const emotionAPI = async ({id: id}) => {
+    return await http.get("/ai/coze/emotion", {id: id});
+}

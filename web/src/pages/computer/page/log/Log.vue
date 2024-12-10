@@ -1,7 +1,7 @@
 <!--帖子管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {sysLogListAPI} from "@/api/log.js";
+import {sysLogListAPI} from "@/api/computer/log.js";
 import {formatDate} from "@/utils/date.js";
 
 const rowSelection = reactive({
@@ -85,7 +85,7 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" v-model:selectedKeys="selectedKeys" :bordered="{cell:false}" :data="logData"
+      <a-table v-model:loading="loading" v-model:selectedKeys="selectedKeys" :bordered="false" :data="logData"
                :pagination="{total: totalRecords,showJumper: true}" :row-selection="rowSelection" :size="'small'"
                row-key="id"
                @select="handleSelect"

@@ -20,7 +20,7 @@ import {
   from '@arco-design/web-vue/es/icon';
 
 import {defineModel, defineProps, onMounted, ref, reactive} from "vue";
-import {userMenuList} from "@/api/system.js";
+import {userMenuList} from "@/api/computer/system.js";
 import {Message} from '@arco-design/web-vue';
 import {router} from '@/router/index.js'
 

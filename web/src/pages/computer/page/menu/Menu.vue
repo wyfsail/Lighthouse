@@ -1,7 +1,7 @@
 <script setup>
 import {reactive, ref, onMounted,} from "vue";
 import {Message} from '@arco-design/web-vue';
-import {addMenuAPI, getMenuList, updateMenuAPI, deleteMenuAPI} from "@/api/menu.js";
+import {addMenuAPI, getMenuList, updateMenuAPI, deleteMenuAPI} from "@/api/computer/menu.js";
 
 
 //表格数据
@@ -123,7 +123,7 @@ const delOk = async (record) => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:false}" :data="menuList"
+      <a-table v-model:loading="loading" :bordered="false" :data="menuList"
                :size="'small'"
                @page-change="handleChangePage">
         <template #columns>

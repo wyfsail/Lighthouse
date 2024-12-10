@@ -1,7 +1,7 @@
 <!--帖子管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {pagesInfoListApi, pageTopicListAPI} from "@/api/page.js";
+import {pagesInfoListApi, pageTopicListAPI} from "@/api/computer/page.js";
 
 const rowSelection = reactive({
   type: 'checkbox',
@@ -74,7 +74,7 @@ const delOk = () => {
     </div>
 
     <div class="form">
-      <a-table v-model:loading="loading" :bordered="{cell:false}" :data="topicData" :row-selection="rowSelection"
+      <a-table v-model:loading="loading" :bordered="false" :data="topicData" :row-selection="rowSelection"
                :size="'small'"
                @page-change="handleChangePage">
         <template #columns>

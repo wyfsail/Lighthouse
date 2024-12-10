@@ -1,7 +1,7 @@
 <!--帖子管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref,} from "vue";
-import {pageDeleteAPI, pagesInfoListApi, pageTopicListAPI, pageTypeListApi,} from "@/api/page.js";
+import {pageDeleteAPI, pagesInfoListApi, pageTopicListAPI, pageTypeListApi,} from "@/api/computer/page.js";
 import {Message} from '@arco-design/web-vue';
 import {formatDate} from "@/utils/date.js";
 
@@ -143,7 +143,7 @@ const delOk = async (record) => {
 
     <div class="form">
       <a-table v-model:loading="loading"
-               v-model:selectedKeys="selectedKeys" :bordered="{cell:false}"
+               v-model:selectedKeys="selectedKeys" :bordered="false"
                :data="pageData" :pagination="{total: totalRecords,showJumper: true}"
                :row-selection="rowSelection" :size="'small'" row-key="id"
                @select="handleSelect"

@@ -8,8 +8,8 @@ import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 import {Input} from "@/components/mobile/components"
 import {addCommonApi, commonPageListApi,} from "@/api/appComments.js";
 import {Message} from "@arco-design/web-vue";
-import {pageMethodAPI} from "@/api/page.js";
-import {appThumbsUpAPI} from "@/api/common.js";
+import {pageMethodAPI} from "@/api/computer/page.js";
+import {appThumbsUpAPI} from "@/api/computer/common.js";
 
 const commentRef = ref(null)
 const route = useRoute()
