@@ -109,7 +109,11 @@ const delOk = () => {
                :size="'small'"
                @page-change="handleChangePage">
         <template #columns>
-          <a-table-column align="center" data-index="nickname" title="姓名"></a-table-column>
+          <a-table-column align="center" title="姓名">
+            <template #cell="{ record }">
+              <span>{{ record.nickname || record.username }}</span>
+            </template>
+          </a-table-column>
           <a-table-column align="center" data-index="username" title="账号"></a-table-column>
           <a-table-column align="center" data-index="phone" title="手机号"></a-table-column>
           <a-table-column align="center" data-index="email" title="邮箱"></a-table-column>

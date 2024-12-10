@@ -190,7 +190,11 @@ const handleMenuClick = (item) => {
         >
           <template #columns>
             <a-table-column :width="80" align="center" data-index="id" title="id"></a-table-column>
-            <a-table-column :width="150" align="center" data-index="user.nickname" title="用户名称"></a-table-column>
+            <a-table-column :width="150" align="center" data-index="user.nickname" title="用户名称">
+              <template #cell="{ record }">
+                <span>{{ record.user.nickname || record.user.username }}</span>
+              </template>
+            </a-table-column>
             <a-table-column :width="200" align="center" data-index="startTime" title="开始时间">
               <template #cell="{record}">
                 {{ formatDate(record.startTime) }}
