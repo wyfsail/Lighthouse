@@ -35,7 +35,7 @@ const initWebChat = () => {
     auth: {
       type: 'token',
       token: config.token,
-      onRefreshToken: async () => 'pat_zxzSAzxawer234zASNElEglZxcmWJ5ouCcq12gsAAsqJGALlq7hcOqMcPFV3wEVDiqjrg****',
+      onRefreshToken: async () => 'pat_tDSkgNhGmj0gDR0t8rZ3tnAKUk3ESoEjx4WpBoLUmZUik0IjOEHvX0zSCfn0rahL',
     },
     componentProps: {
       title: current.value.name,

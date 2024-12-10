@@ -40,10 +40,8 @@ public class AppInfoUtils {
         ObjectMapper om = new ObjectMapper();
         //创建map临时保存信息
         UserInfoVO userInfo;
-        System.out.println("json:"+json);
         //获取缓存失败
         if (json == null) {
-            System.out.println("缓存获取失败，请求数据");
             //构建参数
             map.put("uid", uid);
             map.put("cn-tecgui", StpUtil.getTokenValue());
@@ -60,7 +58,6 @@ public class AppInfoUtils {
             //放入缓存
             redisUtils.setEx("cache:info:" + uid, json, timeout, TimeUnit.HOURS);
         } else {
-            System.out.println("缓存获取成功，数据转换");
             //获取缓存成功，强制转换
             userInfo = om.readValue((String) json, UserInfoVO.class);
         }
