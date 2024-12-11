@@ -7,3 +7,7 @@ export const cityInfo = () => {
 export const titleContentAPI = (data) => {
     return http.post("/ai/coze/content", data)
 }
+
+export const appKeyAPI = () => {
+    return http.get("/ai/coze/key")
+}
