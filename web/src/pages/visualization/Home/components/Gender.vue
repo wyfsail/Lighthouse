@@ -28,11 +28,6 @@ function renderBarChart(container) {
     title: "性别在霸凌上的表现"
   })
 
-  // const data = [
-  //   { 性别: '男',  霸凌总数: 75730 },
-  //   { 性别: '女',  霸凌总数: 84889 },
-  // ];
-
   chart
       .interval()
       .data(data.value)

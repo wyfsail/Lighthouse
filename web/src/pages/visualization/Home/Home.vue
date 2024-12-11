@@ -1,6 +1,6 @@
 <script setup>
 import Difference from "@/pages/visualization/Home/components/Difference.vue";
-import AgeGroup from "@/pages/visualization/Home/components/AgeGroup.vue";
+import AgeGroup from "@/pages/visualization/Home/components/Body.vue";
 import BuilyingQuestion from "@/pages/visualization/Home/components/BuilyingQuestion.vue";
 import WordCloud from "@/pages/visualization/Home/components/WordCloud.vue";
 import DataNumber from "@/pages/visualization/Home/components/DataNumber.vue";
@@ -8,7 +8,7 @@ import ProportionalAnalysis from "@/pages/visualization/Home/components/Proporti
 import PressureCharacterizationAnalysis
   from "@/pages/visualization/Home/components/PressureCharacterizationAnalysis.vue";
 import Help from "@/pages/visualization/Home/components/Gender.vue";
-import CenterView from "./components/Center.vue"
+import CenterView from "./components/AgeGroup.vue"
 </script>
 
 <template>
@@ -27,7 +27,7 @@ import CenterView from "./components/Center.vue"
           <DataNumber></DataNumber>
         </div>
         <div class="center">
-          <CenterView></CenterView>
+          <WordCloud></WordCloud>
         </div>
       </div>
       <div class="right">
@@ -47,7 +47,7 @@ import CenterView from "./components/Center.vue"
         <Help></Help>
       </div>
       <div class="right-bottom">
-        <WordCloud></WordCloud>
+        <CenterView></CenterView>
       </div>
     </div>
   </div>

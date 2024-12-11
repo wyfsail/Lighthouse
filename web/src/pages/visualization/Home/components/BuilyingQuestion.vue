@@ -27,7 +27,7 @@ function renderBarChart(container) {
     {item: '体重过轻', count: 9, percent: 0.09},
   ];
 
-  chart.coordinate({type: 'theta', outerRadius: 0.8, innerRadius: 0.5});
+  chart.coordinate({type: 'theta', outerRadius: 0.6, innerRadius: 0.3});
 
   chart.title({
     size: 1,

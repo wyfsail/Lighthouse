@@ -63,7 +63,7 @@ function updateBarChart(chart) {
 </script>
 
 <template>
-  <div class="item" ref="container"></div>
+  <div class="item" style="height: 43vh" ref="container"></div>
 </template>
 
 <style scoped>
