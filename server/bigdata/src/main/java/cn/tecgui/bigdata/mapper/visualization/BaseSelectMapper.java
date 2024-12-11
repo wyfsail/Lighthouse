@@ -18,4 +18,6 @@ public interface BaseSelectMapper extends BaseMapper<Object> {
     List<BodyDataVO> getBodyNumber();
 
     List<Map<String, Object>> getAgeGroupData();
+
+    List<Map<String, Object>> getKindnessData();
 }

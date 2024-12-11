@@ -62,4 +62,9 @@ public class BaseSelectServiceImpl extends ServiceImpl<BaseSelectMapper, Object>
     public List<Map<String, Object>> getAgeGroupData() {
         return baseSelectMapper.getAgeGroupData();
     }
+
+    @Override
+    public List<Map<String, Object>> getKindnessData() {
+        return baseSelectMapper.getKindnessData();
+    }
 }

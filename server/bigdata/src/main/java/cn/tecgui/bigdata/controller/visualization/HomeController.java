@@ -71,4 +71,15 @@ public class HomeController {
         List<Map<String,Object>> result = baseSelectService.getAgeGroupData();
         return SaResult.ok().setData(result);
     }
+
+    /**
+     * 获取年龄数据分组。
+     * @return 返回一个包含年龄数据分组的列表，每个元素是一个Map，其中包含了年龄分组的信息。
+     */
+    @Operation(summary = "受帮助的次数")
+    @GetMapping("/kindness")
+    public SaResult kindness() {
+        List<Map<String,Object>> result = baseSelectService.getKindnessData();
+        return SaResult.ok().setData(result);
+    }
 }

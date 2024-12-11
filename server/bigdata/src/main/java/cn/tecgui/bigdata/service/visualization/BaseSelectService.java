@@ -15,4 +15,6 @@ public interface BaseSelectService {
     List<BodyDataVO> getBodyNumber();
 
     List<Map<String, Object>> getAgeGroupData();
+
+    List<Map<String, Object>> getKindnessData();
 }

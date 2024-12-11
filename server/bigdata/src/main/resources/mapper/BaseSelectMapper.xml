@@ -12,8 +12,7 @@
     <select id="getGenderNumber" resultType="cn.tecgui.bigdata.entity.vo.GenderBullyingVO">
         select gender             as gender,
                bullied_count      as bullied,
-               total_count        as total
-                ,
+               total_count        as total,
                bullying_incidence as incidence
         from result_gender_bullying;
     </select>
@@ -28,6 +27,10 @@
 
     <select id="getAgeGroupData" resultType="java.util.Map">
         select * from result_age_trend
+    </select>
+
+    <select id="getKindnessData" resultType="java.util.Map">
+        select * from result_kindness_bullying
     </select>
 
 </mapper>
