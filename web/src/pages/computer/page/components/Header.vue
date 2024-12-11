@@ -43,7 +43,10 @@ isLoginApi().then((res) => {
   </a-button>
 
   <a-space size="large" class="tx">
-    <IconHome @click="router.push('/')" :size="25"/>
+    <a-button type="text">
+      <IconHome @click="router.push('/')" :size="25"/>
+      首页
+    </a-button>
     <a-avatar :size="40" shape="square" :image-url="store.user.avatar"></a-avatar>
     <a-dropdown>
       <span>{{ store.user.nickName == null ? store.user.userName : store.user.nickName }}</span>

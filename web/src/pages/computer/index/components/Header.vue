@@ -3,13 +3,13 @@ import {router} from "@/router/index.js"
 import {onMounted} from "vue";
 import {getUserInfo, isLoginApi} from "@/api/auth.js";
 import {useDataStore} from "@/stores/index.js";
-import {handleLogin} from "@/utils/auth.js";
+import {handleLogin, handleLogout} from "@/utils/auth.js";
 
 const store = useDataStore()
 const handleToLogin = () => {
   handleLogin()
 }
-const handleToPage=()=>{
+const handleToPage = () => {
   router.push("/page")
 }
 const handleToView = () => {
@@ -30,41 +30,46 @@ onMounted(() => {
 <template>
   <div class="navbar">
     <div class="topside">
-      <img class="logo" alt="logo" src="@/assets/images/computer/logo/logo2.png"/>
+      <img alt="logo" class="logo" src="@/assets/images/computer/logo/logo2.png"/>
       <span class="org">代号“灯塔”文章分析管理平台</span>
     </div>
     <div class="menu">
-      <a-trigger position="top" auto-fit-position :unmount-on-close="false">
+      <a-trigger :unmount-on-close="false" auto-fit-position position="top">
         <div class="item">
           <span>移动端</span>
         </div>
         <template #content>
           <div class="hover-panel">
-            <img class="img" src="@/assets/images/computer/qr.png" alt="移动端">
+            <img alt="移动端" class="img" src="@/assets/images/computer/qr.png">
             <p>扫码访问移动端</p>
           </div>
         </template>
       </a-trigger>
-      <div class="item" @click="handleToLogin" v-if="store.user.uid==null">
+      <div v-if="store.user.uid==null" class="item" @click="handleToLogin">
         <span>登录</span>
       </div>
-      <div class="item" @click="handleToView" v-if="store.user.uid!==null">
+      <div v-if="store.user.uid!==null" class="item" @click="handleToView">
         <span>数据分析</span>
       </div>
-      <div class="item" @click="handleToPage" v-if="store.user.uid!==null">
+      <div v-if="store.user.uid!==null" class="item" @click="handleToPage">
         <span>数据管理</span>
       </div>
-      <div class="item" v-if="store.user.uid!==null">
-        <a-avatar :size="40" shape="square" :image-url="store.user.avatar"></a-avatar>
+      <div v-if="store.user.uid!==null" class="item">
+        <a-avatar :image-url="store.user.avatar" :size="40" shape="square"></a-avatar>
       </div>
       <div class="item">
-        <p>{{ store.user.nickName == null ? store.user.userName : store.user.nickName }}</p>
+        <a-dropdown>
+          <p>{{ store.user.nickName == null ? store.user.userName : store.user.nickName }}</p>
+          <template #content>
+            <a-doption @click="handleLogout()">退出登录</a-doption>
+          </template>
+        </a-dropdown>
       </div>
     </div>
   </div>
 </template>
 
-<style scoped lang="scss">
+<style lang="scss" scoped>
 .navbar {
   height: 60px;
   width: calc(100% - 2px);
@@ -97,11 +102,10 @@ onMounted(() => {
 
 .menu {
   position: absolute;
-  top: 20px;
   right: 56px;
   display: flex;
   align-items: center;
-  height: 24px;
+  height: 64px;
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
@@ -109,7 +113,9 @@ onMounted(() => {
 
   .item {
     margin: 0 15px;
-
+    height: 64px;
+    display: flex;
+    align-items: center;
     span {
       &:hover {
         color: rgb(var(--primary-6));
