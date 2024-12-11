@@ -85,6 +85,10 @@
           扫码登录
         </span>
       <span v-if="type !== 'phone'" class="tip" @click="switchType('phone')">手机号登录</span>
+      <div class="qq-login"  @click="handelQQLogin">
+        <img class="img" src="@/static/qq.png" alt="qq登录"/>
+        <span class="tip-text">QQ登录</span>
+      </div>
     </div>
   </t-form>
   <Verify
@@ -118,6 +122,9 @@ const handleSuccess = (res) => {
   user.verification = res
   captchaStatus.type = "success"
   captchaStatus.text = "验证成功"
+}
+const handelQQLogin=()=>{
+  window.location.href='/oauth/qq/render'
 }
 const redirect = params.get("redirect")
 
@@ -343,5 +350,17 @@ onUnmounted(() => {
 </script>
 
 <style lang="less" scoped>
+.qq-login{
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  color: black;
+  cursor: pointer;
+  .img{
+    width: 20px;
+    height: 24px;
+    margin-right: 10px;
+  }
+}
 @import './static/index.less';
 </style>

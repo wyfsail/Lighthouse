@@ -1,34 +1,25 @@
 <template>
-  <div class="login-wrapper">
-    <LoginHeader/>
-    <div class="login-container">
-      <div class="title-container">
-        <h1 class="title margin-no">登录到</h1>
-        <h1 class="title">TECGUI SSO Starter</h1>
-        <div class="sub-title">
-          <p class="tip">{{ type === 'register' ? "已有账号?" : "没有账号吗?" }}</p>
-          <p class="tip" @click="switchType(type === 'register' ? 'login' : 'register')">
-            {{ type === 'register' ? "登录到已有账号" : "注册新账号" }}
-          </p>
-        </div>
-      </div>
-
-      <login v-if="type === 'login'"/>
-      <register v-else @register-success="switchType('login')"/>
-    </div>
-
-    <footer class="copyright">Copyright @ 2023-2024 TECGUI. All Rights Reserved</footer>
-  </div>
+  <Mobile v-if="mobile"></Mobile>
+  <PC v-else></PC>
 </template>
 
 <script setup>
-import {ref} from 'vue';
-import LoginHeader from "./Header.vue"
-import Login from "./Login.vue";
-import register from "./Sign.vue";
+import PC from "./views/PC.vue"
+import Mobile from "./views/Mobile.vue"
+import {onMounted, ref} from "vue";
 
-const type = ref('login');
-const switchType = (val => {
-  type.value = val;
+const mobile=ref(false)
+const isMobile=()=>{
+  return navigator.userAgent.match(
+      /(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i
+  )
+}
+
+onMounted(()=>{
+  console.log(isMobile())
+  if (isMobile()){
+    mobile.value=true
+  }
+
 })
 </script>
