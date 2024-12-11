@@ -2,6 +2,7 @@
 import {onMounted, ref} from 'vue';
 import {Chart} from '@antv/g2';
 import {wordCloudAPI} from "@/api/visualization/home.js";
+import WordCloudBackground from "@/assets/images/visualization/wordCloud.png"
 
 let chart;
 const data = ref([])
@@ -35,20 +36,16 @@ function renderBarChart(container) {
     theme: 'custom',
   });
 
-  chart.title({
-    size: 1,
-    title: "词云"
-  })
-
   chart
       .wordCloud()
       .data(data.value)
       .layout({
         spiral: 'rectangular',
-        fontSize: [20, 50],
+        fontSize: [12,30],
+        imageMask: WordCloudBackground,
       })
-      .encode('color', 'text');
-
+      .encode('color', 'text')
+      .legend(false);
 
   // 渲染可视化
   chart.render();
@@ -63,7 +60,7 @@ function updateBarChart(chart) {
 </script>
 
 <template>
-  <div class="item" style="height: 43vh" ref="container"></div>
+  <div class="item-center" style="height: 43vh" ref="container"></div>
 </template>
 
 <style scoped>
