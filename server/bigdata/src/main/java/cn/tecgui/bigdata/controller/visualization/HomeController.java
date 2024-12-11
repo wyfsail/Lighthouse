@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @RequestMapping("/visualization/home")
 @RestController
@@ -57,6 +58,17 @@ public class HomeController {
     @Operation(summary = "性别比例")
     public SaResult body() {
         List<BodyDataVO> result = baseSelectService.getBodyNumber();
+        return SaResult.ok().setData(result);
+    }
+    
+    /**
+     * 获取年龄组数据。
+     * @return 返回一个包含年龄组数据的SaResult对象，如果查询成功，则在SaResult的data字段中返回年龄组数据列表；否则返回错误信息。
+     */
+    @Operation(summary = "年龄数据分组")
+    @GetMapping("/ageGroup")
+    public SaResult ageGroup() {
+        List<Map<String,Object>> result = baseSelectService.getAgeGroupData();
         return SaResult.ok().setData(result);
     }
 }

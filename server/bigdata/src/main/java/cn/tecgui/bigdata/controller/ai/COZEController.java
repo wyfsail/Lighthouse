@@ -36,6 +36,9 @@ public class COZEController {
 
     private ObjectMapper objectMapper;
 
+    /**
+     * 初始化方法。
+     */
     @PostConstruct
     public void init() {
         this.objectMapper = new ObjectMapper();
@@ -46,6 +49,10 @@ public class COZEController {
         this.appPagesService = appPagesService;
     }
 
+    /**
+     * 获取JWT令牌。
+     * @return 返回一个包含JWT令牌的SaResult对象。
+     */
     @GetMapping("/key")
     public SaResult jwt(){
         String token=jwtUtil.generateToken();

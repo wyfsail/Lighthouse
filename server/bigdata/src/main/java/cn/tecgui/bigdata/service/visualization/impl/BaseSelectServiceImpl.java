@@ -8,7 +8,9 @@ import cn.tecgui.bigdata.service.visualization.BaseSelectService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class BaseSelectServiceImpl extends ServiceImpl<BaseSelectMapper, Object> implements BaseSelectService {
@@ -54,5 +56,10 @@ public class BaseSelectServiceImpl extends ServiceImpl<BaseSelectMapper, Object>
         result.get(1).setStatus("过轻");
         result.get(2).setStatus("过重");
         return baseSelectMapper.getBodyNumber();
+    }
+
+    @Override
+    public List<Map<String, Object>> getAgeGroupData() {
+        return baseSelectMapper.getAgeGroupData();
     }
 }

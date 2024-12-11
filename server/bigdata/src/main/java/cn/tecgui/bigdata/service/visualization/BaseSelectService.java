@@ -5,6 +5,7 @@ import cn.tecgui.bigdata.entity.vo.BodyDataVO;
 import cn.tecgui.bigdata.entity.vo.GenderBullyingVO;
 
 import java.util.List;
+import java.util.Map;
 
 public interface BaseSelectService {
     List<LabelValueBO> getWordsList();
@@ -12,4 +13,6 @@ public interface BaseSelectService {
     List<GenderBullyingVO> getGenderNumber();
 
     List<BodyDataVO> getBodyNumber();
+
+    List<Map<String, Object>> getAgeGroupData();
 }

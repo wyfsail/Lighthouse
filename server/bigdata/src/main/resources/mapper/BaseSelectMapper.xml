@@ -26,4 +26,8 @@
         from result_attacked_by_weight_status
     </select>
 
+    <select id="getAgeGroupData" resultType="java.util.Map">
+        select * from result_age_trend
+    </select>
+
 </mapper>
