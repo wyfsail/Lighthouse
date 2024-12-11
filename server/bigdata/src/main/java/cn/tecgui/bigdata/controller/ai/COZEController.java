@@ -2,6 +2,8 @@ package cn.tecgui.bigdata.controller.ai;
 
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.domain.app.AppPages;
+import cn.tecgui.bigdata.entity.CozeChatBotResponse;
+import cn.tecgui.bigdata.entity.CozeChatRequest;
 import cn.tecgui.bigdata.entity.WorkflowExecutionRequest;
 import cn.tecgui.bigdata.entity.WorkflowExecutionResponse;
 import cn.tecgui.bigdata.entity.bo.EmotionBO;
@@ -42,6 +44,17 @@ public class COZEController {
     public COZEController(JwtUtil jwtUtil, AppPagesService appPagesService) {
         this.jwtUtil = jwtUtil;
         this.appPagesService = appPagesService;
+    }
+
+    @GetMapping("/key")
+    public SaResult jwt(){
+        String token=jwtUtil.generateToken();
+        CozeChatRequest cozeChatRequest=new CozeChatRequest();
+        cozeChatRequest.setGrant_type("urn:ietf:params:oauth:grant-type:jwt-bearer");
+        cozeChatRequest.setDuration_seconds(86399);
+        CozeChatBotResponse chatBotResponse=cozeClients.oauthToken(token,cozeChatRequest);
+        System.out.println(chatBotResponse);
+        return SaResult.ok().setData(chatBotResponse);
     }
 
     /**

@@ -1,9 +1,9 @@
 <script setup>
 import "@/coze/base.js"
 import {onMounted, onUnmounted, ref} from "vue";
-import {config} from "@/coze/base.js";
 import {useDataStore} from "@/stores/index.js";
 import { showToast } from 'vant';
+import {appKeyAPI} from "@/api/ai.js";
 
 const chatList = [{
   name: "罗夏",
@@ -21,6 +21,9 @@ const current = ref(null)
 const showSelector = ref(true)
 const store = useDataStore()
 const webChat = ref()
+const config=ref({
+  token:"",
+})
 
 const initWebChat = () => {
   if (!current.value) {
@@ -34,7 +37,7 @@ const initWebChat = () => {
     },
     auth: {
       type: 'token',
-      token: config.token,
+      token: config.value.token,
       onRefreshToken: async () => 'pat_tDSkgNhGmj0gDR0t8rZ3tnAKUk3ESoEjx4WpBoLUmZUik0IjOEHvX0zSCfn0rahL',
     },
     componentProps: {
@@ -66,7 +69,11 @@ const initWebChat = () => {
 
 const selectCharacter = (character) => {
   current.value = character;
-  initWebChat();
+  appKeyAPI().then(res=>{
+    config.value.token=res.data.access_token
+    initWebChat();
+  })
+
 }
 
 onUnmounted(() => {

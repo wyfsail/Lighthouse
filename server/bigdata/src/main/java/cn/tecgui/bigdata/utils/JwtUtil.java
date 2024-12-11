@@ -55,7 +55,7 @@ public class JwtUtil {
                     .setHeader("alg", "RS256")
                     .setHeader("type", "JWT")
                     .setHeader("kid", kid)
-                    .setPayload("iss", "1188683029313")
+                    .setPayload("iss", "1111650631407")
                     .setPayload("aud", "api.coze.cn")
                     .setPayload("iat", time / 1000)
                     .setPayload("exp", expirationTime / 1000)
