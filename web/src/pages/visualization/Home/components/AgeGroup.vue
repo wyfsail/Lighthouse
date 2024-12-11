@@ -619,8 +619,6 @@ function renderBarChart(container) {
   const chart = new Chart({
     container,
     autoFit: true,
-    width: 300,
-    height: 200,
     theme: 'custom',
   });
 
@@ -723,7 +721,7 @@ function updateBarChart(chart) {
 </script>
 
 <template>
-  <div class="item" ref="container"></div>
+  <div class="item-center" ref="container"></div>
 </template>
 
 <style scoped lang="scss">

@@ -55,7 +55,7 @@ function renderBarChart(container) {
 </script>
 
 <template>
-  <div class="item-center" ref="container"></div>
+  <div class="item" ref="container"></div>
 </template>
 
 <style scoped>
