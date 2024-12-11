@@ -2,6 +2,10 @@ package cn.tecgui.sso.controller.oauth;
 
 import cn.tecgui.sso.controller.oauth.cache.AuthStateRedisCache;
 import cn.tecgui.sso.controller.oauth.service.UserService;
+import cn.tecgui.sso.domain.SocialUser;
+import cn.tecgui.sso.service.ISocialUserAuthService;
+import cn.tecgui.sso.service.ISocialUserService;
+import cn.tecgui.sso.service.SysUserService;
 import com.alibaba.fastjson.JSONObject;
 import com.xkcoding.http.config.HttpConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -21,16 +25,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.servlet.ModelAndView;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.net.Proxy;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
 
 @Slf4j
 @Controller
@@ -41,6 +40,18 @@ public class OAuthController {
     private AuthStateRedisCache stateRedisCache;
     @Autowired
     private UserService userService;
+    
+    private final ISocialUserAuthService socialUserAuthService;
+    
+    private final ISocialUserService socialUserService;
+    
+    private final SysUserService sysUserService;
+
+    public OAuthController(ISocialUserAuthService socialUserAuthService, ISocialUserService socialUserService, SysUserService sysUserService) {
+        this.socialUserAuthService = socialUserAuthService;
+        this.socialUserService = socialUserService;
+        this.sysUserService = sysUserService;
+    }
 
     /**
      * 处理授权请求并重定向到授权URL。
@@ -50,10 +61,12 @@ public class OAuthController {
      */
     @RequestMapping("/{source}")
     @ResponseBody
-    public void renderAuth(@PathVariable("source") String source, HttpServletResponse response) throws IOException {
+    public void renderAuth(@PathVariable("source") String source, HttpServletResponse response,HttpServletRequest request,String uri) throws IOException {
         log.info("进入render：" + source);
         AuthRequest authRequest = getAuthRequest(source);
         String authorizeUrl = authRequest.authorize(AuthStateUtils.createState());
+        HttpSession session = request.getSession();
+        session.setAttribute("uri",uri);
         log.info(authorizeUrl);
         response.sendRedirect(authorizeUrl);
     }
@@ -66,21 +79,30 @@ public class OAuthController {
      * @return 如果登录成功，返回重定向到用户列表页面的ModelAndView；如果登录失败，返回包含错误信息的ModelAndView。
      */
     @RequestMapping("/callback/{source}")
-    public ModelAndView login(@PathVariable("source") String source, AuthCallback callback, HttpServletRequest request) {
+    public void login(@PathVariable("source") String source, AuthCallback callback, HttpServletRequest request,HttpServletResponse response) throws IOException {
         log.info("进入callback：" + source + " callback params：" + JSONObject.toJSONString(callback));
         AuthRequest authRequest = getAuthRequest(source);
-        AuthResponse response = authRequest.login(callback);
-        log.info(JSONObject.toJSONString(response));
-
-        if (response.ok()) {
-//            userService.save(response.getData());
-            return new ModelAndView("redirect:/users");
+        AuthResponse<AuthUser> result = authRequest.login(callback);
+        log.info(JSONObject.toJSONString(result));
+        HttpSession session = request.getSession();
+        String uri = (String) session.getAttribute("uri");
+        String url="";
+        if (result.ok()) {
+            System.out.println(result.getData());
+            userService.save(result.getData());
+            if(uri!=null){
+                if(uri.contains("?")){
+                    url=uri;
+                }else{
+                    url="/servers";
+                }
+            }else{
+                url="/servers";
+            }
+        }else{
+            url="/sso/auth";
         }
-
-        Map<String, Object> map = new HashMap<>(1);
-        map.put("errorMsg", response.getMsg());
-
-        return new ModelAndView("error", map);
+        response.sendRedirect(url);
     }
 
     /**

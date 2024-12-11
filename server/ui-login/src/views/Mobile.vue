@@ -2,12 +2,19 @@
 import {ref} from "vue";
 import LoginMobile from "@/views/LoginMobile.vue";
 import SignMobile from "@/views/SignMobile.vue";
+import {MessagePlugin} from "tdesign-vue-next";
 
 const handelQQLogin=()=>{
-  window.location.href='/oauth/qq/render'
+  window.location.href='/oauth/qq/render'+"?uri="+window.location.href
 }
 const handelGitHubLogin=()=>{
-  window.location.href='/oauth/github/render'
+  window.location.href='/oauth/github/render'+"?uri="+window.location.href
+}
+const handelGiteeLogin=()=>{
+  window.location.href='/oauth/gitee'+"?uri="+window.location.href
+}
+const handleResetPwd=()=>{
+  MessagePlugin.warning("功能维护中");
 }
 const show=ref("login")
 </script>
@@ -24,7 +31,7 @@ const show=ref("login")
       <SignMobile v-if="show==='sign'"></SignMobile>
   </div>
     <div class="link">
-      <span>忘记密码？</span>
+      <span @click="handleResetPwd">忘记密码？</span>
       <span v-if="show==='login'" @click="show='sign'">注册账号</span>
       <span v-if="show==='sign'" @click="show='login'">返回登录</span>
     </div>
@@ -32,6 +39,10 @@ const show=ref("login")
       <div class="auth-login"  @click="handelQQLogin">
         <img class="img" src="@/static/qq.png" alt="qq登录"/>
         <span class="tip-text">QQ登录</span>
+      </div>
+      <div class="auth-login"  @click="handelGiteeLogin">
+        <img class="img" src="@/static/gitee.jpg" alt="github登录"/>
+        <span class="tip-text">Gitee登录</span>
       </div>
       <div class="auth-login"  @click="handelGitHubLogin">
         <img class="img" src="@/static/GitHub.svg" alt="github登录"/>
@@ -69,11 +80,13 @@ const show=ref("login")
 
 .auth{
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   width: 80vw;
   margin: 10px 10vw;
 }
 .auth-login{
+  padding: 10px 0;
   width: 120px;
   display: flex;
   align-items: center;

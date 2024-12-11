@@ -102,6 +102,10 @@
           <img class="img" src="@/static/qq.png" alt="qq登录"/>
           <span class="tip-text">QQ登录</span>
         </div>
+        <div class="auth-login"  @click="handelGiteeLogin">
+          <img class="img" src="@/static/gitee.jpg" alt="github登录"/>
+          <span class="tip-text">Gitee登录</span>
+        </div>
         <div class="auth-login"  @click="handelGitHubLogin">
           <img class="img" src="@/static/GitHub.svg" alt="github登录"/>
           <span class="tip-text">GitHub登录</span>
@@ -141,10 +145,13 @@ const onShow = (type)=>{
   }
 }
 const handelQQLogin=()=>{
-  window.location.href='/oauth/qq/render'
+  window.location.href='/oauth/qq'+"?uri="+window.location.href
 }
 const handelGitHubLogin=()=>{
-  window.location.href='/oauth/github/render'
+  window.location.href='/oauth/github'+"?uri="+window.location.href
+}
+const handelGiteeLogin=()=>{
+  window.location.href='/oauth/gitee'+"?uri="+window.location.href
 }
 const handleSuccess = (res)=>{
   user.verification=res
