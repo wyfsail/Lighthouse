@@ -152,3 +152,8 @@ filePath:
   staticPath: /file/images/**
   uploadPath: /app/1panel/apps/openresty/openresty/www/sites/cdn.tecgui.cn/index/file/images/
   basePath: https://sso.tecgui.cn/
+oauth:
+  qq:
+    appId: 102539641
+    secretKey: QlvTmtoW2MTOCxa8
+    callback: https://sso.tecgui.cn/qq/login
