@@ -33,4 +33,12 @@
         select * from result_kindness_bullying
     </select>
 
+    <select id="getHelpData" resultType="java.util.Map">
+        select * from result_kindness_reaction
+    </select>
+
+    <select id="getMultipleData" resultType="java.util.Map">
+        select * from result_multiple_bullying
+    </select>
+
 </mapper>

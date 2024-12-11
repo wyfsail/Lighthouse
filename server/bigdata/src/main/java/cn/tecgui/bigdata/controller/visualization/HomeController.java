@@ -55,9 +55,21 @@ public class HomeController {
      * @return 返回一个包含性别比例的SaResult对象，其中数据部分是一个LabelValueBO列表，每个元素代表一种性别及其对应的数量。
      */
     @GetMapping("/body")
-    @Operation(summary = "性别比例")
+    @Operation(summary = "体重影响")
     public SaResult body() {
         List<BodyDataVO> result = baseSelectService.getBodyNumber();
+        for (BodyDataVO vo : result) {
+            System.out.println(vo);
+            if(vo.getStatus().equals("Normal")){
+                vo.setStatus("正常");
+            }
+            if(vo.getStatus().equals("Underweight")){
+                vo.setStatus("过轻");
+            }
+            if(vo.getStatus().equals("Overweight")){
+                vo.setStatus("过重");
+            }
+        }
         return SaResult.ok().setData(result);
     }
     
@@ -73,13 +85,35 @@ public class HomeController {
     }
 
     /**
-     * 获取年龄数据分组。
-     * @return 返回一个包含年龄数据分组的列表，每个元素是一个Map，其中包含了年龄分组的信息。
+     * 获取受帮助的次数。
+     * @return 返回一个包含所有受帮助次数的列表，每个元素是一个Map，其中包含了具体的受帮助信息。
      */
     @Operation(summary = "受帮助的次数")
     @GetMapping("/kindness")
     public SaResult kindness() {
         List<Map<String,Object>> result = baseSelectService.getKindnessData();
+        return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 获取受帮助的次数。
+     * @return 返回一个包含所有受帮助次数的列表，每个元素是一个Map，其中包含了具体的受帮助信息。
+     */
+    @Operation(summary = "受帮助的影响")
+    @GetMapping("/help")
+    public SaResult help() {
+        List<Map<String,Object>> result = baseSelectService.getHelpData();
+        return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 分析比例。
+     * @return 返回一个包含多个数据的结果集，结果集中的数据以键值对的形式存在。
+     */
+    @Operation(summary = "分析比例")
+    @GetMapping("/multiple")
+    public SaResult multiple() {
+        List<Map<String,Object>> result = baseSelectService.getMultipleData();
         return SaResult.ok().setData(result);
     }
 }

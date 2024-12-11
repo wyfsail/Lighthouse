@@ -20,4 +20,8 @@ public interface BaseSelectMapper extends BaseMapper<Object> {
     List<Map<String, Object>> getAgeGroupData();
 
     List<Map<String, Object>> getKindnessData();
+
+    List<Map<String, Object>> getHelpData();
+
+    List<Map<String, Object>> getMultipleData();
 }
