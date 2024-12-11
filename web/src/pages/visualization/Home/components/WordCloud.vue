@@ -21,6 +21,9 @@ onMounted(() => {
     data.value = _data
   }).then(() => {
     chart = renderBarChart(container.value);
+    setInterval(()=>{
+      updateBarChart(chart)
+    },5000)
   })
 });
 
