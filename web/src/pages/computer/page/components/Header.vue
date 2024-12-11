@@ -43,7 +43,7 @@ isLoginApi().then((res) => {
   </a-button>
 
   <a-space size="large" class="tx">
-    <a-button type="text">
+    <a-button type="text" class="e-button">
       <IconHome @click="router.push('/')" :size="25"/>
       首页
     </a-button>
@@ -65,6 +65,15 @@ isLoginApi().then((res) => {
 span {
   &:hover {
     cursor: pointer;
+  }
+}
+
+.e-button {
+  color: rgb(var(--color-fill-2));
+
+  &:hover {
+    background-color: rgb(var(--primary-1));
+    color: rgb(var(--primary-7));
   }
 }
 </style>
