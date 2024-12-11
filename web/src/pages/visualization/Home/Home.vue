@@ -1,14 +1,14 @@
 <script setup>
 import Difference from "@/pages/visualization/Home/components/Difference.vue";
-import AgeGroup from "@/pages/visualization/Home/components/Body.vue";
+import Body from "@/pages/visualization/Home/components/Body.vue";
 import BuilyingQuestion from "@/pages/visualization/Home/components/BuilyingQuestion.vue";
 import WordCloud from "@/pages/visualization/Home/components/WordCloud.vue";
 import DataNumber from "@/pages/visualization/Home/components/DataNumber.vue";
-import ProportionalAnalysis from "@/pages/visualization/Home/components/ProportionalAnalysis.vue";
+import Kindness from "@/pages/visualization/Home/components/Kindness.vue";
 import PressureCharacterizationAnalysis
   from "@/pages/visualization/Home/components/PressureCharacterizationAnalysis.vue";
-import Help from "@/pages/visualization/Home/components/Gender.vue";
-import CenterView from "./components/AgeGroup.vue"
+import Gender from "@/pages/visualization/Home/components/Gender.vue";
+import AgeGroup from "./components/AgeGroup.vue"
 </script>
 
 <template>
@@ -32,10 +32,10 @@ import CenterView from "./components/AgeGroup.vue"
       </div>
       <div class="right">
         <div class="right-top">
-          <ProportionalAnalysis></ProportionalAnalysis>
+          <Kindness></Kindness>
         </div>
         <div class="right-center">
-          <AgeGroup></AgeGroup>
+          <Body></Body>
         </div>
       </div>
     </div>
@@ -44,10 +44,10 @@ import CenterView from "./components/AgeGroup.vue"
         <Difference></Difference>
       </div>
       <div class="center-bottom">
-        <Help></Help>
+        <AgeGroup></AgeGroup>
       </div>
       <div class="right-bottom">
-        <CenterView></CenterView>
+        <Gender></Gender>
       </div>
     </div>
   </div>
