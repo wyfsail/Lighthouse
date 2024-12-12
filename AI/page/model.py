@@ -1,5 +1,3 @@
-import json
-
 import pandas as pd
 from flask import jsonify
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -33,8 +31,6 @@ def getPages(user):
         articles_data = cursor.fetchall()
     articles_df = pd.DataFrame(articles_data)
 
-    print(articles_df)
-
     # 从数据库中请求评论数据
     comments_query = """
   SELECT id, create_time, page_id, content, (select count(*) from app_comments as c where c.parent = app_comments.id ) as reply_num, thumbs_up
@@ -45,8 +41,6 @@ def getPages(user):
         comments_data = cursor.fetchall()
     comments_df = pd.DataFrame(comments_data)
 
-    print(comments_df)
-
     # 从数据库中请求用户行为数据
     user_behavior_query = """select page as page_id,user_uid,total_time,is_common,is_thumbs_up from app_user_page_method"""
     with connection.cursor() as cursor:
@@ -54,37 +48,31 @@ def getPages(user):
         user_behavior_data = cursor.fetchall()
     user_behavior_df = pd.DataFrame(user_behavior_data)
 
-    print(user_behavior_df)
-
     # 合并文章和评论内容
-    articles_df['combined_content'] = articles_df['content'] + ' ' + comments_df.groupby('page_id')['content'].apply(
-        ' '.join).fillna('')
+    comments_per_page = comments_df.groupby('page_id')['content'].apply(lambda x: ' '.join(x.dropna())).fillna('')
+    articles_df['combined_content'] = articles_df['content'] + ' ' + articles_df['id'].map(comments_per_page)
+    articles_df['combined_content'].fillna(articles_df['content'], inplace=True)
 
-    # 填充 NaN 值
-    articles_df['combined_content'].fillna('', inplace=True)
+    # 确保所有用户行为记录中的 page_id 存在于 articles_df 中
+    valid_article_ids = set(articles_df['id'])
+    user_behavior_df = user_behavior_df[user_behavior_df['page_id'].isin(valid_article_ids)]
 
     # 提取用户最近查看的文章ID
     user_id = user  # 假设用户ID为1
-    print(user)
     user_behavior_df = user_behavior_df[user_behavior_df['user_uid'] == user_id]
 
     if user_behavior_df.empty:
         print("用户行为数据为空，将随机推荐文章。")
-    else:
-        print("用户行为数据:")
 
     if articles_df.empty:
         print("文章数据为空，无法生成推荐。")
-    else:
-        print("文章数据:")
 
     # 使用TF-IDF提取文章特征
-    tfidf = TfidfVectorizer(stop_words='english')
+    tfidf = TfidfVectorizer(stop_words=None)
     tfidf_matrix = tfidf.fit_transform(articles_df['combined_content'])
 
     # 计算文章之间的相似度矩阵
     cosine_sim = cosine_similarity(tfidf_matrix, tfidf_matrix)
-    print("相似度矩阵:")
 
     # 用户行为加权
     def user_behavior_weight(user_id, articles_df, user_behavior_df):
@@ -106,8 +94,6 @@ def getPages(user):
     weights = user_behavior_weight(user_id, articles_df, user_behavior_df)
     if not weights:
         print("用户行为权重为空，将随机推荐文章。")
-    else:
-        print("用户行为权重:")
 
     # 生成推荐
     def get_recommendations(user_id, articles_df, cosine_sim, weights, min_n=3, max_n=5):
@@ -147,8 +133,8 @@ def getPages(user):
     recommended_articles = get_recommendations(user_id, articles_df, cosine_sim, weights, min_n=3, max_n=5)
     print("推荐文章:")
     print(recommended_articles[['id', 'title']])
-    ids=recommended_articles['id'].tolist()
-    titles=recommended_articles['title'].tolist()
+    ids = recommended_articles['id'].tolist()
+    titles = recommended_articles['title'].tolist()
     # 关闭数据库连接
     connection.close()
-    return jsonify({'ids':ids, 'titles':titles})
+    return jsonify({'ids': ids, 'titles': titles})

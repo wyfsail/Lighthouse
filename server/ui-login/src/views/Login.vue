@@ -97,9 +97,19 @@
           扫码登录
         </span>
       <span v-if="type !== 'phone'" class="tip" @click="switchType('phone')">手机号登录</span>
-      <div class="qq-login"  @click="handelQQLogin">
-        <img class="img" src="@/static/qq.png" alt="qq登录"/>
-        <span class="tip-text">QQ登录</span>
+      <div class="auth">
+        <div class="auth-login"  @click="handelQQLogin">
+          <img class="img" src="@/static/qq.png" alt="qq登录"/>
+          <span class="tip-text">QQ登录</span>
+        </div>
+        <div class="auth-login"  @click="handelGiteeLogin">
+          <img class="img" src="@/static/gitee.jpg" alt="github登录"/>
+          <span class="tip-text">Gitee登录</span>
+        </div>
+        <div class="auth-login"  @click="handelGitHubLogin">
+          <img class="img" src="@/static/GitHub.svg" alt="github登录"/>
+          <span class="tip-text">GitHub登录</span>
+        </div>
       </div>
     </div>
   </t-form>
@@ -135,7 +145,13 @@ const onShow = (type)=>{
   }
 }
 const handelQQLogin=()=>{
-  window.location.href='/oauth/qq/render'
+  window.location.href='/oauth/qq'+"?uri="+window.location.href
+}
+const handelGitHubLogin=()=>{
+  window.location.href='/oauth/github'+"?uri="+window.location.href
+}
+const handelGiteeLogin=()=>{
+  window.location.href='/oauth/gitee'+"?uri="+window.location.href
 }
 const handleSuccess = (res)=>{
   user.verification=res
@@ -160,6 +176,7 @@ const captchaStatus=reactive({
 const form = ref();
 const formData = ref({ ...INITIAL_DATA });
 const showPsw = ref(false);
+const times=ref(0)
 
 const switchType = (val) => {
   type.value = val;
@@ -479,7 +496,11 @@ onUnmounted(()=>{
   border-bottom: 4px solid #00B42A;
   border-left: 4px solid transparent;
 }
-.qq-login{
+.auth{
+  display: flex;
+}
+.auth-login{
+  width: 120px;
   margin: 10px 0;
   display: flex;
   align-items: center;

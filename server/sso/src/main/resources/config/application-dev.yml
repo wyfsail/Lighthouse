@@ -156,4 +156,13 @@ oauth:
   qq:
     appId: 102539641
     secretKey: QlvTmtoW2MTOCxa8
-    callback: https://sso.tecgui.cn/qq/login
+    callback: http://localhost:9000/oauth/callback/qq
+  github:
+    appId: 1084470
+    clientId: Iv23lix6537AQX37y5gQ
+    secretKey: 68d6d25e09f0f13b158201bd71e19455f62405dd
+    callback: http://localhost:9000/oauth/callback/github
+  gitee:
+    clientId: 8da552bc3eb6b495b19fb526c03929dbdb937238aa63d8ddfc710470a7780a59
+    secretKey: 3e83afdfcdf67c354a64b4f6425e6a7ef3b7a850c5c2d6cf8dcd4fbc4417a157
+    callback: http://localhost:9000/oauth/callback/gitee

@@ -1,97 +1,53 @@
 <script setup>
-
-import {reactive, ref} from "vue";
-import {http, params} from "@/utils/http.js";
+import {ref} from "vue";
+import LoginMobile from "@/views/LoginMobile.vue";
+import SignMobile from "@/views/SignMobile.vue";
 import {MessagePlugin} from "tdesign-vue-next";
 
-const redirect=params.get("redirect")
-const user=reactive({
-  name:"",
-  pwd:"",
-  redirect:redirect
-})
-const rules = {
-  pwd: [{required: true, message: '密码必填', type: 'error', trigger: 'blur'}, {
-    min: 6,
-    message: '密码至少为6位',
-    type: 'error',
-  },],
-  name: [{required: true, message: "账号不能为空", trigger: "blur"}, {
-    min: 5,
-    message: "长度至少5位",
-    type: "error"
-  }],
-};
-
 const handelQQLogin=()=>{
-  window.location.href='/oauth/qq/render'
+  window.location.href='/oauth/qq/render'+"?uri="+window.location.href
 }
-
-const showPsw=ref(false)
-
-const onSubmit = ({validateResult, firstError}) => {
-  if (validateResult === true) {
-      http.post("/sso/doLogin", user).then(res => {
-        if (res.code === 200) {
-          MessagePlugin.success(res.msg)
-          location.reload();
-        } else {
-          MessagePlugin.error(res.msg)
-        }
-      }).catch((e) => {
-
-      })
-  }else{
-    console.log('Validate Errors: ', firstError, validateResult);
-    MessagePlugin.warning(firstError);
-  }
-};
+const handelGitHubLogin=()=>{
+  window.location.href='/oauth/github/render'+"?uri="+window.location.href
+}
+const handelGiteeLogin=()=>{
+  window.location.href='/oauth/gitee'+"?uri="+window.location.href
+}
+const handleResetPwd=()=>{
+  MessagePlugin.warning("功能维护中");
+}
+const show=ref("login")
 </script>
 
 <template>
   <div class="login-mobile">
+    <div class="logo">
+      <img class="img" src="@/static/logo.svg" alt="logo">
+    </div>
     <h4>TECGUI</h4>
-    <h5>SSO</h5>
+    <h5>SSO认证中心</h5>
     <div class="login-form">
-    <t-form ref="form"
-            style="width: 80vw"
-            :class="['item-container']"
-            :data="user"
-            :rules="rules"
-            label-width="0"
-            @submit="onSubmit">
-      <t-form-item name="name">
-        <t-input v-model="user.name" size="large" placeholder="请输入用户名">
-          <template #prefix-icon>
-            <t-icon name="user" />
-          </template>
-        </t-input>
-      </t-form-item>
-
-      <t-form-item name="pwd">
-        <t-input
-            v-model="user.pwd"
-            size="large"
-            :type="showPsw ? 'text' : 'password'"
-            clearable
-            placeholder="请输入密码"
-        >
-          <template #prefix-icon>
-            <t-icon name="lock-on" />
-          </template>
-          <template #suffix-icon>
-            <t-icon :name="showPsw ? 'browse' : 'browse-off'" @click="showPsw = !showPsw" />
-          </template>
-        </t-input>
-      </t-form-item>
-      <t-form-item class="btn-container">
-        <t-button block size="large" type="submit"> 登录 </t-button>
-      </t-form-item>
-    </t-form>
+      <LoginMobile v-if="show==='login'"></LoginMobile>
+      <SignMobile v-if="show==='sign'"></SignMobile>
   </div>
-    <div class="qq-login"  @click="handelQQLogin">
-      <img class="img" src="@/static/qq.png" alt="qq登录"/>
-      <span class="tip-text">QQ登录</span>
+    <div class="link">
+      <span @click="handleResetPwd">忘记密码？</span>
+      <span v-if="show==='login'" @click="show='sign'">注册账号</span>
+      <span v-if="show==='sign'" @click="show='login'">返回登录</span>
+    </div>
+    <div class="auth">
+      <div class="auth-login"  @click="handelQQLogin">
+        <img class="img" src="@/static/qq.png" alt="qq登录"/>
+        <span class="tip-text">QQ登录</span>
+      </div>
+      <div class="auth-login"  @click="handelGiteeLogin">
+        <img class="img" src="@/static/gitee.jpg" alt="github登录"/>
+        <span class="tip-text">Gitee登录</span>
+      </div>
+      <div class="auth-login"  @click="handelGitHubLogin">
+        <img class="img" src="@/static/GitHub.svg" alt="github登录"/>
+        <span class="tip-text">GitHub登录</span>
+      </div>
     </div>
   </div>
 </template>
@@ -122,8 +78,16 @@ const onSubmit = ({validateResult, firstError}) => {
   }
 }
 
-.qq-login{
+.auth{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 80vw;
   margin: 10px 10vw;
+}
+.auth-login{
+  padding: 10px 0;
+  width: 120px;
   display: flex;
   align-items: center;
   color: black;
@@ -132,6 +96,22 @@ const onSubmit = ({validateResult, firstError}) => {
     width: 20px;
     height: 24px;
     margin-right: 10px;
+  }
+}
+.link{
+  margin: 10px 10vw;
+  display: flex;
+  justify-content: space-between;
+  span{
+    padding:0 5px;
+  }
+}
+.logo{
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  .img{
+    width: 25vw;
   }
 }
 </style>
