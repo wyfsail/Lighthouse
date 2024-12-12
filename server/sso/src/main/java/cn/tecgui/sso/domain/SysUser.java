@@ -115,7 +115,8 @@ public class SysUser implements Serializable {
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 
-    public SysUser(String username, String password) {
+    public SysUser(long uid,String username, String password) {
+        this.uid = uid;
         this.username = username;
         this.password = password;
     }

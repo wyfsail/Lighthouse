@@ -28,7 +28,9 @@ const onSubmit = ({validateResult, firstError}) => {
     http.post("/sso/doLogin", user).then(res => {
       if (res.code === 200) {
         MessagePlugin.success(res.msg)
-        location.reload();
+        setTimeout(()=>{
+          location.reload();
+        },3000)
       } else {
         MessagePlugin.error(res.msg)
       }

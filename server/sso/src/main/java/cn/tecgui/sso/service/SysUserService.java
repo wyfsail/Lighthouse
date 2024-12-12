@@ -12,7 +12,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 public interface SysUserService extends IService<SysUser> {
     SysUser selectUserByUsername(String username);
 
-    SaResult insertUser(SysUser sysUser);
+    SaResult insertUser(SysUser sysUser,long uid);
 
     SysUser selectUserByUserUid(long loginIdAsLong);
 

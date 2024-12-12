@@ -30,10 +30,12 @@ const onSubmit = ({validateResult, firstError}) => {
       MessagePlugin.error('请同意Tecgui服务协议和Tecgui 隐私声明');
       return null;
     }else{
-      http.post("/auth/sign", user).then(res => {
+      http.post("/auth/sign", user.value).then(res => {
         if (res.code === 200) {
           MessagePlugin.success(res.msg)
-          location.reload();
+          setTimeout(()=>{
+            location.reload();
+          },3000)
         } else {
           MessagePlugin.error(res.msg)
         }
