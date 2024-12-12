@@ -1,11 +1,13 @@
 package cn.tecgui.sso.domain;
 
+import cn.hutool.core.lang.Snowflake;
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
+import me.zhyd.oauth.model.AuthUser;
 
 import java.io.Serializable;
 
@@ -116,6 +118,14 @@ public class SysUser implements Serializable {
     public SysUser(String username, String password) {
         this.username = username;
         this.password = password;
+    }
+
+    public SysUser(AuthUser data,Long uid) {
+        this.uid = uid;
+        this.username = data.getSource()+"_"+data.getUsername();
+        this.nickname=data.getSource()+"_"+data.getNickname();
+        this.avatar=data.getAvatar();
+        this.email=data.getEmail();
     }
 
     @Override

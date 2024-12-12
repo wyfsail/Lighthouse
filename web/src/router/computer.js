@@ -18,6 +18,10 @@ const computerRoutes = [
         path: "/page",
         name: "page-pc",
         component: MainView,
+        meta:{
+            auth: true,
+            role: ["user","admin"],
+        },
         children: [
             {
                 path: "",
@@ -150,12 +154,18 @@ const computerRoutes = [
     {
         path: "login",
         name: "login-pc",
-        component: () => import("@/pages/computer/login/Login.vue")
+        component: () => import("@/pages/computer/login/Login.vue"),
+        meta: {
+            auth: false,
+        }
     },
     {
         path: "logout",
         name: "logout-pc",
-        component: () => import("@/pages/computer/logout/Logout.vue")
+        component: () => import("@/pages/computer/logout/Logout.vue"),
+        meta: {
+            auth: false,
+        }
     },
 ]
 

@@ -85,6 +85,11 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>
     public int updateUserAvatar(long uid, String url) {
         return sysUserMapper.updateAvatar(uid, url);
     }
+
+    @Override
+    public SysUser selectExitOauth(String source, String uuid) {
+        return sysUserMapper.selectExitOauth(source,uuid);
+    }
 }
 
 

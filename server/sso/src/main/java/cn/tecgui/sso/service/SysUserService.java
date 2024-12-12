@@ -19,4 +19,6 @@ public interface SysUserService extends IService<SysUser> {
     SaResult updateUserInfo(SysUser user);
 
     int updateUserAvatar(long loginIdAsLong, String urlImg);
+
+    SysUser selectExitOauth(String source, String uuid);
 }

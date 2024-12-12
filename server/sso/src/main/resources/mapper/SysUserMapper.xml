@@ -35,4 +35,23 @@
         set avatar = #{url}
         where uid = #{uid};
     </update>
+
+    <!--查询第三方与用户的绑定情况-->
+    <select id="selectExitOauth" resultType="cn.tecgui.sso.domain.SysUser">
+        select uid,
+               username,
+               password,
+               phone,
+               avatar,
+               email,
+               age,
+               sex,
+               area,
+               status
+        from `sys_user` user,`social_user_auth` sh
+        where sh.social_user_id =
+            (select su.id from `social_user` su where su.uuid=#{uuid}
+          and su.source=#{source} limit 1)
+          and sh.sys_user_uid = user.uid limit 1
+    </select>
 </mapper>

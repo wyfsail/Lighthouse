@@ -11,11 +11,11 @@ public class SocialUserAuth implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @TableId(type = IdType.AUTO) // 主键自增
-    private Integer id;
+    private Long id;
 
-    @TableField("user_id")
-    private String userId; // 系统用户ID
+    @TableField("sys_user_uid")
+    private Long sysUserUid; // 系统用户ID
 
     @TableField("social_user_id")
-    private Integer socialUserId; // 社会化用户ID
+    private Long socialUserId; // 社会化用户ID
 }
