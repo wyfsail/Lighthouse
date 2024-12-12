@@ -35,7 +35,7 @@ public class SecurityConfig {
                 .addExclude("/webjars/**")
                 .addExclude("/v3/api-docs/**")
                 .addExclude("/sys/webTrack/put")
-                .addExclude("/key/put")
+                .addExclude("/sys/key/put")
 //                 认证函数: 每次请求执行
                 .setAuth(obj -> {
                     log.info("---------- 进入Sa-Token全局处理 -----------");

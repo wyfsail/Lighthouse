@@ -37,10 +37,14 @@ public class WebTrackController {
     public SaResult track(@RequestBody WebEventInfo data) throws JsonProcessingException {
         Snowflake snowflake = new Snowflake(1, 1);
         long snow = snowflake.nextId();
-        mongoPlusService.save(new IBaseInfo(snow, data.getBaseInfo()));
-        for (Map<String, Object> res : data.getEventInfo()) {
-            res.put("id", snow);
-            mongoPlusService.save(res);
+        try{
+            mongoPlusService.save(new IBaseInfo(snow, data.getBaseInfo()));
+            for (Map<String, Object> res : data.getEventInfo()) {
+                res.put("id", snow);
+                mongoPlusService.save(res);
+            }
+        }catch (Exception ignored){
+
         }
         return SaResult.ok();
     }
