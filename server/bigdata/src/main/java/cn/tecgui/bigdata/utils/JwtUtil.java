@@ -5,10 +5,10 @@ import cn.hutool.jwt.signers.JWTSigner;
 import cn.hutool.jwt.signers.JWTSignerUtil;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 
-import java.nio.file.Files;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.security.KeyFactory;
 import java.security.PrivateKey;
 import java.security.spec.PKCS8EncodedKeySpec;
@@ -31,15 +31,22 @@ public class JwtUtil {
      * @throws RuntimeException 如果生成token失败，则抛出运行时异常。
      */
     public String generateToken() {
-        try {
-            Resource resource = new ClassPathResource(pemPath);
-            byte[] key = Files.readAllBytes(resource.getFile().toPath());
-            long time = System.currentTimeMillis();
-            long expirationTime = time + 1000 * 60 * 60 * 24 * 7;
-            String privateKeyPEM = new String(key);
+        try (InputStream inputStream = new ClassPathResource(pemPath).getInputStream();
+             ByteArrayOutputStream buffer = new ByteArrayOutputStream()) {
 
-            // 去除PEM字符串中的头尾标识
-            privateKeyPEM = privateKeyPEM.replace("-----BEGIN PRIVATE KEY-----", "")
+            int nRead;
+            byte[] data = new byte[16384]; // 16KB chunks
+
+            while ((nRead = inputStream.read(data, 0, data.length)) != -1) {
+                buffer.write(data, 0, nRead);
+            }
+
+            buffer.flush();
+            byte[] keyBytes = buffer.toByteArray();
+
+            // 将字节数组转换为字符串并去除PEM格式的头尾标识
+            String privateKeyPEM = new String(keyBytes)
+                    .replace("-----BEGIN PRIVATE KEY-----", "")
                     .replace("-----END PRIVATE KEY-----", "")
                     .replaceAll("\\s+", "");
 
@@ -51,6 +58,10 @@ public class JwtUtil {
             KeyFactory kf = KeyFactory.getInstance("RSA");
             PrivateKey privateKey = kf.generatePrivate(spec);
             final JWTSigner signer = JWTSignerUtil.rs256(privateKey);
+
+            long time = System.currentTimeMillis();
+            long expirationTime = time + 1000 * 60 * 60 * 24 * 7; // 7 days
+
             return JWT.create()
                     .setHeader("alg", "RS256")
                     .setHeader("type", "JWT")
@@ -62,6 +73,7 @@ public class JwtUtil {
                     .setPayload("jti", UUID.randomUUID().toString().replace("-", ""))
                     .setSigner(signer)
                     .sign();
+
         } catch (Exception e) {
             throw new RuntimeException("Failed to generate JWT token", e);
         }

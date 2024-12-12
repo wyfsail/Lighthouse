@@ -1,6 +1,5 @@
 package cn.tecgui.sso.domain;
 
-import cn.hutool.core.lang.Snowflake;
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -10,6 +9,8 @@ import lombok.*;
 import me.zhyd.oauth.model.AuthUser;
 
 import java.io.Serializable;
+import java.io.UnsupportedEncodingException;
+import java.util.Random;
 
 /**
  * @TableName sys_user
@@ -115,18 +116,41 @@ public class SysUser implements Serializable {
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 
-    public SysUser(long uid,String username, String password) {
+    public SysUser(long uid, String username, String password) {
         this.uid = uid;
+        this.nickname = getRandomJianHan(4);
         this.username = username;
         this.password = password;
+        this.avatar="http://cdn.tecgui.cn/images/avatar.png";
     }
 
-    public SysUser(AuthUser data,Long uid) {
+    public SysUser(AuthUser data, Long uid) {
         this.uid = uid;
-        this.username = data.getSource()+"_"+data.getUsername();
-        this.nickname=data.getSource()+"_"+data.getNickname();
-        this.avatar=data.getAvatar();
-        this.email=data.getEmail();
+        this.username = data.getSource() + "_" + data.getUsername();
+        this.nickname = data.getSource() + "_" + data.getNickname();
+        this.avatar = data.getAvatar();
+        this.email = data.getEmail();
+    }
+
+    //自动生成名字（中文）
+    public static String getRandomJianHan(int len) {
+        StringBuilder ret = new StringBuilder();
+        for (int i = 0; i < len; i++) {
+            String str = null;
+            int hightPos, lowPos; // 定义高低位
+            Random random = new Random();
+            hightPos = (176 + Math.abs(random.nextInt(39))); // 获取高位值
+            lowPos = (161 + Math.abs(random.nextInt(93))); // 获取低位值
+            byte[] b = new byte[2];
+            b[0] = (new Integer(hightPos).byteValue());
+            b[1] = (new Integer(lowPos).byteValue());
+            try {
+                str = new String(b, "GBK"); // 转成中文
+            } catch (UnsupportedEncodingException ignored) {
+            }
+            ret.append(str);
+        }
+        return ret.toString();
     }
 
     @Override
