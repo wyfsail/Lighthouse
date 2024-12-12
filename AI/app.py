@@ -1,6 +1,7 @@
 from flask import Flask, request
 from page.model import getPages
-
+from user.model import analyze_user_profile
+from bullying.model import get_result
 app = Flask(__name__)
 
 @app.route('/page',methods=['POST'])
@@ -12,7 +13,13 @@ def page():
 
 @app.route('/predict', methods=['POST'])
 def predict():
-    return ""
+    uid = request.get_json()['uid']
+    return get_result(uid)
+
+@app.route('/user', methods=['POST'])
+def user():
+    uid=request.get_json()['uid']
+    return analyze_user_profile(uid)
 
 
 if __name__ == '__main__':
