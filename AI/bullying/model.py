@@ -135,11 +135,3 @@ def get_result(uid):
     result= predict_bullying(model, vectorizer, articles_df)
 
     return result
-
-
-# 调用 main 函数进行训练并返回预测结果
-uid = 1849713913726763008  # 假设这是用户ID
-result_json = get_result(uid)
-
-# 打印预测结果的 JSON
-print(result_json)

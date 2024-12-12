@@ -100,8 +100,3 @@ def analyze_user_profile(user_uid):
     # 返回 JSON 格式的结果
     return json.dumps(result, ensure_ascii=False, indent=4)
 
-# 调用函数分析特定用户，并返回 JSON 结果
-user_uid = 1849713913726763008  # 传入你要分析的用户的uid
-result_json = analyze_user_profile(user_uid)
-print(result_json)
-
