@@ -1,23 +1,23 @@
 <script setup>
 import {onMounted, ref} from 'vue';
 import {Chart} from '@antv/g2';
+import {bodyAPI} from "@/api/visualization/home.js";
 
 let chart;
 const container = ref(null);
 
+const data = ref([]);
 onMounted(() => {
-  chart = renderBarChart(container.value);
+  bodyAPI().then(res => {
+    data.value = res.data;
+  }).then(() => {
+    chart = renderBarChart(container.value);
+  })
 });
 
 function onClick() {
   updateBarChart(chart);
 }
-
-const data = [
-  {体重状态: '正常', 被攻击记录数: 11731},
-  {体重状态: '过重', 被攻击记录数: 2712},
-  {体重状态: '过轻', 被攻击记录数: 159},
-]
 
 // 渲染条形图
 function renderBarChart(container) {
@@ -35,14 +35,14 @@ function renderBarChart(container) {
   chart
       .interval()
       .data(data)
-      .encode('x', '体重状态')
-      .encode('y', '被攻击记录数')
-      .encode('color', '体重状态')
+      .encode('x', 'status')
+      .encode('y', 'attacked')
+      .encode('color', 'status')
       .legend('color', {position: 'right', layout: {justifyContent: 'center'}})
       .animate('enter', {type: 'scaleInY', duration: 1000}) //添加过渡动画
       .tooltip((data) => ({
         name: '数量',
-        value: `${data.被攻击记录数}`,
+        value: `${data.attacked}`,
       }));
 
   // 渲染可视化

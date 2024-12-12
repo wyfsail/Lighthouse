@@ -43,8 +43,8 @@ isLoginApi().then((res) => {
   </a-button>
 
   <a-space size="large" class="tx">
-    <a-button type="text" class="e-button">
-      <IconHome @click="router.push('/')" :size="25"/>
+    <a-button type="text" class="e-button" @click="router.push('/')">
+      <IconHome :size="25"/>
       首页
     </a-button>
     <a-avatar :size="40" shape="square" :image-url="store.user.avatar"></a-avatar>
