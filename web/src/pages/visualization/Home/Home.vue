@@ -5,8 +5,7 @@ import BuilyingQuestion from "@/pages/visualization/Home/components/BuilyingQues
 import WordCloud from "@/pages/visualization/Home/components/WordCloud.vue";
 import DataNumber from "@/pages/visualization/Home/components/DataNumber.vue";
 import Kindness from "@/pages/visualization/Home/components/Kindness.vue";
-import PressureCharacterizationAnalysis
-  from "@/pages/visualization/Home/components/PressureCharacterizationAnalysis.vue";
+import Multiple from "@/pages/visualization/Home/components/Multiple.vue";
 import Gender from "@/pages/visualization/Home/components/Gender.vue";
 import AgeGroup from "./components/AgeGroup.vue"
 </script>
@@ -19,7 +18,7 @@ import AgeGroup from "./components/AgeGroup.vue"
           <BuilyingQuestion></BuilyingQuestion>
         </div>
         <div class="left-center">
-          <PressureCharacterizationAnalysis></PressureCharacterizationAnalysis>
+          <Multiple></Multiple>
         </div>
       </div>
       <div class="center">

@@ -57,3 +57,4 @@ export const eventNumberAPI=()=>{
 export const logNumberAPI=()=>{
     return http.get("/visualization/home/logNumber")
 }
+
