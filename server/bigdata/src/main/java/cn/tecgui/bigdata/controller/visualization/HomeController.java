@@ -157,4 +157,15 @@ public class HomeController {
         long result=baseSelectService.selectDataCount();
         return SaResult.ok().setData(result);
     }
+
+    /**
+     * 事件数量。
+     * @return 返回一个包含多个数据的结果集，结果集中的数据以键值对的形式存在。
+     */
+    @Operation(summary = "数据数量")
+    @GetMapping("/genderData")
+    public SaResult dataGender() {
+        List<Map<String,Object>> result=baseSelectService.selectGenderData();
+        return SaResult.ok().setData(result);
+    }
 }

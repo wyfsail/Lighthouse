@@ -82,4 +82,9 @@ public class BaseSelectServiceImpl extends ServiceImpl<BaseSelectMapper, Object>
     public long selectDataCount() {
         return baseSelectMapper.selectDataCount();
     }
+
+    @Override
+    public List<Map<String, Object>> selectGenderData() {
+        return baseSelectMapper.selectGenderData();
+    }
 }

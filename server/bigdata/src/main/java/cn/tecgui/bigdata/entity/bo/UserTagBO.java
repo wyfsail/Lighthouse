@@ -11,9 +11,12 @@ import java.util.ArrayList;
 
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 public class UserTagBO {
     @JsonProperty("personal")
     private String personal;
+
+    private List<String> nature;
 
     @JsonProperty("keywords")
     private List<String> keywords = new ArrayList<>(); // 显式初始化
