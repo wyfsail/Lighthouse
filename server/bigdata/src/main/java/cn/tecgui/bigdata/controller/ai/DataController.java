@@ -2,9 +2,16 @@ package cn.tecgui.bigdata.controller.ai;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
-import cn.tecgui.bigdata.entity.bo.ModelPageBO;
+import cn.hutool.json.JSONString;
+import cn.tecgui.bigdata.entity.CozeChatBotResponse;
+import cn.tecgui.bigdata.entity.WorkflowExecutionRequest;
+import cn.tecgui.bigdata.entity.WorkflowExecutionResponse;
 import cn.tecgui.bigdata.entity.bo.UserBullyingBO;
 import cn.tecgui.bigdata.entity.bo.UserTagBO;
+import cn.tecgui.bigdata.utils.CozeClients;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Value;
@@ -29,8 +36,11 @@ public class DataController {
 
     private final RestTemplate restTemplate;
 
-    public DataController(RestTemplate restTemplate) {
+    private final CozeClients cozeClients;
+
+    public DataController(RestTemplate restTemplate, CozeClients cozeClients) {
         this.restTemplate = restTemplate;
+        this.cozeClients = cozeClients;
     }
 
     @Operation(summary = "用户画像")
@@ -44,6 +54,16 @@ public class DataController {
             HttpEntity<Map<String, Object>> entity = new HttpEntity<>(params, headers);
             UserTagBO flaskResult = restTemplate.postForObject(flaskUrl + "/user", entity, UserTagBO.class);
             assert flaskResult != null;
+            WorkflowExecutionRequest request = new WorkflowExecutionRequest();
+            Map<String, Object> param = new HashMap<>();
+            param.put("keywords",flaskResult.getKeywords());
+            request.setWorkflow_id("7447784096857636904");
+            request.setParameters(param);
+            WorkflowExecutionResponse response = cozeClients.workFlowRequest(request);
+            ObjectMapper objectMapper = new ObjectMapper();
+            Map<String, Object> result =objectMapper.readValue(response.getData(), Map.class);
+            String data=JSON.toJSONString(result.get("result"));
+            flaskResult.setNature(JSON.parseArray(data));
             return SaResult.ok().setData(flaskResult);
         } catch (Exception e) {
             e.printStackTrace();

@@ -45,4 +45,8 @@
         select count(*) from dataset_bullying
     </select>
 
+    <select id="selectGenderData" resultType="java.util.Map">
+
+    </select>
+
 </mapper>

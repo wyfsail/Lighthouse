@@ -23,4 +23,6 @@ public interface BaseSelectService {
     List<Map<String, Object>> getMultipleData();
 
     long selectDataCount();
+
+    List<Map<String, Object>> selectGenderData();
 }

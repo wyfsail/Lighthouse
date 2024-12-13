@@ -60,6 +60,11 @@ export default defineConfig({
                 changeOrigin: true,
                 rewrite: (path) => path.replace(/^\/api/, ""),
             },
+            "/doubao": {
+                target: "https://ark.cn-beijing.volces.com/api",
+                changeOrigin: true,
+                rewrite: (path) => path.replace(/^\/doubao/, ""),
+            },
         },
     },
     /**

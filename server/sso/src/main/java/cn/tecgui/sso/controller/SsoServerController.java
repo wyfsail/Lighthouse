@@ -113,6 +113,8 @@ public class SsoServerController {
         result.put("email", sysUser.getEmail());
         result.put("phone", sysUser.getPhone());
         result.put("description", sysUser.getDescription());
+        result.put("insertTime", sysUser.getInsertTime());
+        result.put("updateTime", sysUser.getUpdateTime());
         return SaResult.ok().setData(result);
     }
 
