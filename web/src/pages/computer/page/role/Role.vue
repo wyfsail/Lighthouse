@@ -98,8 +98,6 @@ const delOk = () => {
         <template #columns>
           <a-table-column align="center" data-index="id" title="id"></a-table-column>
           <a-table-column align="center" data-index="role" title="角色名称"></a-table-column>
-          <a-table-column :sortable="sortable" align="center" data-index="create_time"
-                          title="创建时间"></a-table-column>
           <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-space>
