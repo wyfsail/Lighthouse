@@ -14,12 +14,16 @@ def page():
 @app.route('/predict', methods=['POST'])
 def predict():
     uid = request.get_json()['uid']
-    return get_result(uid)
+    result = get_result(uid)
+    print(f"user_uid:{uid}")
+    return result
 
 @app.route('/user', methods=['POST'])
 def user():
     uid=request.get_json()['uid']
-    return analyze_user_profile(uid)
+    result = analyze_user_profile(uid)
+    print(f"user_uid:{uid}")
+    return result
 
 
 if __name__ == '__main__':

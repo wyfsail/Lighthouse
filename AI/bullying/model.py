@@ -1,5 +1,6 @@
 import pymysql
 import pandas as pd
+from flask import jsonify
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.naive_bayes import MultinomialNB
@@ -113,8 +114,8 @@ def predict_bullying(model, vectorizer, articles_df):
 
     # 将预测结果转换为 JSON 格式
     result = {
-        'user_uid': articles_df['user_uid'].iloc[0],
-        'bullyingPredicted': 1 if predictions.mean() == 1 else 0
+        'uid': str(articles_df['user_uid'].iloc[0]),
+        'bullyingPredicted': True if predictions.mean() == 1 else False
     }
 
     return result
@@ -133,5 +134,6 @@ def get_result(uid):
 
     # 获取预测结果
     result= predict_bullying(model, vectorizer, articles_df)
+    print(result)
 
-    return result
+    return jsonify(result)
