@@ -1,223 +1,212 @@
-<script setup>
-import { ref, nextTick } from 'vue'
-import { start, outPutValue,loading } from '@/utils/IflytekBigModel.js' // 假设上述代码保存在这个路径
-import {useDataStore} from "@/stores/index.js";
-import AVATAR from "@/assets/images/computer/avatar.png"
-import PEOPLE from "@/assets/images/global/people.png"
-
-const store=useDataStore()
-const inputValue = ref('')
-const messageList = ref([
-  {
-    role: 'assistant',
-    content: '你好！我是你的智能客服，请问有什么可以帮助您？'
-  }
-])
-const messageContainer = ref(null)
-
-const handleSend = async () => {
-  if (!inputValue.value.trim()) return
-
-  // 添加用户消息
-  messageList.value.push({
-    role: 'user',
-    content: inputValue.value
-  })
-
-  loading.value = true
-  // 清空上一次的回复
-  outPutValue.value = ''
-
-  // 发送消息
-  start({
-    data: inputValue.value
-  })
-
-  // 创建新的助手消息占位
-  messageList.value.push({
-    role: 'assistant',
-    content: ''
-  })
-
-  // 监听响应
-  const checkResponse = setInterval(() => {
-    if (outPutValue.value) {
-      // 更新最后一条消息的内容
-      messageList.value[messageList.value.length - 1].content = outPutValue.value
-
-      // 滚动到底部
-      nextTick(() => {
-        scrollToBottom()
-      })
-    }
-
-    // 当响应停止时
-    if (!loading.value) {
-      clearInterval(checkResponse)
-    }
-  }, 100)
-
-  inputValue.value = ''
-}
-
-const scrollToBottom = () => {
-  if (messageContainer.value) {
-    messageContainer.value.scrollTop = messageContainer.value.scrollHeight
-  }
-}
-
-// 监听 Enter 键
-const handleKeypress = (e) => {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault()
-    handleSend()
-  }
-}
-</script>
-
 <template>
-  <div class="spark-dialog">
-    <div class="chat-container">
-      <!-- 消息列表 -->
-      <div class="message-list" ref="messageContainer">
-        <div
-            v-for="(message, index) in messageList"
-            :key="index"
-            :class="['message', message.role]"
-        >
-          <div class="avatar">
-            <img :src="message.role === 'assistant' ? PEOPLE : AVATAR" alt="avatar">
-          </div>
-          <div class="content">
-            <div class="bubble">
-              {{ message.content }}
-              <span v-if="index === messageList.length - 1 && loading" class="cursor">|</span>
-            </div>
-          </div>
+  <div class="chat-container">
+    <!-- 聊天记录区域 -->
+    <div class="chat-messages" ref="messageContainer">
+      <div v-for="(message, index) in historyList" :key="index"
+           :class="['message', message.role === 'user' ? 'user-message' : 'ai-message']">
+        <!-- 头像 -->
+        <div class="avatar">
+          <img :src="message.role === 'user' ? store.user.avatar : AIAvatar" :alt="message.role">
+        </div>
+        <!-- 消息内容 -->
+        <div class="message-content">
+          {{ message.content }}
         </div>
       </div>
 
-      <!-- 输入区域 -->
-      <div class="input-area">
-        <div class="input-wrapper">
-          <a-textarea
-              v-model="inputValue"
-              :disabled="loading"
-              placeholder="输入您的问题..."
-              :auto-size="{ minRows: 1, maxRows: 4 }"
-              @keypress="handleKeypress"
-          />
-          <a-button
-              type="primary"
-              :loading="loading"
-              @click="handleSend"
-              :disabled="!inputValue.trim()"
-          >
-            发送
-          </a-button>
+      <!-- 加载动画 -->
+      <div v-if="load" class="message ai-message">
+        <div class="avatar">
+          <img :src="AIAvatar" alt="ai">
         </div>
-        <div class="tips">
-<!--          按 Enter 发送，Shift + Enter 换行-->
+        <div class="message-content loading">
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
+      </div>
+    </div>
+
+    <!-- 输入区域 -->
+    <div class="input-area">
+      <div class="input-box">
+        <textarea class="textarea" v-model="inputMessage" placeholder="请输入问题..." @keypress.enter.prevent="handleSend"></textarea>
+        <button :disabled="load" @click="handleSend" style="height: 35px">
+          {{ load ? '发送中...' : '发送' }}
+        </button>
       </div>
     </div>
   </div>
 </template>
 
-<style scoped lang="scss">
-.spark-dialog {
-  border-radius: 10px;
-  width: 100%;
-  height: 100%;
-  background: #fff;
-  display: flex;
-  flex-direction: column;
+<script setup>
+import {ref, onMounted, nextTick, onUnmounted} from 'vue'
+import {sendMessage, load, historyList} from '@/utils/Doubao'
+import {useDataStore} from "@/stores/index.js";
+import AIAvatar from "@/assets/images/computer/avatar.png"
+
+const store = useDataStore()
+const inputMessage = ref('')
+const messageContainer = ref(null)
+
+// 发送消息
+const handleSend = async () => {
+  if (!inputMessage.value.trim() || load.value) return
+  // 发送消息
+  await sendMessage(inputMessage.value)
+
+  // 清空输入框
+  inputMessage.value = ''
+
+  // 滚动到底部
+  await nextTick()
+  scrollToBottom()
 }
 
+// 滚动到底部
+const scrollToBottom = () => {
+  const container = messageContainer.value
+  if (container) {
+    container.scrollTop = container.scrollHeight
+  }
+}
+
+onMounted(() => {
+  scrollToBottom()
+  historyList.value.push({
+    "role": "assistant",
+    "content": "您好，请问有什么问题我可以帮您吗？"
+  })
+})
+onUnmounted(() => {
+  historyList.value = []
+})
+</script>
+
+<style scoped>
 .chat-container {
-  flex: 1;
+  height: calc(100% - 50px);
   display: flex;
   flex-direction: column;
-  height: 100%;
+  background-color: #f5f5f5;
 }
 
-.message-list {
+.chat-messages {
   flex: 1;
   overflow-y: auto;
-  padding: 20px;
-  background: #f5f6f7;
+  padding: 16px;
+}
 
-  .message {
-    display: flex;
-    margin-bottom: 20px;
-    gap: 12px;
+.message {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
 
-    .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
 
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-    }
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-    .content {
-      max-width: 80%;
+.message-content {
+  max-width: calc(70% - 48px);
+  padding: 12px;
+  border-radius: 8px;
+  word-break: break-word;
+}
 
-      .bubble {
-        padding: 12px 16px;
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        line-height: 1.6;
-        white-space: pre-wrap;
-      }
-    }
+.user-message {
+  flex-direction: row-reverse;
+}
 
-    &.user {
-      flex-direction: row-reverse;
+.user-message .message-content {
+  background-color: #007AFF;
+  color: white;
+}
 
-      .bubble {
-        background: var(--color-primary);
-        //color: #fff;
-      }
-    }
+.ai-message .message-content {
+  background-color: white;
+  color: #333;
+}
+
+.loading {
+  display: flex;
+  gap: 4px;
+  padding: 16px !important;
+  min-width: 60px;
+}
+
+.loading span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #999;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.loading span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.loading span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+  }
+
+  40% {
+    transform: scale(1.0);
   }
 }
 
 .input-area {
-  padding: 20px;
-  border-top: 1px solid var(--color-border);
-  background: #fff;
-
-  .input-wrapper {
-    display: flex;
-    gap: 12px;
-
-    :deep(.arco-textarea) {
-      flex: 1;
-    }
-  }
-
-  .tips {
-    margin-top: 8px;
-    font-size: 12px;
-    color: var(--color-text-3);
-    text-align: right;
-  }
+  padding: 16px;
+  background-color: white;
+  border-top: 1px solid #eee;
 }
 
-.cursor {
-  animation: blink 1s infinite;
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+textarea {
+  flex: 1;
+  height: 25px;
+  padding: 5px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  resize: none;
+}
+
+button {
+  padding: 0 20px;
+  background-color: #007AFF;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: #ccc;
 }
 </style>
