@@ -36,7 +36,7 @@ function renderBarChart(container) {
       .encode('y', 'bullied')
       .encode('color', 'gender')
       .legend('color', {position: 'right', layout: {justifyContent: 'center'}})
-      .animate('enter', {type: 'scaleInY', duration: 1000}) //添加过渡动画
+      .animate('enter', {type: 'scaleInY', duration: 3000}) //添加过渡动画
       .label({
         position: 'outside',
         text: (data) => `${data.gender}: ${data.bullied}`,

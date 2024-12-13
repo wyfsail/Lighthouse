@@ -39,9 +39,9 @@ function renderBarChart(container) {
       .encode('y', 'attacked')
       .encode('color', 'status')
       .legend('color', {position: 'right', layout: {justifyContent: 'center'}})
-      .animate('enter', {type: 'scaleInY', duration: 1000}) //添加过渡动画
+      .animate('enter', {type: 'scaleInY', duration: 3000}) //添加过渡动画
       .tooltip((data) => ({
-        name: '数量',
+        name: '人数',
         value: `${data.attacked}`,
       }));
 

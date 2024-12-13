@@ -1,16 +1,8 @@
 <script setup>
-import {onMounted, ref} from 'vue';
-import {Chart} from '@antv/g2';
-import {kindnessAPI} from "@/api/visualization/home.js";
+import { onMounted, ref } from 'vue';
+import { Chart } from '@antv/g2';
+import { kindnessAPI } from "@/api/visualization/home.js";
 
-const props = defineProps({
-  height: {
-    type: String
-  },
-  width: {
-    type: String
-  }
-})
 let chart;
 const container = ref(null);
 
@@ -18,13 +10,12 @@ const data = ref([]);
 onMounted(() => {
   kindnessAPI().then(res => {
     data.value = res.data;
-    data.bullying_incidence = Math.floor(res.data.bullying_incidence);
   }).then(() => {
     chart = renderBarChart(container.value);
   })
 });
 
-// 渲染条形图
+// 渲染堆叠条形图
 function renderBarChart(container) {
   const chart = new Chart({
     container,
@@ -32,31 +23,43 @@ function renderBarChart(container) {
     theme: 'custom',
   });
 
-  chart.coordinate({type: 'theta', outerRadius: 0.8, innerRadius: 0.5});
-
   chart.title({
     size: 1,
     title: "受帮助和善意对霸凌发生的差异比例"
-  })
+  });
+
+  // 将 total_count 和 bullied_count 转换为堆叠数据格式，并计算占比
+  const transformedData = data.value.flatMap(item => {
+    const totalCount = item.total_count;
+    const bulliedCount = item.bullied_count;
+
+    return [
+      { 受帮助次数: item.kindnesshelp, type: '总人数', 人数: totalCount},
+      { 受帮助次数: item.kindnesshelp, type: '受霸凌人数', 人数: bulliedCount}
+    ];
+  });
 
   chart
       .interval()
-      .data(data)
-      .transform({type: 'stackY'})
-      .encode('y', 'bullied_count')
-      .encode('color', 'kindnesshelp')
-      .legend('color', {position: 'bottom', layout: {justifyContent: 'center'}})
-      .animate('enter', {type: 'waveIn', duration: 1000})
+      .data(transformedData)  // 使用转换后的堆叠数据
+      .encode('x', '受帮助次数')  // x 轴使用 kindnesshelp
+      .encode('y', '人数')  // y 轴使用堆叠的 count
+      .encode('color', 'type')  // 使用 type 来映射颜色
+      .legend('color', {position: 'right', layout: {justifyContent: 'center'}})
+      .scale('color', {
+        domain: ['总人数', '受霸凌人数'],
+        range: ['#0fd8d8', '#1e90d6'],  // 设置颜色
+      })
+      .animate('enter', { type: 'scaleInY', duration: 2000 })  // 入口动画
       .tooltip((data) => ({
-        name: `${data.kindnesshelp}次`,
-        value: `${data.bullying_incidence}%`,
+        name: `${data.type}`,
+        value: `${data.人数}人`  // 显示总人数或受霸凌人数
       }));
 
   chart.render();
 
   return chart;
 }
-
 </script>
 
 <template>
