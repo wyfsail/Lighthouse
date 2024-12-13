@@ -44,7 +44,8 @@ function renderBarChart(container) {
       .tooltip((data) => ({
         name: data.gender,
         value: `${data.bullied}`,
-      }));
+      }))
+      .style('radius', 30)
 
 
   chart.render();
