@@ -15,6 +15,9 @@ import {onMounted} from 'vue';
 import {isMobile} from "@/utils/device"
 import {putKeyApi} from "@/api/key.js";
 import {useDataStore} from "@/stores/index.js";
+import {router} from "@/router/index.js";
+import {Message} from "@arco-design/web-vue";
+import {handleLogin} from "@/utils/auth.js";
 
 const store = useDataStore()
 /**

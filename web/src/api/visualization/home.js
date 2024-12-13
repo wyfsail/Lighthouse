@@ -36,3 +36,24 @@ export const kindnessAPI = () => {
 export const multipleAPI = () => {
     return http.get("/visualization/home/multiple")
 }
+
+/**
+ * 数据总量
+ */
+export const dataNumberAPI=()=>{
+    return http.get("/visualization/home/dataNumber")
+}
+
+/**
+ * 数据总量
+ */
+export const eventNumberAPI=()=>{
+    return http.get("/visualization/home/eventNumber")
+}
+
+/**
+ * 数据总量
+ */
+export const logNumberAPI=()=>{
+    return http.get("/visualization/home/logNumber")
+}

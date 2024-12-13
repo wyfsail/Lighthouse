@@ -24,4 +24,6 @@ public interface BaseSelectMapper extends BaseMapper<Object> {
     List<Map<String, Object>> getHelpData();
 
     List<Map<String, Object>> getMultipleData();
+
+    long selectDataCount();
 }

@@ -10,11 +10,19 @@ const visualizationRoutes = [
         path: "",
         name: "visual-home",
         component: Home,
+        meta:{
+            auth: true,
+            role: ["user","admin"],
+        }
     },
     {
         path: "page",
         name: "visual-page",
         component: Page,
+        meta:{
+            auth: true,
+            role: ["user","admin"],
+        }
     },
 ]
 

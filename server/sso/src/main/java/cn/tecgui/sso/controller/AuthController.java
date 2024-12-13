@@ -3,6 +3,7 @@ package cn.tecgui.sso.controller;
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.hutool.core.lang.Snowflake;
 import cn.tecgui.sso.domain.AuthUserMenu;
 import cn.tecgui.sso.domain.AuthUserRole;
 import cn.tecgui.sso.domain.SysClient;
@@ -57,8 +58,16 @@ public class AuthController {
     @SaIgnore
     @PostMapping("/sign")
     public SaResult sign(String name, String pwd) {
-        SysUser sysUser = new SysUser(name, pwd);
-        return sysUserService.insertUser(sysUser);
+        if(name == null || "".equals(name)) {
+            return SaResult.error("用户名为空");
+        }
+        if(pwd == null || "".equals(pwd)) {
+            return SaResult.error("密码为空");
+        }
+        long uid=new Snowflake().nextId();
+        SysUser sysUser = new SysUser(uid,name, pwd);
+        StpUtil.login(uid);
+        return sysUserService.insertUser(sysUser,uid);
     }
 
     /**

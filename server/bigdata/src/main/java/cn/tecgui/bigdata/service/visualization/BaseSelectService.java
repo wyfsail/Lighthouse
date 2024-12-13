@@ -21,4 +21,6 @@ public interface BaseSelectService {
     List<Map<String, Object>> getHelpData();
 
     List<Map<String, Object>> getMultipleData();
+
+    long selectDataCount();
 }

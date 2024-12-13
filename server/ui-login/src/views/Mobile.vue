@@ -5,10 +5,10 @@ import SignMobile from "@/views/SignMobile.vue";
 import {MessagePlugin} from "tdesign-vue-next";
 
 const handelQQLogin=()=>{
-  window.location.href='/oauth/qq/render'+"?uri="+window.location.href
+  window.location.href='/oauth/qq'+"?uri="+window.location.href
 }
 const handelGitHubLogin=()=>{
-  window.location.href='/oauth/github/render'+"?uri="+window.location.href
+  window.location.href='/oauth/github'+"?uri="+window.location.href
 }
 const handelGiteeLogin=()=>{
   window.location.href='/oauth/gitee'+"?uri="+window.location.href

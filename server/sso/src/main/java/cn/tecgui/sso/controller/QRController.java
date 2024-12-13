@@ -3,6 +3,8 @@ package cn.tecgui.sso.controller;
 import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
+import cn.hutool.http.useragent.UserAgent;
+import cn.hutool.http.useragent.UserAgentUtil;
 import cn.tecgui.sso.utils.ServletUtils;
 import cn.tecgui.sso.utils.UIDUtils;
 import cn.tecgui.sso.utils.date.TimeMap;
@@ -55,9 +57,9 @@ public class QRController {
         data.put("code", 200);
         sseEmitter.send(objectMapper.writeValueAsString(data));
         IPInfo ipInfo = ipService.getIpAddress(ServletUtils.getClientIP());
-//        UserAgent userAgent = UserAgentUtil.parse(ServletUtils.getRequest().getHeader("User-Agent"));
-//        DeviceInfo deviceInfo = new DeviceInfo(userAgent.getOs().getName(), ipInfo.getIp(), ipInfo.getRegion());
-        sseClient.setInfo(uid, null);
+        UserAgent userAgent = UserAgentUtil.parse(ServletUtils.getRequest().getHeader("User-Agent"));
+        DeviceInfo deviceInfo = new DeviceInfo(userAgent.getOs().getName(), ipInfo.getIp(), ipInfo.getRegion());
+        sseClient.setInfo(uid, deviceInfo);
         return sseEmitter;
     }
 

@@ -53,6 +53,7 @@ public class COZEController {
      * 获取JWT令牌。
      * @return 返回一个包含JWT令牌的SaResult对象。
      */
+    @Operation(summary = "获取智能体key")
     @GetMapping("/key")
     public SaResult jwt(){
         String token=jwtUtil.generateToken();

@@ -35,7 +35,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>
     }
 
     @Override
-    public SaResult insertUser(SysUser sysUser) {
+    public SaResult insertUser(SysUser sysUser,long uid) {
         QueryWrapper<SysUser> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("username", sysUser.getUsername());
         SysUser temp = sysUserMapper.selectOne(queryWrapper);
@@ -43,8 +43,6 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>
             return SaResult.error("用户名已存在");
         } else {
             Snowflake snowflake = new Snowflake();
-            Long uid = snowflake.nextId();
-            sysUser.setUid(uid);
             sysUser.setInsertTime(TimeMap.formatTime());
             sysUser.setPassword(SecureUtils.encryptStrPassword(sysUser.getPassword()));
             AuthUserRole authUserRole = new AuthUserRole(uid, "user");
@@ -84,6 +82,11 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser>
     @Override
     public int updateUserAvatar(long uid, String url) {
         return sysUserMapper.updateAvatar(uid, url);
+    }
+
+    @Override
+    public SysUser selectExitOauth(String source, String uuid) {
+        return sysUserMapper.selectExitOauth(source,uuid);
     }
 }
 

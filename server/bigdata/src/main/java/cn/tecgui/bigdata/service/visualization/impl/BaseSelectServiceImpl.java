@@ -77,4 +77,9 @@ public class BaseSelectServiceImpl extends ServiceImpl<BaseSelectMapper, Object>
     public List<Map<String, Object>> getMultipleData() {
         return baseSelectMapper.getMultipleData();
     }
+
+    @Override
+    public long selectDataCount() {
+        return baseSelectMapper.selectDataCount();
+    }
 }

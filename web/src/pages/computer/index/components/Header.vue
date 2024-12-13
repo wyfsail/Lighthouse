@@ -17,7 +17,6 @@ const handleToView = () => {
 }
 onMounted(() => {
   isLoginApi().then(res => {
-    console.log(res)
     if (res.data.isLogin) {
       getUserInfo().then(res => {
         store.setUser(res.data)
@@ -31,7 +30,7 @@ onMounted(() => {
   <div class="navbar">
     <div class="topside">
       <img alt="logo" class="logo" src="@/assets/images/computer/logo/logo2.png"/>
-      <span class="org">代号“灯塔”文章分析管理平台</span>
+      <span class="org">代号“灯塔”</span>
     </div>
     <div class="menu">
       <a-trigger :unmount-on-close="false" auto-fit-position position="top">

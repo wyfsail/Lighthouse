@@ -164,4 +164,4 @@ oauth:
   gitee:
     clientId: 8da552bc3eb6b495b19fb526c03929dbdb937238aa63d8ddfc710470a7780a59
     secretKey: 3e83afdfcdf67c354a64b4f6425e6a7ef3b7a850c5c2d6cf8dcd4fbc4417a157
-    callback: https://test.tecgui.cn/oauth/callback/gitee
+    callback: https://sso.tecgui.cn/oauth/callback/gitee

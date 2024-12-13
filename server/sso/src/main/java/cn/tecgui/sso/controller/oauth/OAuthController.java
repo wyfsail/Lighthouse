@@ -1,11 +1,18 @@
 package cn.tecgui.sso.controller.oauth;
 
+import cn.dev33.satoken.stp.StpUtil;
+import cn.hutool.core.lang.Snowflake;
 import cn.tecgui.sso.controller.oauth.cache.AuthStateRedisCache;
 import cn.tecgui.sso.controller.oauth.service.UserService;
+import cn.tecgui.sso.domain.AuthUserRole;
 import cn.tecgui.sso.domain.SocialUser;
+import cn.tecgui.sso.domain.SocialUserAuth;
+import cn.tecgui.sso.domain.SysUser;
+import cn.tecgui.sso.service.AuthUserRoleService;
 import cn.tecgui.sso.service.ISocialUserAuthService;
 import cn.tecgui.sso.service.ISocialUserService;
 import cn.tecgui.sso.service.SysUserService;
+import cn.tecgui.sso.utils.SecureUtils;
 import com.alibaba.fastjson.JSONObject;
 import com.xkcoding.http.config.HttpConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +29,7 @@ import me.zhyd.oauth.utils.AuthStateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -30,6 +38,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
+import java.util.UUID;
 
 @Slf4j
 @Controller
@@ -47,10 +56,13 @@ public class OAuthController {
     
     private final SysUserService sysUserService;
 
-    public OAuthController(ISocialUserAuthService socialUserAuthService, ISocialUserService socialUserService, SysUserService sysUserService) {
+    private final AuthUserRoleService authUserRoleService;
+
+    public OAuthController(ISocialUserAuthService socialUserAuthService, ISocialUserService socialUserService, SysUserService sysUserService, AuthUserRoleService authUserRoleService) {
         this.socialUserAuthService = socialUserAuthService;
         this.socialUserService = socialUserService;
         this.sysUserService = sysUserService;
+        this.authUserRoleService = authUserRoleService;
     }
 
     /**
@@ -78,6 +90,7 @@ public class OAuthController {
      * @param request HTTP请求对象，包含了请求的所有信息。
      * @return 如果登录成功，返回重定向到用户列表页面的ModelAndView；如果登录失败，返回包含错误信息的ModelAndView。
      */
+    @Transactional
     @RequestMapping("/callback/{source}")
     public void login(@PathVariable("source") String source, AuthCallback callback, HttpServletRequest request,HttpServletResponse response) throws IOException {
         log.info("进入callback：" + source + " callback params：" + JSONObject.toJSONString(callback));
@@ -87,19 +100,50 @@ public class OAuthController {
         HttpSession session = request.getSession();
         String uri = (String) session.getAttribute("uri");
         String url="";
+        //结果是否正确
         if (result.ok()) {
-            System.out.println(result.getData());
             userService.save(result.getData());
-            if(uri!=null){
-                if(uri.contains("?")){
-                    url=uri;
+                SysUser sysUserExitOauth=sysUserService.selectExitOauth(source,result.getData().getUuid());
+                //是否存在对应的绑定用户
+                if(sysUserExitOauth!=null){
+                    StpUtil.login(sysUserExitOauth.getUid());
+                    if(uri.contains("?")){
+                        url=uri;
+                    }else{
+                        url="/servers";
+                    }
                 }else{
-                    url="/servers";
+                    //不存在，创建用户以及授权记录
+                    Long socialUserId=new Snowflake().nextId();
+                    SocialUser newSocialUser=new SocialUser(result.getData());
+                    newSocialUser.setId(socialUserId);
+                    socialUserService.save(newSocialUser);
+                    Long uid=new Snowflake().nextId();
+                    SysUser newSysUser=new SysUser(result.getData(),uid);
+                    newSysUser.setPassword(SecureUtils.encryptStrPassword(UUID.randomUUID().toString().replace("-", "").toUpperCase()));
+                    SocialUserAuth socialUserAuth=new SocialUserAuth();
+                    socialUserAuth.setSocialUserId(socialUserId);
+                    socialUserAuth.setSysUserUid(uid);
+                    //设置普通权限
+                    AuthUserRole authUserRole=new AuthUserRole(uid,"user");
+                    authUserRoleService.save(authUserRole);
+                    //插入绑定关系
+                    socialUserAuthService.save(socialUserAuth);
+                    //插入新用户
+                    boolean flag=sysUserService.save(newSysUser);
+                    if(flag){
+                        StpUtil.login(uid);
+                        if(uri.contains("?")){
+                            url=uri;
+                        }else{
+                            url="/servers";
+                        }
+                    }else{
+                        url="/sso/auth";
+                    }
                 }
-            }else{
-                url="/servers";
-            }
-        }else{
+        }
+        else{
             url="/sso/auth";
         }
         response.sendRedirect(url);

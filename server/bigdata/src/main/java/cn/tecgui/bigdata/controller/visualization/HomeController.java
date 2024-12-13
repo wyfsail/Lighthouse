@@ -1,10 +1,13 @@
 package cn.tecgui.bigdata.controller.visualization;
 
 import cn.dev33.satoken.util.SaResult;
+import cn.hutool.core.lang.TypeReference;
 import cn.tecgui.bigdata.entity.bo.LabelValueBO;
 import cn.tecgui.bigdata.entity.vo.BodyDataVO;
 import cn.tecgui.bigdata.entity.vo.GenderBullyingVO;
+import cn.tecgui.bigdata.service.sys.SysLogService;
 import cn.tecgui.bigdata.service.visualization.BaseSelectService;
+import com.anwen.mongo.mapper.BaseMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,10 +22,14 @@ import java.util.Map;
 @Tag(name = "可视化首页接口")
 public class HomeController {
 
+    private final BaseMapper baseMapper;
     private final BaseSelectService baseSelectService;
+    private final SysLogService sysLogService;
 
-    public HomeController(BaseSelectService baseSelectService) {
+    public HomeController(BaseMapper baseMapper, BaseSelectService baseSelectService, SysLogService sysLogService) {
+        this.baseMapper = baseMapper;
         this.baseSelectService = baseSelectService;
+        this.sysLogService = sysLogService;
     }
 
     /**
@@ -114,6 +121,40 @@ public class HomeController {
     @GetMapping("/multiple")
     public SaResult multiple() {
         List<Map<String,Object>> result = baseSelectService.getMultipleData();
+        return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 日志数量。
+     * @return 返回一个包含多个数据的结果集，结果集中的数据以键值对的形式存在。
+     */
+    @Operation(summary = "日志数量")
+    @GetMapping("/logNumber")
+    public SaResult logNumber() {
+        long result=sysLogService.count();
+        return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 事件数量。
+     * @return 返回一个包含多个数据的结果集，结果集中的数据以键值对的形式存在。
+     */
+    @Operation(summary = "事件数量")
+    @GetMapping("/eventNumber")
+    public SaResult eventNumber() {
+        long result= baseMapper.count("linkedhashmap");
+        result+= baseMapper.count("base_info");
+        return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 事件数量。
+     * @return 返回一个包含多个数据的结果集，结果集中的数据以键值对的形式存在。
+     */
+    @Operation(summary = "数据数量")
+    @GetMapping("/dataNumber")
+    public SaResult dataNumber() {
+        long result=baseSelectService.selectDataCount();
         return SaResult.ok().setData(result);
     }
 }

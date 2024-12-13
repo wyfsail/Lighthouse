@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import me.zhyd.oauth.model.AuthUser;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -16,8 +17,8 @@ public class SocialUser implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    @TableId(type = IdType.AUTO) // 主键自增
-    private Integer id;
+    @TableId
+    private Long id;
 
     @TableField(value = "uuid", fill = FieldFill.INSERT)
     private String uuid; // 第三方系统的唯一ID
@@ -70,15 +71,32 @@ public class SocialUser implements Serializable {
     @TableField("oauth_token_secret")
     private String oauthTokenSecret; // Twitter平台用户的附带属性
 
-    @Version // 乐观锁版本字段（如果有）
-    private Long version;
-
-    @TableLogic // 逻辑删除字段（如果有）
+    @TableLogic
     private Integer deleted;
 
     @TableField(fill = FieldFill.INSERT)
-    private Date createTime; // 创建时间
+    private Date createTime;
 
     @TableField(fill = FieldFill.INSERT_UPDATE)
-    private Date updateTime; // 更新时间
+    private Date updateTime;
+
+    public SocialUser(AuthUser data) {
+        this.uuid = data.getUuid();
+        this.source = data.getSource();
+        this.accessCode=data.getToken().getAccessCode();
+        this.expireIn=data.getToken().getExpireIn();
+        this.refreshToken=data.getToken().getRefreshToken();
+        this.openId=data.getToken().getOpenId();
+        this.uid=data.getToken().getUid();
+        this.accessToken=data.getToken().getAccessToken();
+        this.expireIn=data.getToken().getExpireIn();
+        this.scope=data.getToken().getScope();
+        this.tokenType=data.getToken().getTokenType();
+        this.idToken=data.getToken().getIdToken();
+        this.macAlgorithm=data.getToken().getMacAlgorithm();
+        this.macKey=data.getToken().getMacKey();
+        this.code=data.getToken().getCode();
+        this.oauthToken=data.getToken().getOauthToken();
+        this.oauthTokenSecret=data.getToken().getOauthTokenSecret();
+    }
 }

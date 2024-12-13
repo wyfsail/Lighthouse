@@ -23,8 +23,8 @@ export const router = createRouter({
             component: ComputerAppView,
             children: computerRoutes,
             meta: {
-                name: "",
-                auth: false
+                auth: false,
+                role: ["user","admin"],
             }
         },
         /**
@@ -34,7 +34,11 @@ export const router = createRouter({
             path: "/m",
             name: "mobile",
             component: MobileAppView,
-            children: mobileRoutes
+            children: mobileRoutes,
+            meta:{
+                auth: false,
+                role: ["user","admin"],
+            }
         },
         /**
          * @description 可视化路由
@@ -43,7 +47,11 @@ export const router = createRouter({
             path: "/visualization",
             name: "visualization",
             component: VisualizationAppView,
-            children: visualizationRoutes
+            children: visualizationRoutes,
+            meta:{
+                auth: false,
+                role: ["user","admin"],
+            }
         },
     ]
 })

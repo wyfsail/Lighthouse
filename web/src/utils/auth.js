@@ -6,7 +6,7 @@ import {Message} from "@arco-design/web-vue";
 import {options} from '@web-tracing/vue3'
 
 const extRoute = ["/login", "/register"];
-const loginUrl = '/login?back=' + location.href.replace('/login', '/prime');
+const loginUrl = '/login?back=' + location.href.replace('/login', '/page');
 // 单点注销地址
 const logoutUrl = '/sso/signout?cn-tecgui=' + localStorage.getItem("cn-tecgui") + '&back=' + location.href;
 
@@ -14,14 +14,25 @@ const logoutUrl = '/sso/signout?cn-tecgui=' + localStorage.getItem("cn-tecgui") 
  * 登录
  */
 export const handleLogin = () => {
-    window.location.href = loginUrl;
+    console.log(router.currentRoute.value)
+    if(router.currentRoute.value.path !== '/') {
+        Message.warning("未登录")
+        setTimeout(()=>{
+            window.location.href =loginUrl;
+        },1000)
+    }else{
+        window.location.href =loginUrl;
+    }
 }
 
 /**
  * 登录(移动)
  */
 export const handleLoginM = () => {
-    window.location.href = "/m" + loginUrl;
+    Message.warning("未登录")
+    setTimeout(()=>{
+        window.location.href = "/m" + loginUrl;
+    },1000)
 }
 
 /**

@@ -15,6 +15,8 @@ import org.apache.ibatis.annotations.Param;
 public interface SysUserMapper extends BaseMapper<SysUser> {
 
     int updateAvatar(@Param("uid") long uid, @Param("url") String url);
+
+    SysUser selectExitOauth(@Param("source") String source,@Param("uuid") String uuid);
 }
 
 

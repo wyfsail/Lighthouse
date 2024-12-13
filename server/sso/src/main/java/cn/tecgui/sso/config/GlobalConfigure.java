@@ -35,6 +35,7 @@ public class GlobalConfigure implements WebMvcConfigurer {
             SaRouter
                     .match("/**")
                     .notMatch("/file/**")
+                    .notMatch("/qr/sse/**")
                     .notMatch(getExcludePaths())
                     .check(r -> StpUtil.checkLogin());
         })).addPathPatterns("/**");

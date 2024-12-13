@@ -8,5 +8,20 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class SocialUserServiceImpl extends ServiceImpl<SocialUserMapper, SocialUser> implements ISocialUserService {
-    // 可以实现业务逻辑方法
+
+    private final SocialUserMapper socialUserMapper;
+
+    public SocialUserServiceImpl(SocialUserMapper socialUserMapper) {
+        this.socialUserMapper = socialUserMapper;
+    }
+
+    @Override
+    public SocialUser selectExit(String source, String uuid) {
+        return socialUserMapper.selectExit(source,uuid);
+    }
+
+    @Override
+    public SocialUser selectBind(String source, String uuid) {
+        return socialUserMapper.selectBind(source,uuid);
+    }
 }
