@@ -58,3 +58,16 @@ export const logNumberAPI=()=>{
     return http.get("/visualization/home/logNumber")
 }
 
+/**
+ * 缺勤天数与校内校外霸凌比率之间的关系
+ */
+export const absenceAPI=()=>{
+    return http.get("/visualization/home/absence")
+}
+
+/**
+ *不同父母了解情况的孩子孤独感和善意行为表现次数的分布情况
+ */
+export const awarenessAPI=()=>{
+    return http.get("/visualization/home/awareness")
+}
