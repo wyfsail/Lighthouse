@@ -59,12 +59,7 @@ export default defineConfig({
                 target: "http://localhost:9002",
                 changeOrigin: true,
                 rewrite: (path) => path.replace(/^\/api/, ""),
-            },
-            "/doubao": {
-                target: "https://ark.cn-beijing.volces.com/api",
-                changeOrigin: true,
-                rewrite: (path) => path.replace(/^\/doubao/, ""),
-            },
+            }
         },
     },
     /**

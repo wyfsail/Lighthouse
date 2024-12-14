@@ -31,27 +31,9 @@ public class JwtUtil {
      * @throws RuntimeException 如果生成token失败，则抛出运行时异常。
      */
     public String generateToken() {
-        try (InputStream inputStream = new ClassPathResource(pemPath).getInputStream();
-             ByteArrayOutputStream buffer = new ByteArrayOutputStream()) {
-
-            int nRead;
-            byte[] data = new byte[16384]; // 16KB chunks
-
-            while ((nRead = inputStream.read(data, 0, data.length)) != -1) {
-                buffer.write(data, 0, nRead);
-            }
-
-            buffer.flush();
-            byte[] keyBytes = buffer.toByteArray();
-
-            // 将字节数组转换为字符串并去除PEM格式的头尾标识
-            String privateKeyPEM = new String(keyBytes)
-                    .replace("-----BEGIN PRIVATE KEY-----", "")
-                    .replace("-----END PRIVATE KEY-----", "")
-                    .replaceAll("\\s+", "");
-
+        try{
             // Base64解码
-            byte[] decoded = Base64.getDecoder().decode(privateKeyPEM);
+            byte[] decoded = Base64.getDecoder().decode(pemPath);
 
             // 生成PrivateKey对象
             PKCS8EncodedKeySpec spec = new PKCS8EncodedKeySpec(decoded);
