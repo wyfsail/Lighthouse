@@ -14,6 +14,7 @@ import cn.tecgui.sso.service.ISocialUserService;
 import cn.tecgui.sso.service.SysUserService;
 import cn.tecgui.sso.utils.SecureUtils;
 import com.alibaba.fastjson.JSONObject;
+import com.dtflys.forest.annotation.URLEncode;
 import com.xkcoding.http.config.HttpConfig;
 import lombok.extern.slf4j.Slf4j;
 import me.zhyd.oauth.config.AuthConfig;
@@ -33,11 +34,14 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.util.UriComponentsBuilder;
+import org.springframework.web.util.UriUtils;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 
 @Slf4j
@@ -244,9 +248,11 @@ public class OAuthController {
                         .build(), stateRedisCache);
                 break;
             case "qq":
+                System.out.println(qqCallback);
                 authRequest = new AuthQqRequest(AuthConfig.builder()
                         .clientId(qqAppId)
                         .clientSecret(qqAppSecret)
+                        .unionId(true)
                         .redirectUri(qqCallback)
                         .build());
                 break;

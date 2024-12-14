@@ -159,13 +159,35 @@ public class HomeController {
     }
 
     /**
-     * 事件数量。
+     * 分析心理状态
      * @return 返回一个包含多个数据的结果集，结果集中的数据以键值对的形式存在。
      */
-    @Operation(summary = "数据数量")
-    @GetMapping("/genderData")
-    public SaResult dataGender() {
-        List<Map<String,Object>> result=baseSelectService.selectGenderData();
+    @Operation(summary = "分析心理状态")
+    @GetMapping("/psychological")
+    public SaResult psychologicalData() {
+        List<Map<String,Object>> result=baseSelectService.selectPsychologicalData();
+        return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 分析心理状态
+     * @return 返回一个包含多个数据的结果集，结果集中的数据以键值对的形式存在。
+     */
+    @Operation(summary = "缺勤天数与校内和校外霸凌比率之间的关系")
+    @GetMapping("/absence")
+    public SaResult absenceData() {
+        List<Map<String,Object>> result=baseSelectService.selectAbsenceData();
+        return SaResult.ok().setData(result);
+    }
+
+    /**
+     * 分析心理状态
+     * @return 返回一个包含多个数据的结果集，结果集中的数据以键值对的形式存在。
+     */
+    @Operation(summary = "不同父母了解情况（ParentsAware）的孩子孤独感和善意行为表现次数的分布情况")
+    @GetMapping("/awareness")
+    public SaResult awarenessData() {
+        List<Map<String,Object>> result=baseSelectService.selectAwarenessData();
         return SaResult.ok().setData(result);
     }
 }

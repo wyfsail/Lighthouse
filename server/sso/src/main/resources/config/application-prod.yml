@@ -156,7 +156,7 @@ oauth:
   qq:
     appId: 102539641
     secretKey: QlvTmtoW2MTOCxa8
-    callback: https://sso.tecgui.cn/callback/qq
+    callback: https://sso.tecgui.cn/oauth/callback/qq
   github:
     clientId: Iv23lix6537AQX37y5gQ
     secretKey: 68d6d25e09f0f13b158201bd71e19455f62405dd

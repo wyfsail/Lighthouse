@@ -2,15 +2,12 @@ package cn.tecgui.bigdata.controller.ai;
 
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
-import cn.hutool.json.JSONString;
-import cn.tecgui.bigdata.entity.CozeChatBotResponse;
 import cn.tecgui.bigdata.entity.WorkflowExecutionRequest;
 import cn.tecgui.bigdata.entity.WorkflowExecutionResponse;
-import cn.tecgui.bigdata.entity.bo.UserBullyingBO;
-import cn.tecgui.bigdata.entity.bo.UserTagBO;
+import cn.tecgui.bigdata.entity.bo.*;
 import cn.tecgui.bigdata.utils.CozeClients;
+import cn.tecgui.bigdata.utils.DouBaoClient;
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONArray;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -38,9 +35,12 @@ public class DataController {
 
     private final CozeClients cozeClients;
 
-    public DataController(RestTemplate restTemplate, CozeClients cozeClients) {
+    private final DouBaoClient douBaoClient;
+
+    public DataController(RestTemplate restTemplate, CozeClients cozeClients, DouBaoClient douBaoClient) {
         this.restTemplate = restTemplate;
         this.cozeClients = cozeClients;
+        this.douBaoClient = douBaoClient;
     }
 
     @Operation(summary = "用户画像")
@@ -87,5 +87,16 @@ public class DataController {
             e.printStackTrace();
             return SaResult.error();
         }
+    }
+
+    @GetMapping("/doubao")
+    public SaResult doubao(String content) {
+        DouBaoRequestBO request=new DouBaoRequestBO();
+        request.setModel("ep-20241213210416-jdf48");
+        request.setStream(false);
+        request.putMessage(new DouBaoMessageBO("user", content));
+        DouBaoResponse result=douBaoClient.getDouBaoResponse(request);
+        DouBaoMessageBO res=result.getMessage();
+        return SaResult.ok().setData(res);
     }
 }

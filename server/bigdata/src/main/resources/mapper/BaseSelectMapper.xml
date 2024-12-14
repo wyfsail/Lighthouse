@@ -49,4 +49,16 @@
 
     </select>
 
+    <select id="selectPsychologicalData" resultType="java.util.Map">
+        select * from bullying_psychological_state
+    </select>
+
+    <select id="selectAwarenessData" resultType="java.util.Map">
+        select * from bullying_parents_awareness
+    </select>
+
+    <select id="selectAbsenceData" resultType="java.util.Map">
+        select * from bullying_absence_and_types
+    </select>
+
 </mapper>

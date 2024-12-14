@@ -25,4 +25,10 @@ public interface BaseSelectService {
     long selectDataCount();
 
     List<Map<String, Object>> selectGenderData();
+
+    List<Map<String, Object>> selectPsychologicalData();
+
+    List<Map<String, Object>> selectAbsenceData();
+
+    List<Map<String, Object>> selectAwarenessData();
 }

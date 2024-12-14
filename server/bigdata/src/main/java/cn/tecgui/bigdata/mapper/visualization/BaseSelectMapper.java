@@ -28,4 +28,10 @@ public interface BaseSelectMapper extends BaseMapper<Object> {
     long selectDataCount();
 
     List<Map<String, Object>> selectGenderData();
+
+    List<Map<String, Object>> selectPsychologicalData();
+
+    List<Map<String, Object>> selectAwarenessData();
+
+    List<Map<String, Object>> selectAbsenceData();
 }

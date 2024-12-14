@@ -87,4 +87,19 @@ public class BaseSelectServiceImpl extends ServiceImpl<BaseSelectMapper, Object>
     public List<Map<String, Object>> selectGenderData() {
         return baseSelectMapper.selectGenderData();
     }
+
+    @Override
+    public List<Map<String, Object>> selectPsychologicalData() {
+        return  baseSelectMapper.selectPsychologicalData();
+    }
+
+    @Override
+    public List<Map<String, Object>> selectAbsenceData() {
+        return baseSelectMapper.selectAbsenceData();
+    }
+
+    @Override
+    public List<Map<String, Object>> selectAwarenessData() {
+        return baseSelectMapper.selectAwarenessData();
+    }
 }
