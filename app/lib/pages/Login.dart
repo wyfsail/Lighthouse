@@ -23,7 +23,7 @@ class _LoginPageState extends State<LoginPage> {
         elevation: 0,
         systemOverlayStyle: SystemUiOverlayStyle.dark,
         leading: IconButton(
-          icon: Icon(Icons.close, color: Colors.black87),
+          icon: const Icon(Icons.close, color: Colors.black87),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -33,7 +33,7 @@ class _LoginPageState extends State<LoginPage> {
             onPressed: () {
               // 处理帮助按钮点击
             },
-            child: Text(
+            child: const Text(
               '帮助',
               style: TextStyle(color: Colors.black87, fontSize: 16),
             ),
@@ -42,18 +42,18 @@ class _LoginPageState extends State<LoginPage> {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 30),
+          padding: const EdgeInsets.symmetric(horizontal: 30),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 40),
+              const SizedBox(height: 40),
               // 微信Logo
               Center(
                 child: Container(
                   width: 80,
                   height: 80,
                   decoration: BoxDecoration(
-                    color: Color(0xFF07C160),
+                    color: const Color(0xFF07C160),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: const Icon(
@@ -92,7 +92,7 @@ class _LoginPageState extends State<LoginPage> {
                 child: ElevatedButton(
                   onPressed: _handleLogin,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Color(0xFF07C160),
+                    backgroundColor: const Color(0xFF07C160),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(4),
                     ),
@@ -183,10 +183,10 @@ class _LoginPageState extends State<LoginPage> {
       keyboardType: keyboardType,
       obscureText: isPassword && !(isPasswordVisible ?? false),
       maxLength: maxLength,
-      style: TextStyle(fontSize: 16),
+      style: const TextStyle(fontSize: 16),
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: TextStyle(color: Colors.black38),
+        hintStyle: const TextStyle(color: Colors.black38),
         counterText: '', // 隐藏字符计数器
         enabledBorder: const UnderlineInputBorder(
           borderSide: BorderSide(color: Colors.black12),
@@ -196,25 +196,25 @@ class _LoginPageState extends State<LoginPage> {
         ),
         suffixIcon: isPassword
             ? IconButton(
-          icon: Icon(
-            isPasswordVisible ?? false
-                ? Icons.visibility_off
-                : Icons.visibility,
-            color: Colors.black45,
-          ),
-          onPressed: () {
-            onVisibilityChanged?.call(!(isPasswordVisible ?? false));
-          },
-        )
+                icon: Icon(
+                  isPasswordVisible ?? false
+                      ? Icons.visibility_off
+                      : Icons.visibility,
+                  color: Colors.black45,
+                ),
+                onPressed: () {
+                  onVisibilityChanged?.call(!(isPasswordVisible ?? false));
+                },
+              )
             : (controller.text.isNotEmpty
-            ? IconButton(
-          icon: const Icon(Icons.clear, color: Colors.black45),
-          onPressed: () {
-            controller.clear();
-            setState(() {});
-          },
-        )
-            : null),
+                ? IconButton(
+                    icon: const Icon(Icons.clear, color: Colors.black45),
+                    onPressed: () {
+                      controller.clear();
+                      setState(() {});
+                    },
+                  )
+                : null),
       ),
       onChanged: (value) {
         setState(() {});
