@@ -1,5 +1,5 @@
 <script setup>
-import Difference from "@/pages/visualization/Home/components/Difference.vue";
+import Absence from "@/pages/visualization/Home/components/Absence.vue";
 import Body from "@/pages/visualization/Home/components/Body.vue";
 import BuilyingQuestion from "@/pages/visualization/Home/components/BuilyingQuestion.vue";
 import WordCloud from "@/pages/visualization/Home/components/WordCloud.vue";
@@ -18,7 +18,7 @@ import AgeGroup from "./components/AgeGroup.vue"
           <BuilyingQuestion></BuilyingQuestion>
         </div>
         <div class="left-center">
-          <Multiple></Multiple>
+          <Absence></Absence>
         </div>
       </div>
       <div class="center">
@@ -40,7 +40,7 @@ import AgeGroup from "./components/AgeGroup.vue"
     </div>
     <div class="bottom">
       <div class="left-bottom">
-        <Difference></Difference>
+        <Multiple></Multiple>
       </div>
       <div class="center-bottom">
         <AgeGroup></AgeGroup>

@@ -35,6 +35,9 @@ function renderBarChart(container) {
       .encode('x', 'gender')
       .encode('y', 'bullied')
       .encode('color', 'gender')
+      // .scale('color', {
+      //   range: ['#6966B6','#F8CED7'],  // 设置颜色
+      // })
       .legend('color', {position: 'right', layout: {justifyContent: 'center'}})
       .animate('enter', {type: 'scaleInY', duration: 3000}) //添加过渡动画
       .label({
