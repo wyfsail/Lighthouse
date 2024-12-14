@@ -20,8 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestTemplate;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 @RestController
 @RequestMapping("/ai/data")
@@ -36,6 +35,9 @@ public class DataController {
     private final CozeClients cozeClients;
 
     private final DouBaoClient douBaoClient;
+
+
+    private static final Map<String, List<DouBaoMessageBO>> HistoryList=new LinkedHashMap<>();
 
     public DataController(RestTemplate restTemplate, CozeClients cozeClients, DouBaoClient douBaoClient) {
         this.restTemplate = restTemplate;
@@ -94,9 +96,21 @@ public class DataController {
         DouBaoRequestBO request=new DouBaoRequestBO();
         request.setModel("ep-20241213210416-jdf48");
         request.setStream(false);
-        request.putMessage(new DouBaoMessageBO("user", content));
+        DouBaoMessageBO messageBO=new DouBaoMessageBO("user", content);
+        putHistory(StpUtil.getLoginIdAsString(),messageBO);
+        request.putMessage(messageBO);
         DouBaoResponse result=douBaoClient.getDouBaoResponse(request);
         DouBaoMessageBO res=result.getMessage();
+        putHistory(StpUtil.getLoginIdAsString(),res);
         return SaResult.ok().setData(res);
+    }
+
+    private void putHistory(String key, DouBaoMessageBO data) {
+        if(HistoryList.containsKey(key)){
+            HistoryList.get(key).add(data);
+        }else{
+            HistoryList.put(key, new ArrayList<>());
+            HistoryList.get(key).add(data);
+        }
     }
 }

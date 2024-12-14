@@ -1,4 +1,4 @@
-import axios from "axios";
+import {http} from "@/utils/http.js";
 import {ref} from "vue";
 
 /**
@@ -22,17 +22,11 @@ export const load=ref(false)
  * @param data
  */
 const messageResult=(data)=>{
-    historyList.value.push(data.choices[0].message)
+    historyList.value.push(data)
 }
 
 const doubao=(data)=>{
-    return axios.post("/doubao/v3/chat/completions",data,{
-        headers:{
-            "Content-type": "application/json",
-            "Authorization": `Bearer ${apiKey}`,
-            "Access-Control-Allow-Origin":"*"
-        }
-    })
+    return http.get("/ai/data/doubao",data)
 }
 /**
  * 发送消息
@@ -40,12 +34,8 @@ const doubao=(data)=>{
  */
 export const sendMessage=(content)=>{
     load.value=true
-    const data={
-        model: "ep-20241213210416-jdf48",
-        stream: false,
-        messages: historyList.value
-    }
-    data.messages.push({"role": "user", "content": content})
+    const data={"role": "user", "content": content}
+    historyList.value.push({"role": "user", "content": content})
     doubao(data).then(res=>{
         console.log(res.data)
         messageResult(res.data)
