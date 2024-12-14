@@ -18,7 +18,7 @@ import AgeGroup from "./components/AgeGroup.vue"
           <BuilyingQuestion></BuilyingQuestion>
         </div>
         <div class="left-center">
-          <Multiple></Multiple>
+          <Absence></Absence>
         </div>
       </div>
       <div class="center">
@@ -40,7 +40,7 @@ import AgeGroup from "./components/AgeGroup.vue"
     </div>
     <div class="bottom">
       <div class="left-bottom">
-        <Absence></Absence>
+        <Multiple></Multiple>
       </div>
       <div class="center-bottom">
         <AgeGroup></AgeGroup>
