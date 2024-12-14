@@ -1,8 +1,0 @@
-export * from '../../common/index';
-// #ifdef uniVersion <= 4.13
-export * from '../interface';
-// #endif
-
-export function useKuxHello() {
-	console.log('22222');
-}
