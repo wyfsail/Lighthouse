@@ -24,10 +24,11 @@ const messageList = ref([])
         <div class="right">
           <div class="info">
             <span class="title">系统公告</span>
-            <span class="datetime"></span>
+            <span class="datetime">2024年12月15日</span>
           </div>
           <div class="content">
             <div class="text">
+              系统于2024年12月15日正式上线运行
             </div>
             <span class="tag"></span>
           </div>
@@ -53,11 +54,11 @@ const messageList = ref([])
         <div class="right">
           <div class="info">
             <span class="title">系统消息</span>
-            <span class="datetime">无</span>
+            <span class="datetime"></span>
           </div>
           <div class="content">
             <div class="text">
-
+              用户注册成功!
             </div>
             <span class="tag"></span>
           </div>
@@ -119,7 +120,7 @@ const messageList = ref([])
 
   .message {
     overflow: hidden;
-    min-height: 60px;
+    min-height: 50px;
     line-height: 25px;
     width: calc(100% - 20px);
     background: var(--color-bg-1);
@@ -130,7 +131,7 @@ const messageList = ref([])
     .avatar {
       margin: 0 10px;
       width: 40px;
-      height: 60px;
+      height: 50px;
       display: flex;
       align-items: center;
     }

@@ -66,7 +66,7 @@ const handleAbout = () => {
       </div>
     </div>
 
-    <van-button class="start-btn" type="primary" size="small" round @click="router.push('/m/page')">
+    <van-button class="start-btn" type="primary" size="small" round @click="router.push('/m/login')">
       立即使用
     </van-button>
 

@@ -1,7 +1,9 @@
 <template>
-  <h5>
-    {{ message }}
-  </h5>
+    <div class="loading-container">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">登录状态检查中...</div>
+        <div v-if="message" class="error-message">{{ message }}</div>
+    </div>
 </template>
 
 <script setup>
@@ -55,5 +57,42 @@ function handleLoginByTicket(ticket) {
 </script>
 
 <style scoped>
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
 
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid rgb(var(--primary-6));
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+.loading-text {
+    font-size: 16px;
+    color: #666;
+}
+
+.error-message {
+    margin-top: 10px;
+    color: #ff4444;
+    font-size: 14px;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
 </style>
