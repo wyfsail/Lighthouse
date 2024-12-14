@@ -101,11 +101,6 @@ const handleMenuClick = (item) => {
   emotionAPI({id: pageId.value}).then((res) => {
     emotionData.value = res.data;
   })
-  emotionData.value = [{
-    desc: "无",
-    result: "无",
-    type: "无",
-  }]
   distributionAPI({page: pageId.value}).then((res) => {
     TimeData.value = res.data.time;
     ThumbsUpData.value = res.data.like;
@@ -116,15 +111,6 @@ const handleMenuClick = (item) => {
     avg: 0,
     max: 0
   }];
-  ThumbsUpData.value = [{
-    total: 0,
-    noLike: 0,
-  }];
-  CommentData.value = [{
-    total: 0,
-    noComment: 0,
-  }];
-
 };
 </script>
 
@@ -144,10 +130,10 @@ const handleMenuClick = (item) => {
           </a-menu-item>
           <!-- 分页控件 -->
           <a-pagination
-              class="pagination"
               :current="status.current"
-              :total="PagestotalRecords"
               :page-size="status.size"
+              :total="PagestotalRecords"
+              class="pagination"
               @change="pagesChangePage"
           />
         </a-menu>
@@ -184,8 +170,8 @@ const handleMenuClick = (item) => {
       </div>
       <div class="form">
         <a-table :bordered="false" :data="methodData" :loading="methodLoading"
-                 size="small"
                  :pagination="{total: MethodtotalRecords,showJumper: true}"
+                 size="small"
                  @page-change="MethodChangePage"
         >
           <template #columns>
@@ -207,14 +193,14 @@ const handleMenuClick = (item) => {
             </a-table-column>
             <a-table-column align="center" data-index="isThumbsUp" title="是否点赞">
               <template #cell="{ record }">
-                <icon-thumb-up-fill v-if="record.isThumbsUp" style="color: #1890ff;" />
-                <icon-thumb-up-fill v-else style="color: #000000;" />
+                <icon-thumb-up-fill v-if="record.isThumbsUp" style="color: #1890ff;"/>
+                <icon-thumb-up-fill v-else style="color: #000000;"/>
               </template>
             </a-table-column>
             <a-table-column align="center" data-index="isCommon" title="是否评论">
               <template #cell="{ record }">
-                <icon-message v-if="record.isCommon" style="color: #1890ff;" />
-                <icon-message v-else style="color: #000000;" />
+                <icon-message v-if="record.isCommon" style="color: #1890ff;"/>
+                <icon-message v-else style="color: #000000;"/>
               </template>
             </a-table-column>
           </template>
@@ -292,6 +278,7 @@ const handleMenuClick = (item) => {
 
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
+
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);

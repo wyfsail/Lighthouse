@@ -28,7 +28,7 @@ function renderBarChart(container) {
     title: "受帮助和善意对霸凌发生的差异比例"
   });
 
-  // 将 total_count 和 bullied_count 转换为堆叠数据格式，并计算占比
+  // 将 total_count 和 bullied_count 转换为堆叠数据格式
   const transformedData = data.value.flatMap(item => {
     const totalCount = item.total_count;
     const bulliedCount = item.bullied_count;

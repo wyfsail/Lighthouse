@@ -1,60 +1,76 @@
 <script setup>
-import {ref, onMounted, useTemplateRef} from "vue";
-import {Chart} from '@antv/g2';
+import { ref, onMounted } from "vue";
+import { Chart } from '@antv/g2';
+import { weeklyCommentsAPI } from "@/api/computer/home.js";
 
 let chart;
-const container = useTemplateRef("pc-home-common-echarts");
+const container = ref("null");
+const data = ref([]);
+
+// 从API获取数据并转换成适合的格式
+onMounted(() => {
+  weeklyCommentsAPI().then(res => {
+    const rawData = res.data;
+    data.value = mergeData(rawData);  // 合并数据
+    console.log(data.value);
+  }).then(() => {
+    chart = renderBarChart(container.value);
+  });
+});
+
+// 合并数据函数
+function mergeData(rawData) {
+  const { comments, pages, user } = rawData;
+  const mergedData = [];
+
+  comments.forEach((item, index) => {
+    const date = item.label;
+    mergedData.push(
+        { 日期: date, type: '评论', 数量: comments[index].value },
+        { 日期: date, type: '页面', 数量: pages[index].value },
+        { 日期: date, type: '用户', 数量: user[index].value }
+    );
+  });
+
+  // 按日期升序排序
+  mergedData.sort((a, b) => new Date(a.日期) - new Date(b.日期));
+
+  return mergedData;
+}
 
 // 渲染条形图
 function renderBarChart(container) {
   const chart = new Chart({
     container,
     autoFit: true,
-    width: 1200,
-    height: 320,
+    width: 1300,
+    height: 350,
   });
 
-  // 准备数据
-  const data = [
-    {日期: '1', type: '访问人次', 数量: 70},
-    {日期: '2', type: '访问人次', 数量: 39},
-    {日期: '3', type: '访问人次', 数量: 69},
-    {日期: '4', type: '访问人次', 数量: 42},
-    {日期: '5', type: '访问人次', 数量: 55},
-    {日期: '6', type: '访问人次', 数量: 67},
-    {日期: '7', type: '访问人次', 数量: 45},
-    {日期: '1', type: '内容发布量', 数量: 25},
-    {日期: '2', type: '内容发布量', 数量: 67},
-    {日期: '3', type: '内容发布量', 数量: 45},
-    {日期: '4', type: '内容发布量', 数量: 64},
-    {日期: '5', type: '内容发布量', 数量: 45},
-    {日期: '6', type: '内容发布量', 数量: 82},
-    {日期: '7', type: '内容发布量', 数量: 77},
-    {日期: '1', type: '评论总量', 数量: 41},
-    {日期: '2', type: '评论总量', 数量: 56},
-    {日期: '3', type: '评论总量', 数量: 75},
-    {日期: '4', type: '评论总量', 数量: 41},
-    {日期: '5', type: '评论总量', 数量: 68},
-    {日期: '6', type: '评论总量', 数量: 66},
-    {日期: '7', type: '评论总量', 数量: 81},
-  ];
+  chart.title({
+    size: 1,
+    title: "七日内数据列表",
+    align: 'center', // 设置标题水平居中
+  });
+
+  // 转换数据
+  const transformedData = data.value;
 
   // 声明可视化
-  // 使用 line 和 point 组合绘制折线和点
   chart
       .line()
-      .data(data)
+      .data(transformedData)
       .encode('x', '日期')
       .encode('y', '数量')
       .encode('color', 'type')
       .encode('shape', 'smooth')
-      .scale('x', {nice: true})
-      .scale('y', {nice: true})
-      .animate('enter', {type: 'pathIn', duration: 1500})
+      .scale('x', { nice: true })
+      .scale('y', { nice: true })
+      .animate('enter', { type: 'pathIn', duration: 1500 });
 
   chart
       .point()  // 添加散点
-      .data(data)
+      .data(transformedData)
       .encode('x', '日期')
       .encode('y', '数量')
       .encode('color', 'type')
@@ -63,26 +79,19 @@ function renderBarChart(container) {
       .encode('shape', 'point')
       .tooltip(false);
 
-
   // 渲染可视化
   chart.render();
 
   return chart;
 }
-
-onMounted(() => {
-  chart = renderBarChart(container.value);
-});
 </script>
 
 <template>
-  <div ref="pc-home-common-echarts" class="chart">
-    <span>内容数据</span>
+  <div ref="container" class="chart">
   </div>
 </template>
 
 <style scoped>
-
 span {
   color: black;
 }
