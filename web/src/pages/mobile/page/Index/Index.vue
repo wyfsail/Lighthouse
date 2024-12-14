@@ -83,7 +83,7 @@ onMounted(() => {
                 <img :src="item.user.avatar" alt="avatar" class="avatar"/>
                 <span class="nickname">{{ item.user.name }}</span>
               </div>
-              <div class="tag">
+              <div class="tag" v-if="item.topic!==null||item.topic!==''">
                 #{{ item.topic }}
               </div>
             </div>
