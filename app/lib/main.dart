@@ -6,25 +6,22 @@ import 'package:app/pages/MainPage.dart'; // 导入主页面
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await HttpUtil.init(); // 初始化HTTP工具
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'TECGUI',
-      debugShowCheckedModeBanner: false,
+      title: '微信',
+      debugShowCheckedModeBanner: false, // 移除debug标签
       theme: ThemeData(
-        brightness: Brightness.light,
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
-        primaryColor: const Color(0xFF07C160),
+        primaryColor: const Color(0xFF07C160), // 主题色设置为微信绿色
         scaffoldBackgroundColor: Colors.white,
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFEDEDED),
+          backgroundColor: Color(0xFFEDEDED), // AppBar背景色
           elevation: 0.5,
           titleTextStyle: TextStyle(
             color: Colors.black,
@@ -156,10 +153,10 @@ class Utils {
 
   // 显示确认对话框
   static Future<bool?> showConfirmDialog(
-    BuildContext context,
-    String title,
-    String content,
-  ) {
+      BuildContext context,
+      String title,
+      String content,
+      ) {
     return showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
