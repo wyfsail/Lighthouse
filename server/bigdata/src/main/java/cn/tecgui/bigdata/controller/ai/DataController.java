@@ -1,5 +1,6 @@
 package cn.tecgui.bigdata.controller.ai;
 
+import cn.dev33.satoken.annotation.SaIgnore;
 import cn.dev33.satoken.stp.StpUtil;
 import cn.dev33.satoken.util.SaResult;
 import cn.tecgui.bigdata.entity.WorkflowExecutionRequest;
@@ -91,6 +92,7 @@ public class DataController {
         }
     }
 
+    @SaIgnore
     @GetMapping("/doubao")
     public SaResult doubao(String content) {
         DouBaoRequestBO request=new DouBaoRequestBO();

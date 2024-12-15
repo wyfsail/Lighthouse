@@ -36,6 +36,7 @@ public class SecurityConfig {
                 .addExclude("/v3/api-docs/**")
                 .addExclude("/sys/webTrack/put")
                 .addExclude("/sys/key/put")
+                .addExclude("/ai/data/doubao")
 //                 认证函数: 每次请求执行
                 .setAuth(obj -> {
                     log.info("---------- 进入Sa-Token全局处理 -----------");

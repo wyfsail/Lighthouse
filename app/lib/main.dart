@@ -6,14 +6,16 @@ import 'package:app/pages/MainPage.dart'; // 导入主页面
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await HttpUtil.init(); // 初始化HTTP工具
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '微信',
+      title: 'TECGUI',
       debugShowCheckedModeBanner: false, // 移除debug标签
       theme: ThemeData(
         splashColor: Colors.transparent,
@@ -38,10 +40,10 @@ class MyApp extends StatelessWidget {
         ),
       ),
       // 路由配置
-      initialRoute: '/main', // 初始路由为登录页
+      initialRoute: '/login', // 初始路由为登录页
       routes: {
         '/login': (context) => const LoginPage(),
-        '/main': (context) => MainPage(),
+        '/main': (context) => const MainPage(),
       },
       // 处理未定义的路由
       onUnknownRoute: (settings) {
@@ -59,7 +61,7 @@ class MyApp extends StatelessWidget {
         switch (settings.name) {
           case '/main':
             return MaterialPageRoute(
-              builder: (context) => MainPage(),
+              builder: (context) => const MainPage(),
               settings: settings,
             );
           default:
@@ -95,7 +97,7 @@ class AppState extends ChangeNotifier {
   }
 }
 
-// // 全局Key（可选）
+// 全局Key（可选）
 // class GlobalKey {
 //   static final navigatorKey = GlobalKey<NavigatorState>();
 //   static final scaffoldKey = GlobalKey<ScaffoldState>();
@@ -107,7 +109,7 @@ class AppConfig {
   static const String version = '1.0.0';
 
   // API配置
-  static const String apiHost = 'https://api.example.com';
+  static const String apiHost = 'https://sso.tecgui.cn';
   static const int connectTimeout = 15000;
   static const int receiveTimeout = 15000;
 

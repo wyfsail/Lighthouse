@@ -35,7 +35,7 @@ dependencies:
   mobile_scanner: ^3.5.7
   carousel_slider: ^4.2.1
   flutter_swiper_null_safety: ^1.0.2
-  webview_flutter: ^4.0.0 
+  webview_flutter: ^4.10.0
 
 dev_dependencies:
   flutter_test:

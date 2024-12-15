@@ -32,10 +32,8 @@ class HomePage extends StatelessWidget {
     GridItem(
       icon: Icons.qr_code_scanner,
       label: '扫一扫',
-      color: const Color(0xFF26B0FF),
-      onTap: (context) {
-        // 处理扫一扫
-      },
+      color: Color(0xFF26B0FF),
+      onTap: _handleScan,
     ),
     GridItem(
       icon: Icons.payment,
@@ -94,6 +92,11 @@ class HomePage extends StatelessWidget {
       },
     ),
   ];
+
+  // 添加静态方法处理回调
+  static void _handleScan(BuildContext context) {
+    // 处理扫一扫
+  }
 
   @override
   Widget build(BuildContext context) {

@@ -8,7 +8,7 @@ class HttpUtil {
   // 私有构造函数
   HttpUtil._internal() {
     _dio = Dio(BaseOptions(
-      baseUrl: 'https://api.example.com',
+      baseUrl: 'https://sso.tecgui.cn',
       connectTimeout: Duration(milliseconds: 15000),
       receiveTimeout: Duration(milliseconds: 15000),
       headers: {
@@ -30,6 +30,8 @@ class HttpUtil {
       },
     ));
   }
+
+  get baseUrl => 'https://sso.tecgui.cn';
 
   // 单例模式
   static HttpUtil getInstance() {
