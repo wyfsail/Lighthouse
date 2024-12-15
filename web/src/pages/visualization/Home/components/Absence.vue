@@ -55,7 +55,6 @@ function renderBarChart(container) {
       .encode('color', 'type')
       .transform({type: 'dodgeX'})
       .animate('enter', {type: 'scaleInY', duration: 1000})
-      .tooltip(false);
 
 
   chart.render();
