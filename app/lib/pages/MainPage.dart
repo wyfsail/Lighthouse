@@ -4,8 +4,11 @@ import 'Home.dart';
 import 'Application.dart';
 import 'Message.dart';
 import 'Profile.dart';
+import 'ScanPage.dart';
 
 class MainPage extends StatefulWidget {
+  const MainPage({super.key});
+
   @override
   _MainPageState createState() => _MainPageState();
 }
@@ -51,6 +54,7 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF7F7F7),
       // 顶部AppBar
       appBar: AppBar(
         backgroundColor: const Color(0xFFEDEDED),
@@ -93,16 +97,19 @@ class _MainPageState extends State<MainPage> {
               // 处理菜单项选择
               switch (value) {
                 case 'scan':
-                // 处理扫一扫
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const ScanPage()),
+                  );
                   break;
                 case 'group_chat':
-                // 处理发起群聊
+                  // 处理发起群聊
                   break;
                 case 'add_friend':
-                // 处理添加朋友
+                  // 处理添加朋友
                   break;
                 case 'payment':
-                // 处理收付款
+                  // 处理收付款
                   break;
               }
             },
@@ -118,17 +125,26 @@ class _MainPageState extends State<MainPage> {
       ),
 
       // 底部导航栏
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: const Color(0xFF07C160),
-        unselectedItemColor: Colors.black87,
-        items: _bottomItems,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
+      bottomNavigationBar: Theme(
+        data: ThemeData(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+        ),
+        child: BottomNavigationBar(
+          currentIndex: _currentIndex,
+          type: BottomNavigationBarType.fixed,
+          selectedItemColor: const Color(0xFF07C160),
+          backgroundColor: const Color(0xFFEDEDED),
+          unselectedItemColor: Colors.black87,
+          selectedFontSize: 12.0,
+          unselectedFontSize: 12.0,
+          items: _bottomItems,
+          onTap: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+        ),
       ),
     );
   }

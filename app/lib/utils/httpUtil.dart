@@ -9,8 +9,8 @@ class HttpUtil {
   HttpUtil._internal() {
     _dio = Dio(BaseOptions(
       baseUrl: 'https://api.example.com',
-      connectTimeout: Duration(milliseconds: 15000),
-      receiveTimeout: Duration(milliseconds: 15000),
+      connectTimeout: const Duration(milliseconds: 15000),
+      receiveTimeout: const Duration(milliseconds: 15000),
       headers: {
         'Content-Type': 'application/json',
       },
@@ -44,11 +44,11 @@ class HttpUtil {
 
   // GET请求
   Future<dynamic> get(
-      String path, {
-        Map<String, dynamic>? params,
-        Options? options,
-        CancelToken? cancelToken,
-      }) async {
+    String path, {
+    Map<String, dynamic>? params,
+    Options? options,
+    CancelToken? cancelToken,
+  }) async {
     try {
       Response response = await _dio.get(
         path,
@@ -64,12 +64,12 @@ class HttpUtil {
 
   // POST请求
   Future<dynamic> post(
-      String path, {
-        dynamic data,
-        Map<String, dynamic>? params,
-        Options? options,
-        CancelToken? cancelToken,
-      }) async {
+    String path, {
+    dynamic data,
+    Map<String, dynamic>? params,
+    Options? options,
+    CancelToken? cancelToken,
+  }) async {
     try {
       Response response = await _dio.post(
         path,
