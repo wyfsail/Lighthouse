@@ -36,6 +36,7 @@ function renderBarChart(container) {
     const percent = (value / totalValue) * 100;
     return {
       item: name,
+      value:value,
       percent: percent.toFixed(2), // 保留两位小数
     };
   });
@@ -45,7 +46,7 @@ function renderBarChart(container) {
       .interval()
       .data(transformedData) // 绑定数据
       .transform({ type: 'stackY' })
-      .encode('y', 'percent')
+      .encode('y', 'value')
       .encode('color', 'item')
       .legend('color', { position: 'right', layout: { justifyContent: 'center' } })
       .animate('enter', { type: 'waveIn', duration: 1000 })
