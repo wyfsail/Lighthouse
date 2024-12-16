@@ -50,7 +50,7 @@ const show=ref(false)
   position: fixed;
   right: 50px;
   border-radius: 25px;
-  bottom: 50px;
+  bottom: 70px;
   height: 50px;
   width: 50px;
   background: #fff;

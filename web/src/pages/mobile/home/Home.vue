@@ -71,8 +71,17 @@ const handleAbout = () => {
     </van-button>
 
     <div class="footer">
-      <p class="copyright">CopyRight by &copy; tecgui.cn</p>
-      <p class="beian">备案号:滇ICP备2023014170号-1</p>
+      <div class="item">
+        <p class="copyright">copyright by &copy; tecgui.cn 2023 - 2024</p>
+      </div>
+      <div class="item">
+        <img class="img" alt="公安备案" src="@/assets/images/mobile/icp.png"/>
+        <a href="https://beian.miit.gov.cn/" rel="noreferrer" target="_blank">滇ICP备2023014170号-1</a>
+      </div>
+      <div class=item>
+        <img class="img" alt="公安备案" src="@/assets/images/mobile/beian.png"/>
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=53038102530548" rel="noreferrer" target="_blank">滇公网安备53038102530548</a>
+      </div>
     </div>
   </div>
 </template>
@@ -80,10 +89,10 @@ const handleAbout = () => {
 <style scoped lang="scss">
 .content {
   padding: 20px 20px 20px 20px;
-  //min-height: calc(100vh - 50px);
+  min-height: calc(100vh - 50px);
   background: #f8f9fa;
   .header{
-    padding-top: 10vh;
+    padding-top: 5vh;
   }
   .subtitle{
     padding: 10px 0;
@@ -109,7 +118,7 @@ const handleAbout = () => {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  margin-bottom: 40px;
+  padding-bottom: 20px;
 }
 
 .feature-card {
@@ -156,29 +165,40 @@ const handleAbout = () => {
   font-size: 16px;
 }
 
-.item {
-  height: 50px;
-  border-bottom: 1px solid var(--color-border);
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+//.item {
+//  height: 50px;
+//  border-bottom: 1px solid var(--color-border);
+//  text-align: center;
+//  display: flex;
+//  align-items: center;
+//  justify-content: center;
+//}
 .footer{
-  border-top: 1px solid #ffffff;
+  margin-top: 20px;
   width: calc(100% - 20px);
   text-align: center;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
   padding-top: 50px;
   bottom: 3%;
   p{
     margin-block-start: 0;
     margin-block-end: 0;
   }
-  .copyright{
-    color: var(--color-neutral-6);
+  .item{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
   }
-  .beian{
+  a{
     color: var(--color-neutral-5);
+  }
+  .img{
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
   }
 }
 </style>
