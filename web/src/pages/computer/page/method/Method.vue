@@ -36,7 +36,7 @@ const emotionData = ref([])
 const TimeData = ref([])
 const ThumbsUpData = ref([])
 const CommentData = ref([])
-//存储表格数据
+//存储文章列表和表格数据
 const pagesList = ref([])
 const methodData = ref([])
 //分页保存总记录数

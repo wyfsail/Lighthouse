@@ -100,7 +100,7 @@ function onIconGroupLeave() {
 <template>
   <section id="home">
     <div class="content">
-      <h4 class="org">"灯塔"</h4>
+      <h4 class="org">"智能机器人与校园霸凌预防及心理疏导"</h4>
       <h5 class="desc">Dispel the haze, guard every heart</h5>
       <div class="bottom">
         <span 
@@ -150,8 +150,8 @@ function onIconGroupLeave() {
 
     .org {
       position: absolute;
-      top: 150px;
-      font-size: 80px;
+      top: 180px;
+      font-size: 50px;
       transform: translateY(30px);
       opacity: 0;
       animation: slideUp 1s ease-out 0.5s forwards;

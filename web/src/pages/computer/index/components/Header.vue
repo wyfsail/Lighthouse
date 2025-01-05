@@ -30,7 +30,7 @@ onMounted(() => {
   <div class="navbar">
     <div class="topside">
       <img alt="logo" class="logo" src="@/assets/images/computer/logo/logo2.png"/>
-      <span class="org">代号“灯塔”</span>
+      <span class="org">智能机器人与校园霸凌预防及心理疏导</span>
     </div>
     <div class="menu">
       <a-trigger :unmount-on-close="false" auto-fit-position position="top">
@@ -88,7 +88,7 @@ onMounted(() => {
   .org {
     position: absolute;
     font-size: 18px;
-    width: 300px;
+    width: 400px;
     top: 16px;
   }
 }

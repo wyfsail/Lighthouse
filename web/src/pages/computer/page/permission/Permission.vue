@@ -1,4 +1,4 @@
-<!--帖子管理-->
+<!--管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
 import {getRoleTree} from "@/api/permission.js";
