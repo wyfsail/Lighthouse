@@ -61,6 +61,11 @@ export default defineConfig({
                 rewrite: (path) => path.replace(/^\/api/, ""),
             }
         },
+        // 新增的 allowedHosts 配置
+        allowedHosts: [
+            'localhost',
+            'f1ff-39-128-162-234.ngrok-free.app'
+        ]
     },
     /**
      * @description 配置打包，分包，重命名

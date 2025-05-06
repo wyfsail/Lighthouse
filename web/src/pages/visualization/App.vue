@@ -57,6 +57,9 @@ const handleLoad = () => {
   executeAfterAllResourcesLoaded();
 };
 
+const toWarning = () => {
+  window.location.href = '/index.html'
+};
 // 在组件挂载时添加事件监听器
 onMounted(() => {
   window.addEventListener('load', handleLoad);
@@ -82,6 +85,7 @@ onUnmounted(() => {
       </div>
       <div class="right">
         <div class="btn home" @click="toPath('/visualization')">首页</div>
+        <div class="btn home" @click="toWarning">预警平台</div>
 <!--        <div class="btn page" @click="toPath('/visualization/page')">页面</div>-->
         <div class="btn back" @click="toHome">返回</div>
       </div>

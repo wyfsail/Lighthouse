@@ -5,7 +5,7 @@
 <template>
   <div class="footer-wrapper">
     <div class="content">tecgui</div>
-    <div class="copyright">&copy; copyright by <span class="org">Tecgui</span> 2023-2024</div>
+    <div class="copyright">&copy; copyright by <span class="org">Tecgui</span> 2024-2025</div>
   </div>
 </template>
 

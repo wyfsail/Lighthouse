@@ -5,7 +5,7 @@
 <template>
   <div class="footer">
     <div class="item">
-      <p class="copyright">copyright by &copy; tecgui.cn 2023 - 2024</p>
+      <p class="copyright">copyright by &copy; tecgui.cn 2024-2025</p>
     </div>
     <div class="item">
       <img class="img" alt="公安备案" src="@/assets/images/mobile/icp.png"/>
