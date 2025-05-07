@@ -1,0 +1,295 @@
+﻿<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1.2, user-scalable=no" name="viewport">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    
+
+    <head>
+        <script type="text/javascript" src="js/jquery.js"></script>
+        <script type="text/javascript" src="js/echarts5.3.3.min.js"></script>
+        <link rel="stylesheet" href="css/style.css">
+
+        <body>
+            <div class="videobg style1">
+                <video id="video" src="images/mainBackground.mp4" style="width: 100%; height:100%;" autoplay=""
+                       muted="" loop=""></video>
+            </div>
+            <div class="head">
+                <h1><span>“代号灯塔”数据预警平台</span></h1>
+                <div class="time" id="time">2024.12.12 12:00:00</div>
+                <div class="topbtns">
+                    <a href="/visualization"><img src="images/exit.svg">数据分析平台</a>
+                </div>
+            </div>
+            <div class="mainbox1">
+                <div id="map_container"></div>
+                <ul class="clearfix" style="height: 100%;">
+                    <li>
+                        <div class="boxall fadeIn" style="height: calc(40% - 10px)">
+                            <div class="tit01">服务统计</div>
+                            <div class="boxnav text">
+                                <ul>
+                                    <li>
+                                        <span>累计服务人次</span>
+                                        <p class="Odometer1">0</p>
+                                    </li>
+                                    <li>
+                                        <span>本学期服务人次</span>
+                                        <p class="Odometer2">0</p>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="boxfoot"></div>
+                        </div>
+                        <div class="boxall fadeIn  delay02" style="height: calc(60% - 10px);">
+                            <div class="tit01">工作完成率</div>
+                            <div class="boxnav" id="echarts1"></div>
+                            <div class="boxfoot"></div>
+                        </div>
+                    </li>
+
+                    <li>
+                        <div class="boxall   fadeIn  delay04">
+                            <div class="tit01">二级单位人数对比</div>
+                            <div class="boxnav" id="echarts7"></div>
+                            <div class="boxfoot"></div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class=" fadeIn  delay06" style="height: calc(50% - 2px);; display:flex; justify-content: space-between;">
+                            <div class="boxall " style=" width: calc(50% - 7px);">
+                                <div class="tit01">预警比例</div>
+                                <div class="boxnav" id="echarts5"></div>
+                                <div class="boxfoot"></div>
+                            </div>
+
+                            <div class="boxall " style=" width: calc(50% - 7px);">
+                                <div class="tit01">预警性别比例</div>
+                                <div class="boxnav" id="echarts6"></div>
+                                <div class="boxfoot"></div>
+                            </div>
+                        </div>
+
+                        <div class="boxall  fadeIn  delay08" style="height: calc(50% - 10px);">
+                            <div class="tit01">预警人群年龄比例</div>
+                            <div class="boxnav" id="echarts4">
+                            </div>
+                            <div class="boxfoot"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mainbox2">
+                <div id="map_container"></div>
+                <ul class="clearfix" style="height: 100%;">
+                    <li>
+                        <div class="boxall   fadeIn  delay02">
+                            <div class="tit01">总体情况</div>
+                            <div class="boxnav" id="echarts8"></div>
+                            <div class="boxfoot"></div>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="boxall   fadeIn  delay04">
+                            <div class="tit01">主要问题分布情况</div>
+                            <div class="boxnav" id="echarts2"></div>
+                            <div class="boxfoot"></div>
+                        </div>
+
+                    </li>
+                    <li>
+                        <div class="boxall  fadeIn  delay08">
+                            <div class="tit01">各年龄情况</div>
+                            <div class="boxnav" id="echarts3"></div>
+                            <div class="boxfoot"></div>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+
+            <script type="text/javascript" src="js/js.js"></script>
+            <script type="text/javascript" src="js/Odometer.js"></script>
+
+            <script>
+                var num = 2123457, num2 =134574 
+                var odo1 = new Odometer('.Odometer1', {
+                    num: num
+                });
+                var odo2 = new Odometer('.Odometer2', {
+                    num: num2
+                });
+            </script>
+
+            <script>
+                //视频播放速度
+                var vd = document.getElementById('video');
+                vd.playbackRate = 0.5
+            </script>
+
+            <script>
+                var myChart1 = echarts.init(document.getElementById('echarts1'));
+                var myChart2 = echarts.init(document.getElementById('echarts2'));
+                var myChart3 = echarts.init(document.getElementById('echarts3'));
+                var myChart4 = echarts.init(document.getElementById('echarts4'));
+                var myChart5 = echarts.init(document.getElementById('echarts5'));
+                var myChart6 = echarts.init(document.getElementById('echarts6'));
+                var myChart7 = echarts.init(document.getElementById('echarts7'));
+                var myChart8 = echarts.init(document.getElementById('echarts8'));
+                // 在script标签内添加不同的定时器
+                let timer1, timer2, timer3, timer4, timer5, timer6, timer7, timer8;
+                
+                // 清除所有定时器的函数
+                function clearAllTimers() {
+                    clearInterval(timer1);
+                    clearInterval(timer2);
+                    clearInterval(timer3);
+                    clearInterval(timer4);
+                    clearInterval(timer5);
+                    clearInterval(timer6);
+                    clearInterval(timer7);
+                    clearInterval(timer8);
+                }
+                
+                // 生成8-15秒之间的随机时间间隔（毫秒）
+                function getRandomInterval() {
+                    return Math.floor(Math.random() * 7000 + 8000); // 8000-15000毫秒
+                }
+                
+                // 递归设置定时器，每次执行后重新设置随机时间
+                function setRandomTimer(callback, timer) {
+                    clearTimeout(timer);
+                    timer = setTimeout(() => {
+                        callback();
+                        setRandomTimer(callback, timer);
+                    }, getRandomInterval());
+                    return timer;
+                }
+                
+                // 服务统计和工作完成率更新
+                timer1 = setRandomTimer(() => {
+                    num += Math.round(Math.random() * 3);
+                    num2 += Math.round(Math.random() * 2);
+                    odo1.update(num);
+                    odo2.update(num2);
+                
+                    let newValue = Math.round(Math.random() * 15 + 80);
+                    let oldValue = option1.series[0].data[0].value || 85;
+                    let step = (newValue - oldValue) / 10;
+                    let count = 0;
+                    let smoothUpdate = setInterval(() => {
+                        if(count < 10) {
+                            option1.series[0].data[0].value = oldValue + step * count;
+                            myChart1.setOption(option1);
+                            count++;
+                        } else {
+                            clearInterval(smoothUpdate);
+                        }
+                    }, 100);
+                }, null);
+                
+                // 二级单位人数对比
+                timer2 = setRandomTimer(() => {
+                    var data7_1 = [], data7_2 = [], data7_3 = [];
+                    for (i = 0; i < option7.yAxis.data.length; i++) {
+                        data7_1.push(Math.round(Math.random() * 30));
+                        data7_2.push(Math.round(Math.random() * 60));
+                        data7_3.push(Math.round(Math.random() * 100));
+                    }
+                    option7.series[0].data = data7_1;
+                    option7.series[1].data = data7_2;
+                    option7.series[2].data = data7_3;
+                    barnum();
+                    myChart7.setOption(option7);
+                }, null);
+                
+                // 预警比例和性别比例
+                timer3 = setRandomTimer(() => {
+                    txt = Math.round(Math.random() * 10 + 30);
+                    option5.series[0].data[0].value = txt;
+                    option5.series[0].data[1].value = 100 - txt;
+                    myChart5.setOption(option5);
+                
+                    option6.series[0].data[0].value = Math.round(Math.random() * 30);
+                    option6.series[0].data[1].value = Math.round(Math.random() * 30);
+                    myChart6.setOption(option6);
+                }, null);
+                
+                // 预警人群年龄比例
+                timer4 = setRandomTimer(() => {
+                    var option4_data1 = [], option4_data2 = [];
+                    for (i = 0; i < option4.xAxis.data.length; i++) {
+                        option4_data1.push(Math.round(Math.random() * 100));
+                        option4_data2.push(Math.round(Math.random() * 100));
+                    }
+                    option4.series[0].data = option4_data1;
+                    option4.series[1].data = option4_data2;
+                    myChart4.setOption(option4);
+                }, null);
+                
+                // 总体情况
+                timer5 = setRandomTimer(() => {
+                    option8.series[0].data = [
+                        { "name": "正常", "value": Math.round(Math.random() * 100) },
+                        { "name": "一级关注", "value": Math.round(Math.random() * 100) },
+                        { "name": "二级关注", "value": Math.round(Math.random() * 100) },
+                        { "name": "三级关注", "value": Math.round(Math.random() * 100) }
+                    ];
+                    myChart8.setOption(option8);
+                }, null);
+                
+                // 主要问题分布情况
+                timer6 = setRandomTimer(() => {
+                    var option2_data = [];
+                    for (i = 0; i < option2.xAxis.data.length; i++) {
+                        option2_data.push(Math.round(Math.random() * 30));
+                    }
+                    option2.series[0].data = option2_data;
+                    myChart2.setOption(option2);
+                }, null);
+                
+                // 各年龄情况
+                timer7 = setRandomTimer(() => {
+                    var option3_data1 = [], option3_data2 = [], option3_data3 = [];
+                    for (i = 0; i < option3.xAxis[0].data.length; i++) {
+                        option3_data1.push(Math.round(Math.random() * 50));
+                        option3_data2.push(Math.round(Math.random() * 50));
+                        option3_data3.push(Math.round(Math.random() * 50));
+                    }
+                    option3.series[0].data = option3_data1;
+                    option3.series[1].data = option3_data2;
+                    option3.series[2].data = option3_data3;
+                    myChart3.setOption(option3);
+                }, null);
+
+                // 在组件卸载前清除所有定时器
+                window.addEventListener("beforeunload", clearAllTimers);
+                
+                // 二级单位人数对比显示条目
+                function barnum() {
+                    var pnum = 7
+                    if (option7.yAxis.data.length > pnum) {
+                        datazoomstyle1[0].show = true
+                        datazoomstyle1[0].end = ((pnum - 1) / (option7.yAxis.data.length)) * 100
+                    } else {
+                        datazoomstyle1[0].show = false
+                    }
+                }
+                window.addEventListener("resize", function () {
+                    myChart1.resize();
+                    myChart2.resize();
+                    myChart3.resize();
+                    myChart4.resize();
+                    myChart5.resize();
+                    myChart6.resize();
+                    myChart7.resize();
+                    myChart8.resize();
+                });
+            </script>
+        </body>
+
+</html>

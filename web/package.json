@@ -22,21 +22,21 @@
     "gm-crypt": "^0.0.2",
     "gsap": "^3.12.5",
     "jsrsasign": "^11.1.0",
-    "pinia": "^2.2.2",
-    "postcss": "^8.4.47",
+    "pinia": "^2.2.6",
+    "postcss": "^8.4.49",
     "sm-crypto": "^0.3.13",
-    "vant": "^4.9.7",
-    "vue": "^3.5.12",
+    "vant": "^4.9.9",
+    "vue": "^3.5.13",
     "vue-router": "^4.4.5"
   },
   "devDependencies": {
-    "@arco-design/web-vue": "^2.56.2",
-    "@types/node": "^22.7.5",
-    "@vitejs/plugin-vue": "^5.1.2",
+    "@arco-design/web-vue": "^2.56.3",
+    "@types/node": "^22.9.0",
+    "@vitejs/plugin-vue": "^5.2.0",
     "fast-glob": "^3.3.2",
-    "sass": "^1.79.4",
+    "sass": "^1.81.0",
     "scss": "^0.2.4",
-    "vite": "^5.4.1",
+    "vite": "^5.4.11",
     "vite-plugin-svg-icons": "^2.0.1"
   }
 }

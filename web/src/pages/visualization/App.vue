@@ -58,7 +58,7 @@ const handleLoad = () => {
 };
 
 const toWarning = () => {
-  window.location.href = '/index.html'
+  window.location.href = '/public/index.html'
 };
 // 在组件挂载时添加事件监听器
 onMounted(() => {

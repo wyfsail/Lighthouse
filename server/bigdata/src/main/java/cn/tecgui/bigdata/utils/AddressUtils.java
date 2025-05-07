@@ -17,6 +17,8 @@ public class AddressUtils {
     public static final String UNKNOWN = "XX XX";
 
     public static String getRealAddressByIP(String ip) {
+        //出现多个ip地址，取第一个ip地址
+        ip = ip.split(",")[0];
         if (StringUtils.isBlank(ip)) {
             return UNKNOWN;
         }
