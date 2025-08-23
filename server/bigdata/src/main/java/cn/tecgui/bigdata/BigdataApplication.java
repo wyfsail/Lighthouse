@@ -16,7 +16,6 @@ import java.security.Security;
 public class BigdataApplication {
 
     public static void main(String[] args) {
-        // 添加 Bouncy Castle 安全提供者
         Security.addProvider(new BouncyCastleProvider());
         SpringApplication.run(BigdataApplication.class, args);
     }

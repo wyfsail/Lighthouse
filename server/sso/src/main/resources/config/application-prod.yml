@@ -1,6 +1,6 @@
 server:
   # 端口
-  port: 5070
+  port: 8080
   servlet:
     context-path: /
 
@@ -13,7 +13,7 @@ spring:
   # redis配置
   redis:
     # Redis数据库索引（默认为0）
-    database: 1
+    database: 0
     # Redis服务器地址
     host: 175.178.229.11
     # Redis服务器连接端口
@@ -96,9 +96,9 @@ sa-token:
     # 配置 Sa-Token 单独使用的 Redis 连接
   alone-redis:
     # Redis数据库索引（默认为0）
-    database: 0
+    database: 1
     # Redis服务器地址
-    host: 172.17.0.1
+    host: 175.178.229.11
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
@@ -150,18 +150,18 @@ mybatis-plus:
       where-strategy: NOT_NULL
 filePath:
   staticPath: /file/images/**
-  uploadPath: /app/1panel/apps/openresty/openresty/www/sites/cdn.tecgui.cn/index/file/images/
-  basePath: https://sso.tecgui.cn/
+  uploadPath: /app/file/images/
+  basePath: https://sso.codelin.org/
 oauth:
   qq:
     appId: 102539641
     secretKey: QlvTmtoW2MTOCxa8
-    callback: https://sso.tecgui.cn/oauth/callback/qq
+    callback: https://sso.codelin.org/oauth/callback/qq
   github:
     clientId: Iv23lix6537AQX37y5gQ
     secretKey: 68d6d25e09f0f13b158201bd71e19455f62405dd
-    callback: https://sso.tecgui.cn/oauth/callback/github
+    callback: https://sso.codelin.org/oauth/callback/github
   gitee:
     clientId: 8da552bc3eb6b495b19fb526c03929dbdb937238aa63d8ddfc710470a7780a59
     secretKey: 3e83afdfcdf67c354a64b4f6425e6a7ef3b7a850c5c2d6cf8dcd4fbc4417a157
-    callback: https://sso.tecgui.cn/oauth/callback/gitee
+    callback: https://sso.codelin.org/oauth/callback/gitee
