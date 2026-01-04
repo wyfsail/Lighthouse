@@ -1,7 +1,8 @@
 <script setup>
 import {reactive, ref, getCurrentInstance, onMounted} from "vue";
-import {commentsInfoListApi} from "@/api/computer/common.js";
+import {commentsInfoListApi, commentsDelete} from "@/api/computer/common.js";
 import {formatDate} from "@/utils/date.js";
+import {Message} from "@arco-design/web-vue";
 
 /**
  * 选择器配置
@@ -91,12 +92,19 @@ const form = reactive({
 })
 
 //删除操作
-const del = ref(false);
-const delClick = () => {
-  del.value = true;
-};
-const delOk = () => {
-  del.value = false;
+const delOk = (record) => {
+  commentsDelete({id: record.id}).then((res) => {
+    if (res.code === 200) {
+      Message.success(res.msg)
+      // 刷新列表
+      commentsInfoListApi(status).then((res) => {
+        commentsData.value = res.data.records;
+        totalRecords.value = res.data.total;
+      })
+    } else {
+      Message.error(res.msg)
+    }
+  })
 };
 
 </script>
@@ -145,8 +153,8 @@ const delOk = () => {
                   </template>
                   查看
                 </a-button>
-                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                  <a-button class="delete-button" status="danger" type="text" @click="delClick" @ok="delOk">
+                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
+                  <a-button class="delete-button" status="danger" type="text">
                     <template #icon>
                       <icon-delete/>
                     </template>

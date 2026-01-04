@@ -8,6 +8,12 @@ const handleClick = (value) => {
   window.location.href = value;
 }
 
+const handleRelaxClick = () => {
+  // 跳转到减压空间页面，假设路径为 /mobile/relax
+  // 这里需要根据实际的路由或URL进行调整
+  window.location.href = "http://localhost:5173/mobile/relax" 
+}
+
 onMounted(() => {
   projectListApi().then(res => {
     projectList.value = res.data;

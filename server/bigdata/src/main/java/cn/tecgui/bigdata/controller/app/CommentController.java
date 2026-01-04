@@ -88,9 +88,9 @@ public class CommentController {
         //敏感词替换
         appComments.setContent(SensitiveWordHelper.replace(appComments.getContent()));
         if (appCommentsService.updateById(appComments)) {
-            return SaResult.ok("更新失败");
+            return SaResult.ok("更新成功");
         } else {
-            return SaResult.error("更新成功");
+            return SaResult.error("更新失败");
         }
     }
 
@@ -102,11 +102,15 @@ public class CommentController {
     @OperationLog(type = LogTypeEnum.MESSAGE, msg = "删除文章", kind = OPerationEnum.DELETE)
     @Operation(summary = "删除评论")
     @PostMapping("/delete")
-    public SaResult delete(String id) {
+    public SaResult delete(@RequestBody java.util.Map<String, String> params) {
+        String id = params.get("id");
+        if (id == null) {
+            return SaResult.error("id为空");
+        }
         if (appCommentsService.removeById(id)) {
-            return SaResult.ok();
+            return SaResult.ok("删除成功");
         } else {
-            return SaResult.error();
+            return SaResult.error("删除失败");
         }
     }
 

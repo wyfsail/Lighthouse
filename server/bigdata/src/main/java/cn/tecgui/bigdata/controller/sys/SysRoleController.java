@@ -11,23 +11,32 @@ import cn.tecgui.bigdata.service.sys.SysMenuService;
 import cn.tecgui.bigdata.service.sys.SysRolePermissionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+
+import cn.tecgui.bigdata.service.sys.SysRoleService;
 
 @RestController
 @RequestMapping("/sys/role")
 @Tag(name = "角色，权限接口")
+@Slf4j
 public class SysRoleController {
 
     private final SysRolePermissionService sysRolePermissionService;
     private final SysMenuService sysMenuService;
+    private final SysRoleService sysRoleService;
 
-    public SysRoleController(SysRolePermissionService sysRolePermissionService, SysMenuService sysMenuService) {
+    public SysRoleController(SysRolePermissionService sysRolePermissionService, SysMenuService sysMenuService, SysRoleService sysRoleService) {
         this.sysRolePermissionService = sysRolePermissionService;
         this.sysMenuService = sysMenuService;
+        this.sysRoleService = sysRoleService;
     }
 
     /**
@@ -41,23 +50,31 @@ public class SysRoleController {
     public SaResult tree() {
         List<SysMenu> sysMenuList = sysMenuService.list();
         List<TreeSelectVO> treeSelectVOList = new ArrayList<>();
+        Map<Long, TreeSelectVO> menuMap = new HashMap<>();
+
+        // First pass: create VOs and map them by ID
         for (SysMenu sysMenu : sysMenuList) {
             TreeSelectVO treeSelectVO = new TreeSelectVO();
             treeSelectVO.setName(sysMenu.getName());
             treeSelectVO.setValue(sysMenu.getPermission());
-            if (sysMenu.getParent() == 0) {
-                treeSelectVOList.add(treeSelectVO);
-            } else {
-                for (SysMenu menu : sysMenuList) {
-                    if (Objects.equals(menu.getId(), sysMenu.getParent())) {
-                        for (TreeSelectVO tree : treeSelectVOList) {
-                            if (Objects.equals(tree.getValue(), menu.getPermission())) {
-                                tree.getChildren().add(treeSelectVO);
-                            }
-                        }
-                    }
-                }
+            menuMap.put(sysMenu.getId(), treeSelectVO);
+        }
 
+        // Second pass: build tree structure
+        for (SysMenu sysMenu : sysMenuList) {
+            TreeSelectVO currentVO = menuMap.get(sysMenu.getId());
+            if (sysMenu.getParent() == 0) {
+                treeSelectVOList.add(currentVO);
+            } else {
+                TreeSelectVO parentVO = menuMap.get(sysMenu.getParent());
+                if (parentVO != null) {
+                    parentVO.getChildren().add(currentVO);
+                } else {
+                    // Handle case where parent is missing (optional: add to root or log warning)
+                    // For now, treat as root if parent not found to avoid data loss, or skip.
+                    // Let's add to root to be safe, or maybe it's a data inconsistency.
+                    // treeSelectVOList.add(currentVO); 
+                }
             }
         }
         return SaResult.ok().setData(treeSelectVOList);
@@ -73,8 +90,29 @@ public class SysRoleController {
     @Operation(summary = "更新角色权限")
     @PostMapping("/update")
     public SaResult update(@RequestBody RolePromiseVO rolePromiseVO) {
-        System.out.println(rolePromiseVO.getPermissions());
+        if (StringUtils.isEmpty(rolePromiseVO.getRole())) {
+            return SaResult.error("角色不能为空");
+        }
+        log.info("Updating permissions for role: {}, permissions: {}", rolePromiseVO.getRole(), rolePromiseVO.getPermissions());
         sysRolePermissionService.updateListByRoleId(rolePromiseVO.getRole(), rolePromiseVO.getPermissions());
         return SaResult.ok();
+    }
+
+    /**
+     * 删除角色
+     */
+    @OperationLog(type = LogTypeEnum.SYS, msg = "删除角色", kind = OPerationEnum.DELETE)
+    @Operation(summary = "删除角色")
+    @PostMapping("/delete")
+    public SaResult delete(@RequestBody Map<String, String> params) {
+        String id = params.get("id");
+        if (StringUtils.isEmpty(id)) {
+            return SaResult.error("id为空");
+        }
+        if (sysRoleService.removeById(id)) {
+            return SaResult.ok("删除成功");
+        } else {
+            return SaResult.error("删除失败");
+        }
     }
 }

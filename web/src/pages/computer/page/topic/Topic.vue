@@ -1,7 +1,8 @@
 <!--帖子管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {pagesInfoListApi, pageTopicListAPI} from "@/api/computer/page.js";
+import {pageTopicListAPI, addTopicAPI, deleteTopicAPI} from "@/api/computer/page.js";
+import {Message} from "@arco-design/web-vue";
 
 //选择器配置
 const rowSelection = reactive({
@@ -30,8 +31,9 @@ const status = reactive({
 const topicData = ref([])
 const handleChangePage = (current) => {
   status.current = current;
+  // 后端返回全量数据，前端分页或不做处理，这里暂时重新获取
   pageTopicListAPI(status).then((res) => {
-    topicData.value = res.data.records
+    topicData.value = res.data
   })
 }
 
@@ -44,24 +46,38 @@ onMounted(() => {
   })
 })
 
-//查看操作
-const revise = ref(false);
-const handleClick = async () => {
-
-  revise.value = true;
+// 新增操作
+const addVisible = ref(false);
+const newTopic = reactive({name: ''});
+const handleAdd = () => {
+  addVisible.value = true;
 };
-const handleOk = () => {
-
-  revise.value = false;
+const addOk = () => {
+  addTopicAPI(newTopic).then((res) => {
+    if (res.code === 200) {
+      Message.success(res.msg)
+      pageTopicListAPI(status).then((res) => {
+        topicData.value = res.data
+      })
+    } else {
+      Message.error(res.msg)
+    }
+  })
+  addVisible.value = false;
 };
 
 //删除操作
-const del = ref(false);
-const delClick = () => {
-  del.value = true;
-};
-const delOk = () => {
-  del.value = false;
+const delOk = (record) => {
+  deleteTopicAPI({id: record.value}).then((res) => {
+    if (res.code === 200) {
+      Message.success(res.msg)
+      pageTopicListAPI(status).then((res) => {
+        topicData.value = res.data
+      })
+    } else {
+      Message.error(res.msg)
+    }
+  })
 };
 
 </script>
@@ -75,7 +91,7 @@ const delOk = () => {
       <div>
         <a-button type="primary">搜索</a-button>
         <a-button>重置</a-button>
-        <a-button type="primary">新增话题</a-button>
+        <a-button type="primary" @click="handleAdd">新增话题</a-button>
         <a-button status="danger">批量删除</a-button>
       </div>
     </div>
@@ -95,8 +111,8 @@ const delOk = () => {
           <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-space>
-                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                  <a-button class="delete-button" status="danger" type="text" @click="delClick" @ok="delOk">
+                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
+                  <a-button class="delete-button" status="danger" type="text">
                     <template #icon>
                       <icon-delete/>
                     </template>
@@ -110,6 +126,17 @@ const delOk = () => {
       </a-table>
     </div>
 
+    <!--新增-->
+    <a-modal v-model:visible="addVisible" @ok="addOk">
+      <template #title>
+        新增话题
+      </template>
+      <a-form :model="newTopic" :style="{ width: '450px' }">
+        <a-form-item field="name" label="话题名称">
+          <a-input v-model="newTopic.name"/>
+        </a-form-item>
+      </a-form>
+    </a-modal>
   </div>
 </template>
 

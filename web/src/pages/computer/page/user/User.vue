@@ -1,13 +1,13 @@
 <script setup>
 import {reactive, ref, onMounted, getCurrentInstance} from "vue";
-import {getRoleListAPI, getTypeListAPI, updateUserRoleApi, updateUserTypeApi, userInfoListApi} from "@/api/computer/system.js";
+import {getRoleListAPI, getTypeListAPI, updateUserRoleApi, updateUserTypeApi, userInfoListApi, deleteUserAPI} from "@/api/computer/system.js";
 import {Message} from '@arco-design/web-vue';
 
 //上下文
 const {proxy} = getCurrentInstance();
 //分页器状态
 const status = reactive({
-  current: 0,
+  current: 1,  // 修复：从1开始，不是0
   size: 10
 })
 //表格数据
@@ -16,8 +16,13 @@ const totalRecords = ref(0);  // 用于保存总记录数
 const handleChangePage = (current) => {
   status.current = current;
   userInfoListApi(status).then((res) => {
-    tableData.value = res.data.records;
-    totalRecords.value = res.data.total;
+    if (res.code === 200 && res.data) {
+      tableData.value = res.data.records || [];
+      totalRecords.value = res.data.total || 0;
+    }
+  }).catch((err) => {
+    console.error('分页查询错误:', err);
+    Message.error('获取数据失败');
   })
 }
 
@@ -27,9 +32,21 @@ const typeList = ref()
 const loading = ref(true);
 onMounted(() => {
   userInfoListApi(status).then((res) => {
-    tableData.value = res.data.records;
-    totalRecords.value = res.data.total;
+    if (res.code === 200 && res.data) {
+      tableData.value = res.data.records || [];
+      totalRecords.value = res.data.total || 0;
+    } else {
+      tableData.value = [];
+      totalRecords.value = 0;
+      Message.error('获取用户列表失败');
+    }
     loading.value = false;
+  }).catch((err) => {
+    console.error('获取用户列表错误:', err);
+    tableData.value = [];
+    totalRecords.value = 0;
+    loading.value = false;
+    Message.error('获取用户列表失败，请检查后端服务');
   })
   getRoleListAPI().then((res) => {
     roleList.value = res.data
@@ -60,13 +77,21 @@ const reviseType = async (newTypeId, record) => {
 }
 
 // 删除操作
-const del = ref(false);
-const delClick = () => {
-  del.value = true;
-};
-const delOk = () => {
-
-  del.value = false;
+const delOk = (record) => {
+  deleteUserAPI({uid: record.uid}).then((res) => {
+    if (res.code === 200) {
+      Message.success(res.msg)
+      // 刷新列表
+      userInfoListApi(status).then((res) => {
+        if (res.code === 200 && res.data) {
+          tableData.value = res.data.records || [];
+          totalRecords.value = res.data.total || 0;
+        }
+      })
+    } else {
+      Message.error(res.msg)
+    }
+  })
 };
 
 
@@ -111,10 +136,10 @@ const delOk = () => {
         <template #columns>
           <a-table-column align="center" title="姓名">
             <template #cell="{ record }">
-              <span>{{ record.nickname || record.username }}</span>
+              <span>{{ record.nickName || record.userName }}</span>
             </template>
           </a-table-column>
-          <a-table-column align="center" data-index="username" title="账号"></a-table-column>
+          <a-table-column align="center" data-index="userName" title="账号"></a-table-column>
           <a-table-column align="center" data-index="phone" title="手机号"></a-table-column>
           <a-table-column align="center" data-index="email" title="邮箱"></a-table-column>
           <a-table-column align="center" data-index="address" title="地址"></a-table-column>
@@ -131,8 +156,8 @@ const delOk = () => {
           </a-table-column>
           <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
-              <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                <a-button class="delete-button" status="danger" type="text" @click="delClick" @ok="delOk">
+              <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
+                <a-button class="delete-button" status="danger" type="text">
                   <template #icon>
                     <icon-delete/>
                   </template>

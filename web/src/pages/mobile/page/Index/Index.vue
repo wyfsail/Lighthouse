@@ -6,6 +6,7 @@ import {homePageListApi} from "@/api/appPages.js";
 import {formatDate} from "@/utils/date.js";
 import {router} from "@/router/index.js";
 import {cityInfo} from "@/api/ai.js";
+import defaultAvatar from "@/assets/images/computer/avatar.png";
 
 const pageList = ref([])
 const cityInfos = ref({
@@ -29,6 +30,12 @@ const getPage = () => {
 const handleToDetail = (id) => {
   router.push({name: "m-page-detail", query: {page: id}})
 }
+const handleToEditor = () => {
+  router.push("/m/page/editor")
+}
+const handleToScan = () => {
+  router.push("/m/page/scan")
+}
 const onRefresh = () => {
   getPage()
 };
@@ -46,6 +53,9 @@ onMounted(() => {
   <div class="home-container">
     <van-pull-refresh v-model="loading" @refresh="onRefresh" lazy-render>
       <div v-if="load" class="swipe-container">
+        <div class="scan-btn-top" @click="handleToScan">
+            <van-icon name="scan" size="24" color="#fff" />
+        </div>
         <van-image width="100%" height="200px" :src="cityInfos.img">
           <template v-slot:loading>
             <van-loading type="spinner" size="20"/>
@@ -80,7 +90,7 @@ onMounted(() => {
           <div class="page-item" @click="handleToDetail(item.id)" v-for="(item,index) in pageList" :key="index">
             <div class="header">
               <div class="user-detail">
-                <img :src="item.user.avatar" alt="avatar" class="avatar"/>
+                <img :src="item.user.avatar || defaultAvatar" @error="(e) => e.target.src = defaultAvatar" alt="avatar" class="avatar"/>
                 <span class="nickname">{{ item.user.name }}</span>
               </div>
               <div class="tag" v-if="item.topic!==null||item.topic!==''">
@@ -108,12 +118,39 @@ onMounted(() => {
       </div>
       <van-skeleton v-for="item in 5" v-else title avatar :row="3"/>
       <van-back-top right="5vw" bottom="10vh"></van-back-top>
+      
+      <!-- 悬浮发布按钮 -->
+      <div class="publish-btn" @click="handleToEditor">
+        <van-icon name="plus" size="24" color="#fff" />
+      </div>
     </van-pull-refresh>
   </div>
 </template>
 
 <style scoped lang="scss">
 .home-container {
+  .publish-btn {
+    position: fixed;
+    right: 5vw;
+    bottom: 18vh;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #7F7FD5 0%, #86A8E7 50%, #91EAE4 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 990;
+    cursor: pointer;
+    transition: all 0.3s;
+
+    &:active {
+      transform: scale(0.9);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+  }
+
   h5 {
     display: block;
     margin-block-start: 0;
@@ -133,6 +170,22 @@ onMounted(() => {
     width: calc(100% - 20px);
     padding: 10px 10px;
     background: #fff;
+    position: relative; // 确保定位基准
+
+    .scan-btn-top {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 100;
+        background: rgba(0,0,0,0.3);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(4px);
+    }
 
     .info {
       line-height: 30px;

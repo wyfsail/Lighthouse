@@ -39,7 +39,14 @@ export const updateUserTypeApi = async ({userId: userId, typeId: typeId}) => {
 }
 
 /**
- 获取用户目录类型
+ * 删除用户API
+ */
+export const deleteUserAPI = async ({uid: uid}) => {
+    return http.post("/sys/user/delete", {uid: uid})
+}
+
+/**
+ * 获取用户目录类型
  */
 export const userMenuList = async () => {
     return http.get("/user/menu")
@@ -59,4 +66,82 @@ export const getRoleTree = async () => {
     return http.get("/sys/role/tree")
 }
 
+/**
+ * 删除角色API
+ */
+export const deleteRoleAPI = async ({id: id}) => {
+    return http.post("/sys/role/delete", {id: id})
+}
+
+/**
+ * 上传文件
+ */
+export const uploadFileAPI = async (formData) => {
+    return http.post("/file/upload", formData, {
+        'Content-Type': undefined
+    })
+}
+
+/**
+ * 更新用户头像
+ */
+export const updateUserAvatarAPI = async (avatar) => {
+    return http.post("/user/updateAvatar", {avatar: avatar})
+}
+
+/**
+ * 获取预警列表
+ */
+export const getWarningListAPI = async () => {
+    return http.get("/sys/warning/list")
+}
+
+/**
+ * 处理预警
+ */
+export const handleWarningAPI = async (id, action) => {
+    return http.post("/sys/warning/handle", {id, action})
+}
+
+/**
+ * 获取用户画像列表（管理端）
+ */
+export const getUserProfileListAPI = async ({current, size}) => {
+    return http.get("/sys/profile/list", {current, size})
+}
+
+/**
+ * 获取用户画像详情（管理端）
+ */
+export const getUserProfileDetailAPI = async (userId) => {
+    return http.get(`/sys/profile/detail/${userId}`)
+}
+
+/**
+ * 获取通知公告列表（管理端）
+ */
+export const getAnnouncementListAPI = async ({current, size}) => {
+    return http.get("/sys/announcement/list", {current, size})
+}
+
+/**
+ * 创建通知公告
+ */
+export const createAnnouncementAPI = async (data) => {
+    return http.post("/sys/announcement/create", data)
+}
+
+/**
+ * 删除通知公告
+ */
+export const deleteAnnouncementAPI = async (id) => {
+    return http.post("/sys/announcement/delete", {}, {params: {id}})
+}
+
+/**
+ * 更新通知公告
+ */
+export const updateAnnouncementAPI = async (data) => {
+    return http.post("/sys/announcement/update", data)
+}
 

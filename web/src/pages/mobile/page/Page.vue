@@ -12,8 +12,8 @@ import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 
 const eventStore = useEventStore();
 const store = useDataStore()
-const bottomShowList = ref(["/m/page/setting", "/m/page/detail", "/m/page/my", "/m/page/editor", "/m/page/vr", "/m/page/survey", "/m/page/chat", "/m/page/question"])
-const topShowList = ref(["/m/page/setting", "/m/page/detail", "/m/page/my", "/m/page/editor", "/m/page/vr", "/m/page/survey", "/m/page/chat", "/m/page/question"])
+const bottomShowList = ref(["/m/page/setting", "/m/page/detail", "/m/page/my", "/m/page/editor", "/m/page/vr", "/m/page/survey", "/m/page/chat", "/m/page/question", "/m/page/relax-test", "/m/page/relax/whitenoise", "/m/page/relax/game/wood-fish", "/m/page/relax/game/whac-a-mole", "/m/page/scan"])
+const topShowList = ref(["/m/page/setting", "/m/page/detail", "/m/page/my", "/m/page/editor", "/m/page/vr", "/m/page/survey", "/m/page/chat", "/m/page/question", "/m/page/relax-test", "/m/page/relax/whitenoise", "/m/page/relax/game/wood-fish", "/m/page/relax/game/whac-a-mole", "/m/page/scan"])
 const getCurrentBottomShow = computed(() => {
   return !bottomShowList.value.includes(router.currentRoute.value.path);
 })

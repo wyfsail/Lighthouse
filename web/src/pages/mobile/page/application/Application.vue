@@ -35,10 +35,16 @@ const itemList = ref([
     url: "/m/page/chat"
   },
   {
-    name: "问题解答",
+    name: "心理咨询",
     icon: "mobile-chat",
     color: "",
     url: "/m/page/question"
+  },
+  {
+    name: "减压空间",
+    icon: "mobile-chat",
+    color: "",
+    url: "/m/page/relax"
   },
 ])
 
@@ -113,5 +119,11 @@ const handleToPath = (data) => {
   grid-column: span 6 / span 6;
   background: linear-gradient(rgb(247, 247, 255) 0%, rgb(236, 236, 255) 100%);
   color: #A871E3;
+}
+
+.content5 {
+  grid-column: span 6 / span 6;
+  background: linear-gradient(rgb(255, 245, 235) 0%, rgb(255, 235, 220) 100%);
+  color: #FF7D00;
 }
 </style>

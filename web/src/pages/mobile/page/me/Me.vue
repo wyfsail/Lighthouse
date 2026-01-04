@@ -4,9 +4,136 @@ import {router} from "@/router/index.js";
 import {onMounted, reactive, ref} from "vue"
 import {useDataStore} from "@/stores/index.js";
 import {getBullyingAPI, getUserAPI} from "@/api/ai.js";
+import defaultAvatar from "@/assets/images/computer/avatar.png";
+import { Uploader as VanUploader, showToast } from 'vant';
+import { uploadFileAPI, updateUserAvatarAPI } from "@/api/computer/system.js";
+import { getWeeklyReportAPI } from "@/api/mobile/report";
+import { addMoodAPI } from "@/api/mobile/mood";
 
 const store = useDataStore()
 const showSelf = ref("load")
+const showReportDialog = ref(false)
+const reportContent = ref("")
+const reportLoading = ref(false)
+const moodDialog = ref(false)
+const selectedMood = ref("")
+const moodNote = ref("")
+
+const simpleMarkdownRender = (text) => {
+    if (!text) return '';
+    text = text.replace(/^```.*$/gm, '');
+    const lines = text.split('\n');
+    let html = '';
+    let inUl = false;
+    let inOl = false;
+    const flush = () => {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+    };
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) {
+            flush();
+            html += '<div class="md-gap"></div>';
+            continue;
+        }
+        if (line.startsWith('【') && line.endsWith('】')) {
+            flush();
+            html += `<h3>${line.slice(1, -1)}</h3>`;
+            continue;
+        }
+        if (line.startsWith('### ')) {
+            flush();
+            html += `<h3>${line.slice(4)}</h3>`;
+            continue;
+        }
+        if (line.startsWith('## ')) {
+            flush();
+            html += `<h2>${line.slice(3)}</h2>`;
+            continue;
+        }
+        if (line.startsWith('# ')) {
+            flush();
+            html += `<h1>${line.slice(2)}</h1>`;
+            continue;
+        }
+        const onlyBold = line.match(/^\*\*(.+?)\*\*$/);
+        if (onlyBold) {
+            if (!inUl) { flush(); html += '<ul>'; inUl = true; }
+            html += `<li><strong>${onlyBold[1]}</strong></li>`;
+            continue;
+        }
+        if (/^[-*]\s+/.test(line)) {
+            if (!inUl) { flush(); html += '<ul>'; inUl = true; }
+            html += `<li>${line.replace(/^[-*]\s+/, '')}</li>`;
+            continue;
+        }
+        if (/^\d+\.\s+/.test(line)) {
+            if (!inOl) { flush(); html += '<ol>'; inOl = true; }
+            html += `<li>${line.replace(/^\d+\.\s+/, '')}</li>`;
+            continue;
+        }
+        flush();
+        html += `<p>${line.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</p>`;
+    }
+    flush();
+    return html;
+}
+
+const handleGenerateReport = async () => {
+    showReportDialog.value = true
+    reportLoading.value = true
+    reportContent.value = ""
+    try {
+        const res = await getWeeklyReportAPI()
+        if (res.code === 200) {
+            reportContent.value = res.data
+        } else {
+            reportContent.value = "生成失败，请稍后再试。"
+        }
+    } catch (e) {
+        reportContent.value = "网络错误，请检查连接。"
+    } finally {
+        reportLoading.value = false
+    }
+}
+
+const afterRead = async (file) => {
+  const formData = new FormData();
+  formData.append('file', file.file);
+  
+  showToast.loading({
+    message: '上传中...',
+    forbidClick: true,
+    duration: 0
+  });
+
+  try {
+    const res = await uploadFileAPI(formData);
+    if (res.code === 200) {
+      // 如果返回的是完整的URL（http开头），则直接使用
+      let avatarUrl = res.data;
+      if (!avatarUrl.startsWith('http')) {
+          // 拼接 /api 前缀以通过代理访问后端
+          avatarUrl = "/api" + avatarUrl;
+      }
+      const updateRes = await updateUserAvatarAPI(avatarUrl);
+      if (updateRes.code === 200) {
+        showToast.success('头像更新成功');
+        store.user.avatar = avatarUrl;
+      } else {
+        showToast.fail(updateRes.msg || '更新头像失败');
+      }
+    } else {
+      showToast.fail(res.msg || '上传失败');
+    }
+  } catch (error) {
+    console.error(error);
+    showToast.fail('上传出错');
+  } finally {
+    showToast.clear();
+  }
+}
 
 const state = reactive({
   tags: [],
@@ -45,9 +172,11 @@ onMounted(() => {
   <div class="me-container">
     <div class="me-detail">
       <div class="detail">
-        <div class="avatar">
-          <img alt="" :src="store.user.avatar" class="img"/>
-        </div>
+        <van-uploader :after-read="afterRead" :show-upload="false">
+          <div class="avatar">
+            <img alt="" :src="store.user.avatar || defaultAvatar" @error="(e) => e.target.src = defaultAvatar" class="img"/>
+          </div>
+        </van-uploader>
         <div class="info">
           <p class="nickname">{{ store.user.nickName }}</p>
           <p class="uid">uid:{{ store.user.uid }}</p>
@@ -72,6 +201,30 @@ onMounted(() => {
         <span>关注</span>
       </div>
     </div>
+
+    <!-- 情感周报入口 -->
+    <div class="report-entry" @click="handleGenerateReport">
+      <div class="left">
+        <span class="icon">📊</span>
+        <span class="text">生成本周情感周报</span>
+      </div>
+      <div class="right">
+        <span class="tag">AI 定制</span>
+        <van-icon name="arrow" color="#999" />
+      </div>
+    </div>
+
+    <div class="report-entry" @click="moodDialog = true">
+      <div class="left">
+        <span class="icon">📝</span>
+        <span class="text">今日心情打卡</span>
+      </div>
+      <div class="right">
+        <span class="tag">5 秒完成</span>
+        <van-icon name="arrow" color="#999" />
+      </div>
+    </div>
+
     <div class="self">
       <div class="empty" v-if="showSelf==='empty'">暂无用户专属名片</div>
       <div class="load" v-if="showSelf==='load'">
@@ -143,10 +296,144 @@ onMounted(() => {
         <Icon name="mobile-toright" class="icon" @click="handleToSetting"></Icon>
       </div>
     </div>
+    
+     <van-dialog v-model:show="showReportDialog" title="本周情感周报" confirm-button-text="收下这份关怀">
+         <div class="report-dialog-content">
+             <div v-if="reportLoading" class="loading-state">
+                 <van-loading color="#1989fa" vertical>AI 正在回顾你的一周...</van-loading>
+             </div>
+             <div v-else class="report-text" v-html="simpleMarkdownRender(reportContent)"></div>
+         </div>
+     </van-dialog>
+
+     <van-dialog v-model:show="moodDialog" title="今日心情" show-cancel-button confirm-button-text="保存"
+                 @confirm="() => { if(selectedMood){ addMoodAPI({ mood: selectedMood, note: moodNote }).then(() => { showToast.success('已记录'); moodDialog=false; selectedMood=''; moodNote=''; }) } else { showToast('请选择心情') } }">
+         <div class="mood-dialog">
+             <div class="mood-options">
+                 <span :class="['mood', selectedMood==='开心'?'active':'']" @click="selectedMood='开心'">😊 开心</span>
+                 <span :class="['mood', selectedMood==='平静'?'active':'']" @click="selectedMood='平静'">😌 平静</span>
+                 <span :class="['mood', selectedMood==='焦虑'?'active':'']" @click="selectedMood='焦虑'">😟 焦虑</span>
+                 <span :class="['mood', selectedMood==='疲惫'?'active':'']" @click="selectedMood='疲惫'">🥱 疲惫</span>
+                 <span :class="['mood', selectedMood==='沮丧'?'active':'']" @click="selectedMood='沮丧'">😞 沮丧</span>
+             </div>
+             <van-field v-model="moodNote" label="备注" placeholder="可写下此刻的感受" />
+         </div>
+     </van-dialog>
   </div>
 </template>
 
 <style scoped lang="scss">
+.report-entry {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    cursor: pointer;
+    
+    .left {
+        display: flex;
+        align-items: center;
+        .icon { font-size: 20px; margin-right: 10px; }
+        .text { font-size: 15px; font-weight: 500; color: #333; }
+    }
+    .right {
+        display: flex;
+        align-items: center;
+        .tag { 
+            font-size: 12px; 
+            color: #1989fa; 
+            background: rgba(25, 137, 250, 0.1); 
+            padding: 2px 6px; 
+            border-radius: 4px; 
+            margin-right: 5px; 
+        }
+     }
+ }
+ 
+ .report-dialog-content {
+     padding: 20px;
+     max-height: 60vh;
+     overflow-y: auto;
+     
+     .loading-state {
+         padding: 40px 0;
+         text-align: center;
+     }
+     
+     .report-text {
+         font-size: 14px;
+         line-height: 1.6;
+         color: #444;
+         text-align: justify;
+         
+         :deep(h3) {
+            color: #222;
+            font-size: 18px;
+            margin-top: 12px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-left: 4px solid #1989fa;
+            background: linear-gradient(90deg, rgba(25,137,250,0.08), rgba(25,137,250,0));
+            border-radius: 6px;
+          }
+         :deep(strong) {
+             color: #1989fa;
+             font-weight: 600;
+         }
+         :deep(h1) {
+             font-size: 22px;
+             font-weight: 700;
+             color: #333;
+             margin: 6px 0 12px;
+         }
+         :deep(h2) {
+             font-size: 20px;
+             font-weight: 600;
+             color: #333;
+             margin: 8px 0 12px;
+         }
+         :deep(p) {
+             margin: 10px 0;
+         }
+         :deep(ul), :deep(ol) {
+             padding-left: 18px;
+              margin: 10px 0 14px;
+          }
+          :deep(li) {
+              margin: 6px 0;
+          }
+          .md-gap {
+              height: 8px;
+          }
+      }
+  }
+ 
+ .mood-dialog {
+     padding: 10px;
+     .mood-options {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 10px;
+         margin-bottom: 10px;
+         .mood {
+             padding: 6px 10px;
+             border-radius: 16px;
+             background: #f5f5f5;
+             color: #333;
+             font-size: 13px;
+         }
+         .active {
+             background: rgba(25,137,250,0.1);
+             color: #1989fa;
+             border: 1px solid #1989fa;
+         }
+     }
+ }
 .me-container {
   padding: 10px;
 

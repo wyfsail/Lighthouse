@@ -19,6 +19,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -39,6 +41,24 @@ public class UserController {
         this.appInfoUtils = appInfoUtils;
         this.sysUserExtraService = sysUserExtraService;
         this.sysMenuService = sysMenuService;
+    }
+
+    @OperationLog(type = LogTypeEnum.USER, msg = "更新头像")
+    @Operation(summary = "更新头像")
+    @PostMapping("/updateAvatar")
+    public SaResult updateAvatar(@RequestBody Map<String, String> params) {
+        String avatar = params.get("avatar");
+        if (avatar == null) {
+            return SaResult.error("avatar为空");
+        }
+        Map<String, Object> map = new HashMap<>();
+        map.put("apiType", "updateUserData");
+        map.put("uid", StpUtil.getLoginId());
+        map.put("avatar", avatar);
+        // 调用SSO更新接口
+        Object resData = SaSsoUtil.getData("/sso/updateUserData", map);
+        System.out.println("sso-server 返回的信息：" + resData);
+        return SaResult.ok("更新成功");
     }
 
     /**

@@ -51,11 +51,14 @@ public class SysUserController {
     @Operation(summary = "获取用户列表")
     @GetMapping("/infoList")
     public SaResult getUserList(int current, int size) throws JsonProcessingException {
+        if (current <= 0 || size <= 0) {
+            return SaResult.error("分页参数错误");
+        }
         Map<String, Object> map = new HashMap<>();
         map.put("current", current);
         map.put("size", size);
         map.put("loginId", StpUtil.getLoginId());
-        map.put("cn-tecgui", StpUtil.getTokenValue());
+        map.put(StpUtil.getTokenName(), StpUtil.getTokenValue());
         
         Page<SysUserExtra> params=new Page<>(current, size);
         Page<SysUserExtra> temp=sysUserExtraService.page(params);
@@ -70,40 +73,6 @@ public class SysUserController {
         result.setSize(temp.getSize());
         result.setCurrent(temp.getCurrent());
         return SaResult.ok().setData(result);
-//        //发起请求
-//        Object resData = SaSsoUtil.getData("/user/userInfoList", map);
-//        //ObjectMapper对象
-//        ObjectMapper o = new ObjectMapper();
-//        //解析结果
-//        SaResult temp = o.readValue((String) resData, SaResult.class);
-//        //转为json
-//        String json = o.writeValueAsString(temp.getData());
-//        //结果转换
-//        PageResult<Object> userInfo = o.readValue(json, PageResult.class);
-//        PageResult<Map<String, Object>> pageResult = new PageResult<>();
-//        pageResult.setTotal(userInfo.getTotal());
-//        pageResult.setCurrent(userInfo.getCurrent());
-//        pageResult.setSize(userInfo.getSize());
-//        pageResult.setRecords(new ArrayList<>());
-//        //插入额外数据
-//        List<Long> idList = new ArrayList<>();
-//        for (Object user : userInfo.getRecords()) {
-//            Map<String, Object> t = ObjectUtils.objectToMap(user);
-//            idList.add((long) t.get("uid"));
-//        }
-//        List<Map<String, Object>> userExtraList = sysUserExtraService.selectListByIds(idList);
-//        for (Object user : userInfo.getRecords()) {
-//            for (Map<String, Object> userExtra : userExtraList) {
-//                Map<String, Object> t = ObjectUtils.objectToMap(user);
-//                if (t.get("uid").equals(userExtra.get("uid"))) {
-//                    t.put("uid", String.valueOf(t.get("uid")));
-//                    t.put("role", userExtra.get("role"));
-//                    t.put("type", userExtra.get("type"));
-//                    pageResult.getRecords().add(t);
-//                }
-//            }
-//        }
-//        return SaResult.ok().setData(pageResult);
     }
 
     /**
@@ -147,6 +116,25 @@ public class SysUserController {
             return SaResult.ok("更新成功");
         } else {
             return SaResult.error("更新失败");
+        }
+    }
+
+    /**
+     * 删除用户
+     */
+    @OperationLog(type = LogTypeEnum.SYS, msg = "删除用户", kind = OPerationEnum.DELETE)
+    @Operation(summary = "删除用户")
+    @PostMapping("/delete")
+    public SaResult deleteUser(@RequestBody Map<String, String> params) {
+        String uid = params.get("uid");
+        if (uid == null || uid.isEmpty()) {
+            return SaResult.error("uid为空");
+        }
+        // 这里只是删除了 user_extra 表的记录，实际生产环境可能需要级联删除或软删除
+        if (sysUserExtraService.removeById(uid)) {
+            return SaResult.ok("删除成功");
+        } else {
+            return SaResult.error("删除失败");
         }
     }
 }

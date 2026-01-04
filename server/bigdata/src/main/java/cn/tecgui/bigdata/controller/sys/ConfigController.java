@@ -74,10 +74,19 @@ public class ConfigController {
         List<NameValueVO> result = new ArrayList<>();
         for (SysUserExtra sysUserExtra : list) {
             UserInfoVO user = appInfoUtils.getUserInfo(String.valueOf(sysUserExtra.getUid()));
-            NameValueVO userNameUidVO = new NameValueVO(
-                    user.getNickname().isEmpty() ? user.getUsername() : user.getNickname(),
-                    String.valueOf(sysUserExtra.getUid()));
-            result.add(userNameUidVO);
+            if (user != null) {
+                String name = user.getNickname();
+                if (name == null || name.isEmpty()) {
+                    name = user.getUsername();
+                }
+                if (name == null) {
+                    name = "Unknown";
+                }
+                NameValueVO userNameUidVO = new NameValueVO(
+                        name,
+                        String.valueOf(sysUserExtra.getUid()));
+                result.add(userNameUidVO);
+            }
         }
         return SaResult.ok().setData(result);
     }

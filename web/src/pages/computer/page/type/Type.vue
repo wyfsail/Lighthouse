@@ -1,7 +1,8 @@
 <!--帖子管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {pagesInfoListApi, pageTypeListApi} from "@/api/computer/page.js";
+import {pageTypeListApi, addTypeAPI, deleteTypeAPI} from "@/api/computer/page.js";
+import {Message} from "@arco-design/web-vue";
 
 const rowSelection = reactive({
   type: 'checkbox',
@@ -30,7 +31,7 @@ const typeData = ref([])
 const handleChangePage = (current) => {
   status.current = current;
   pageTypeListApi(status).then((res) => {
-    typeData.value = res.data.records
+    typeData.value = res.data
   })
 }
 
@@ -43,24 +44,38 @@ onMounted(() => {
   })
 })
 
-//查看操作
-const revise = ref(false);
-const handleClick = async () => {
-
-  revise.value = true;
+// 新增操作
+const addVisible = ref(false);
+const newType = reactive({name: ''});
+const handleAdd = () => {
+  addVisible.value = true;
 };
-const handleOk = () => {
-
-  revise.value = false;
+const addOk = () => {
+  addTypeAPI(newType).then((res) => {
+    if (res.code === 200) {
+      Message.success(res.msg)
+      pageTypeListApi(status).then((res) => {
+        typeData.value = res.data
+      })
+    } else {
+      Message.error(res.msg)
+    }
+  })
+  addVisible.value = false;
 };
 
 //删除操作
-const del = ref(false);
-const delClick = () => {
-  del.value = true;
-};
-const delOk = () => {
-  del.value = false;
+const delOk = (record) => {
+  deleteTypeAPI({id: record.value}).then((res) => {
+    if (res.code === 200) {
+      Message.success(res.msg)
+      pageTypeListApi(status).then((res) => {
+        typeData.value = res.data
+      })
+    } else {
+      Message.error(res.msg)
+    }
+  })
 };
 
 </script>
@@ -74,7 +89,7 @@ const delOk = () => {
       <div>
         <a-button type="primary">搜索</a-button>
         <a-button>重置</a-button>
-        <a-button type="primary">新增类型</a-button>
+        <a-button type="primary" @click="handleAdd">新增类型</a-button>
         <a-button status="danger">批量删除</a-button>
       </div>
     </div>
@@ -92,8 +107,8 @@ const delOk = () => {
           <a-table-column align="center" data-index="optional" title="操作">
             <template #cell="{record}" class="option">
               <a-space>
-                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                  <a-button class="delete-button" status="danger" type="text" @click="delClick" @ok="delOk">
+                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
+                  <a-button class="delete-button" status="danger" type="text">
                     <template #icon>
                       <icon-delete/>
                     </template>
@@ -106,6 +121,18 @@ const delOk = () => {
         </template>
       </a-table>
     </div>
+
+    <!--新增-->
+    <a-modal v-model:visible="addVisible" @ok="addOk">
+      <template #title>
+        新增类型
+      </template>
+      <a-form :model="newType" :style="{ width: '450px' }">
+        <a-form-item field="name" label="类型名称">
+          <a-input v-model="newType.name"/>
+        </a-form-item>
+      </a-form>
+    </a-modal>
   </div>
 </template>
 

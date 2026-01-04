@@ -131,7 +131,10 @@ function onIconGroupLeave() {
 
   .content {
     background: url("@/assets/images/computer/background.jpg");
-    background-size: 100% 100%;
+    background-color: #1a1a1a; /* Fallback color */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     height: 100%;
     position: relative;
     display: flex;

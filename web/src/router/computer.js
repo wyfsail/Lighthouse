@@ -148,6 +148,24 @@ const computerRoutes = [
                     auth: true,
                     role: "sys:method:manager"
                 }
+            },
+            {
+                path: "warning",
+                name: "warning-pc",
+                component: () => import("@/pages/computer/page/warning/Warning.vue"),
+                meta: {
+                    auth: true,
+                    role: "sys:warning:manager"
+                }
+            },
+            {
+                path: "profile",
+                name: "profile-pc",
+                component: () => import("@/pages/computer/page/profile/Profile.vue"),
+                meta: {
+                    auth: true,
+                    role: "sys:profile:manager"
+                }
             }
         ]
     },

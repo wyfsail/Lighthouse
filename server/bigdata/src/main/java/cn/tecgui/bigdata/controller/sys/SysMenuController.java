@@ -7,9 +7,11 @@ import cn.tecgui.bigdata.annotations.OPerationEnum;
 import cn.tecgui.bigdata.annotations.OperationLog;
 import cn.tecgui.bigdata.domain.sys.SysMenu;
 import cn.tecgui.bigdata.service.sys.SysMenuService;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -49,6 +51,12 @@ public class SysMenuController {
     @Operation(summary = "更新菜单信息")
     @PostMapping("/update")
     public SaResult updateMenu(@RequestBody SysMenu sysMenu) {
+        if (sysMenu.getId() == null) {
+            return SaResult.error("ID不能为空");
+        }
+        if (StringUtils.isEmpty(sysMenu.getName())) {
+            return SaResult.error("菜单名称不能为空");
+        }
         UpdateWrapper<SysMenu> updateWrapper = new UpdateWrapper<>();
         updateWrapper.eq("id", sysMenu.getId());
         boolean flag = sysMenuService.update(sysMenu, updateWrapper);
@@ -69,6 +77,9 @@ public class SysMenuController {
     @Operation(summary = "添加菜单")
     @PostMapping("/add")
     public SaResult addMenu(@RequestBody SysMenu sysMenu) {
+        if (StringUtils.isEmpty(sysMenu.getName())) {
+            return SaResult.error("菜单名称不能为空");
+        }
         boolean flag = sysMenuService.save(sysMenu);
         if (flag) {
             return SaResult.ok("添加成功");
@@ -87,6 +98,14 @@ public class SysMenuController {
     @Operation(summary = "删除菜单")
     @PostMapping("/delete")
     public SaResult deleteMenu(@RequestBody SysMenu sysMenu) {
+        if (sysMenu.getId() == null) {
+            return SaResult.error("ID不能为空");
+        }
+        // Check if there are sub-menus
+        long count = sysMenuService.count(new QueryWrapper<SysMenu>().eq("parent", sysMenu.getId()));
+        if (count > 0) {
+            return SaResult.error("存在子菜单，不允许删除");
+        }
         boolean flag = sysMenuService.removeById(sysMenu.getId());
         if (flag) {
             return SaResult.ok("删除成功");

@@ -48,7 +48,7 @@ const showSearch = ref(false)
       <van-popover v-model:show="popoverShow" @select="onSelect" placement="bottom-end">
         <div class="popover-item" @click="handleAddPage">
           <Icon name="mobile-editor" :size="20"></Icon>
-          <span>编辑</span>
+          <span>发布帖子</span>
         </div>
         <template #reference>
           <Icon :size="20" name="mobile-addRound" v-if="currentShow"></Icon>

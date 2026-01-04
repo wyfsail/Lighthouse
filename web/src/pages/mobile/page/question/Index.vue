@@ -1,5 +1,6 @@
 <template>
     <div class="chat-container">
+        <BackStatusBar title="AI 心理咨询师" />
         <!-- 聊天记录区域 -->
         <div class="chat-messages" ref="messageContainer">
             <div v-for="(message, index) in historyList" :key="index"
@@ -41,26 +42,52 @@
 
 <script setup>
 import {ref, onMounted, nextTick, onUnmounted} from 'vue'
-import { sendMessage,load,historyList } from '@/utils/Doubao'
 import {useDataStore} from "@/stores/index.js";
 import AIAvatar from "@/assets/images/computer/avatar.png"
+import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
+import {http} from "@/utils/http.js";
 
 const store=useDataStore()
 const inputMessage = ref('')
 const messageContainer = ref(null)
+const load = ref(false)
+const historyList = ref([])
 
 // 发送消息
 const handleSend = async () => {
     if (!inputMessage.value.trim() || load.value) return
-    // 发送消息
-    await sendMessage(inputMessage.value)
+    const content = inputMessage.value
+    
+    // 用户消息上屏
+    historyList.value.push({
+        role: "user",
+        content: content
+    })
 
     // 清空输入框
     inputMessage.value = ''
+    load.value = true
 
     // 滚动到底部
     await nextTick()
     scrollToBottom()
+    
+    // 调用后端接口
+    http.get("/ai/data/psychologist", { content: content }).then(res => {
+        historyList.value.push({
+            role: "assistant",
+            content: res.data
+        })
+        load.value = false
+        nextTick(() => scrollToBottom())
+    }).catch(err => {
+        historyList.value.push({
+            role: "assistant",
+            content: "抱歉，我暂时无法回应，请稍后再试。"
+        })
+        load.value = false
+        nextTick(() => scrollToBottom())
+    })
 }
 
 // 滚动到底部
@@ -73,13 +100,10 @@ const scrollToBottom = () => {
 
 onMounted(() => {
     scrollToBottom()
-  historyList.value.push({
-    "role":"assistant",
-    "content":"您好，请问有什么问题我可以帮您吗？"
-  })
-})
-onUnmounted(()=>{
-  historyList.value=[]
+    historyList.value.push({
+        "role":"assistant",
+        "content":"您好，我是您的专属AI心理咨询师。如果您有任何烦恼或困惑，都可以和我说，我会用心倾听并为您提供帮助。"
+    })
 })
 </script>
 

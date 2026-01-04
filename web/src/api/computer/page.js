@@ -35,8 +35,33 @@ export const pageTopicListAPI = async () => {
     return await http.get("page/topic/list")
 }
 /**
+ * 新增文章话题
+ */
+export const addTopicAPI = async (data) => {
+    return await http.post("/page/topic/add", data)
+}
+/**
+ * 删除文章话题
+ */
+export const deleteTopicAPI = async ({id: id}) => {
+    return await http.post("/page/topic/delete", {id: id})
+}
+
+/**
  * 获取文章类型列表
  */
 export const pageTypeListApi = async () => {
     return await http.get("/page/type/list")
+}
+/**
+ * 新增文章类型
+ */
+export const addTypeAPI = async (data) => {
+    return await http.post("/page/type/add", data)
+}
+/**
+ * 删除文章类型
+ */
+export const deleteTypeAPI = async ({id: id}) => {
+    return await http.post("/page/type/delete", {id: id})
 }

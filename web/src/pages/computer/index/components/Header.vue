@@ -1,11 +1,14 @@
 <script setup>
 import {router} from "@/router/index.js"
-import {onMounted} from "vue";
+import {onMounted, ref} from "vue";
 import {getUserInfo, isLoginApi} from "@/api/auth.js";
 import {useDataStore} from "@/stores/index.js";
 import {handleLogin, handleLogout} from "@/utils/auth.js";
 
 const store = useDataStore()
+const qrCodeUrl = ref('')
+const isLocal = ref(false)
+
 const handleToLogin = () => {
   handleLogin()
 }
@@ -15,7 +18,25 @@ const handleToPage = () => {
 const handleToView = () => {
   router.push("/visualization")
 }
+
+const generateQRCode = () => {
+  // 获取当前地址
+  const origin = window.location.origin;
+  // 移动端地址
+  const mobileUrl = `${origin}/m`;
+  
+  // 检测是否为本地回环地址
+  const hostname = window.location.hostname;
+  if (hostname === 'localhost' || hostname === '127.0.0.1') {
+      isLocal.value = true;
+  }
+  
+  // 使用在线API生成二维码，避免引入额外依赖导致构建问题
+  qrCodeUrl.value = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(mobileUrl)}`;
+}
+
 onMounted(() => {
+  generateQRCode()
   isLoginApi().then(res => {
     if (res.data.isLogin) {
       getUserInfo().then(res => {
@@ -39,8 +60,10 @@ onMounted(() => {
         </div>
         <template #content>
           <div class="hover-panel">
-            <img alt="移动端" class="img" src="@/assets/images/computer/qr.png">
+            <img v-if="qrCodeUrl" :src="qrCodeUrl" class="img" alt="扫码访问移动端">
+            <div v-else class="img-placeholder">生成中...</div>
             <p>扫码访问移动端</p>
+            <p v-if="isLocal" class="warning-text">当前为本地地址<br>手机可能无法访问<br>请使用局域网IP</p>
           </div>
         </template>
       </a-trigger>
@@ -126,7 +149,7 @@ onMounted(() => {
 
 .hover-panel {
   width: 150px;
-  height: 180px;
+  height: auto;
   padding: 10px 20px;
   border-radius: 10px;
   background-color: #ffffff;
@@ -140,6 +163,24 @@ onMounted(() => {
   .img {
     width: 150px;
     height: 150px;
+  }
+  
+  .img-placeholder {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    color: #999;
+    margin-bottom: 5px;
+  }
+  
+  .warning-text {
+    font-size: 12px;
+    color: #ff4d4f;
+    margin-top: 8px;
+    line-height: 1.4;
   }
 }
 </style>

@@ -25,7 +25,21 @@ import {
     Checkbox,
     CheckboxGroup,
     Form,
-    Loading
+    Loading,
+    Icon,
+    Grid,
+    GridItem,
+    ActionSheet,
+    Tab,
+    Tabs,
+    FloatingBubble,
+    CellGroup,
+    Tag,
+    List,
+    Calendar,
+    NavBar,
+    Uploader,
+    Dialog
 } from "vant";
 import {
     Skeleton,
@@ -82,6 +96,20 @@ export const install = (app) => {
     app.use(CheckboxGroup)
     app.use(Form)
     app.use(Loading)
+    app.use(Icon)
+    app.use(Grid)
+    app.use(GridItem)
+    app.use(ActionSheet)
+    app.use(Tab)
+    app.use(Tabs)
+    app.use(FloatingBubble)
+    app.use(CellGroup)
+    app.use(Tag)
+    app.use(List)
+    app.use(Calendar)
+    app.use(NavBar)
+    app.use(Uploader)
+    app.use(Dialog)
     Message._context = app._context;
 
 

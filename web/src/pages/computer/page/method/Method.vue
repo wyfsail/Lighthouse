@@ -178,7 +178,7 @@ const handleMenuClick = (item) => {
             <a-table-column align="center" data-index="id" title="id"></a-table-column>
             <a-table-column align="center" title="用户名称">
               <template #cell="{ record }">
-                <span>{{ record.user.nickname || record.user.username }}</span>
+                <span>{{ record.user?.nickname || record.user?.username || '未知用户' }}</span>
               </template>
             </a-table-column>
             <a-table-column align="center" data-index="startTime" title="开始时间">

@@ -146,7 +146,8 @@ public class SysUser implements Serializable {
             b[1] = (new Integer(lowPos).byteValue());
             try {
                 str = new String(b, "GBK"); // 转成中文
-            } catch (UnsupportedEncodingException ignored) {
+            } catch (UnsupportedEncodingException e) {
+                throw new RuntimeException("GBK encoding not supported", e);
             }
             ret.append(str);
         }

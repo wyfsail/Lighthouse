@@ -10,6 +10,7 @@ import {addCommonApi, commonPageListApi,} from "@/api/appComments.js";
 import {Message} from "@arco-design/web-vue";
 import {pageMethodAPI} from "@/api/computer/page.js";
 import {appThumbsUpAPI} from "@/api/computer/common.js";
+import defaultAvatar from "@/assets/images/computer/avatar.png";
 
 const commentRef = ref(null)
 const route = useRoute()
@@ -181,7 +182,7 @@ onUnmounted(() => {
     <BackStatusBar class="status-bar" title="详情"></BackStatusBar>
     <div class="detail-container">
       <div class="user-detail">
-        <img :src="page.user.avatar" alt="avatar" class="avatar"/>
+        <img :src="page.user.avatar || defaultAvatar" @error="(e) => e.target.src = defaultAvatar" alt="avatar" class="avatar"/>
         <span class="nickname">{{ page.user.name }}</span>
       </div>
       <div class="body">
@@ -207,7 +208,7 @@ onUnmounted(() => {
         <div class="comments" v-for="(item,index) in commonList" :key="index">
           <div class="common-item" @click="handleToComments(item,false)">
             <div class="user-info">
-              <img :src="page.user.avatar" alt="avatar" class="avatar"/>
+              <img :src="item.user.avatar || defaultAvatar" @error="(e) => e.target.src = defaultAvatar" alt="avatar" class="avatar"/>
             </div>
             <div class="content">
               <div class="top">
@@ -226,7 +227,7 @@ onUnmounted(() => {
           <div class="common-item item-coll" v-for="(it,index) in item.children" :key="index"
                @click="handleToComments(it,true)">
             <div class="user-info">
-              <img :src="page.user.avatar" alt="avatar" class="avatar"/>
+              <img :src="it.user.avatar || defaultAvatar" @error="(e) => e.target.src = defaultAvatar" alt="avatar" class="avatar"/>
             </div>
             <div class="content">
               <div class="top">

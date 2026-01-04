@@ -70,13 +70,14 @@ export const http = {
             params: data,
         });
     },
-    post: (url, data) => {
+    post: (url, data, headers = {}) => {
         return request.request({
             url: url,
             method: "POST",
             data: data,
             headers: {
                 "Content-Type": "application/json;charset=UTF-8",
+                ...headers
             },
         });
     },

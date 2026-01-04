@@ -15,10 +15,10 @@ export const pageListApi = async ({id: id}) => {
 }
 
 /**
- 删除评论
- */
+删除评论
+*/
 export const commentsDelete = async ({id: id}) => {
-    return await http.get("/common/delete", {id: id})
+   return await http.post("/comments/delete", {id: id})
 }
 
 /**

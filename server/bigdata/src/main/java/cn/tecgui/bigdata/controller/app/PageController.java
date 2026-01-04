@@ -128,7 +128,11 @@ public class PageController {
     @OperationLog(type = LogTypeEnum.PAGE, msg = "删除文章")
     @Operation(summary = "删除文章")
     @PostMapping("/delete")
-    public SaResult delete(@RequestBody String id) {
+    public SaResult delete(@RequestBody Map<String, String> params) {
+        String id = params.get("id");
+        if (id == null) {
+            return SaResult.error("id为空");
+        }
         if (appPagesService.removeById(id)) {
             return SaResult.ok("删除成功");
         } else {
@@ -154,9 +158,19 @@ public class PageController {
             headers.setContentType(MediaType.APPLICATION_JSON);
             HttpEntity<Map<String, Object>> entity = new HttpEntity<>(params, headers);
             ModelPageBO flaskResult = restTemplate.postForObject(flaskUrl + "/page", entity, ModelPageBO.class);
-            assert flaskResult != null;
-            result = appPagesService.flaskList(flaskResult.getIds());
+            
+            if (flaskResult != null && flaskResult.getIds() != null && !flaskResult.getIds().isEmpty()) {
+                result = appPagesService.flaskList(flaskResult.getIds());
+                // 如果推荐结果为空（可能ID对应文章已删除），则降级为随机推荐
+                if (result == null || result.isEmpty()) {
+                    result = appPagesService.selectHomeList();
+                }
+            } else {
+                // 如果Flask没有返回推荐ID，降级为随机推荐
+                result = appPagesService.selectHomeList();
+            }
         } catch (Exception e) {
+            // 出现异常（如Flask服务不可用），降级为随机推荐
             result = appPagesService.selectHomeList();
         }
         List<PagePublicVo> resultList = new ArrayList<>();
@@ -242,5 +256,59 @@ public class PageController {
             result.add(vo);
         }
         return SaResult.ok().setData(result);
+    }
+
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "新增话题")
+    @Operation(summary = "新增话题")
+    @PostMapping("/topic/add")
+    public SaResult addTopic(@RequestBody AppPageTopic topic) {
+        if (topic.getName() == null || topic.getName().isEmpty()) {
+            return SaResult.error("话题名称不能为空");
+        }
+        if (appPageTopicService.save(topic)) {
+            return SaResult.ok("新增成功");
+        }
+        return SaResult.error("新增失败");
+    }
+
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "删除话题")
+    @Operation(summary = "删除话题")
+    @PostMapping("/topic/delete")
+    public SaResult deleteTopic(@RequestBody Map<String, String> params) {
+        String id = params.get("id");
+        if (id == null) {
+            return SaResult.error("id为空");
+        }
+        if (appPageTopicService.removeById(id)) {
+            return SaResult.ok("删除成功");
+        }
+        return SaResult.error("删除失败");
+    }
+
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "新增类型")
+    @Operation(summary = "新增类型")
+    @PostMapping("/type/add")
+    public SaResult addType(@RequestBody AppPageType type) {
+        if (type.getName() == null || type.getName().isEmpty()) {
+            return SaResult.error("类型名称不能为空");
+        }
+        if (appPageTypeService.save(type)) {
+            return SaResult.ok("新增成功");
+        }
+        return SaResult.error("新增失败");
+    }
+
+    @OperationLog(type = LogTypeEnum.PAGE, msg = "删除类型")
+    @Operation(summary = "删除类型")
+    @PostMapping("/type/delete")
+    public SaResult deleteType(@RequestBody Map<String, String> params) {
+        String id = params.get("id");
+        if (id == null) {
+            return SaResult.error("id为空");
+        }
+        if (appPageTypeService.removeById(id)) {
+            return SaResult.ok("删除成功");
+        }
+        return SaResult.error("删除失败");
     }
 }

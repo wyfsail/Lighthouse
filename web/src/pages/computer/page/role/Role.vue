@@ -1,7 +1,7 @@
 <!--角色管理-->
 <script setup>
 import {getCurrentInstance, onMounted, reactive, ref} from "vue";
-import {getRoleListAPI, getRoleTree} from "@/api/computer/system.js";
+import {getRoleListAPI, getRoleTree, deleteRoleAPI} from "@/api/computer/system.js";
 import {updateRole} from "@/api/permission.js";
 import {Message} from "@arco-design/web-vue";
 
@@ -69,12 +69,18 @@ const handleOk = () => {
 };
 
 //删除操作
-const del = ref(false);
-const delClick = () => {
-  del.value = true;
-};
-const delOk = () => {
-  del.value = false;
+const delOk = (record) => {
+  deleteRoleAPI({id: record.id}).then((res) => {
+    if (res.code === 200) {
+      Message.success(res.msg)
+      // 刷新
+      getRoleListAPI().then((res) => {
+        roleData.value = res.data
+      })
+    } else {
+      Message.error(res.msg)
+    }
+  })
 };
 
 </script>
@@ -107,8 +113,8 @@ const delOk = () => {
                   </template>
                   修改
                 </a-button>
-                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning">
-                  <a-button class="delete-button" status="danger" type="text" @click="delClick" @ok="delOk">
+                <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
+                  <a-button class="delete-button" status="danger" type="text">
                     <template #icon>
                       <icon-delete/>
                     </template>

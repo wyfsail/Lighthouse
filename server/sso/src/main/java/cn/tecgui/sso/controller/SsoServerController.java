@@ -133,6 +133,22 @@ public class SsoServerController {
     }
 
     /**
+     * 更新用户数据
+     */
+    @RequestMapping("/sso/updateUserData")
+    public SaResult updateUserData(String uid, String avatar) {
+        SaSignUtil.checkRequest(SaHolder.getRequest());
+        if (uid == null) {
+            return SaResult.error("uid不能为空");
+        }
+        long userId = Long.parseLong(uid);
+        if (avatar != null) {
+            sysUserService.updateUserAvatar(userId, avatar);
+        }
+        return SaResult.ok("更新成功");
+    }
+
+    /**
      * 配置SSO相关参数
      */
     @Autowired

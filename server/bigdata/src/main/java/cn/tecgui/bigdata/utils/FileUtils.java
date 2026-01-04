@@ -74,8 +74,8 @@ public class FileUtils extends FileUtil {
         } catch (IOException e) {
             throw e;
         } finally {
-            IOUtils.close(os);
-            IOUtils.close(fis);
+            IOUtils.closeQuietly(os);
+            IOUtils.closeQuietly(fis);
         }
     }
 

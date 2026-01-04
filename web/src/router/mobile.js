@@ -148,6 +148,116 @@ const mobileRoutes = [
                 },
                 component: () => import("@/pages/mobile/page/list/MyPage.vue")
             },
+            {
+                path: "scan",
+                name: "m-page-scan",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "扫一扫"
+                },
+                component: () => import("@/pages/mobile/page/scan/Index.vue")
+            },
+            {
+                path: "relax",
+                name: "m-page-relax",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "减压空间"
+                },
+                component: () => import("@/pages/mobile/page/relax/Index.vue")
+            },
+            {
+                path: "relax/treehole",
+                name: "m-page-relax-treehole",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "树洞倾诉"
+                },
+                component: () => import("@/pages/mobile/page/relax/treehole/Index.vue")
+            },
+            {
+                path: "relax/music",
+                name: "m-page-relax-music",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "音乐广场"
+                },
+                component: () => import("@/pages/mobile/page/relax/music/Index.vue")
+            },
+            {
+                path: "relax/meditation",
+                name: "m-page-relax-meditation",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "呼吸冥想"
+                },
+                component: () => import("@/pages/mobile/page/relax/meditation/Index.vue")
+            },
+            {
+                path: "relax-test",
+                name: "m-page-relax-test",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "心理测试"
+                },
+                component: () => import("@/pages/mobile/page/relax/test/Index.vue")
+            },
+            {
+                path: "relax/whitenoise",
+                name: "m-page-relax-whitenoise",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "白噪音"
+                },
+                component: () => import("@/pages/mobile/page/relax/whitenoise/Index.vue")
+            },
+            {
+                path: "relax/game",
+                name: "m-page-relax-game",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "解压游戏"
+                },
+                component: () => import("@/pages/mobile/page/relax/game/Index.vue")
+            },
+            {
+                path: "relax/game/whac-a-mole",
+                name: "m-page-relax-game-whac-a-mole",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "打地鼠"
+                },
+                component: () => import("@/pages/mobile/page/relax/game/WhacAMole.vue")
+            },
+            {
+                path: "relax/game/wood-fish",
+                name: "m-page-relax-game-wood-fish",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "电子木鱼"
+                },
+                component: () => import("@/pages/mobile/page/relax/game/WoodFish.vue")
+            },
+            {
+                path: "relax/chat",
+                name: "m-page-relax-chat",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "AI陪伴助手"
+                },
+                component: () => import("@/pages/mobile/page/relax/chat/Index.vue")
+            },
         ]
     },
 ]

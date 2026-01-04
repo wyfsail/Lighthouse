@@ -9,6 +9,8 @@ import cn.tecgui.bigdata.service.MongoPlusService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,6 +22,8 @@ import java.util.Map;
 @RequestMapping("/sys/webTrack")
 @Tag(name = "Web数据埋点")
 public class WebTrackController {
+
+    private static final Logger log = LoggerFactory.getLogger(WebTrackController.class);
 
     private final MongoPlusService mongoPlusService;
 
@@ -43,8 +47,8 @@ public class WebTrackController {
                 res.put("id", snow);
                 mongoPlusService.save(res);
             }
-        }catch (Exception ignored){
-
+        }catch (Exception e){
+            log.error("Failed to save web track data", e);
         }
         return SaResult.ok();
     }
