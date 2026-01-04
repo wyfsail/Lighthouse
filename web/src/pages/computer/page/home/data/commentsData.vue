@@ -32,10 +32,26 @@ function renderBarChart(container) {
       .encode('x', '日期')
       .encode('y', '数量')
       .encode('shape', 'smooth')
-      .encode('size', 4) // 设置线条宽度
+      .style('stroke', '#f5576c')
+      .style('lineWidth', 3)
+      .style('lineCap', 'round')
+      .style('lineJoin', 'round')
       .animate('enter', {type: 'pathIn', duration: 1500})
       .axis("x", false)   // 隐藏 x 轴
       .axis("y", false)   // 隐藏 y 轴
+  
+  // 添加渐变区域
+  chart
+      .area()
+      .data(data)
+      .encode('x', '日期')
+      .encode('y', '数量')
+      .encode('shape', 'smooth')
+      .style('fill', 'l(90) 0:#f5576c 1:rgba(245, 87, 108, 0.1)')
+      .style('fillOpacity', 0.4)
+      .animate('enter', {type: 'fadeIn', duration: 1500})
+      .axis("x", false)
+      .axis("y", false)
 
   // 渲染可视化
   chart.render();

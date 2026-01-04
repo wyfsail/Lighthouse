@@ -59,21 +59,61 @@ isLoginApi().then((res) => {
 
 <style scoped lang="scss">
 .collapse-btn {
-  margin-left: 10px;
+  margin-left: 16px;
+  border: none;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
 }
 
 span {
+  font-weight: 500;
+  color: #1d2129;
+  transition: color 0.3s ease;
+  
   &:hover {
     cursor: pointer;
+    color: #667eea;
   }
 }
 
+.tx {
+  margin-right: 24px;
+}
+
 .e-button {
-  color: rgb(var(--color-fill-2));
+  color: #4e5969;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 8px 16px;
+  transition: all 0.3s ease;
 
   &:hover {
-    background-color: rgb(var(--primary-1));
-    color: rgb(var(--primary-7));
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    color: #667eea;
+    transform: translateY(-2px);
   }
+}
+
+:deep(.arco-avatar) {
+  border: 2px solid #f0f0f0;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    border-color: #667eea;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  }
+}
+
+:deep(.arco-dropdown) {
+  cursor: pointer;
 }
 </style>

@@ -5,6 +5,7 @@ import 'Application.dart';
 import 'Message.dart';
 import 'Profile.dart';
 import 'ScanPage.dart';
+import 'PostEditorPage.dart';
 
 class MainPage extends StatefulWidget {
   const MainPage({super.key});
@@ -92,6 +93,16 @@ class _MainPageState extends State<MainPage> {
                     offset: const Offset(0, 50),
                     itemBuilder: (context) => [
                       const PopupMenuItem(
+                        value: 'post',
+                        child: Row(
+                          children: [
+                            Icon(Icons.edit, size: 18),
+                            SizedBox(width: 8),
+                            Text('发布帖子'),
+                          ],
+                        ),
+                      ),
+                      const PopupMenuItem(
                         value: 'group_chat',
                         child: Text('发起群聊'),
                       ),
@@ -111,6 +122,13 @@ class _MainPageState extends State<MainPage> {
                     onSelected: (value) {
                       // 处理菜单项选择
                       switch (value) {
+                        case 'post':
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const PostEditorPage()),
+                          );
+                          break;
                         case 'scan':
                           Navigator.push(
                             context,

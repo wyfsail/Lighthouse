@@ -98,45 +98,62 @@ const delOk = (record) => {
 </script>
 
 <template>
-  <div class="user">
-    <div class="top">
-      <div>
-        <a-input :style="{width:'200px'}" button placeholder="请输入用户姓名">
-          <template #prefix>
-            <icon-user/>
-          </template>
-        </a-input>
-      </div>
+  <div class="user-page">
+    <div class="search-card">
+      <div class="search-title">用户筛选</div>
+      <div class="search-content">
+        <div class="search-item">
+          <a-input :style="{width:'220px'}" placeholder="请输入用户姓名">
+            <template #prefix>
+              <icon-user/>
+            </template>
+          </a-input>
+        </div>
 
-      <div>
-        <a-input :style="{width:'200px'}" button placeholder="请输入账号">
-          <template #prefix>
-            <icon-search/>
-          </template>
-        </a-input>
-      </div>
-      <div>
-        <a-input :style="{width:'200px'}" button placeholder="请输入电话号码">
-          <template #prefix>
-            <icon-phone/>
-          </template>
-        </a-input>
-      </div>
-      <div>
-        <a-button type="primary">搜索</a-button>
-        <a-button>重置</a-button>
+        <div class="search-item">
+          <a-input :style="{width:'220px'}" placeholder="请输入账号">
+            <template #prefix>
+              <icon-search/>
+            </template>
+          </a-input>
+        </div>
+        
+        <div class="search-item">
+          <a-input :style="{width:'220px'}" placeholder="请输入电话号码">
+            <template #prefix>
+              <icon-phone/>
+            </template>
+          </a-input>
+        </div>
+        
+        <div class="search-actions">
+          <a-button type="primary" class="search-btn">
+            <template #icon>
+              <icon-search/>
+            </template>
+            搜索
+          </a-button>
+          <a-button class="reset-btn">
+            重置
+          </a-button>
+        </div>
       </div>
     </div>
 
-    <div class="form">
-      <a-table v-model:loading="loading" :bordered="false" :data="tableData"
-               :pagination="{total: totalRecords,showJumper: true}"
-               :size="'small'"
-               @page-change="handleChangePage">
+    <div class="table-card">
+      <a-table 
+        v-model:loading="loading" 
+        :bordered="false" 
+        :data="tableData"
+        :pagination="{total: totalRecords, showJumper: true}"
+        :size="'medium'"
+        @page-change="handleChangePage"
+        :stripe="true"
+      >
         <template #columns>
           <a-table-column align="center" title="姓名">
             <template #cell="{ record }">
-              <span>{{ record.nickName || record.userName }}</span>
+              <span class="user-name">{{ record.nickName || record.userName }}</span>
             </template>
           </a-table-column>
           <a-table-column align="center" data-index="userName" title="账号"></a-table-column>
@@ -145,19 +162,19 @@ const delOk = (record) => {
           <a-table-column align="center" data-index="address" title="地址"></a-table-column>
           <a-table-column align="center" data-index="area" title="地区"></a-table-column>
           <a-table-column #cell="{record}" align="center" data-index="role" title="角色">
-            <a-select v-model="record.role" @change="(newRoleId)=>reviseRole(newRoleId, record)">
+            <a-select v-model="record.role" @change="(newRoleId)=>reviseRole(newRoleId, record)" class="table-select">
               <a-option v-for="(item,index) in roleList" :key="index" :label="item.role" :value="item.id"></a-option>
             </a-select>
           </a-table-column>
           <a-table-column #cell="{record}" align="center" data-index="type" title="用户类型">
-            <a-select v-model="record.type" @change="(newTypeId)=>reviseType(newTypeId, record)">
+            <a-select v-model="record.type" @change="(newTypeId)=>reviseType(newTypeId, record)" class="table-select">
               <a-option v-for="(item,index) in typeList" :key="index" :label="item.name" :value="item.id"></a-option>
             </a-select>
           </a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作">
-            <template #cell="{record}" class="option">
+          <a-table-column align="center" data-index="optional" title="操作" :width="120">
+            <template #cell="{record}">
               <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
-                <a-button class="delete-button" status="danger" type="text">
+                <a-button class="delete-button" status="danger" type="text" size="small">
                   <template #icon>
                     <icon-delete/>
                   </template>
@@ -174,34 +191,179 @@ const delOk = (record) => {
 </template>
 
 <style scoped>
-
-.form {
-  margin: 20px;
-
+.user-page {
+  padding: 20px;
+  min-height: 100%;
 }
 
-.top {
+.search-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.search-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.search-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1d2129;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+  position: relative;
+}
+
+.search-title::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+.search-content {
   display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
   align-items: center;
-  margin-left: 10px;
+}
 
-  div {
-    margin-top: 30px;
-    margin-left: 10px;
-  }
+.search-item {
+  flex-shrink: 0;
+}
 
-  button {
-    margin-left: 10px;
-  }
+.search-actions {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.search-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.reset-btn {
+  border: 1px solid #e5e6eb;
+  transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+  transform: translateY(-2px);
+}
+
+.table-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.table-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.user-name {
+  font-weight: 600;
+  color: #1d2129;
+}
+
+.table-select {
+  width: 100%;
+  min-width: 120px;
 }
 
 .delete-button {
   color: rgb(var(--danger-6));
+  transition: all 0.3s ease;
 
   &:hover {
     background-color: rgb(var(--danger-1));
     color: rgb(var(--danger-7));
+    transform: scale(1.05);
   }
 }
 
+/* 优化表格样式 */
+:deep(.arco-table) {
+  font-size: 14px;
+}
+
+:deep(.arco-table-th) {
+  background: linear-gradient(180deg, #f7f8fa 0%, #f0f2f5 100%);
+  font-weight: 600;
+  color: #1d2129;
+  border-bottom: 2px solid #e5e6eb;
+}
+
+:deep(.arco-table-tr:hover) {
+  background: rgba(102, 126, 234, 0.04);
+}
+
+:deep(.arco-table-td) {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+:deep(.arco-pagination) {
+  margin-top: 20px;
+  justify-content: center;
+}
+
+:deep(.arco-pagination-item-active) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+}
+
+:deep(.arco-input-wrapper) {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+:deep(.arco-input-wrapper:hover) {
+  border-color: #667eea;
+}
+
+:deep(.arco-input-wrapper.arco-input-focus) {
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .search-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-item {
+    width: 100%;
+  }
+  
+  .search-item :deep(.arco-input-wrapper) {
+    width: 100% !important;
+  }
+  
+  .search-actions {
+    width: 100%;
+    margin-left: 0;
+  }
+}
 </style>

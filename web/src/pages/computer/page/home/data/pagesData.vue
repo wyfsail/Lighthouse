@@ -33,10 +33,11 @@ function renderBarChart(container) {
       .encode('y', '数量')
       .encode('size', 10)
       .style('fill', (datum, index) => {
-        // 交替的绿色斑马纹效果
-        return index % 2 === 0 ? '#86DF6C' : '#2CAB40'; // 偶数绿色，奇数白色
+        // 渐变绿色效果
+        const gradient = ['#38ef7d', '#11998e', '#0d8a7d', '#38ef7d', '#11998e', '#0d8a7d', '#38ef7d'];
+        return gradient[index] || '#11998e';
       })
-      .style('radius', 3)
+      .style('radius', 4)
       .animate('enter', {type: 'scaleInY', duration: 1500}) //过渡动画
       .axis("x", false)   // 隐藏 x 轴
       .axis("y", false)   // 隐藏 y 轴

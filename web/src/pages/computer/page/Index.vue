@@ -73,8 +73,24 @@ onMounted(() => {
 
 .layout-demo {
   height: calc(100vh - 2px);
-  background: var(--color-fill-2);
-  border: 1px solid var(--color-border);
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  border: none;
+  position: relative;
+}
+
+.layout-demo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(17, 153, 142, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(245, 87, 108, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .layout-demo :deep(.arco-layout-sider) .logo {
@@ -87,13 +103,22 @@ onMounted(() => {
   background: var(--color-fill-2);
 }
 
+.layout-demo :deep(.arco-layout-sider) {
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.04);
+  z-index: 2;
+}
+
 .layout-demo :deep(.arco-layout-header) {
   height: 64px;
   line-height: 64px;
-  background: var(--color-bg-3);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  z-index: 1;
+  border-bottom: 1px solid rgba(229, 230, 235, 0.5);
 
   .tx {
     margin-right: 40px;
@@ -106,13 +131,17 @@ onMounted(() => {
   font-weight: 400;
   font-size: 14px;
   line-height: 48px;
+  background: transparent;
+  opacity: 0.8;
 }
 
 .layout-demo :deep(.arco-layout-content) {
   color: var(--color-text-2);
   font-weight: 400;
   font-size: 14px;
-  background: var(--color-bg-3);
+  background: transparent;
+  position: relative;
+  z-index: 1;
 }
 
 .layout-demo :deep(.arco-layout-footer),
@@ -120,7 +149,6 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  color: var(--color-white);
   font-size: 16px;
   font-stretch: condensed;
   text-align: center;
@@ -129,9 +157,22 @@ onMounted(() => {
 .view-container {
   height: 100%;
   width: 100%;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .footer {
   color: var(--color-text-2);
+  font-weight: 500;
 }
 </style>

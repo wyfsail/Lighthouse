@@ -110,40 +110,51 @@ const delOk = async (record) => {
 </script>
 
 <template>
-  <div class="notice">
-    <div class="top">
-      <div>
-        <a-input :style="{width:'200px'}" button placeholder="请输入标题"/>
-      </div>
-      <div>
-        <a-select :style="{width:'200px'}" placeholder="请选择公告类型">
-          <a-option>公告</a-option>
-          <a-option>通知</a-option>
-        </a-select>
-      </div>
-      <div>
-        <a-button type="primary">搜索</a-button>
-        <a-button>重置</a-button>
+  <div class="notice-page">
+    <div class="search-card">
+      <div class="search-title">通知公告筛选</div>
+      <div class="search-content">
+        <div class="search-item">
+          <a-input :style="{width:'220px'}" placeholder="请输入标题"/>
+        </div>
+        <div class="search-item">
+          <a-select :style="{width:'220px'}" placeholder="请选择公告类型">
+            <a-option>公告</a-option>
+            <a-option>通知</a-option>
+          </a-select>
+        </div>
+        <div class="search-actions">
+          <a-button type="primary" class="search-btn">
+            <template #icon>
+              <icon-search/>
+            </template>
+            搜索
+          </a-button>
+          <a-button class="reset-btn">重置</a-button>
+        </div>
       </div>
     </div>
 
-    <div class="add">
-      <a-button class="add-button" type="outline" @click="handleClick">
+    <div class="action-bar">
+      <a-button class="add-button" type="primary" @click="handleClick">
         <template #icon>
           <icon-plus/>
         </template>
-        发布
+        发布公告
       </a-button>
     </div>
 
     <!--发布公告表单-->
-    <a-modal v-model:visible="visible" @cancel="handleCancel" @ok="handleOk">
+    <a-modal v-model:visible="visible" @cancel="handleCancel" @ok="handleOk" :width="540">
       <template #title>
-        发布内容
+        <div class="modal-title">
+          <icon-notification/>
+          发布通知公告
+        </div>
       </template>
-      <a-form :model="form" :style="{ width: '400px' }">
+      <a-form :model="form" :style="{ width: '100%' }" layout="vertical">
         <a-form-item field="title" label="公告标题">
-          <a-input placeholder="请输入标题..."/>
+          <a-input v-model="form.title" placeholder="请输入标题..." />
         </a-form-item>
 
         <a-form-item field="type" label="类型">
@@ -154,13 +165,19 @@ const delOk = async (record) => {
         </a-form-item>
 
         <a-form-item field="content" label="内容">
-          <a-textarea v-model="form.content" :max-length="200" :style="{height: '100px'}" allow-clear placeholder="请输入内容..."
-                      show-word-limit/>
+          <a-textarea 
+            v-model="form.content" 
+            :max-length="200" 
+            :style="{minHeight: '120px'}" 
+            allow-clear 
+            placeholder="请输入内容..."
+            show-word-limit
+          />
         </a-form-item>
       </a-form>
     </a-modal>
 
-    <div class="form">
+    <div class="table-card">
       <a-table 
         v-model:loading="loading" 
         :bordered="false" 
@@ -168,24 +185,30 @@ const delOk = async (record) => {
         :row-selection="rowSelection" 
         :pagination="{total: totalRecords, current: pagination.current, pageSize: pagination.pageSize, showJumper: true}"
         @page-change="handlePageChange"
-        :size="'small'">
+        :size="'medium'"
+        :stripe="true"
+      >
         <template #columns>
-          <a-table-column align="center" data-index="id" title="序号"></a-table-column>
+          <a-table-column align="center" data-index="id" title="序号" :width="80"></a-table-column>
           <a-table-column align="center" data-index="title" title="标题"></a-table-column>
-          <a-table-column align="center" data-index="type" title="类型"></a-table-column>
+          <a-table-column align="center" data-index="type" title="类型" :width="100">
+            <template #cell="{ record }">
+              <a-tag :color="record.type === '公告' ? 'blue' : 'green'">{{ record.type }}</a-tag>
+            </template>
+          </a-table-column>
           <a-table-column align="center" data-index="content" title="内容" :ellipsis="true" :tooltip="true"></a-table-column>
-          <a-table-column align="center" data-index="creatorName" title="创建者"></a-table-column>
-          <a-table-column align="center" title="创建时间">
+          <a-table-column align="center" data-index="creatorName" title="创建者" :width="120"></a-table-column>
+          <a-table-column align="center" title="创建时间" :width="180">
             <template #cell="{ record }">
               {{ record.createTime ? new Date(record.createTime).toLocaleString('zh-CN') : '-' }}
             </template>
           </a-table-column>
-          <a-table-column align="center" data-index="optional" title="操作">
+          <a-table-column align="center" data-index="optional" title="操作" :width="160">
             <template #cell="{record}">
               <a-space>
-                <a-button type="primary" size="small">查看</a-button>
+                <a-button type="primary" size="small" class="view-btn">查看</a-button>
                 <a-popconfirm content="此操作不可逆，你确定要删除吗？" position="tr" type="warning" @ok="delOk(record)">
-                  <a-button status="danger" size="small">删除</a-button>
+                  <a-button status="danger" size="small" class="delete-btn">删除</a-button>
                 </a-popconfirm>
               </a-space>
             </template>
@@ -199,47 +222,229 @@ const delOk = async (record) => {
 
 
 <style scoped>
-
-.form {
-  margin: 20px;
+.notice-page {
+  padding: 20px;
+  min-height: 100%;
 }
 
-.top {
+.search-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.search-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.search-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1d2129;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f0f0f0;
+  position: relative;
+}
+
+.search-title::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+.search-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.search-item {
+  flex-shrink: 0;
+}
+
+.search-actions {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.search-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.reset-btn {
+  border: 1px solid #e5e6eb;
+  transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+  transform: translateY(-2px);
+}
+
+.action-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.add-button {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  border: none;
+  box-shadow: 0 4px 12px rgba(17, 153, 142, 0.3);
+  transition: all 0.3s ease;
+  padding: 0 24px;
+}
+
+.add-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(17, 153, 142, 0.4);
+}
+
+.modal-title {
   display: flex;
   align-items: center;
-  margin-top: 3vh;
-  margin-left: 10px;
-
-  div {
-    margin-left: 10px
-  }
-
-  button {
-    margin-left: 10px;
-  }
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
 }
 
-.add {
-  display: flex;
-  margin: 20px;
-
-  .add-button {
-    background: #ECF5FF;
-    border-color: #A0CFFF;
-    color: #409EFF;
-
-    &:hover {
-      transform: translateY(-1px);
-      background: #409EFF;
-      color: #FFFFFF;
-      box-shadow: 0 4px 8px rgba(var(--primary-6), 0.2);
-    }
-
-    transition: all 0.3s ease;
-  }
+.table-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
 }
 
-span {
-  color: black;
+.table-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.view-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.view-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.delete-btn {
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  transform: scale(1.05);
+}
+
+/* 优化表格样式 */
+:deep(.arco-table) {
+  font-size: 14px;
+}
+
+:deep(.arco-table-th) {
+  background: linear-gradient(180deg, #f7f8fa 0%, #f0f2f5 100%);
+  font-weight: 600;
+  color: #1d2129;
+  border-bottom: 2px solid #e5e6eb;
+}
+
+:deep(.arco-table-tr:hover) {
+  background: rgba(102, 126, 234, 0.04);
+}
+
+:deep(.arco-table-td) {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+:deep(.arco-pagination) {
+  margin-top: 20px;
+  justify-content: center;
+}
+
+:deep(.arco-pagination-item-active) {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: #667eea;
+}
+
+:deep(.arco-tag) {
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+:deep(.arco-input-wrapper),
+:deep(.arco-select-view),
+:deep(.arco-textarea-wrapper) {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+:deep(.arco-input-wrapper:hover),
+:deep(.arco-select-view:hover),
+:deep(.arco-textarea-wrapper:hover) {
+  border-color: #667eea;
+}
+
+:deep(.arco-input-wrapper.arco-input-focus),
+:deep(.arco-select-view-focus),
+:deep(.arco-textarea-wrapper.arco-textarea-focus) {
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+:deep(.arco-modal) {
+  border-radius: 12px;
+}
+
+:deep(.arco-modal-header) {
+  border-bottom: 2px solid #f0f0f0;
+  padding: 20px 24px;
+}
+
+:deep(.arco-modal-body) {
+  padding: 24px;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .search-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-item {
+    width: 100%;
+  }
+  
+  .search-item :deep(.arco-input-wrapper),
+  .search-item :deep(.arco-select-view) {
+    width: 100% !important;
+  }
+  
+  .search-actions {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 </style>

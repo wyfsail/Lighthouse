@@ -48,7 +48,16 @@ function renderBarChart(container) {
       .transform({ type: 'stackY' })
       .encode('y', 'value')
       .encode('color', 'item')
-      .legend('color', { position: 'right', layout: { justifyContent: 'center' } })
+      .scale('color', { 
+        range: ['#4facfe', '#00f2fe', '#43e97b']
+      })
+      .legend('color', { 
+        position: 'right', 
+        layout: { justifyContent: 'center' },
+        itemMarker: 'circle'
+      })
+      .style('stroke', '#fff')
+      .style('lineWidth', 2)
       .animate('enter', { type: 'waveIn', duration: 1000 })
       .tooltip((data) => ({
         name: `占比`,

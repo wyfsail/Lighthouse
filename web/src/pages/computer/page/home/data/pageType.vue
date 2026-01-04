@@ -44,13 +44,19 @@ function renderBarChart(container) {
     container,
     autoFit: true,
     width: 1300,
-    height: 350,
+    height: 380,
   });
 
   chart.title({
     size: 1,
-    title: "七日内数据列表",
-    align: 'center', // 设置标题水平居中
+    title: "七日内数据提升列表",
+    align: 'left',
+    style: {
+      fontSize: 18,
+      fontWeight: 600,
+      fill: '#1d2129',
+      marginLeft: 20,
+    }
   });
 
   // 转换数据
@@ -66,6 +72,11 @@ function renderBarChart(container) {
       .encode('shape', 'smooth')
       .scale('x', { nice: true })
       .scale('y', { nice: true })
+      .scale('color', { 
+        range: ['#667eea', '#11998e', '#f5576c']
+      })
+      .style('lineWidth', 3)
+      .style('lineCap', 'round')
       .animate('enter', { type: 'pathIn', duration: 1500 });
 
   chart
@@ -75,8 +86,13 @@ function renderBarChart(container) {
       .encode('y', '数量')
       .encode('color', 'type')
       .encode('shape', 'circle')  // 设置数据点为圆形
-      .encode('size', 3)  // 点的大小
-      .encode('shape', 'point')
+      .encode('size', 5)  // 点的大小
+      .scale('color', { 
+        range: ['#667eea', '#11998e', '#f5576c']
+      })
+      .style('fillOpacity', 0.9)
+      .style('stroke', '#fff')
+      .style('lineWidth', 2)
       .tooltip(false);
 
   // 渲染可视化
@@ -87,12 +103,24 @@ function renderBarChart(container) {
 </script>
 
 <template>
-  <div ref="container" class="chart">
+  <div class="chart-wrapper">
+    <div ref="container" class="chart">
+    </div>
   </div>
 </template>
 
 <style scoped>
+.chart-wrapper {
+  padding: 20px;
+  background: linear-gradient(to bottom, #fafbfc 0%, #ffffff 100%);
+  border-radius: 12px;
+}
+
+.chart {
+  position: relative;
+}
+
 span {
-  color: black;
+  color: #1d2129;
 }
 </style>
