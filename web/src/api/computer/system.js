@@ -125,6 +125,13 @@ export const getUserProfileDetailAPI = async (userId) => {
 }
 
 /**
+ * 获取用户画像摘要
+ */
+export const getUserProfileSummaryAPI = async () => {
+  return http.get("/sys/profile/summary")
+}
+
+/**
  * 获取通知公告列表（管理端）
  */
 export const getAnnouncementListAPI = async ({current, size}) => {

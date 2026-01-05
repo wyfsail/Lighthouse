@@ -258,6 +258,46 @@ const mobileRoutes = [
                 },
                 component: () => import("@/pages/mobile/page/relax/chat/Index.vue")
             },
+            {
+                path: "relax/mood-calendar",
+                name: "m-page-relax-mood-calendar",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "心情日历"
+                },
+                component: () => import("@/pages/mobile/page/relax/mood-calendar/Index.vue")
+            },
+            {
+                path: "relax/tools",
+                name: "m-page-relax-tools",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "解压小工具"
+                },
+                component: () => import("@/pages/mobile/page/relax/tools/Index.vue")
+            },
+            {
+                path: "relax/achievements",
+                name: "m-page-relax-achievements",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "成就系统"
+                },
+                component: () => import("@/pages/mobile/page/relax/achievements/Index.vue")
+            },
+            {
+                path: "relax/tasks",
+                name: "m-page-relax-tasks",
+                meta: {
+                    auth: true,
+                    role: ["user","admin"],
+                    title: "每日任务"
+                },
+                component: () => import("@/pages/mobile/page/relax/tasks/Index.vue")
+            },
         ]
     },
 ]

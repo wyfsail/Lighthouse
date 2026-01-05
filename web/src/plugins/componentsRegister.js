@@ -39,7 +39,8 @@ import {
     Calendar,
     NavBar,
     Uploader,
-    Dialog
+    Dialog,
+    NoticeBar
 } from "vant";
 import {
     Skeleton,
@@ -110,6 +111,7 @@ export const install = (app) => {
     app.use(NavBar)
     app.use(Uploader)
     app.use(Dialog)
+    app.use(NoticeBar)
     Message._context = app._context;
 
 
