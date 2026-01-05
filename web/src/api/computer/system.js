@@ -104,6 +104,13 @@ export const handleWarningAPI = async (id, action) => {
 }
 
 /**
+ * 获取预警大盘摘要
+ */
+export const getWarningSummaryAPI = async () => {
+  return http.get("/sys/warning/summary")
+}
+
+/**
  * 获取用户画像列表（管理端）
  */
 export const getUserProfileListAPI = async ({current, size}) => {
