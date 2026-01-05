@@ -14,10 +14,21 @@ import VisualizationAppView from "@/pages/visualization/App.vue"
 export const router = createRouter({
     history: createWebHistory(),
     routes: [
-        /**
-         * @description pc端路由
-         */
-        {
+    /**
+     * @description 兼容路径（直接访问 /warning /profile）
+     */
+    {
+        path: "/warning",
+        redirect: "/page/warning"
+    },
+    {
+        path: "/profile",
+        redirect: "/page/profile"
+    },
+    /**
+     * @description pc端路由
+     */
+    {
             path: "/",
             name: "computer",
             component: ComputerAppView,
