@@ -3,7 +3,7 @@ import {ref, reactive, onMounted} from "vue"
 import {Message, Textarea} from "@arco-design/web-vue";
 import {addPageApi, pageTypeListAPI} from "@/api/appPages.js";
 import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
-import {Button, Dialog, ActionSheet, Loading} from "vant";
+import {Button, Dialog, ActionSheet, showLoadingToast, closeToast} from "vant";
 import {generateMultipleTitlesAPI, polishContentAPI, expandContentAPI} from "@/api/ai.js";
 
 const show = ref(false)
@@ -78,15 +78,16 @@ const handleGenerateTitle = async () => {
   }
   
   aiLoading.value = true
-  Loading.show({
+  showLoadingToast({
     message: 'AI 生成标题中...',
     forbidClick: true,
+    duration: 0
   })
   
   try {
     const res = await generateMultipleTitlesAPI({ content: page.value.content })
     aiLoading.value = false
-    Loading.clear()
+    closeToast()
     
     if (res.code === 200) {
       titleOptions.value = res.data.map((title, index) => ({
@@ -99,7 +100,7 @@ const handleGenerateTitle = async () => {
     }
   } catch (error) {
     aiLoading.value = false
-    Loading.clear()
+    closeToast()
     Message.error('AI 生成失败: ' + error.message)
   }
 }
@@ -119,15 +120,16 @@ const handlePolishContent = async () => {
   }
   
   aiLoading.value = true
-  Loading.show({
+  showLoadingToast({
     message: 'AI 润色中...',
     forbidClick: true,
+    duration: 0
   })
   
   try {
     const res = await polishContentAPI({ content: page.value.content })
     aiLoading.value = false
-    Loading.clear()
+    closeToast()
     
     if (res.code === 200) {
       compareData.value = {
@@ -141,7 +143,7 @@ const handlePolishContent = async () => {
     }
   } catch (error) {
     aiLoading.value = false
-    Loading.clear()
+    closeToast()
     Message.error('AI 润色失败: ' + error.message)
   }
 }
@@ -154,15 +156,16 @@ const handleExpandContent = async () => {
   }
   
   aiLoading.value = true
-  Loading.show({
+  showLoadingToast({
     message: 'AI 扩写中...',
     forbidClick: true,
+    duration: 0
   })
   
   try {
     const res = await expandContentAPI({ content: page.value.content })
     aiLoading.value = false
-    Loading.clear()
+    closeToast()
     
     if (res.code === 200) {
       compareData.value = {
@@ -176,7 +179,7 @@ const handleExpandContent = async () => {
     }
   } catch (error) {
     aiLoading.value = false
-    Loading.clear()
+    closeToast()
     Message.error('AI 扩写失败: ' + error.message)
   }
 }
