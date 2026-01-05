@@ -80,7 +80,7 @@ onUnmounted(() => {
       </div>
       <div class="center">
         <div class="title">
-          <span>代号“灯塔”数据分析平台</span>
+          <span>数据分析平台</span>
         </div>
       </div>
       <div class="right">

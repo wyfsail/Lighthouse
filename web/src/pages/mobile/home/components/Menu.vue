@@ -11,7 +11,7 @@ const active = defineModel("active", {type: Boolean, default: false, required: t
   <div class="header">
     <div class="logo">
       <img src="@/assets/images/computer/logo/logo2.png" alt="logo">
-      <span>代号“灯塔”</span>
+      <span>智能平台</span>
     </div>
     <MenuButton v-model:active="active" direction="right"></MenuButton>
   </div>

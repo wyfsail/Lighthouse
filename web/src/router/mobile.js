@@ -224,7 +224,7 @@ const mobileRoutes = [
                 meta: {
                     auth: true,
                     role: ["user","admin"],
-                    title: "解压游戏"
+                    title: "打地鼠"
                 },
                 component: () => import("@/pages/mobile/page/relax/game/Index.vue")
             },
@@ -274,7 +274,7 @@ const mobileRoutes = [
                 meta: {
                     auth: true,
                     role: ["user","admin"],
-                    title: "解压小工具"
+                    title: "解压百宝箱"
                 },
                 component: () => import("@/pages/mobile/page/relax/tools/Index.vue")
             },

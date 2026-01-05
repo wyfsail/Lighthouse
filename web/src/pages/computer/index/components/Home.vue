@@ -100,7 +100,7 @@ function onIconGroupLeave() {
 <template>
   <section id="home">
     <div class="content">
-      <h4 class="org">"智能机器人与校园霸凌预防及心理疏导"</h4>
+      <h4 class="org">"基于Spring Boot+Flutter的学生异常行为智能识别与预警平台"</h4>
       <h5 class="desc">Dispel the haze, guard every heart</h5>
       <div class="bottom">
         <span 

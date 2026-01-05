@@ -12,13 +12,20 @@ import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 
 const eventStore = useEventStore();
 const store = useDataStore()
-const bottomShowList = ref(["/m/page/setting", "/m/page/detail", "/m/page/my", "/m/page/editor", "/m/page/vr", "/m/page/survey", "/m/page/chat", "/m/page/question", "/m/page/relax-test", "/m/page/relax/whitenoise", "/m/page/relax/game/wood-fish", "/m/page/relax/game/whac-a-mole", "/m/page/scan"])
-const topShowList = ref(["/m/page/setting", "/m/page/detail", "/m/page/my", "/m/page/editor", "/m/page/vr", "/m/page/survey", "/m/page/chat", "/m/page/question", "/m/page/relax-test", "/m/page/relax/whitenoise", "/m/page/relax/game/wood-fish", "/m/page/relax/game/whac-a-mole", "/m/page/scan"])
+const topHidePaths = ref(["/m/page/setting", "/m/page/detail", "/m/page/my", "/m/page/editor", "/m/page/vr", "/m/page/survey", "/m/page/chat", "/m/page/question", "/m/page/relax", "/m/page/relax-test", "/m/page/relax/whitenoise", "/m/page/relax/game/wood-fish", "/m/page/relax/game/whac-a-mole", "/m/page/scan"])
+const bottomHidePaths = ref(["/m/page/setting", "/m/page/detail", "/m/page/my", "/m/page/editor", "/m/page/vr", "/m/page/survey", "/m/page/chat", "/m/page/question", "/m/page/relax", "/m/page/relax-test", "/m/page/relax/whitenoise", "/m/page/relax/game/wood-fish", "/m/page/relax/game/whac-a-mole", "/m/page/scan"])
+
+const matchesHidePath = (currentPath, hidePath) => {
+  return currentPath === hidePath || currentPath.startsWith(`${hidePath}/`);
+}
+
 const getCurrentBottomShow = computed(() => {
-  return !bottomShowList.value.includes(router.currentRoute.value.path);
+  const currentPath = router.currentRoute.value.path;
+  return !bottomHidePaths.value.some((path) => matchesHidePath(currentPath, path));
 })
 const getCurrentTopShow = computed(() => {
-  return !topShowList.value.includes(router.currentRoute.value.path);
+  const currentPath = router.currentRoute.value.path;
+  return !topHidePaths.value.some((path) => matchesHidePath(currentPath, path));
 })
 onMounted(() => {
   isLoginApi().then((res) => {

@@ -7,7 +7,11 @@
                 :class="['message', message.role === 'user' ? 'user-message' : 'ai-message']">
                 <!-- 头像 -->
                 <div class="avatar">
-                    <img :src="message.role === 'user' ? store.user.avatar : AIAvatar" :alt="message.role">
+                    <img
+                        :src="message.role === 'user' ? (store.user.avatar || defaultAvatar) : AIAvatar"
+                        :alt="message.role"
+                        @error="(e) => e.target.src = defaultAvatar"
+                    >
                 </div>
                 <!-- 消息内容 -->
                 <div class="message-content">
@@ -48,6 +52,7 @@ import BackStatusBar from "@/pages/mobile/page/components/BackStatusBar.vue";
 import {http} from "@/utils/http.js";
 
 const store=useDataStore()
+const defaultAvatar = AIAvatar;
 const inputMessage = ref('')
 const messageContainer = ref(null)
 const load = ref(false)
