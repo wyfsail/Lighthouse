@@ -12,7 +12,7 @@ import java.util.Map;
 
 public interface CozeClients {
     @Post(value = "https://api.coze.cn/v1/workflow/run",
-            headers = {"Authorization:Bearer pat_YJftpLZqU3BulQkfb85jdPnRTZb81epsnxfRMkkRw6MbB2wCjgJBJA6HtIaO8QFr",
+            headers = {"Authorization:Bearer pat_cvhs5roja6VUXwdxBE29lhpQ924ZX4lAtcpIkgG9IopT5Tcghfpgoj5mTPvtBC6D",
                     "Content-Type:application/json"})
     WorkflowExecutionResponse workFlowRequest(@JSONBody WorkflowExecutionRequest workflowExecutionRequest);
     

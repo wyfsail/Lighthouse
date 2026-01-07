@@ -1,288 +1,394 @@
 <template>
-  <div class="background">
-    <div class="wrapper-vr" ref="wrapper"></div>
-    <div class="question">
-      <div v-for="(item,index) in questionList" :key="index">{{item}}</div>
-    </div>
-    <div class="option">
-      <div class="icon">
-        <Icon v-if="audio" name="mobile-audio" @click="stopPlayer"></Icon>
-        <Icon v-else name="mobile-audioClose" @click="startPlayer"></Icon>
+  <div class="chat-page">
+    <!-- 补充返回按钮，让标题栏布局对称 -->
+
+
+    <section class="chat-area">
+      <div class="bubble ai">
+        <p>{{ chatContent || '与数字人聊聊你的日常，或直接发起视频通话，感受真实陪伴。' }}</p>
       </div>
-      <div class="icon">
-        <Icon @click="stopConnect" name="mobile-stop"></Icon>
+    </section>
+
+    <footer class="chat-footer">
+      <div class="input-wrapper">
+        <Input 
+          class="wechat-input" 
+          v-model:value="textInput" 
+          placeholder="分享你的心情，我在这里听～" 
+        />
+        <button class="send-btn" @click="handleTextSend">
+          <span>发送</span>
+        </button>
       </div>
-    </div>
-    <div class="chat-content">
-      {{chatContent}}
-    </div>
-    <div class="input-chat">
-      <Input ref="commentRef" style="width: 70vw" v-model:value="chatValue" :placeholder="placeholder"/>
-      <van-button class="submit-btn" size="small" type="primary" @click="handleSubmit">发送</van-button>
-      <Icon v-if="voice" class="icon" style="color:rgba(22, 93, 255)" name="mobile-voice" @click="stopRec"></Icon>
-      <Icon v-else class="icon" style="color:rgba(22, 93, 255)" name="mobile-voiceClose" @click="startRec"></Icon>
+    </footer>
+
+    <div v-if="videoActive" class="video-overlay">
+      <div class="video-frame">
+        <video ref="localVideoRef" class="local-video" autoplay playsinline muted />
+        <div v-if="statusVisible" class="video-status">{{ callStatus }}</div>
+      </div>
+      <div class="video-controls">
+        <button class="circle-btn" :class="{ active: isMuted }" @click="toggleMute">
+          <Icon :name="isMuted ? 'mobile-voiceClose' : 'mobile-voice'" size="20" />
+        </button>
+        <button class="circle-btn hangup" @click="endVideo">
+          <Icon name="mobile-stop" size="20" />
+        </button>
+        <button class="circle-btn" @click="switchCamera">
+          <Icon name="mobile-switch" size="20" />
+        </button>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
-import {onMounted, onUnmounted, ref, useTemplateRef} from 'vue';
-import Icon from "@/components/global/Icon/index.vue"
-import AvatarPlatform, {
-  PlayerEvents,
-  SDKEvents,
-} from '@/sdk/index'
+import {ref, computed, onUnmounted} from 'vue';
+import Icon from "@/components/global/Icon/index.vue";
 import {Input} from "@/components/mobile/components";
-import {Message} from "@arco-design/web-vue";
+import GLMRealtimeClient from "@/utils/realtimeClient.js";
+import {fetchRealtimeUrl} from "@/api/aiRealtime.js";
 
-const chatValue=ref("")
-const placeholder=ref()
-const voice=ref(false)
-const audio=ref(false)
-const chatContent=ref("")
-const avatarPlatform = new AvatarPlatform()
-const loading = ref(false)
-const wrapperRef = useTemplateRef("wrapper")
-const questionList=ref([])
-//文本模式
-const handleSubmit=()=>{
-  if(chatValue.value===""){
-    Message.warning("请输入文本")
-    return
+const chatContent = ref('');
+const textInput = ref('');
+const isMuted = ref(false);
+const videoActive = ref(false);
+const statusVisible = ref(false);
+const callStatus = ref('准备连接');
+const callLoading = ref(false);
+const localVideoRef = ref(null);
+let realtimeClient = null;
+let statusTimer = null;
+let accumulatedText = '';
+
+const tooltipText = computed(() => (videoActive.value ? '通话中，点击按钮结束' : '发起视频通话'));
+
+const handleTextSend = () => {
+  if (!textInput.value.trim()) return;
+  chatContent.value = textInput.value.trim();
+  textInput.value = '';
+};
+
+const showStatus = (message) => {
+  callStatus.value = message;
+  statusVisible.value = true;
+  if (statusTimer) {
+    clearTimeout(statusTimer);
   }
-  avatarPlatform.writeText(chatValue.value, {
-    nlp: true
-  }).then(()=>{
-    chatContent.value=chatValue.value
-    chatValue.value=""
-  }).catch(e=> {
-    // Error
-  })
-}
-//开始录音
-const startRec=()=>{
-  voice.value=true
-  // 2. 启动长语音 （全双工， 一直处于聆听模式）
-  avatarPlatform.recorder || avatarPlatform.createRecorder().startRecord(0, ()=>{
-    // 停止的回调事件， recorder 主动stop / 被动停止时触发
-  }).then(()=> {
-    console.log('录音起启动成功')
-  })
-}
-//停止录音
-const stopRec=()=>{
-  voice.value=false
-  // 手动停止上面的录音
-  avatarPlatform.recorder || avatarPlatform.createRecorder().stopRecord()
-}
-//开始播放
-const startPlayer=()=>{
-  audio.value=true
-  avatarPlatform.player.resize() || avatarPlatform.createPlayer().resize()
-  avatarPlatform.player.resume()
-  avatarPlatform.player.muted=false
-}
-//停止播放
-const stopPlayer=()=>{
-  audio.value=false
-  avatarPlatform.player.muted=true
-}
-//启动链接
-const startConnect = () => {
-  // 获取token, 也可以提前获取，在上一步设置
-  avatarPlatform
-      .start({
-        wrapper: wrapperRef.value
-      })
-      .then(() => {
-        console.log('connected &&  stream play successfully')
-        // 注意这里仅是流可以播放， 如果是进页面在用户未交互网页时，代码自动连，
-        // 第三步骤 player实例 可能收到PlayerEvents.playNotAllowed事件。
-        // 您需要交互层面再次用户点击网页 并主动调用 player.resume() 恢复播放！！
-        // 原因：受限于浏览器的自动播放策略
-      })
-      .catch((e) => {
-        // 连接或者流失败，会话停止。
-        console.error(e.code, e.message, e.name, e.stack)
-      })
-}
-const stopConnect = () => {
-  avatarPlatform.stop()
-}
-onMounted(() => {
-  avatarPlatform
-      .setApiInfo({
-        appId: '5f07961e',
-        apiKey: 'bbd03c95d6591a8fc2c53da933a69793',
-        apiSecret: 'NjA1ODUyMGYyNmE4MTZkZmZiNTY3MzAx',
-        sceneId: '121944615375998976' // 如果是交互平台创建的项目时 使用
-      })
-      // 设置全局/连接 参数
-      .setGlobalParams({
-        avatar_dispatch: {interactive_mode: 0, content_analysis: 0},
-        stream: {
-          protocol: 'xrtc',
-          alpha: 0,
-          bitrate: 1000000,
-          fps: 25,
-        },
-        avatar: {
-          avatar_id: '110029003', //授权的形象资源id
-          width: 720,
-          height: 1280,
-          scale: 1,
-          move_h: 0,
-          move_v: 0,
-          audio_format: 1,
-        },
-        tts: {
-          vcn: 'x4_yezi', //授权的声音资源id
-          speed: 50,
-          pitch: 50,
-          volume: 100,
-        },
-        subtitle: {
-          subtitle: 1,
-          font_color: '#000000',
-        },
-        background: {
-          enabled: false,
-          type: 'url',
-          data: 'http://cdn.tecgui.cn/images/background.jpg',
-        }
-      })
-  // 可以选择性 按需 进行相关事件监听
-  avatarPlatform
-      .on(SDKEvents.connected, (initResp) => {
-        // 获取到拉流地址
-        console.log('sdk event: connected', initResp)
-      })
-      .on(SDKEvents.stream_start, () => {
-        // 引擎侧 首帧 推流开始 （注意：不代表端侧已经开始有画面！）
-        console.log('sdk event: stream_start')
-      })
-      .on(SDKEvents.disconnected, (err) => {
-        loading.value = true
-        console.log('sdk event: disconnected')
-        if (err) {
-          // 因为异常 而导致的断开！ 此处可以进行 提示通知等
-          console.error('ws link disconnected because of Error')
-          console.error(e.code, e.message, e.name, e.stack)
-        }
-      })
-      .on(SDKEvents.asr, (asrData) => {
-        // 语音的识别结果
-        console.log('sdk event: asr', asrData)
-        chatContent.value=asrData.text
-      })
-      .on(SDKEvents.nlp, (nlpData) => {
-        // 理解结果
-        console.log('sdk event: nlp', nlpData)
-        questionList.value.push(nlpData.answer.text)
-      })
-      .on(SDKEvents.frame_start, (frameData) => {
-        console.log('sdk event: frameBegin', frameData)
-      })
-      .on(SDKEvents.tts_duration, (sessionData) => {
-        console.log('sdk event: duration', sessionData)
-      })
-      .on(SDKEvents.frame_stop, (frameData) => {
-        console.log('sdk event: frameEnd', frameData)
-      })
-      .on(SDKEvents.error, (error) => {
-        console.log('sdk event: error', error)
-      })
-  // 可以选择性 按需 进行相关事件监听
-  const player = avatarPlatform.player || avatarPlatform.createPlayer()
-  player
-      ?.on(PlayerEvents.play, () => {
-        console.log('sdk event: player play')
-      })
-      .on(PlayerEvents.waiting, () => {
-        console.log('sdk event: player waiting')
-      })
-      .on(PlayerEvents.playing, () => {
-        console.log('sdk event: player playing')
-      })
-      .on(PlayerEvents.playNotAllowed, () => {
-        // TODO 由于浏览器限制，如果用户从未对页面进行过交互点击等操作，则无法正常自动播放音视频等
-        // 这里需要交互层面引导用户点击屏幕，然后逻辑调用resume 恢复方法
-        console.log('sdk event: play not allowed, muted play')
-      })
-  startConnect()
-})
+  statusTimer = setTimeout(() => {
+    statusVisible.value = false;
+  }, 3000);
+};
+
+const startVideoCall = async () => {
+  if (callLoading.value || videoActive.value) return;
+  callLoading.value = true;
+  showStatus('连接中...');
+  realtimeClient = new GLMRealtimeClient({
+    urlFetcher: async () => {
+      const result = await fetchRealtimeUrl();
+      return result?.url;
+    }
+  });
+  realtimeClient.on('text.delta', (delta) => {
+    if (!delta) return;
+    accumulatedText += delta;
+    chatContent.value = accumulatedText;
+  });
+  realtimeClient.on('text.done', (text) => {
+    if (text) {
+      accumulatedText = `${accumulatedText}${text}`;
+      chatContent.value = accumulatedText;
+    }
+  });
+  realtimeClient.on('status', showStatus);
+  realtimeClient.on('error', (error) => {
+    console.error('realtime error', error);
+    showStatus('通话异常，请稍后重试');
+  });
+
+  try {
+    await realtimeClient.start({ videoElement: localVideoRef.value });
+    videoActive.value = true;
+    showStatus('数字人已连接');
+  } catch (error) {
+    console.error(error);
+    showStatus('链接失败，请检查权限');
+    if (realtimeClient) {
+      await realtimeClient.stop();
+    }
+  } finally {
+    callLoading.value = false;
+  }
+};
+
+const endVideo = async () => {
+  if (realtimeClient) {
+    await realtimeClient.stop();
+    realtimeClient = null;
+  }
+  videoActive.value = false;
+  showStatus('通话已结束');
+};
+
+const toggleMute = () => {
+  isMuted.value = !isMuted.value;
+};
+
+const switchCamera = () => {
+  showStatus('切换摄像头');
+};
+
 onUnmounted(() => {
-  stopConnect()
-})
+  if (realtimeClient) {
+    realtimeClient.stop();
+    realtimeClient = null;
+  }
+});
 </script>
 
 <style scoped lang="scss">
-  .wrapper-vr {
-    width: 100vw;
-    margin-top: -10vh;
-    height: 100vh;
-    overflow: hidden;
-    border:none;
-  }
-  .question{
-    position: fixed;
-    bottom:130px;
-    max-width: 50vw;
-    max-height:40vh;
-    overflow-y: scroll;
-    left: 2%;
-    line-height: 30px;
-    div{
-      width: calc(100% - 20px);
-      text-align: left;
-      background-color: rgba(0, 0, 0, 0.4);
-      color:#fff;
-      padding:5px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-    }
-  }
-  .input-chat{
-    position: fixed;
-    background:#fff;
-    padding-top:5px;
-    right:1%;
-    bottom:1%;
-    width: 100vw;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    .icon{
-      margin-left: 20px;
-    }
-  }
-  .option{
-    position: fixed;
-    top:10%;
-    right:2%;
-    z-index: 100;
+  // 核心：适配全屏，删除固定高度/最大高度限制
+  .chat-page {
+    min-height: 100vh; // 占满屏幕高度
+    height: 100%; // 自适应屏幕
+    background: linear-gradient(180deg, #f8f8ff 0%, #ffeef2 100%); // 渐变覆盖全屏
     display: flex;
     flex-direction: column;
-    .icon {
-      padding:5px;
-      background-color: rgba(0, 0, 0, 0.4);
-      border-radius: 10px;
-      color:#fff;
-      margin-bottom: 10px;
+    position: relative;
+    padding: 0; // 删除外层padding，避免留白
+    margin: 0; // 取消居中，占满屏幕
+    border-radius: 0; // 取消圆角，适配全屏
+    box-shadow: none; // 取消阴影
+  }
+
+  // 标题栏优化：对称布局，高度适配
+  .chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; // 两端对齐，布局对称
+    padding: 12px 16px; // 合理内边距
+    height: auto; // 取消固定高度
+    background: rgba(255, 255, 255, 0.8); // 半透明白底，增强层次感
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); // 轻微阴影
+  }
+
+  .back-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #333;
+  }
+
+  .header-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2f2f2f;
+    margin: 0;
+  }
+
+  // 视频通话按钮优化：更精致的胶囊按钮
+  .video-btn {
+    width: auto;
+    height: 36px; // 适度增高，更易点击
+    padding: 0 16px;
+    border-radius: 18px; // 胶囊圆角
+    border: none;
+    background: linear-gradient(135deg, #9f86ff, #6344ff); // 柔和紫渐变，适配心理类产品
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(102, 68, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .video-btn.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    background: #e0e0e0; // 禁用态浅灰，更柔和
+  }
+
+  .video-btn:hover {
+    transform: translateY(-1px); // 轻微上移，更自然
+    box-shadow: 0 6px 16px rgba(102, 68, 255, 0.3);
+  }
+
+  .video-btn-text {
+    white-space: nowrap;
+  }
+
+  .tooltip {
+    position: absolute;
+    right: 88px; // 精准适配按钮位置
+    top: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 12px;
+    z-index: 10;
+  }
+
+  // 聊天区域优化：合理间距，适配全屏
+  .chat-area {
+    flex: 1; // 占满剩余高度
+    padding: 20px 16px;
+    display: flex;
+    justify-content: flex-start; // 左对齐，更符合聊天习惯
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .bubble {
+    padding: 16px 20px;
+    border-radius: 20px 20px 20px 4px; // 聊天气泡圆角，更自然
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    max-width: 85%;
+    font-size: 15px;
+    color: #333;
+  }
+
+  // 底部输入区优化
+  .chat-footer {
+    padding: 12px 16px 20px; // 底部留足间距，适配手机底部
+    background: rgba(255, 255, 255, 0.8);
+  }
+
+  .input-wrapper {
+    display: flex;
+    gap: 0; // 取消间距，让输入框和按钮无缝衔接
+    align-items: center;
+    border-radius: 20px; // 整体圆角
+    overflow: hidden; // 裁剪内部元素圆角
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .wechat-input {
+    flex: 1;
+    border-radius: 0; // 取消单独圆角
+    background: #fff;
+    border: none; // 取消边框
+    padding: 0 16px;
+    height: 44px; // 增高输入框，更易输入
+    font-size: 15px;
+    color: #333;
+    // 清除Input组件默认样式
+    &:focus {
+      outline: none;
+      box-shadow: none;
     }
   }
-  .chat-content{
-    position: fixed;
-    bottom:50px;
-    left:0;
-    width: 100%;
+
+  // 发送按钮优化：与视频按钮同色系，样式统一
+  .send-btn {
+    border: none;
+    border-radius: 0; // 取消单独圆角
+    padding: 0 20px;
+    height: 44px; // 与输入框等高
+    background: linear-gradient(135deg, #9f86ff, #6344ff);
+    color: #fff;
     display: flex;
-    height: 80px;
-    justify-content: center;
-    align-content: center;
-    text-align: center;
-    font-size:14px;
     align-items: center;
-    line-height:20px;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: linear-gradient(135deg, #8e76ee, #5436e0);
+    }
+  }
+
+  // 视频弹窗样式优化
+  .video-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+  }
+
+  .video-frame {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .local-video {
+    width: 90%;
+    height: 80%;
+    border-radius: 20px;
+    object-fit: cover;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .video-status {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 12px;
+  }
+
+  .video-controls {
+    width: 100%;
+    padding: 16px 20px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .circle-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    &.active {
+      background: rgba(255, 80, 80, 0.3);
+    }
+  }
+
+  .circle-btn.hangup {
+    background: linear-gradient(135deg, #ff8a8a, #ff4d4d);
+
+    &:hover {
+      background: linear-gradient(135deg, #ff7878, #ff3333);
+    }
   }
 </style>
+

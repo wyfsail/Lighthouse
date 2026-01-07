@@ -27,6 +27,7 @@ import {
     Form,
     Loading,
     Icon,
+    Slider,
     Grid,
     GridItem,
     ActionSheet,
@@ -52,13 +53,14 @@ import {
 /**
  * @Description 导入数据埋点依赖
  */
-import WebTracing from '@web-tracing/vue3'
+import WebTracing, {options as webTracingOptions} from '@web-tracing/vue3'
 import {router} from "@/router/index.js";
 import plugins from "@/plugins/index.js";
 import ArcoVue, {Message} from "@arco-design/web-vue";
 import ArcoVueIcon from "@arco-design/web-vue/es/icon/index.js";
 import {createPinia} from "pinia";
 import {eventUpload} from "@/api/public.js";
+import {getUserUUID} from "@/utils/auth.js";
 
 const pinia = createPinia()
 
@@ -98,6 +100,7 @@ export const install = (app) => {
     app.use(Form)
     app.use(Loading)
     app.use(Icon)
+    app.use(Slider)
     app.use(Grid)
     app.use(GridItem)
     app.use(ActionSheet)
@@ -113,6 +116,17 @@ export const install = (app) => {
     app.use(Dialog)
     app.use(NoticeBar)
     Message._context = app._context;
+
+    // 恢复埋点 userUuid（避免刷新后丢失导致不上报）
+    const cachedUid = getUserUUID?.();
+    if (cachedUid) {
+        const tracingOpts = webTracingOptions || (WebTracing && WebTracing.options);
+        if (tracingOpts && tracingOpts.value) {
+            tracingOpts.value.userUuid = cachedUid;
+        } else {
+            console.warn('web-tracing options not ready, skip restore uid');
+        }
+    }
 
 
     app.use(WebTracing, {

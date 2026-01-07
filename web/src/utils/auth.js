@@ -59,5 +59,24 @@ export const getExtPath = () => {
  * 设置用户id
  */
 export const setUserUUID = (data) => {
-    options.value.userUuid = data
+    if (!data) return;
+    if (options && options.value) {
+        options.value.userUuid = data;
+    }
+    try {
+        localStorage.setItem('cn-user-uid', data);
+    } catch (e) {
+        console.warn('persist uid failed', e);
+    }
+}
+
+/**
+ * 获取用户id（本地缓存，用于埋点恢复）
+ */
+export const getUserUUID = () => {
+    try {
+        return localStorage.getItem('cn-user-uid');
+    } catch (e) {
+        return null;
+    }
 }

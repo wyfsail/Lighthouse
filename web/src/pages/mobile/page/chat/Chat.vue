@@ -76,7 +76,16 @@ const initWebChat = () => {
     auth: {
       type: 'token',
       token: config.value.token,
-      onRefreshToken: async () => 'pat_tDSkgNhGmj0gDR0t8rZ3tnAKUk3ESoEjx4WpBoLUmZUik0IjOEHvX0zSCfn0rahL',
+      // 使用后端接口动态刷新，避免前端硬编码过期令牌
+      onRefreshToken: async () => {
+        try {
+          const res = await appKeyAPI();
+          return res?.data?.access_token || '';
+        } catch (e) {
+          console.error('refresh coze token failed', e);
+          return '';
+        }
+      },
     },
     componentProps: {
       title: current.value.name,

@@ -175,7 +175,17 @@ public class PageController {
         }
         List<PagePublicVo> resultList = new ArrayList<>();
         for (AppPages pages : result) {
-            UserInfoVO userinfo = appInfoUtils.getUserInfo(String.valueOf(pages.getUserUid()));
+            UserInfoVO userinfo;
+            try {
+                userinfo = appInfoUtils.getUserInfo(String.valueOf(pages.getUserUid()));
+            } catch (Exception ex) {
+                // 获取用户信息失败时，降级使用占位用户信息，避免接口直接抛错
+                userinfo = new UserInfoVO();
+                userinfo.setUid(String.valueOf(pages.getUserUid()));
+                userinfo.setUsername("用户" + pages.getUserUid());
+                userinfo.setNickname(userinfo.getUsername());
+                userinfo.setAvatar("");
+            }
             PagePublicVo vo = new PagePublicVo(pages);
             vo.getUser().setName(userinfo.getNickname() == null ? userinfo.getUsername() : userinfo.getNickname());
             vo.getUser().setAvatar(userinfo.getAvatar());
