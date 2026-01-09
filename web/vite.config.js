@@ -54,6 +54,9 @@ export default defineConfig({
      * @description 开发服务器代理
      */
     server: {
+        host: '0.0.0.0', // 监听所有网络接口，便于 ngrok 转发
+        port: 5173,
+        strictPort: false,
         proxy: {
             "/api": {
                 target: "http://localhost:9002",
@@ -61,11 +64,18 @@ export default defineConfig({
                 rewrite: (path) => path.replace(/^\/api/, ""),
             }
         },
-        // 新增的 allowedHosts 配置
+        // 允许通过 ngrok 域名访问
         allowedHosts: [
             'localhost',
-            'f1ff-39-128-162-234.ngrok-free.app'
-        ]
+            '127.0.0.1',
+            'f1ff-39-128-162-234.ngrok-free.app',
+            '5c82ac5aadad.ngrok-free.app',
+            // 通配其他临时 ngrok 域名
+            /.+\.ngrok-free\.app/
+        ],
+        // 禁用 HMR（ngrok 免费版不支持 WebSocket）
+        // 如果需要热更新，使用付费版 ngrok 或本地开发
+        hmr: false
     },
     /**
      * @description 配置打包，分包，重命名
