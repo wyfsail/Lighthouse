@@ -15,10 +15,7 @@ const props = defineProps({
   },
   title: {
     type: String,
-    /**
-     default: "灯塔"
- */
-    
+    default: "灯塔"
   }
 })
 const currentShow = computed(() => {

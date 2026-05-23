@@ -51,7 +51,7 @@ onMounted(() => {
   <div class="navbar">
     <div class="topside">
       <img alt="logo" class="logo" src="@/assets/images/computer/logo/logo2.png"/>
-      <span class="org">智能平台</span>
+      <span class="org">代号灯塔</span>
     </div>
     <div class="menu">
       <a-trigger :unmount-on-close="false" auto-fit-position position="top">

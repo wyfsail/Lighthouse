@@ -19,7 +19,7 @@ export function sm4Encrypt(data, key) {
     let sm4Config = {
         key: key,
         mode: "cbc",
-        iv: "ZkR_SiNoSOFT=568",
+        iv: import.meta.env.VITE_SM4_IV || "your_sm4_iv",
         cipherType: "base64"
     };
     let sm4 = new SM4(sm4Config);
@@ -31,7 +31,7 @@ export function sm4Decrypt(cipherText, key) {
     let sm4Config = {
         key: key,
         mode: "cbc",
-        iv: "ZkR_SiNoSOFT=568",
+        iv: import.meta.env.VITE_SM4_IV || "your_sm4_iv",
         cipherType: "base64"
     };
     let sm4 = new SM4(sm4Config);

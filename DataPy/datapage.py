@@ -5,12 +5,14 @@ import pandas as pd
 import time
 
 # MongoDB连接信息
+import os
+
 mongo_config = {
-    'host': '175.178.229.11',
+    'host': os.environ.get('MONGO_HOST', '127.0.0.1'),
     'port': 27017,
     'database': 'web',  # 数据库名
-    'username': 'root',  # 用户名
-    'password': 'Lin021219',  # 密码
+    'username': os.environ.get('MONGO_USERNAME', 'root'),  # 用户名
+    'password': os.environ.get('MONGO_PASSWORD', 'your_mongo_password'),  # 密码
     'authenticationDatabase': 'admin',  # 验证数据库
     'connectTimeoutMS': 50000  # 超时时间（毫秒）
 }

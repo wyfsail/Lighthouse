@@ -11,12 +11,14 @@ import warnings
 # 无视警告
 warnings.filterwarnings("ignore")
 
+import os
+
 # 数据库配置（根据实际情况修改）
 db_config = {
-    'host': 'gz-cynosdbmysql-grp-r47yt4ij.sql.tencentcdb.com',
-    'port': 23394,
-    'user': 'bigdata_2024',
-    'password': 'project2024',
+    'host': os.environ.get('DB_HOST', 'localhost'),
+    'port': int(os.environ.get('DB_PORT', 3306)),
+    'user': os.environ.get('DB_USERNAME', 'bigdata_2024'),
+    'password': os.environ.get('DB_PASSWORD', 'your_db_password'),
     'database': 'bigdata_2024',
     'charset': 'utf8mb4',
     'cursorclass': pymysql.cursors.DictCursor

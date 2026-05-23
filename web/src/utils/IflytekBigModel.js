@@ -3,9 +3,9 @@ import {ref} from "vue";
 import {Message} from "@arco-design/web-vue";
 
 export const loading=ref(false)
-const APPID = "94444a06";
-const API_SECRET = "ZjE3YTdkNWQyNGU5ZDlhZDQ3MDE5MjI2";
-const API_KEY = "a4e7eead9b80e6f4a76a694794c489fe";
+const APPID = import.meta.env.VITE_IFLYTEK_APPID || "your_app_id";
+const API_SECRET = import.meta.env.VITE_IFLYTEK_API_SECRET || "your_api_secret";
+const API_KEY = import.meta.env.VITE_IFLYTEK_API_KEY || "your_api_key";
 export const outPutValue = ref("");
 const WS = ref();
 const params = ref({

@@ -17,5 +17,3 @@ const app = createApp(App)
 install(app)
 
 app.mount("#app");
-
-

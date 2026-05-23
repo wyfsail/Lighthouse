@@ -34,7 +34,7 @@ export const useDataStore = defineStore("users", () => {
     /**
      * @description 随机值
      */
-    const key = "9VFi16yIChCv0aD5"
+    const key = import.meta.env.VITE_SM4_KEY || "your_sm4_key"
     /**
      * @description 随机值
      */

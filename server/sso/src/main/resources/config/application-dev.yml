@@ -19,7 +19,7 @@ spring:
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
-    #    password: Lin021219
+    #    password: ${REDIS_PASSWORD:your_redis_password}
     lettuce:
       pool:
         # 连接池最大连接数
@@ -35,9 +35,9 @@ spring:
     database: mysql
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    username: tecgui_auth
-    password: tecgui2024
-    url: jdbc:mysql://gz-cynosdbmysql-grp-r47yt4ij.sql.tencentcdb.com:23394/tecgui_auth?useUnicode=true&useSSL=false&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:tecgui_auth}
+    password: ${DB_PASSWORD:your_db_password}
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/tecgui_auth?useUnicode=true&useSSL=false&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
   #文件上传配置
   servlet:
     multipart:
@@ -46,9 +46,9 @@ spring:
   mail:
     host: smtp.qq.com
     #发送者邮箱
-    username: 3186513948@qq.com
+    username: ${MAIL_USERNAME:your_email@qq.com}
     #配置密码,注意不是真正的密码，而是刚刚申请到的授权码
-    password: brmqjbiznuhidhej
+    password: ${MAIL_PASSWORD:your_mail_auth_code}
     #端口号465或587
     port: 465
     #默认的邮件编码为UTF-8
@@ -80,7 +80,7 @@ sa-token:
   token-style: random-64
   # 是否输出操作日志
   is-log: true
-  jwt-secret-key: tecguitecguicnlin
+  jwt-secret-key: ${JWT_SECRET:your_jwt_secret}
   #     ------- SSO-模式二相关配置
   sso-server:
     # Ticket有效期 (单位: 秒)，默认五分钟
@@ -91,7 +91,7 @@ sa-token:
     is-slo: true
   sign:
     # API 接口调用秘钥
-    secret-key: kQwIOrYvnXmSDkwEiFngrKidMcdrgKor
+    secret-key: ${SA_TOKEN_SECRET:your_sa_token_secret}
     # ---- 除了以上配置项，你还需要为 Sa-Token 配置http请求处理器（文档有步骤说明）
     # 配置 Sa-Token 单独使用的 Redis 连接
   alone-redis:
@@ -102,7 +102,7 @@ sa-token:
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
-    #      password: Lin021219
+    #      password: ${REDIS_PASSWORD:your_redis_password}
     # 连接超时时间
     timeout: 10s
 
@@ -154,15 +154,15 @@ filePath:
   basePath: http://localhost:9000/
 oauth:
   qq:
-    appId: 102539641
-    secretKey: QlvTmtoW2MTOCxa8
+    appId: ${QQ_APP_ID:your_qq_app_id}
+    secretKey: ${QQ_SECRET_KEY:your_qq_secret_key}
     callback: https://sso.tecgui.cn/oauth/callback/qq
   github:
-    appId: 1084470
-    clientId: Iv23lix6537AQX37y5gQ
-    secretKey: 68d6d25e09f0f13b158201bd71e19455f62405dd
+    appId: ${GITHUB_APP_ID:your_github_app_id}
+    clientId: ${GITHUB_CLIENT_ID:your_github_client_id}
+    secretKey: ${GITHUB_SECRET_KEY:your_github_secret_key}
     callback: http://localhost:9000/oauth/callback/github
   gitee:
-    clientId: 8da552bc3eb6b495b19fb526c03929dbdb937238aa63d8ddfc710470a7780a59
-    secretKey: 3e83afdfcdf67c354a64b4f6425e6a7ef3b7a850c5c2d6cf8dcd4fbc4417a157
+    clientId: ${GITEE_CLIENT_ID:your_gitee_client_id}
+    secretKey: ${GITEE_SECRET_KEY:your_gitee_secret_key}
     callback: http://localhost:9000/oauth/callback/gitee

@@ -16,11 +16,11 @@ spring:
     # Redis数据库索引（默认为0）
     database: 0
     # Redis服务器地址
-    host:  175.178.229.11
+    host: ${REDIS_HOST:127.0.0.1}
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
-    password: Lin021219
+    password: ${REDIS_PASSWORD:your_redis_password}
     # 连接超时时间
     timeout: 30s
     lettuce:
@@ -38,9 +38,9 @@ spring:
     database: mysql
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    username: bigdata_2024
-    password: project2024
-    url: jdbc:mysql://gz-cynosdbmysql-grp-r47yt4ij.sql.tencentcdb.com:23394/bigdata_2024?useUnicode=true&useSSL=false&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:bigdata_2024}
+    password: ${DB_PASSWORD:your_db_password}
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/bigdata_2024?useUnicode=true&useSSL=false&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
   #文件上传配置
   servlet:
     multipart:
@@ -58,17 +58,17 @@ sa-token:
     auth-url: https://sso.codelin.org/sso/auth
   sign:
     # API 接口调用秘钥
-    secret-key: kQwIOrYvnXmSDkwEiFngrKidMcdrgKor
+    secret-key: ${SA_TOKEN_SECRET:your_sa_token_secret}
   # 配置Sa-Token单独使用的Redis连接 （此处需要和SSO-Server端连接同一个Redis）
   alone-redis:
     # Redis数据库索引
     database: 1
     # Redis服务器地址
-    host: 175.178.229.11
+    host: ${REDIS_HOST:127.0.0.1}
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
-    password: Lin021219
+    password: ${REDIS_PASSWORD:your_redis_password}
     # 连接超时时间
     timeout: 10s
     lettuce:
@@ -165,23 +165,23 @@ knife4j:
   basic:
     enable: true
     username: admin
-    password: 123456
+    password: ${KNIFE4J_PASSWORD:123456}
   setting:
     language: zh_cn
     enable-version: true
     enable-swagger-models: true
 key:
-  http: 9VFi16yIChCv0aD5
-  iv: ZkR_SiNoSOFT=568
+  http: ${ENCRYPT_KEY_HTTP:your_encrypt_key}
+  iv: ${ENCRYPT_KEY_IV:your_encrypt_iv}
 # DataSource Config
 mongo-plus:
   data:
     mongodb:
-      host: 175.178.229.11   #ip
+      host: ${MONGO_HOST:127.0.0.1}   #ip
       port: 27017   #端口
       database: web    #数据库名
-      username: root    #用户名，没有可不填（若账号中出现@,!等等符号，不需要再进行转码！！！）
-      password: Lin021219    #密码，同上（若密码中出现@,!等等符号，不需要再进行转码！！！）
+      username: ${MONGO_USERNAME:root}    #用户名
+      password: ${MONGO_PASSWORD:your_mongo_password}    #密码
       authenticationDatabase: admin     #验证数据库
       connectTimeoutMS: 50000   #在超时之前等待连接打开的最长时间（以毫秒为单位）
   configuration:
@@ -192,5 +192,5 @@ mongo-plus:
 flask:
   url: http://127.0.0.1:8003/
 coze:
-  kid: 7DHAGL2BHxr0Aed6W6W70ykJjspRdzohMgXRJ3p4lo4
-  pem: MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC8pfCtXaL8uf0+6mCpdm8lEnPKJrr5CuY+Mj83BrLzyHiN6HGoRiIefT/dMvWgGOIM4BfS42tLzgVBAXrrcVDoY9/5U6l1QK0JFzPWT06oOMB4K/kVH0bGPwqLkLgogkPE2/9IwTYNUx1banaQRdzMV6t7CWZUYnGn31uG66PNthVzknsRAwYJ8DO034IIMkqVRLHYn3dMgjmHlCE1wSnfGW+RNW92WV2DxwGuMU8L2Fz9UX0dEyCFOFJZGga83A8nhHO8hHiNNqeWBK1dEi++gWNouhxK4bbEMiEIRuVQHkuTe2HtdR2z5KrGy079DC36Q3WTm7IYyR6xzk6xXGQFAgMBAAECggEAAR4QHYBgsJO/DuCMIm5wkBnaeu5DZnamQ7FAGjWKJjmGXuJrZSGTno/QkTqpC8657NuZW7o77queVyYI5VyH3yiGsU8wJ/qlfvIW1reKvrvyhlCBKpsQONv/78qAQyhdk5mKziwe0HHKl1Nutyh1+1viYlmW52JB5bDdnCBiZjVVFHtUwIlP8FDfnhTTwW+FV8EnuaQ3Pcc2aDu9oI7cQyJSqFmUjc+4D7ok9OeAtAsRu1yzOzbYwomJmCmg4fu2d2bp98zYOZc5CIci0Q4A41DmKY0lEF+VSHqH2c5t4aM9yD79zvifuY51Byx/t9IB8Q43odjKBp6jMUEmjLhizQKBgQD5ptXqUi9uTJiaKTdpD+EpZLuTpe+rExdcSGrnCH1Ojx9bLb1qkrKgk9zdosU+otE4JhiCA2yFIU37YU8BIA02ySVSR04uM6ueLkjNkPQLzaVof6Zadh1sH6bHj7XpQnXtMW9UMwnI24sDMpbuFtBCmRO4br7Edgbro2x6gwJbvwKBgQDBcf0JpRC9kt2DSSd6yqHcbL6+tha/9mGkPVlT1JOjIW3iniKeBRp9d6BbzWTv3m3FdoaJd4FuS1HJg9iTprPoHq5qtsDkHHI5tbOaCIKt0d+fFMtWyi83vdu3rrh+cwAx4M++WsbupIduUWJZCgaHXWODmOmsedSn+48yTeqBOwKBgD4QuRvRJNOSHVouJwVqmjq1PWD+nu/0Bhm+Mz2OwcBXGp+LZozpPZloST+cqNbimYsRBYTFHySV3BJD5eVMt5xIM4waCBi6Zc8kiJr6j4GjtZyeJ5hTxwrLb6YrVzlPeYvnf1r6eVNDKXM5D4bPiyUTc3Clr62d/ih075IhoeN3AoGAT9QfbOx+VQ0Xdoco0KZwV0tVB9SS3NLrBmD+zPZrmqU/+IXzmSxX+zDzrw66ubYbrKI18OKtOfvBG5zaMkxX79FBfu49+aS3ipMuM8GRU/PJCZgGNaGoDKO/2TQ0FJKWoP66HD7P20lwThktsbrOaOwkFflzbOa12ECanlLDFGMCgYAVDPQQ+O+m+dRiZA4kDXYWOEvIR/inYgKQOjZi+b74UE1iAX3esl+fy9QJKyhV3336Bf3aT2xeB4KbouSCHmV+lhtxN6uyQzjNUn9VnSRyT6EANhNllx14gAmEMhA4ngAI/yrhzXy/xuNL6Bl2q3vkxNwr74PvZYlB8UUZaGYETg==
+  kid: ${COZE_KID:your_coze_kid}
+  pem: ${COZE_PEM:your_coze_pem}

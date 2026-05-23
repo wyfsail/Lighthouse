@@ -39,7 +39,7 @@ knife4j:
   basic:
     enable: true
     username: admin
-    password: 123456
+    password: ${KNIFE4J_PASSWORD:123456}
   setting:
     language: zh_cn
     enable-version: true

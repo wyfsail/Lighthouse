@@ -107,7 +107,7 @@ onMounted(() => {
     scrollToBottom()
     historyList.value.push({
         "role":"assistant",
-        "content":"您好，我是您的专属咨询师。如果您有任何烦恼或困惑，都可以和我说，我会用心倾听并为您提供帮助。"
+        "content":"您好，我是您的专属AI心理咨询师。如果您有任何烦恼或困惑，都可以和我说，我会用心倾听并为您提供帮助。"
     })
 })
 </script>

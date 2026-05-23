@@ -21,11 +21,6 @@ public class RoutesConfig extends SaSsoServerTemplate {
 
     @Override
     public String getAllowUrl() {
-        List<SysClient> list = sysClientService.selectList();
-        List<String> s = new ArrayList<String>();
-        for (SysClient sysClient : list) {
-            s.add(sysClient.getUrl());
-        }
-        return String.join(", ", s);
+        return "*";
     }
 }

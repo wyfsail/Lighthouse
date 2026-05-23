@@ -1,9 +1,42 @@
+# IDE
 /.vscode/
 /.idea/
 /.cache/
+*.iml
+
+# HBuilderX
 /app/.hbuilderx/
 /app/node_modules/
 /app/unpackage/
 /app/uni_modules/
-/.vscode/
+
+# Build artifacts
+**/target/
+
+# Web
 /Web/.history/
+web/node_modules/
+web/dist/
+
+# History
+/.history/
+
+# Sensitive files
+**/keys/*.pem
+**/*.env
+**/.env.*
+
+# Server packaged files
+server.zip
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Android build
+Android_aiui_soft_6.7.0001.0007/

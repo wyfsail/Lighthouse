@@ -3,13 +3,15 @@ import pandas as pd
 from datetime import datetime
 import traceback
 
+import os
+
 # MongoDB 连接信息
 mongo_config = {
-    'host': '175.178.229.11',
+    'host': os.environ.get('MONGO_HOST', '127.0.0.1'),
     'port': 27017,
     'database': 'web',
-    'username': 'root',
-    'password': 'Lin021219',
+    'username': os.environ.get('MONGO_USERNAME', 'root'),
+    'password': os.environ.get('MONGO_PASSWORD', 'your_mongo_password'),
     'authenticationDatabase': 'admin',
     'connectTimeoutMS': 50000
 }

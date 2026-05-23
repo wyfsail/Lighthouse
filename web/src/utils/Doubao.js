@@ -5,7 +5,7 @@ import {ref} from "vue";
  * 密钥
  * @type {string}
  */
-const apiKey="491b9c84-9eab-46a2-b965-c699e077d2e9"
+const apiKey=import.meta.env.VITE_DOUBAO_API_KEY || "your_doubao_api_key"
 
 /**
  * 历史消息

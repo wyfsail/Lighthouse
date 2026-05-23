@@ -17,7 +17,7 @@ spring:
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
-    password: Lin021219
+    password: ${REDIS_PASSWORD:your_redis_password}
     # 连接超时时间
     timeout: 30s
     lettuce:
@@ -34,9 +34,9 @@ spring:
     database: mysql
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    username: tecgui_im
-    password: project2024
-    url: jdbc:mysql://gz-cynosdbmysql-grp-r47yt4ij.sql.tencentcdb.com:23394/tecgui_im?useUnicode=true&useSSL=false&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: ${DB_USERNAME:tecgui_im}
+    password: ${DB_PASSWORD:your_db_password}
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/tecgui_im?useUnicode=true&useSSL=false&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
   #文件上传配置
 # sa-token配置
 sa-token:
@@ -53,7 +53,7 @@ sa-token:
   #    auth-url: http://localhost:9000/sso/auth
   sign:
     # API 接口调用秘钥
-    secret-key: kQwIOrYvnXmSDkwEiFngrKidMcdrgKor
+    secret-key: ${SA_TOKEN_SECRET:your_sa_token_secret}
   # 配置Sa-Token单独使用的Redis连接 （此处需要和SSO-Server端连接同一个Redis）
   alone-redis:
     # Redis数据库索引
@@ -63,7 +63,7 @@ sa-token:
     # Redis服务器连接端口
     port: 6379
     # Redis服务器连接密码（默认为空）
-    password: Lin021219
+    password: ${REDIS_PASSWORD:your_redis_password}
     # 连接超时时间
     timeout: 10s
     lettuce:
